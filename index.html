@@ -4690,6 +4690,68 @@
     if (gcHud) gcHud.style.display = viewMode === 'guildcity' ? 'flex' : 'none';
     if (typeof updateCapyScene === 'function') updateCapyScene(t, dt);
     if (typeof updateExtras === 'function') updateExtras(dt);
+    // 실시간 멀티플레이 상대방 부드러운 보간(lerp) + 방향 + 점프 높이 + 걷기/이모트/상태 동기화!
+    if (typeof mpPeers !== 'undefined' && mpPeers) {
+      const __actLabels = { beg: '🙏 구걸 중!', dance: '💃 댄스!', bow: '🙇 인사!', fire: '🔥 불타오름!', taunt: '😜 약올리기!', jump: '🦘 점프!' };
+      for (const pk in mpPeers) {
+        const p = mpPeers[pk];
+        if (!p || !p.g) continue;
+        if (typeof p.tx === 'number') {
+          p.g.position.x += (p.tx - p.g.position.x) * Math.min(1, dt * 14);
+          p.g.position.z += (p.tz - p.g.position.z) * Math.min(1, dt * 14);
+          const curY = (typeof p.ty === 'number' ? p.ty : 0);
+          p.g.position.y += (curY - p.g.position.y) * Math.min(1, dt * 16);
+          if (typeof p.try === 'number') {
+            let dy = p.try - p.g.rotation.y;
+            while (dy > Math.PI) dy -= Math.PI * 2;
+            while (dy < -Math.PI) dy += Math.PI * 2;
+            p.g.rotation.y += dy * Math.min(1, dt * 14);
+          }
+        }
+        const ud = p.g.userData || {};
+        if (p.act === 'beg') {
+          p.g.scale.set(1.08, 0.72, 1.08);
+          p.g.rotation.x = 0.34 + Math.sin(t * 14) * 0.12;
+        } else {
+          p.g.scale.set(1, 1, 1);
+          p.g.rotation.x *= 0.85;
+        }
+        if (ud.playAnim) {
+          if (p.act === 'jump' && ud.glbActions && ud.glbActions['Jump']) ud.playAnim('Jump', 0.12);
+          else if (p.act === 'dance' && ud.glbActions && ud.glbActions['Dance']) ud.playAnim('Dance', 0.16);
+          else if (p.moving) ud.playAnim('Walk', 0.14);
+          else ud.playAnim('Idle', 0.18);
+        } else if (ud.walkLimbs) {
+          const wl = ud.walkLimbs;
+          if (p.moving) {
+            const sw = Math.sin(t * 9.5) * 0.52;
+            wl.legL.rotation.x = sw; wl.legR.rotation.x = -sw;
+            wl.armL.rotation.x = -sw * 0.8; wl.armR.rotation.x = sw * 0.8;
+          } else {
+            wl.legL.rotation.x *= 0.8; wl.legR.rotation.x *= 0.8;
+            wl.armL.rotation.x *= 0.8; wl.armR.rotation.x *= 0.8;
+          }
+        }
+        // 상태 텍스트 스프라이트 갱신 (변경 시에만!)
+        const nextActTxt = __actLabels[p.act] || '';
+        if (p.lastActTxt !== nextActTxt) {
+          p.lastActTxt = nextActTxt;
+          if (p.actSprite) { p.g.remove(p.actSprite); p.actSprite = null; }
+          if (nextActTxt) {
+            const cv = document.createElement('canvas'); cv.width = 240; cv.height = 56;
+            const cx = cv.getContext('2d');
+            cx.fillStyle = 'rgba(15,23,42,0.92)';
+            if (cx.roundRect) { cx.beginPath(); cx.roundRect(6, 6, 228, 44, 18); cx.fill(); } else cx.fillRect(6, 6, 228, 44);
+            cx.strokeStyle = '#FACC15'; cx.lineWidth = 3; cx.stroke();
+            cx.fillStyle = '#FEF08A'; cx.font = 'bold 26px sans-serif'; cx.textAlign = 'center';
+            cx.fillText(nextActTxt, 120, 38);
+            const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false }));
+            sp.scale.set(2.4, 0.56, 1); sp.position.y = (ud.baseBodyY === 0 ? 4.05 : 2.9); sp.renderOrder = 600;
+            p.g.add(sp); p.actSprite = sp;
+          }
+        }
+      }
+    }
     // 실제 중력 점프 물리 (PC Space + 모바일 ⬆️ 점프, 모든 맵 공용!)
     if (__jumping || __jumpY > 0) {
       __jumpY += __jumpVy * dt;
@@ -5895,11 +5957,34 @@
       });
       mpChannel.on('broadcast', { event: 'pos' }, ({ payload }) => {
         if (!payload || payload.id === mpId) return;
-        const p = getOrCreatePeer(payload.id, payload.nick, 0x38BDF8);
+        let p = getOrCreatePeer(payload.id, payload.nick, 0x38BDF8);
+        const wantKind = payload.kind || 'starter';
+        if (p.kind !== wantKind && typeof buildChar === 'function') {
+          try {
+            const oldParent = p.g.parent;
+            const oldPos = p.g.position.clone();
+            if (oldParent) oldParent.remove(p.g);
+            const ng = buildChar(wantKind, payload.act === 'beg', {}, false);
+            ng.position.copy(oldPos);
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.055, 8, 24), new THREE.MeshBasicMaterial({ color: 0x34D399 }));
+            halo.rotation.x = Math.PI / 2; halo.position.y = 0.04; ng.add(halo);
+            const tagCv = document.createElement('canvas'); tagCv.width = 280; tagCv.height = 64;
+            const tctx = tagCv.getContext('2d');
+            tctx.fillStyle = 'rgba(15,23,42,0.9)';
+            if (tctx.roundRect) { tctx.beginPath(); tctx.roundRect(10, 8, 260, 48, 22); tctx.fill(); } else tctx.fillRect(10, 8, 260, 48);
+            tctx.strokeStyle = '#34D399'; tctx.lineWidth = 4; tctx.stroke();
+            tctx.fillStyle = '#6EE7B7'; tctx.font = 'bold 26px sans-serif'; tctx.textAlign = 'center';
+            tctx.fillText('🌐 ' + String(payload.nick || payload.id).slice(0, 10), 140, 41);
+            const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tagCv), transparent: true, depthTest: false }));
+            tag.scale.set(2.9, 0.66, 1); tag.position.y = (ng.userData && ng.userData.baseBodyY === 0 ? 3.35 : 2.15); tag.renderOrder = 500; ng.add(tag);
+            p.g = ng; p.kind = wantKind; p.lastActTxt = null; p.actSprite = null;
+          } catch (e) {}
+        }
         p.x = payload.x || 0; p.z = payload.z || 0; p.scene = payload.scene || 'plaza';
-        const targetScene = p.scene === 'city' ? sceneCity : (p.scene === 'capy' ? sceneCapy : (p.scene === 'guild' ? sceneGuildCity : scenePlaza));
-        if (p.g.parent !== targetScene) targetScene.add(p.g);
-        p.g.position.set(p.x, 0, p.z);
+        p.tx = p.x; p.tz = p.z; p.ty = payload.y || 0; p.try = (typeof payload.ry === 'number' ? payload.ry : 0);
+        p.moving = !!payload.moving; p.act = payload.act || '';
+        const targetScene = p.scene === 'city' ? sceneCity : (p.scene === 'capy' ? sceneCapy : (p.scene === 'guildcity' || p.scene === 'guild' ? sceneGuildCity : scenePlaza));
+        if (p.g.parent !== targetScene) { targetScene.add(p.g); p.g.position.set(p.tx, p.ty, p.tz); }
       });
       mpChannel.on('broadcast', { event: 'capy_sync' }, ({ payload }) => {
         if (!payload || payload.id === mpId) return;
@@ -5942,10 +6027,26 @@
   };
   setInterval(() => {
     if (!mpChannel) return;
-    const tgt = viewMode === 'city' ? cityMe : me;
+    const tgt = viewMode === 'city' ? cityMe : (viewMode === 'capy' && typeof capyMe !== 'undefined' ? capyMe : (viewMode === 'guildcity' && typeof gcMe !== 'undefined' ? gcMe : me));
     if (!tgt) return;
-    mpChannel.send({ type: 'broadcast', event: 'pos', payload: { id: mpId, nick: mpNickEl.value.trim() || '유저', x: +tgt.position.x.toFixed(2), z: +tgt.position.z.toFixed(2), scene: viewMode } });
-  }, 180);
+    let myAct = '';
+    if (Date.now() < meBegUntil) myAct = 'beg';
+    else if (Date.now() < emoUntil && activeEmo) myAct = activeEmo;
+    else if (__jumping || tgt.position.y > 0.15) myAct = 'jump';
+    const isMoving = !!(joyActive || kbActive || (targetPos && tgt === me && Math.hypot(targetPos.x - me.position.x, targetPos.z - me.position.z) > 0.12));
+    mpChannel.send({ type: 'broadcast', event: 'pos', payload: {
+      id: mpId,
+      nick: mpNickEl.value.trim() || '유저',
+      x: +tgt.position.x.toFixed(2),
+      y: +tgt.position.y.toFixed(2),
+      z: +tgt.position.z.toFixed(2),
+      ry: +tgt.rotation.y.toFixed(2),
+      kind: S.kind || 'starter',
+      moving: isMoving,
+      act: myAct,
+      scene: viewMode
+    }});
+  }, 100);
   if (SUPABASE_URL_DEFAULT && SUPABASE_ANON_DEFAULT) connectMultiplayer(SUPABASE_URL_DEFAULT, SUPABASE_ANON_DEFAULT, mpNickEl.value);
   // === #2 거리별 닉네임/날개 겹침 자동 페이드 + #4 30초 튜토리얼 + #5 7일 출석·업적 배지 ===
   setInterval(() => {
