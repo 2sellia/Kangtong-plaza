@@ -576,6 +576,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 (function(){
   if (!window.THREE) { document.getElementById('fallback').style.display = 'flex'; return; }
@@ -1914,166 +1915,139 @@
     const zf = 0.505;
 
     if (kind === 'doll' || !kind) {
-      // 2.5등신 고급 BJD 피규어 인형 아바타 v4 — 512×512 고해상도 페인팅 애니 얼굴 텍스처 + 부드러운 단발 보브 + 파란 삼선 츄리닝 & 슬리퍼!
-      if (!window.__dollFaceTex) {
+      // A안: 3등신 한국 스트릿 아바타 (베이지 니트 비니 + 목 헤드폰 + 크림 바시티 + 미니 크로스백 + 카키 카고팬츠 + 청키 스니커즈!)
+      if (!window.__dollFaceTexA) {
         const fc = document.createElement('canvas'); fc.width = 512; fc.height = 512;
         const ctx = fc.getContext('2d');
         ctx.clearRect(0, 0, 512, 512);
-        // 부드러운 복숭아 볼터치 그라데이션
-        [[112, 305], [400, 305]].forEach(([cx, cy]) => {
-          const g = ctx.createRadialGradient(cx, cy, 6, cx, cy, 56);
-          g.addColorStop(0, 'rgba(248, 145, 165, 0.56)');
-          g.addColorStop(1, 'rgba(248, 145, 165, 0)');
-          ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, 56, 34, 0, 0, Math.PI * 2); ctx.fill();
+        // 은은한 복숭아 볼터치
+        [[112, 310], [400, 310]].forEach(([cx, cy]) => {
+          const g = ctx.createRadialGradient(cx, cy, 6, cx, cy, 52);
+          g.addColorStop(0, 'rgba(248, 150, 160, 0.45)');
+          g.addColorStop(1, 'rgba(248, 150, 160, 0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, 52, 32, 0, 0, Math.PI * 2); ctx.fill();
         });
-        // 시그니처 시큰둥 반눈 (고해상도 그라데이션 홍채 + 속눈썹 윙 + 하이라이트)
-        [[172, 248], [340, 248]].forEach(([ex, ey], idx) => {
-          const dir = idx === 0 ? -1 : 1;
+        // 따뜻하고 또렷한 에스프레소 눈 (더블 하이라이트 + 자연스러운 아이라인)
+        [[172, 248], [340, 248]].forEach(([ex, ey]) => {
           ctx.save();
-          // 흰자위 (부드러운 반달형)
           ctx.fillStyle = '#FFFFFF';
-          ctx.beginPath();
-          ctx.moveTo(ex - 48, ey - 8);
-          ctx.quadraticCurveTo(ex, ey - 24, ex + 48, ey - 8);
-          ctx.quadraticCurveTo(ex, ey + 34, ex - 48, ey - 8);
-          ctx.fill();
+          ctx.beginPath(); ctx.ellipse(ex, ey, 44, 38, 0, 0, Math.PI * 2); ctx.fill();
           ctx.clip();
-          // 홍채 그라데이션 (딥 에스프레소 → 따뜻한 카라멜)
-          const ig = ctx.createLinearGradient(ex, ey - 22, ex, ey + 28);
-          ig.addColorStop(0, '#1B110E');
-          ig.addColorStop(0.65, '#3E2720');
-          ig.addColorStop(1, '#7D5140');
+          const ig = ctx.createLinearGradient(ex, ey - 32, ex, ey + 34);
+          ig.addColorStop(0, '#1A110E'); ig.addColorStop(0.55, '#432A21'); ig.addColorStop(1, '#855844');
           ctx.fillStyle = ig;
-          ctx.beginPath(); ctx.ellipse(ex, ey + 3, 28, 30, 0, 0, Math.PI * 2); ctx.fill();
-          // 진한 동공
+          ctx.beginPath(); ctx.ellipse(ex, ey + 2, 28, 30, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#120A08';
           ctx.beginPath(); ctx.ellipse(ex, ey + 2, 13, 14, 0, 0, Math.PI * 2); ctx.fill();
-          // 하단 은은한 빛반사
-          ctx.fillStyle = 'rgba(255, 224, 200, 0.35)';
-          ctx.beginPath(); ctx.ellipse(ex, ey + 21, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
-          // 선명한 하이라이트 점
+          ctx.fillStyle = 'rgba(255, 224, 198, 0.32)';
+          ctx.beginPath(); ctx.ellipse(ex, ey + 22, 16, 6, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#FFFFFF';
-          ctx.beginPath(); ctx.arc(ex - 10, ey - 8, 6.5, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(ex + 11, ey + 9, 3.2, 0, Math.PI * 2); ctx.fill();
-          // 반감은 윗눈꺼풀 그림자
-          ctx.fillStyle = 'rgba(235, 188, 165, 0.52)';
-          ctx.fillRect(ex - 52, ey - 28, 104, 22);
+          ctx.beginPath(); ctx.arc(ex - 9, ey - 9, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(ex + 10, ey + 9, 3.5, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
-          // 진하고 매끈한 윗속눈썹 라인
-          ctx.strokeStyle = '#241713'; ctx.lineWidth = 7.5; ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(ex - 48 + (dir < 0 ? -4 : 0), ey - 9);
-          ctx.quadraticCurveTo(ex, ey - 25, ex + 48 + (dir > 0 ? 4 : 0), ey - 9);
-          ctx.stroke();
-          // 얇은 아랫속눈썹 음영
-          ctx.strokeStyle = 'rgba(92, 58, 48, 0.35)'; ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.moveTo(ex - 26, ey + 25);
-          ctx.quadraticCurveTo(ex, ey + 30, ex + 26, ey + 25);
-          ctx.stroke();
-          // 살짝 나른한 눈썹
-          ctx.strokeStyle = '#735643'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(ex - 32, ey - 58 + (dir < 0 ? 3 : -2));
-          ctx.quadraticCurveTo(ex, ey - 68, ex + 32, ey - 58 + (dir > 0 ? 3 : -2));
-          ctx.stroke();
+          ctx.strokeStyle = '#231612'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(ex, ey + 4, 42, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+          // 깔끔하고 순한 갈색 눈썹
+          ctx.strokeStyle = '#5A3E31'; ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.moveTo(ex - 28, ey - 54); ctx.quadraticCurveTo(ex, ey - 63, ex + 28, ey - 54); ctx.stroke();
         });
-        // 작은 코 음영
-        ctx.fillStyle = 'rgba(218, 152, 128, 0.55)';
-        ctx.beginPath(); ctx.ellipse(256, 304, 6.5, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-        // 작고 뾰로통하고 귀여운 인형 입술
-        ctx.strokeStyle = '#BE7379'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(234, 356);
-        ctx.quadraticCurveTo(256, 349, 278, 356);
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(244, 168, 178, 0.42)';
-        ctx.beginPath(); ctx.ellipse(256, 360, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
-        const fTex = new THREE.CanvasTexture(fc);
-        fTex.anisotropy = 4;
-        window.__dollFaceTex = fTex;
+        // 작은 코 음영 + 따뜻하고 순한 미소
+        ctx.fillStyle = 'rgba(215, 152, 130, 0.45)';
+        ctx.beginPath(); ctx.ellipse(256, 300, 6, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#B87274'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(228, 344); ctx.quadraticCurveTo(256, 362, 284, 344); ctx.stroke();
+        const fTex = new THREE.CanvasTexture(fc); fTex.anisotropy = 4;
+        window.__dollFaceTexA = fTex;
       }
 
-      const skinMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xFDE3D5, roughness: 0.56, metalness: 0.02 });
-      const hairMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0x957760, roughness: 0.52, metalness: 0.05 });
-      const outfitHex = (typeof localStorage !== 'undefined' && localStorage.getItem('kt_custom_color')) || '#2563EB';
-      const outfitMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: new THREE.Color(beg ? '#64748B' : outfitHex), roughness: 0.58 });
-      const stripeMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
-      const slipperMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.72 });
-      body.position.y = 0.72;
+      const skinMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xFBE0CF, roughness: 0.56, metalness: 0.02 });
+      const hairMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0x4A3529, roughness: 0.54, metalness: 0.04 });
+      const beanieMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xD6C7B2, roughness: 0.88 });
+      const creamMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xF5EFE4, roughness: 0.68 });
+      const beigeMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xD7C8B3, roughness: 0.72 });
+      const cargoMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xA89B84, roughness: 0.78 });
+      const bagMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xC2B299, roughness: 0.74 });
+      const hpMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xEDE7DC, roughness: 0.38, metalness: 0.1 });
+      const soleMat = new THREE.MeshStandardMaterial({ color: 0xE7DFD3, roughness: 0.62 });
+      body.position.y = 0.74;
 
-      // 1) 매끈한 도자기 비닐 두상 + 귀 + 512px 고해상도 일러스트 얼굴 랩핑!
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 36, 30), skinMat);
-      head.scale.set(1.06, 0.94, 0.98); head.position.set(0, 0.56, 0); body.add(head);
+      // 1) 두상 + 귀 + 512px 일러스트 얼굴
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.45, 36, 30), skinMat);
+      head.scale.set(1.04, 0.94, 0.98); head.position.set(0, 0.58, 0); body.add(head);
       if (!isGold) {
-        // 얼굴 정면 곡면을 감싸는 투명 512px 캔버스 텍스처 패치 (눈·속눈썹·볼터치·입술이 일체형으로 매끈!)
         const facePatch = new THREE.Mesh(
-          new THREE.SphereGeometry(0.467, 32, 24, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.30, Math.PI * 0.44),
-          new THREE.MeshBasicMaterial({ map: window.__dollFaceTex, transparent: true, depthWrite: false })
+          new THREE.SphereGeometry(0.457, 32, 24, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.30, Math.PI * 0.44),
+          new THREE.MeshBasicMaterial({ map: window.__dollFaceTexA, transparent: true, depthWrite: false })
         );
-        facePatch.scale.set(1.06, 0.94, 0.98);
-        facePatch.position.set(0, 0.56, 0.004);
-        body.add(facePatch);
+        facePatch.scale.set(1.04, 0.94, 0.98); facePatch.position.set(0, 0.58, 0.004); body.add(facePatch);
       }
-      [-0.465, 0.465].forEach(ex => {
+      [-0.45, 0.45].forEach(ex => {
         const ear = new THREE.Mesh(new THREE.SphereGeometry(0.078, 12, 10), skinMat);
-        ear.scale.set(0.58, 1.0, 0.72); ear.position.set(ex, 0.49, -0.02); body.add(ear);
+        ear.scale.set(0.58, 1.0, 0.72); ear.position.set(ex, 0.50, -0.02); body.add(ear);
       });
 
-      // 2) 풍성하고 매끈한 밀크브라운 단발 보브 헤어 + 볼 감싸는 C컬 + 시스루 앞머리
-      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.506, 36, 26, 0, Math.PI * 2, 0, Math.PI * 0.59), hairMat);
-      hairCap.scale.set(1.055, 0.98, 1.02); hairCap.position.set(0, 0.60, -0.02); body.add(hairCap);
-      const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.508, 32, 24), hairMat);
-      hairBack.scale.set(1.065, 0.85, 0.76); hairBack.position.set(0, 0.44, -0.17); body.add(hairBack);
-      [-0.37, 0.37].forEach(sx => {
-        const lock = new THREE.Mesh(new THREE.SphereGeometry(0.175, 20, 16), hairMat);
-        lock.scale.set(0.76, 1.72, 0.88); lock.position.set(sx, 0.41, 0.14); lock.rotation.z = sx < 0 ? 0.16 : -0.16; body.add(lock);
-        const curl = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), hairMat);
-        curl.scale.set(1.06, 0.68, 0.90); curl.position.set(sx * 0.91, 0.19, 0.16); body.add(curl);
+      // 2) 에스프레소 단발 헤어 + 베이지 니트 비니!
+      const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.47, 28, 22), hairMat);
+      hairBack.scale.set(1.04, 0.78, 0.72); hairBack.position.set(0, 0.43, -0.15); body.add(hairBack);
+      [-0.35, 0.35].forEach(sx => {
+        const lock = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 14), hairMat);
+        lock.scale.set(0.72, 1.48, 0.85); lock.position.set(sx, 0.42, 0.12); lock.rotation.z = sx < 0 ? 0.14 : -0.14; body.add(lock);
       });
-      [-0.27, -0.135, 0, 0.135, 0.27].forEach((bx, bi) => {
-        const bang = new THREE.Mesh(new THREE.SphereGeometry(0.112, 16, 12), hairMat);
-        bang.scale.set(0.86, 1.24, 0.50); bang.position.set(bx, 0.785 - (bi === 2 ? 0.01 : 0.02), 0.375 - Math.abs(bx) * 0.18); bang.rotation.z = bx * -0.32; body.add(bang);
+      [-0.24, -0.12, 0, 0.12, 0.24].forEach((bx) => {
+        const bang = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), hairMat);
+        bang.scale.set(0.86, 1.15, 0.52); bang.position.set(bx, 0.79, 0.365 - Math.abs(bx) * 0.16); body.add(bang);
+      });
+      // 비니 몸통 + 접힌 립 밴드!
+      const beanieTop = new THREE.Mesh(new THREE.SphereGeometry(0.485, 32, 22, 0, Math.PI * 2, 0, Math.PI * 0.58), beanieMat);
+      beanieTop.scale.set(1.03, 1.08, 1.02); beanieTop.position.set(0, 0.69, -0.02); body.add(beanieTop);
+      const beanieRim = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.088, 14, 32), beanieMat);
+      beanieRim.rotation.x = Math.PI / 2 - 0.18; beanieRim.position.set(0, 0.80, -0.01); body.add(beanieRim);
+
+      // 3) 목에 건 크림 무선 헤드폰!
+      const hpBand = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.032, 10, 24, Math.PI * 1.15), hpMat);
+      hpBand.rotation.x = Math.PI / 2 + 0.25; hpBand.rotation.z = -Math.PI * 0.08; hpBand.position.set(0, 0.19, 0.04); body.add(hpBand);
+      [-0.20, 0.20].forEach(hx => {
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.065, 16), hpMat);
+        cup.rotation.z = Math.PI / 2 + (hx < 0 ? 0.35 : -0.35); cup.position.set(hx, 0.18, 0.15); body.add(cup);
       });
 
-      // 3) 레트로 파란 삼선 츄리닝 상의 + 흰 지퍼 + 하이넥 칼라
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.285, 0.48, 24), outfitMat);
-      torso.scale.set(1.04, 1.0, 0.86); torso.position.y = -0.02; body.add(torso);
-      const neckCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.11, 20), outfitMat);
-      neckCollar.position.y = 0.24; body.add(neckCollar);
-      const zip = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.56, 8), stripeMat);
-      zip.position.set(0, 0.01, 0.238); body.add(zip);
+      // 4) 크림 바시티 재킷 (베이지 몸통 + 크림 소매 + 밑단 리브) + 대각선 미니 크로스백!
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.295, 0.48, 24), beigeMat);
+      torso.scale.set(1.05, 1.0, 0.86); torso.position.y = -0.04; body.add(torso);
+      const innerTee = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.44, 0.04), creamMat);
+      innerTee.position.set(0, -0.03, 0.245); body.add(innerTee);
+      const hem = new THREE.Mesh(new THREE.TorusGeometry(0.275, 0.042, 10, 24), creamMat);
+      hem.rotation.x = Math.PI / 2; hem.scale.set(1.05, 0.86, 1); hem.position.y = -0.25; body.add(hem);
+      // 미니 크로스백 + 대각선 끈
+      const strap = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.62, 0.025), bagMat);
+      strap.position.set(-0.01, -0.01, 0.272); strap.rotation.z = 0.72; body.add(strap);
+      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.14, 0.085), bagMat);
+      bag.position.set(0.20, -0.17, 0.21); bag.rotation.y = 0.35; body.add(bag);
 
-      // 4) 양팔 피벗 그룹 (자연스러운 걷기!)
+      // 5) 크림 소매 팔 피벗 그룹 (walkLimbs!)
       const mkArm = (side) => {
-        const piv = new THREE.Group(); piv.position.set(side * 0.31, 0.17, 0.01);
-        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.082, 0.36, 14), outfitMat);
-        sleeve.position.y = -0.18; sleeve.rotation.z = side * -0.16; piv.add(sleeve);
-        [-0.015, 0.015].forEach(zo => {
-          const st = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.34, 0.014), stripeMat);
-          st.position.set(side * 0.075, -0.18, zo); st.rotation.z = side * -0.16; piv.add(st);
-        });
+        const piv = new THREE.Group(); piv.position.set(side * 0.31, 0.15, 0.01);
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.088, 0.36, 14), creamMat);
+        sleeve.position.y = -0.17; sleeve.rotation.z = side * -0.16; piv.add(sleeve);
+        const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.022, 8, 16), beigeMat);
+        cuff.rotation.x = Math.PI / 2; cuff.position.set(side * 0.028, -0.34, 0); piv.add(cuff);
         const hand = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 12), skinMat);
-        hand.position.set(side * 0.032, -0.37, 0.01); piv.add(hand);
+        hand.position.set(side * 0.034, -0.39, 0.01); piv.add(hand);
         body.add(piv); return piv;
       };
       const armL = mkArm(-1), armR = mkArm(1);
 
-      // 5) 양다리 피벗 그룹 + 삼선 바지 + 검정 슬리퍼
+      // 6) 카키 와이드 카고 팬츠 + 청키 크림 스니커즈 피벗 그룹 (walkLimbs!)
       const mkLeg = (side) => {
-        const piv = new THREE.Group(); piv.position.set(side * 0.125, -0.24, 0);
-        const pant = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.085, 0.38, 14), outfitMat);
+        const piv = new THREE.Group(); piv.position.set(side * 0.135, -0.25, 0);
+        const pant = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.105, 0.38, 16), cargoMat);
         pant.position.y = -0.19; piv.add(pant);
-        [-0.015, 0.015].forEach(zo => {
-          const st = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.36, 0.014), stripeMat);
-          st.position.set(side * 0.088, -0.19, zo); piv.add(st);
-        });
-        const sole = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.055, 0.22), slipperMat);
-        sole.position.set(0, -0.43, 0.03); piv.add(sole);
-        const strap = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.04, 0.09), slipperMat);
-        strap.position.set(0, -0.39, 0.04); piv.add(strap);
-        const toe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), skinMat);
-        toe.scale.set(1.15, 0.45, 0.72); toe.position.set(0, -0.395, 0.105); piv.add(toe);
+        const pkt = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.13, 0.11), cargoMat);
+        pkt.position.set(side * 0.105, -0.16, 0); piv.add(pkt);
+        const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), soleMat);
+        shoe.scale.set(0.95, 0.56, 1.38); shoe.position.set(0, -0.43, 0.045); piv.add(shoe);
+        const shoeTrim = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 10), beigeMat);
+        shoeTrim.scale.set(0.92, 0.45, 1.05); shoeTrim.position.set(0, -0.40, 0.02); piv.add(shoeTrim);
         body.add(piv); return piv;
       };
       const legL = mkLeg(-1), legR = mkLeg(1);
