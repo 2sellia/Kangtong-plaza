@@ -3418,7 +3418,11 @@
       h = hdr('👑 꾸미기 & 캐릭터 상점');
       S.chOwned = S.chOwned || ['doll'];
       if (!S.chOwned.includes('doll')) S.chOwned.push('doll');
-      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 변신 스킨 (미리보기 가능!)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
+      // 상단 현재 착장 / 빠른 미리보기 안내 바!
+      h += `<div style="background:rgba(30,41,59,0.92);border:1px solid rgba(250,204,21,0.45);border-radius:12px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px">`
+        + `<div style="font-size:11px;color:#F8FAFC"><b>현재:</b> ${CH_ICON[S.kind]?CH_ICON[S.kind][0]:'🧍'} ${CH_NAMES[S.kind]||S.kind} ${S.eq ? '· ' + (ACC_ICON[S.eq]||'') + ' 장착' : ''}</div>`
+        + `<span style="font-size:10px;color:#FDE047;font-weight:800">미리보기 탭 → 10초 광장!</span></div>`;
+      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 변신 스킨</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
       CHAR_SHOP.forEach(([k, n, p]) => {
         const own = S.chOwned.includes(k), on = S.kind === k;
         const [ic, bg] = CH_ICON[k] || ['✨', '#1E293B,#475569'];
@@ -3446,18 +3450,76 @@
       });
       h += `</div>`;
       sheet.innerHTML = h;
-      // 4초 라이브 3D 미리보기! (포인트 차감 0!)
-      sheet.querySelectorAll('[data-prev-ch]').forEach(b => b.onclick = () => {
-        const pk = b.dataset.prevCh, orig = S.kind;
-        S.kind = pk; rebuildMe(); toast(`👁️ 4초 미리보기 중! (구매 전)`); sfx('tap');
+      // 10초 풀스크린 광장 미리보기! (창 즉시 닫고 + 상단 카운트다운/바로 구매 바 표시!)
+      const startShopPreview = (label, applyFn, revertFn, buyFn) => {
         clearTimeout(window.__shopPrevT);
-        window.__shopPrevT = setTimeout(() => { S.kind = orig; rebuildMe(); }, 4000);
+        clearInterval(window.__shopPrevI);
+        if (window.__shopPrevRevert) { try { window.__shopPrevRevert(); } catch (e) {} window.__shopPrevRevert = null; }
+        // 상점 창 즉시 닫기 -> 광장 풀스크린에서 바로 보기!
+        const sh = document.getElementById('sheet');
+        if (sh) sh.classList.remove('open');
+        document.querySelectorAll('#dock button').forEach(db => db.classList.remove('active'));
+        applyFn();
+        window.__shopPrevRevert = revertFn;
+        let left = 10;
+        let bar = document.getElementById('shopPrevBar');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'shopPrevBar';
+          bar.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:8px;background:rgba(15,23,42,0.95);border:2px solid #FACC15;border-radius:999px;padding:8px 14px;color:#FFF;font-size:12px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,0.65);white-space:nowrap';
+          document.body.appendChild(bar);
+        }
+        const renderBar = () => {
+          bar.innerHTML = `<span>👁️ ${label} · ${left}초</span>`
+            + (buyFn ? `<button id="spBuyNow" style="background:#F59E0B;color:#0B0E17;border:0;border-radius:999px;padding:5px 10px;font-weight:900;font-size:11px">구매</button>` : '')
+            + `<button id="spExitNow" style="background:rgba(255,255,255,0.16);color:#FFF;border:0;border-radius:999px;padding:5px 10px;font-weight:800;font-size:11px">✕ 복귀</button>`;
+          bar.style.display = 'flex';
+          const eb = document.getElementById('spExitNow');
+          if (eb) eb.onclick = () => {
+            clearTimeout(window.__shopPrevT); clearInterval(window.__shopPrevI);
+            bar.style.display = 'none';
+            if (window.__shopPrevRevert) { window.__shopPrevRevert(); window.__shopPrevRevert = null; }
+            toast('↩️ 원래 모습으로 돌아왔어요!');
+          };
+          const bb = document.getElementById('spBuyNow');
+          if (bb && buyFn) bb.onclick = () => {
+            clearTimeout(window.__shopPrevT); clearInterval(window.__shopPrevI);
+            bar.style.display = 'none';
+            window.__shopPrevRevert = null;
+            buyFn();
+          };
+        };
+        renderBar(); sfx('tap');
+        window.__shopPrevI = setInterval(() => {
+          left--;
+          if (left > 0) renderBar();
+        }, 1000);
+        window.__shopPrevT = setTimeout(() => {
+          clearInterval(window.__shopPrevI);
+          bar.style.display = 'none';
+          if (window.__shopPrevRevert) { window.__shopPrevRevert(); window.__shopPrevRevert = null; }
+          toast('⏰ 10초 미리보기 종료 — 원래 모습 복귀!');
+        }, 10000);
+      };
+      sheet.querySelectorAll('[data-prev-ch]').forEach(b => b.onclick = () => {
+        const pk = b.dataset.prevCh, orig = S.kind, it = CHAR_SHOP.find(x => x[0] === pk);
+        const canBuy = !S.chOwned.includes(pk) && S.pts >= it[2];
+        startShopPreview(
+          it[1],
+          () => { S.kind = pk; rebuildMe(); },
+          () => { S.kind = orig; rebuildMe(); },
+          canBuy ? () => { S.pts -= it[2]; S.chOwned.push(pk); S.kind = pk; save(); updatePts(); rebuildMe(); toast(`🎉 [${it[1]}] 구매 & 변신 완료!`); sfx('win'); } : null
+        );
       });
       sheet.querySelectorAll('[data-prev-eq]').forEach(b => b.onclick = () => {
-        const pe = b.dataset.prevEq, orig = S.eq;
-        S.eq = pe; rebuildMe(); toast(`👁️ 4초 입어보기 중! (구매 전)`); sfx('tap');
-        clearTimeout(window.__shopPrevT);
-        window.__shopPrevT = setTimeout(() => { S.eq = orig; rebuildMe(); }, 4000);
+        const pe = b.dataset.prevEq, orig = S.eq, it = SHOP.find(x => x[0] === pe);
+        const canBuy = !S.own.includes(pe) && S.pts >= it[2];
+        startShopPreview(
+          it[1],
+          () => { S.eq = pe; rebuildMe(); },
+          () => { S.eq = orig; rebuildMe(); },
+          canBuy ? () => { S.pts -= it[2]; S.own.push(pe); S.eq = pe; S.likes = (S.likes || 0) + 3; save(); updatePts(); rebuildMe(); toast(`🎉 [${it[1]}] 구매 & 장착! ❤️+3`); sfx('win'); } : null
+        );
       });
       sheet.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{
         clearTimeout(window.__shopPrevT);
