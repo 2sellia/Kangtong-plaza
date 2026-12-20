@@ -2161,14 +2161,26 @@
         if (chits.length) {
           const h = chits[0].object.userData;
           sfx('tap');
-          toast(`🏠 ${h.owner}의 집(${h.desc}) 구경 중!`);
-          pushChat('시스템', `★ 나님이 ${h.owner}의 [${h.desc}]에 놀러 갔어요!`, '#6EE7B7');
-          openHouseInterior(h);
-          viewMode = 'visit';
-          if (typeof syncGuestbookUI === 'function') syncGuestbookUI(h.owner);
-          document.getElementById('modeBadge').textContent = `${h.owner}의 집 구경`;
-          document.getElementById('cityBtn').textContent = '🏘️ 도시로';
-          tYaw = 0; tPitch = 0.34; tDist = 17.5;
+          // 도시의 '내 집'은 실제 내가 꾸민 sceneRoom(내 집)으로 그대로 연결! (100% 동일!)
+          if (String(h.owner || '').includes('나')) {
+            sceneRoom.background = new THREE.Color(0x1E293B);
+            sceneRoom.scale.setScalar(2.95);
+            viewMode = 'room';
+            if (typeof rebuildRoom === 'function') rebuildRoom();
+            document.getElementById('modeBadge').textContent = '내 집 실내';
+            document.getElementById('cityBtn').textContent = '🏘️ 도시로';
+            yaw = tYaw = 0.56; pitch = tPitch = 0.42; dist = tDist = 23.5;
+            toast('🏠 내가 꾸민 진짜 내 집으로 입장!');
+          } else {
+            toast(`🏠 ${h.owner}의 집(${h.desc}) 구경 중!`);
+            pushChat('시스템', `★ 나님이 ${h.owner}의 [${h.desc}]에 놀러 갔어요!`, '#6EE7B7');
+            openHouseInterior(h);
+            viewMode = 'visit';
+            if (typeof syncGuestbookUI === 'function') syncGuestbookUI(h.owner);
+            document.getElementById('modeBadge').textContent = `${h.owner}의 집 구경`;
+            document.getElementById('cityBtn').textContent = '🏘️ 도시로';
+            tYaw = 0; tPitch = 0.34; tDist = 17.5;
+          }
         }
         dragging = false; return;
       }
@@ -2331,7 +2343,7 @@
     if (activeTab === 'home') {
       viewMode = 'room';
       sceneRoom.background = new THREE.Color(0x1E293B);
-      sceneRoom.scale.setScalar(1.85);
+      sceneRoom.scale.setScalar(2.95);
       // 하단 패널 위로 방이 선명하게 보이도록 정면 위쪽 코너로 카메라 스냅!
       yaw = tYaw = 0.52;
       pitch = tPitch = 0.42;
@@ -3152,7 +3164,7 @@
   };
   document.getElementById('camResetBtn').onclick = () => {
     sfx('tap');
-    if (viewMode === 'room') { tYaw = 0.56; tPitch = 0.44; tDist = 14.5; }
+    if (viewMode === 'room') { tYaw = 0.56; tPitch = 0.42; tDist = 23.5; }
     else { tYaw = 0.0; tPitch = 0.28; tDist = 15.5; }
   };
   // 첫 터치/클릭 시 브라우저 자동재생 제한 해제용 BGM 스타트
@@ -3341,7 +3353,7 @@
       let nx = me.position.x + vx * spd;
       let nz = me.position.z + vz * spd;
       const nd = Math.hypot(nx, nz);
-      if (nd > 33.5) { nx = nx / nd * 33.5; nz = nz / nd * 33.5; }
+      if (nd > 54.0) { nx = nx / nd * 54.0; nz = nz / nd * 54.0; }
       if (Date.now() < myJailedUntil) {
         nx = Math.max(jailPos.x - 1.7, Math.min(jailPos.x + 1.7, nx));
         nz = Math.max(jailPos.z - 1.7, Math.min(jailPos.z + 1.7, nz));
@@ -3585,6 +3597,21 @@
     } catch (e) { toast('캡처를 불러오지 못했어요.'); }
   };
   document.getElementById('photoClose').onclick = () => { document.getElementById('photoModal').style.display = 'none'; };
+  // 광장 대확장 (58m 페스티벌 메가 플로어 바닥 추가)
+  const megaPlazaApron = new THREE.Mesh(
+    new THREE.CircleGeometry(58, 64),
+    new THREE.MeshStandardMaterial({ color: 0x0B1120, roughness: 0.72, metalness: 0.25 })
+  );
+  megaPlazaApron.rotation.x = -Math.PI / 2;
+  megaPlazaApron.position.y = -0.06;
+  scenePlaza.add(megaPlazaApron);
+  const megaRim = new THREE.Mesh(
+    new THREE.TorusGeometry(55.0, 0.28, 10, 64),
+    new THREE.MeshBasicMaterial({ color: 0x38BDF8 })
+  );
+  megaRim.rotation.x = Math.PI / 2;
+  megaRim.position.y = 0.08;
+  scenePlaza.add(megaRim);
   // === 🌐 Supabase Realtime 멀티플레이 엔진 ===
   const SUPABASE_URL_DEFAULT = 'https://eztrfdwkwjvdgblkgvzc.supabase.co';
   const SUPABASE_ANON_DEFAULT = 'sb_publishable_g1N12aZ4Qhnz7u2ovhgAxA_QaZDb8OX';
