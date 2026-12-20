@@ -649,18 +649,29 @@
   const leadB = [659.2, 0, 783.9, 880.0, 1046.5, 987.7, 880.0, 0, 783.9, 659.2, 587.3, 659.2, 783.9, 0, 659.2, 523.2];
   const padProg = [[261.6,329.6,392.0],[329.6,392.0,493.9],[293.7,349.2,440.0],[392.0,493.9,587.3]];
   const bassProg = [65.4, 82.4, 73.4, 98.0];
+  let bgmTrack = 0; // 0=OFF, 1=EDM(132), 2=힙합(94), 3=로파이(78), 4=하우스(122)
+  const BGM_TRACKS = [
+    { name: '🔇 BGM', bpm: 0 },
+    { name: '🔊 EDM', bpm: 132 },
+    { name: '🎧 힙합', bpm: 94 },
+    { name: '🌙 로파이', bpm: 78 },
+    { name: '🎹 하우스', bpm: 122 }
+  ];
   function toggleBgm(force) {
-    const next = typeof force === 'boolean' ? force : !bgmOn;
-    bgmOn = next;
+    if (typeof force === 'boolean') bgmTrack = force ? (bgmTrack || 1) : 0;
+    else bgmTrack = (bgmTrack + 1) % BGM_TRACKS.length;
+    bgmOn = bgmTrack > 0;
     const btn = document.getElementById('bgmBtn');
-    if (btn) { btn.textContent = bgmOn ? '🔊 BGM' : '🔇 BGM'; btn.classList.toggle('active', bgmOn); }
+    const info = BGM_TRACKS[bgmTrack];
+    if (btn) { btn.textContent = info.name; btn.classList.toggle('active', bgmOn); }
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
     if (bgmOn) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!bgmCtx) bgmCtx = new AC();
       if (bgmCtx.state === 'suspended') bgmCtx.resume();
-      if (bgmTimer) clearInterval(bgmTimer);
-      const stepMs = (60000 / 132) / 4;
+      const stepMs = (60000 / info.bpm) / 4;
+      toast(`🎵 배경음악: ${info.name} (${info.bpm} BPM)`);
       bgmTimer = setInterval(() => {
         if (!bgmOn || !bgmCtx) return;
         const step = bgmStep % 256;
@@ -668,6 +679,31 @@
         const bar = Math.floor(step / 16); // 0..15
         const progIdx = bar % 4;
         const now = bgmCtx.currentTime;
+        if (bgmTrack === 2) {
+          // 힙합 / 트랩 (94 BPM)
+          if (s === 0 || s === 6 || s === 10) playKick(bgmCtx, now, 0.58);
+          if (s === 8) playSnare(bgmCtx, now, 0.34);
+          if (s % 2 === 1 || (s >= 12 && s <= 15)) playHat(bgmCtx, now, 0.08);
+          if (s === 0 || s === 6) playBass(bgmCtx, now, bassProg[progIdx] * 0.75, 0.28);
+          bgmStep++; return;
+        }
+        if (bgmTrack === 3) {
+          // 로파이 칠 (78 BPM)
+          if (s === 0) playPad(bgmCtx, now, padProg[progIdx] * 0.9, 1.4);
+          if (s === 0 || s === 10) playKick(bgmCtx, now, 0.26);
+          if (s === 4 || s === 12) playSnare(bgmCtx, now, 0.14);
+          if (s % 2 === 0) playHat(bgmCtx, now, 0.032);
+          bgmStep++; return;
+        }
+        if (bgmTrack === 4) {
+          // 하우스 그루브 (122 BPM)
+          if (s % 4 === 0) playKick(bgmCtx, now, 0.48);
+          if (s % 4 === 2) playHat(bgmCtx, now, 0.11);
+          if (s === 4 || s === 12) playSnare(bgmCtx, now, 0.22);
+          if (s === 2 || s === 6 || s === 10 || s === 14) playBass(bgmCtx, now, bassProg[progIdx] * 1.5, 0.16);
+          if (s === 0 || s === 6 || s === 12) playPad(bgmCtx, now, padProg[progIdx] * 1.1, 0.45);
+          bgmStep++; return;
+        }
 
         if (bar < 4) {
           // 섹션 1: 인트로 (몽환 패드 + 은은한 하이햇 + 킥)
@@ -2164,13 +2200,13 @@
           // 도시의 '내 집'은 실제 내가 꾸민 sceneRoom(내 집)으로 그대로 연결! (100% 동일!)
           if (String(h.owner || '').includes('나')) {
             sceneRoom.background = new THREE.Color(0x1E293B);
-            sceneRoom.scale.setScalar(6.0);
+            sceneRoom.scale.setScalar(1.0);
             viewMode = 'room';
             if (typeof rebuildRoom === 'function') rebuildRoom();
             document.getElementById('modeBadge').textContent = '내 집 실내';
             document.getElementById('cityBtn').textContent = '🏘️ 도시로';
-            yaw = tYaw = 0.56; pitch = tPitch = 0.36; dist = tDist = 44.0;
-            toast('🏠 초대형 6배 내 집으로 입장!');
+            yaw = tYaw = 0.0; pitch = tPitch = 0.36; dist = tDist = 16.5;
+            toast('🏠 넓고 쾌적한 내 집으로 입장!');
           } else {
             toast(`🏠 ${h.owner}의 집(${h.desc}) 구경 중!`);
             pushChat('시스템', `★ 나님이 ${h.owner}의 [${h.desc}]에 놀러 갔어요!`, '#6EE7B7');
@@ -2343,7 +2379,7 @@
     if (activeTab === 'home') {
       viewMode = 'room';
       sceneRoom.background = new THREE.Color(0x1E293B);
-      sceneRoom.scale.setScalar(6.0);
+      sceneRoom.scale.setScalar(1.0);
       // 하단 패널 위로 방이 선명하게 보이도록 정면 위쪽 코너로 카메라 스냅!
       yaw = tYaw = 0.52;
       pitch = tPitch = 0.42;
@@ -3164,7 +3200,7 @@
   };
   document.getElementById('camResetBtn').onclick = () => {
     sfx('tap');
-    if (viewMode === 'room') { tYaw = 0.56; tPitch = 0.36; tDist = 44.0; }
+    if (viewMode === 'room') { tYaw = 0.0; tPitch = 0.36; tDist = 16.5; }
     else { tYaw = 0.0; tPitch = 0.28; tDist = 15.5; }
   };
   // 첫 터치/클릭 시 브라우저 자동재생 제한 해제용 BGM 스타트
@@ -3333,8 +3369,8 @@
       const vx = fwdX * (-joyY) + rgtX * joyX;
       const vz = fwdZ * (-joyY) + rgtZ * joyX;
       if (viewMode === 'room' && typeof roomMe !== 'undefined' && roomMe) {
-        roomMe.position.x = Math.max(-2.6, Math.min(2.6, roomMe.position.x + vx * 5.2 * dt));
-        roomMe.position.z = Math.max(-2.4, Math.min(2.4, roomMe.position.z + vz * 5.2 * dt));
+        roomMe.position.x = Math.max(-7.5, Math.min(7.5, roomMe.position.x + vx * 6.4 * dt));
+        roomMe.position.z = Math.max(-6.5, Math.min(6.5, roomMe.position.z + vz * 6.4 * dt));
         roomMe.rotation.y = Math.atan2(vx, vz);
         roomMe.position.y = Math.abs(Math.sin(t * 14)) * 0.14;
       } else if (viewMode === 'visit' && visitMe) {
@@ -3382,7 +3418,7 @@
     const tgt = viewMode === 'pvp'
       ? new THREE.Vector3(0, 1.0, 0)
       : (viewMode === 'room'
-        ? new THREE.Vector3(0, -1.4, 0)
+        ? new THREE.Vector3(typeof roomMe !== 'undefined' && roomMe ? roomMe.position.x : 0, 1.5, typeof roomMe !== 'undefined' && roomMe ? roomMe.position.z : 0)
         : (viewMode === 'visit'
           ? new THREE.Vector3(visitMe ? visitMe.position.x : 0, 1.8, visitMe ? visitMe.position.z : 0)
           : (viewMode === 'city'
