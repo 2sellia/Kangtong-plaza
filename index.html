@@ -229,7 +229,7 @@
     <button id="chatSendBtn" class="chip acc" style="min-width:0;padding:5px 9px;font-size:11px">전송</button>
   </div>
 </div>
-<button id="evtToggleBtn" style="position:fixed;right:14px;bottom:200px;z-index:16;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(147,51,234,0.45)">🎉 이벤트</button>
+<button id="evtToggleBtn" style="position:fixed;right:14px;bottom:136px;z-index:16;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(147,51,234,0.45)">🎉 이벤트</button>
 <div id="evtBox" style="display:none;position:fixed;right:14px;bottom:244px;width:258px;max-height:360px;overflow-y:auto;z-index:22;background:rgba(12,6,26,0.94);border:1.5px solid #C084FC;border-radius:16px;padding:12px;color:#FFF8EC;box-shadow:0 12px 32px rgba(0,0,0,0.72);font-size:12px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#E9D5FF">🎉 페스티벌 이벤트 센터</b><button id="evtCloseBtn" style="background:none;border:none;color:#94A3B8;font-size:15px;cursor:pointer">✕</button></div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.06)">
@@ -3400,22 +3400,37 @@
     renderer.render(viewMode === 'pvp' ? scenePvp : (viewMode === 'room' ? sceneRoom : (viewMode === 'visit' ? sceneVisit : (viewMode === 'city' ? sceneCity : scenePlaza))), camera);
   }
   // === 8대 아침 신규 기능 패키지 (8번·9번 제외, 메인 스코프 직결!) ===
-  let bubbleSprite = null, bubbleUntil = 0;
   function showSpeechBubble(txt) {
-    const cv = document.createElement('canvas'); cv.width = 360; cv.height = 96;
+    attachSpeechBubble(viewMode === 'city' ? cityMe : me, txt, true);
+  }
+  const peerBubbles = [];
+  function attachSpeechBubble(target, txt, isMe = false) {
+    if (!target) return;
+    const cv = document.createElement('canvas'); cv.width = 420; cv.height = 112;
     const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#FFFFFF';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(10, 8, 340, 66, 20); ctx.fill(); }
-    else ctx.fillRect(10, 8, 340, 66);
-    ctx.beginPath(); ctx.moveTo(166, 74); ctx.lineTo(180, 92); ctx.lineTo(194, 74); ctx.fill();
-    ctx.fillStyle = '#0F172A'; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(String(txt).slice(0, 14), 180, 50);
+    ctx.fillStyle = isMe ? '#FFFFFF' : '#ECFDF5';
+    ctx.strokeStyle = isMe ? '#F59E0B' : '#10B981';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(12, 8, 396, 74, 24); else ctx.rect(12, 8, 396, 74);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(192, 82); ctx.lineTo(210, 106); ctx.lineTo(228, 82); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#0F172A'; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(String(txt).slice(0, 13), 210, 56);
     const tex = new THREE.CanvasTexture(cv);
-    if (bubbleSprite && bubbleSprite.parent) bubbleSprite.parent.remove(bubbleSprite);
-    bubbleSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
-    bubbleSprite.scale.set(4.6, 1.25, 1);
-    bubbleUntil = Date.now() + 4500;
-    (viewMode === 'city' ? sceneCity : scenePlaza).add(bubbleSprite);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
+    sp.scale.set(4.8, 1.32, 1);
+    sp.renderOrder = 999;
+    sp.position.set(0, isMe ? 4.35 : 3.45, 0);
+    // 기존 말풍선 제거
+    for (let i = peerBubbles.length - 1; i >= 0; i--) {
+      if (peerBubbles[i].target === target) {
+        if (peerBubbles[i].sp.parent) peerBubbles[i].sp.parent.remove(peerBubbles[i].sp);
+        peerBubbles.splice(i, 1);
+      }
+    }
+    target.add(sp);
+    peerBubbles.push({ sp, target, until: Date.now() + 5000 });
   }
   // 3. 도시 브랜드 팝업스토어 (sceneCity 빈 필지)
   const popupG = new THREE.Group(); popupG.position.set(22, 0, -24);
@@ -3444,13 +3459,10 @@
   });
   let raceOn = false, raceIdx = 0, raceStart = 0, boostUntil = 0;
   function updateExtras() {
-    if (bubbleSprite) {
-      if (Date.now() > bubbleUntil) {
-        if (bubbleSprite.parent) bubbleSprite.parent.remove(bubbleSprite);
-        bubbleSprite = null;
-      } else {
-        const tgt = viewMode === 'city' ? cityMe : me;
-        if (tgt) bubbleSprite.position.set(tgt.position.x, tgt.position.y + 3.45, tgt.position.z);
+    for (let i = peerBubbles.length - 1; i >= 0; i--) {
+      if (Date.now() > peerBubbles[i].until) {
+        if (peerBubbles[i].sp.parent) peerBubbles[i].sp.parent.remove(peerBubbles[i].sp);
+        peerBubbles.splice(i, 1);
       }
     }
     const bEl = document.getElementById('boostTxt');
@@ -3574,17 +3586,53 @@
   function getOrCreatePeer(id, nick, col) {
     if (mpPeers[id]) return mpPeers[id];
     const g = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.68, 16, 16), new THREE.MeshStandardMaterial({ color: col || 0x38BDF8, roughness: 0.35 }));
-    body.position.y = 0.72; g.add(body);
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.05, 8, 24), new THREE.MeshBasicMaterial({ color: 0x34D399 }));
-    halo.rotation.x = Math.PI / 2; halo.position.y = 0.08; g.add(halo);
-    const tagCv = document.createElement('canvas'); tagCv.width = 256; tagCv.height = 56;
+    // 귀여운 진짜 3D 캐릭터 (몸통 + 눈 + 볼터치 + 팔 + 발 + 민트 링!)
+    const bodyCol = col || 0x38BDF8;
+    const mat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.42 });
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.66, 18, 18), mat);
+    body.scale.set(1.0, 1.08, 0.94); body.position.y = 0.78; g.add(body);
+    // 귀/머리 뿔 포인트
+    [-0.36, 0.36].forEach(ex => {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 10), mat);
+      ear.position.set(ex, 1.38, 0); g.add(ear);
+    });
+    // 눈 (반짝이 포함)
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0F172A });
+    [-0.22, 0.22].forEach(ex => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), eyeMat);
+      eye.position.set(ex, 0.86, 0.59); g.add(eye);
+      const gl = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 6), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+      gl.position.set(ex + 0.03, 0.89, 0.66); g.add(gl);
+    });
+    // 볼터치
+    const ckMat = new THREE.MeshBasicMaterial({ color: 0xFB7185, transparent: true, opacity: 0.65 });
+    [-0.34, 0.34].forEach(cx => {
+      const ck = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), ckMat);
+      ck.scale.set(1.2, 0.65, 0.4); ck.position.set(cx, 0.72, 0.58); g.add(ck);
+    });
+    // 팔 2개 & 발 2개
+    [-0.64, 0.64].forEach(ax => {
+      const arm = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), mat);
+      arm.position.set(ax, 0.72, 0.08); g.add(arm);
+    });
+    const ftMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.5 });
+    [-0.24, 0.24].forEach(fx => {
+      const ft = new THREE.Mesh(new THREE.SphereGeometry(0.17, 8, 8), ftMat);
+      ft.scale.set(0.95, 0.6, 1.3); ft.position.set(fx, 0.14, 0.12); g.add(ft);
+    });
+    // 발밑 실시간 유저 민트 링
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.06, 8, 28), new THREE.MeshBasicMaterial({ color: 0x34D399 }));
+    halo.rotation.x = Math.PI / 2; halo.position.y = 0.06; g.add(halo);
+    // 둥근 닉네임 뱃지
+    const tagCv = document.createElement('canvas'); tagCv.width = 280; tagCv.height = 64;
     const tctx = tagCv.getContext('2d');
-    tctx.fillStyle = 'rgba(15,23,42,0.85)'; tctx.fillRect(8, 8, 240, 40);
-    tctx.fillStyle = '#6EE7B7'; tctx.font = 'bold 24px sans-serif'; tctx.textAlign = 'center';
-    tctx.fillText(String(nick || id).slice(0, 12), 128, 36);
-    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tagCv), transparent: true }));
-    tag.scale.set(2.8, 0.62, 1); tag.position.y = 1.9; g.add(tag);
+    tctx.fillStyle = 'rgba(15,23,42,0.88)';
+    if (tctx.roundRect) { tctx.beginPath(); tctx.roundRect(10, 8, 260, 48, 22); tctx.fill(); } else tctx.fillRect(10, 8, 260, 48);
+    tctx.strokeStyle = '#34D399'; tctx.lineWidth = 4; tctx.stroke();
+    tctx.fillStyle = '#6EE7B7'; tctx.font = 'bold 26px sans-serif'; tctx.textAlign = 'center';
+    tctx.fillText('🌐 ' + String(nick || id).slice(0, 10), 140, 41);
+    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tagCv), transparent: true, depthTest: false }));
+    tag.scale.set(3.2, 0.72, 1); tag.position.y = 2.05; tag.renderOrder = 500; g.add(tag);
     scenePlaza.add(g);
     mpPeers[id] = { g, nick, x: 0, z: 4, scene: 'plaza' };
     return mpPeers[id];
@@ -3617,6 +3665,8 @@
       mpChannel.on('broadcast', { event: 'chat' }, ({ payload }) => {
         if (!payload || payload.id === mpId) return;
         pushChat(`🌐 ${payload.nick}`, payload.msg, '#34D399');
+        const p = getOrCreatePeer(payload.id, payload.nick, 0x38BDF8);
+        attachSpeechBubble(p.g, payload.msg, false);
       });
       mpChannel.subscribe(async status => {
         if (status === 'SUBSCRIBED') {
