@@ -4691,7 +4691,7 @@
                 ? __ktTgtVec.set(casinoMe.position.x, 1.9, casinoMe.position.z)
                 : (viewMode === 'city'
                 ? __ktTgtVec.set(cityMe ? cityMe.position.x : 0, 2.0, cityMe ? cityMe.position.z : 0)
-                : __ktTgtVec.set(me.position.x, 1.85, me.position.z))))));
+                : __ktTgtVec.set(me.position.x, 1.85, me.position.z)))))));
     lookTarget.lerp(tgt, Math.min(1, dt * 7));
     camera.position.set(
       lookTarget.x + Math.sin(yaw) * Math.cos(pitch) * dist,
