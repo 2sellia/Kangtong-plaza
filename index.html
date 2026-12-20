@@ -1230,7 +1230,9 @@
       new THREE.BoxGeometry(0.75, 1.0, 0.75),
       new THREE.MeshBasicMaterial({ color: eqPalette[i % eqPalette.length] })
     );
-    bar.position.set(Math.cos(a) * 35.4, 0.7, Math.sin(a) * 35.4);
+    const bx = Math.cos(a) * 58.0, bz = Math.sin(a) * 58.0;
+    if (Math.abs(bx) < 18 && bz < 0) continue; // 메인 전광판 정면 시야 100% 개방!
+    bar.position.set(bx, 0.7, bz);
     bar.rotation.y = -a;
     bar.userData = { phase: i * 0.22, baseH: 1.4 + (i % 3) * 0.55 };
     scenePlaza.add(bar); eqBars.push(bar);
@@ -2192,7 +2194,7 @@
     const dx = x - lx, dy = y - ly;
     if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
     tYaw -= dx * 0.008;
-    tPitch = Math.max(-0.22, Math.min(1.38, tPitch + dy * 0.008));
+    tPitch = Math.max(0.06, Math.min(1.32, tPitch + dy * 0.008));
     lx = x; ly = y;
   }
   function onUp(x, y) {
@@ -3464,6 +3466,7 @@
       lookTarget.y + Math.sin(pitch) * dist,
       lookTarget.z + Math.cos(yaw) * Math.cos(pitch) * dist
     );
+    if (camera.position.y < 0.9) camera.position.y = 0.9; // 바닥 밑으로 뚫림 원천 차단!
     camera.lookAt(lookTarget);
 
     // 구걸 모션 & 댄스·이모트 3D 액션!
@@ -3669,14 +3672,14 @@
   document.getElementById('photoClose').onclick = () => { document.getElementById('photoModal').style.display = 'none'; };
   // 광장 대확장 (58m 페스티벌 메가 플로어 바닥 추가)
   const megaPlazaApron = new THREE.Mesh(
-    new THREE.CircleGeometry(58, 64),
+    new THREE.CircleGeometry(66, 64),
     new THREE.MeshStandardMaterial({ color: 0x0B1120, roughness: 0.72, metalness: 0.25 })
   );
   megaPlazaApron.rotation.x = -Math.PI / 2;
   megaPlazaApron.position.y = -0.06;
   scenePlaza.add(megaPlazaApron);
   const megaRim = new THREE.Mesh(
-    new THREE.TorusGeometry(55.0, 0.28, 10, 64),
+    new THREE.TorusGeometry(62.0, 0.28, 10, 64),
     new THREE.MeshBasicMaterial({ color: 0x38BDF8 })
   );
   megaRim.rotation.x = Math.PI / 2;
