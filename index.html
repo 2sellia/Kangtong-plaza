@@ -5540,21 +5540,35 @@
         const ne = document.createElement('div');
         ne.id = 'nickEditBox';
         ne.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12)';
+        const nickCnt0 = +(localStorage.getItem('kt_nick_changes') || 0);
         ne.innerHTML = '<div style="font-size:11px;font-weight:800;color:#7DD3FC;margin-bottom:5px">✏️ 내 닉네임 / 캐릭터 변경</div>'
           + '<div style="display:flex;gap:6px;margin-bottom:6px"><input id="myNickEditInp" placeholder="새 닉네임" maxlength="10" value="' + (savedCustomNick || '') + '" style="flex:1;padding:7px 9px;border-radius:9px;border:1px solid #38BDF8;background:#0F172A;color:#FFF;font-size:12px">'
-          + '<button id="myNickSaveBtn" style="padding:7px 10px;border-radius:9px;border:none;background:#38BDF8;color:#082F49;font-weight:900;font-size:11.5px;cursor:pointer">저장</button></div>'
+          + '<button id="myNickSaveBtn" style="padding:7px 10px;border-radius:9px;border:none;background:#38BDF8;color:#082F49;font-weight:900;font-size:11px;cursor:pointer;white-space:nowrap">' + (nickCnt0 === 0 ? '무료 변경' : '500P 변경') + '</button></div>'
+          + '<div id="nickCostHint" style="font-size:10px;color:#94A3B8;margin-bottom:6px">' + (nickCnt0 === 0 ? '첫 1회는 무료, 이후 변경 시 500P가 차감돼요.' : '닉네임 변경 비용: 500P (변경 ' + nickCnt0 + '회 사용됨)') + '</div>'
           + '<button id="reopenCharBtn" style="width:100%;padding:7px;border-radius:9px;border:1px solid #A78BFA;background:rgba(167,139,250,0.15);color:#DDD6FE;font-weight:800;font-size:11.5px;cursor:pointer">🎨 시작 캐릭터 3종 · 컬러 다시 고르기</button>';
         box.appendChild(ne);
         document.getElementById('myNickSaveBtn').onclick = () => {
           const nv = (document.getElementById('myNickEditInp').value || '').trim().slice(0, 10);
           if (!nv) return toast('닉네임을 입력해 주세요!');
+          const cur = localStorage.getItem('kt_custom_nick') || '';
+          if (nv === cur) return toast('현재 닉네임과 같아요!');
+          const used = +(localStorage.getItem('kt_nick_changes') || 0);
+          if (used >= 1) {
+            if (typeof S === 'undefined' || (S.pts || 0) < 500) return toast('⚠️ 닉네임 변경에는 500P가 필요해요!');
+            S.pts -= 500;
+            if (typeof save === 'function') save();
+            if (typeof renderTop === 'function') renderTop();
+          }
+          localStorage.setItem('kt_nick_changes', String(used + 1));
           localStorage.setItem('kt_custom_nick', nv);
           localStorage.setItem('kt_mp_nick', nv);
           window.__ktMyNick = nv;
           const mn = document.getElementById('mpNick'); if (mn) mn.value = nv;
           const ab = document.getElementById('authOpenBtn'); if (ab && ab.textContent.startsWith('👤')) ab.textContent = '👤 ' + nv.slice(0, 8);
+          const sb = document.getElementById('myNickSaveBtn'); if (sb) sb.textContent = '500P 변경';
+          const sh = document.getElementById('nickCostHint'); if (sh) sh.textContent = '닉네임 변경 비용: 500P (변경 ' + (used + 1) + '회 사용됨)';
           if (typeof rebuildMe === 'function') rebuildMe();
-          toast('✅ 닉네임이 "' + nv + '"(으)로 변경됐어요!');
+          toast(used === 0 ? '✅ 첫 무료 변경 완료: "' + nv + '"' : '✅ 500P 사용! 닉네임 변경 완료: "' + nv + '"');
         };
         document.getElementById('reopenCharBtn').onclick = () => {
           aModalEl.style.display = 'none';
