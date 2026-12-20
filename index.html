@@ -5073,7 +5073,9 @@
         aMsg.textContent = provider + ' 로그인 연결 중...';
         const { error } = await cli.auth.signInWithOAuth({
           provider,
-          options: { redirectTo: 'https://2sellia.github.io/Kangtong-plaza/' }
+          options: provider === 'kakao'
+            ? { redirectTo: 'https://2sellia.github.io/Kangtong-plaza/', scopes: 'profile_nickname profile_image' }
+            : { redirectTo: 'https://2sellia.github.io/Kangtong-plaza/' }
         });
         if (error) aMsg.textContent = 'Supabase에서 ' + provider + ' 프로바이더를 켜 주세요! (' + error.message + ')';
       }
