@@ -1914,71 +1914,137 @@
     const zf = 0.505;
 
     if (kind === 'doll' || !kind) {
-      // 2.5등신 인형 아바타 v3 — doll_avatar_sample.png #1 (파란 삼선 츄리닝 + 시큰둥 반눈 + 단발 보브 + 검정 슬리퍼 + 팔·다리 걷기 피벗!)
-      const skinMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xFCE3D4, roughness: 0.62, metalness: 0.02 });
-      const hairMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0x9C7E67, roughness: 0.56, metalness: 0.04 });
+      // 2.5등신 고급 BJD 피규어 인형 아바타 v4 — 512×512 고해상도 페인팅 애니 얼굴 텍스처 + 부드러운 단발 보브 + 파란 삼선 츄리닝 & 슬리퍼!
+      if (!window.__dollFaceTex) {
+        const fc = document.createElement('canvas'); fc.width = 512; fc.height = 512;
+        const ctx = fc.getContext('2d');
+        ctx.clearRect(0, 0, 512, 512);
+        // 부드러운 복숭아 볼터치 그라데이션
+        [[112, 305], [400, 305]].forEach(([cx, cy]) => {
+          const g = ctx.createRadialGradient(cx, cy, 6, cx, cy, 56);
+          g.addColorStop(0, 'rgba(248, 145, 165, 0.56)');
+          g.addColorStop(1, 'rgba(248, 145, 165, 0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, 56, 34, 0, 0, Math.PI * 2); ctx.fill();
+        });
+        // 시그니처 시큰둥 반눈 (고해상도 그라데이션 홍채 + 속눈썹 윙 + 하이라이트)
+        [[172, 248], [340, 248]].forEach(([ex, ey], idx) => {
+          const dir = idx === 0 ? -1 : 1;
+          ctx.save();
+          // 흰자위 (부드러운 반달형)
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.moveTo(ex - 48, ey - 8);
+          ctx.quadraticCurveTo(ex, ey - 24, ex + 48, ey - 8);
+          ctx.quadraticCurveTo(ex, ey + 34, ex - 48, ey - 8);
+          ctx.fill();
+          ctx.clip();
+          // 홍채 그라데이션 (딥 에스프레소 → 따뜻한 카라멜)
+          const ig = ctx.createLinearGradient(ex, ey - 22, ex, ey + 28);
+          ig.addColorStop(0, '#1B110E');
+          ig.addColorStop(0.65, '#3E2720');
+          ig.addColorStop(1, '#7D5140');
+          ctx.fillStyle = ig;
+          ctx.beginPath(); ctx.ellipse(ex, ey + 3, 28, 30, 0, 0, Math.PI * 2); ctx.fill();
+          // 진한 동공
+          ctx.fillStyle = '#120A08';
+          ctx.beginPath(); ctx.ellipse(ex, ey + 2, 13, 14, 0, 0, Math.PI * 2); ctx.fill();
+          // 하단 은은한 빛반사
+          ctx.fillStyle = 'rgba(255, 224, 200, 0.35)';
+          ctx.beginPath(); ctx.ellipse(ex, ey + 21, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
+          // 선명한 하이라이트 점
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(ex - 10, ey - 8, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(ex + 11, ey + 9, 3.2, 0, Math.PI * 2); ctx.fill();
+          // 반감은 윗눈꺼풀 그림자
+          ctx.fillStyle = 'rgba(235, 188, 165, 0.52)';
+          ctx.fillRect(ex - 52, ey - 28, 104, 22);
+          ctx.restore();
+          // 진하고 매끈한 윗속눈썹 라인
+          ctx.strokeStyle = '#241713'; ctx.lineWidth = 7.5; ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ex - 48 + (dir < 0 ? -4 : 0), ey - 9);
+          ctx.quadraticCurveTo(ex, ey - 25, ex + 48 + (dir > 0 ? 4 : 0), ey - 9);
+          ctx.stroke();
+          // 얇은 아랫속눈썹 음영
+          ctx.strokeStyle = 'rgba(92, 58, 48, 0.35)'; ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(ex - 26, ey + 25);
+          ctx.quadraticCurveTo(ex, ey + 30, ex + 26, ey + 25);
+          ctx.stroke();
+          // 살짝 나른한 눈썹
+          ctx.strokeStyle = '#735643'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ex - 32, ey - 58 + (dir < 0 ? 3 : -2));
+          ctx.quadraticCurveTo(ex, ey - 68, ex + 32, ey - 58 + (dir > 0 ? 3 : -2));
+          ctx.stroke();
+        });
+        // 작은 코 음영
+        ctx.fillStyle = 'rgba(218, 152, 128, 0.55)';
+        ctx.beginPath(); ctx.ellipse(256, 304, 6.5, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        // 작고 뾰로통하고 귀여운 인형 입술
+        ctx.strokeStyle = '#BE7379'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(234, 356);
+        ctx.quadraticCurveTo(256, 349, 278, 356);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(244, 168, 178, 0.42)';
+        ctx.beginPath(); ctx.ellipse(256, 360, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+        const fTex = new THREE.CanvasTexture(fc);
+        fTex.anisotropy = 4;
+        window.__dollFaceTex = fTex;
+      }
+
+      const skinMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xFDE3D5, roughness: 0.56, metalness: 0.02 });
+      const hairMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0x957760, roughness: 0.52, metalness: 0.05 });
       const outfitHex = (typeof localStorage !== 'undefined' && localStorage.getItem('kt_custom_color')) || '#2563EB';
-      const outfitMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: new THREE.Color(beg ? '#64748B' : outfitHex), roughness: 0.62 });
+      const outfitMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: new THREE.Color(beg ? '#64748B' : outfitHex), roughness: 0.58 });
       const stripeMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
-      const slipperMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.78 });
-      const blushMat = new THREE.MeshBasicMaterial({ color: 0xF8A5B8, transparent: true, opacity: 0.48 });
+      const slipperMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.72 });
       body.position.y = 0.72;
 
-      // 1) 부드러운 비닐 두상 + 귀 + 작은 코
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 32, 26), skinMat);
+      // 1) 매끈한 도자기 비닐 두상 + 귀 + 512px 고해상도 일러스트 얼굴 랩핑!
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 36, 30), skinMat);
       head.scale.set(1.06, 0.94, 0.98); head.position.set(0, 0.56, 0); body.add(head);
-      [-0.46, 0.46].forEach(ex => {
-        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), skinMat);
-        ear.scale.set(0.62, 1.0, 0.72); ear.position.set(ex, 0.49, -0.02); body.add(ear);
+      if (!isGold) {
+        // 얼굴 정면 곡면을 감싸는 투명 512px 캔버스 텍스처 패치 (눈·속눈썹·볼터치·입술이 일체형으로 매끈!)
+        const facePatch = new THREE.Mesh(
+          new THREE.SphereGeometry(0.467, 32, 24, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.30, Math.PI * 0.44),
+          new THREE.MeshBasicMaterial({ map: window.__dollFaceTex, transparent: true, depthWrite: false })
+        );
+        facePatch.scale.set(1.06, 0.94, 0.98);
+        facePatch.position.set(0, 0.56, 0.004);
+        body.add(facePatch);
+      }
+      [-0.465, 0.465].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.078, 12, 10), skinMat);
+        ear.scale.set(0.58, 1.0, 0.72); ear.position.set(ex, 0.49, -0.02); body.add(ear);
       });
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), new THREE.MeshStandardMaterial({ color: 0xF2B9A2, roughness: 0.65 }));
-      nose.position.set(0, 0.455, 0.452); body.add(nose);
 
-      // 2) 차분한 밀크브라운 단발 보브 헤어 + 볼을 감싸는 옆머리 + 부드러운 앞머리
-      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.505, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.59), hairMat);
-      hairCap.scale.set(1.05, 0.98, 1.02); hairCap.position.set(0, 0.60, -0.02); body.add(hairCap);
-      const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.505, 28, 22), hairMat);
-      hairBack.scale.set(1.06, 0.85, 0.76); hairBack.position.set(0, 0.44, -0.17); body.add(hairBack);
+      // 2) 풍성하고 매끈한 밀크브라운 단발 보브 헤어 + 볼 감싸는 C컬 + 시스루 앞머리
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.506, 36, 26, 0, Math.PI * 2, 0, Math.PI * 0.59), hairMat);
+      hairCap.scale.set(1.055, 0.98, 1.02); hairCap.position.set(0, 0.60, -0.02); body.add(hairCap);
+      const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.508, 32, 24), hairMat);
+      hairBack.scale.set(1.065, 0.85, 0.76); hairBack.position.set(0, 0.44, -0.17); body.add(hairBack);
       [-0.37, 0.37].forEach(sx => {
-        const lock = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 14), hairMat);
+        const lock = new THREE.Mesh(new THREE.SphereGeometry(0.175, 20, 16), hairMat);
         lock.scale.set(0.76, 1.72, 0.88); lock.position.set(sx, 0.41, 0.14); lock.rotation.z = sx < 0 ? 0.16 : -0.16; body.add(lock);
-        const curl = new THREE.Mesh(new THREE.SphereGeometry(0.135, 14, 12), hairMat);
-        curl.scale.set(1.06, 0.68, 0.9); curl.position.set(sx * 0.91, 0.19, 0.16); body.add(curl);
+        const curl = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), hairMat);
+        curl.scale.set(1.06, 0.68, 0.90); curl.position.set(sx * 0.91, 0.19, 0.16); body.add(curl);
       });
       [-0.27, -0.135, 0, 0.135, 0.27].forEach((bx, bi) => {
-        const bang = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), hairMat);
-        bang.scale.set(0.86, 1.28, 0.54); bang.position.set(bx, 0.76 - (bi === 2 ? 0.01 : 0.022), 0.38 - Math.abs(bx) * 0.18); bang.rotation.z = bx * -0.35; body.add(bang);
+        const bang = new THREE.Mesh(new THREE.SphereGeometry(0.112, 16, 12), hairMat);
+        bang.scale.set(0.86, 1.24, 0.50); bang.position.set(bx, 0.785 - (bi === 2 ? 0.01 : 0.02), 0.375 - Math.abs(bx) * 0.18); bang.rotation.z = bx * -0.32; body.add(bang);
       });
 
-      // 3) 시그니처 시큰둥한 반눈 (부드러운 곡선 위 눈꺼풀 + 어두운 홍채 + 살짝 처진 눈썹 + 작은 뾰로통 입!)
-      [-0.178, 0.178].forEach(ex => {
-        const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.088, 16, 14), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
-        sclera.scale.set(1.08, 0.72, 0.36); sclera.position.set(ex, 0.50, 0.422); body.add(sclera);
-        const iris = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 14), new THREE.MeshBasicMaterial({ color: 0x2B1E1A }));
-        iris.scale.set(1.0, 0.85, 0.36); iris.position.set(ex, 0.494, 0.440); body.add(iris);
-        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.017, 8, 8), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
-        glint.position.set(ex + 0.018, 0.512, 0.460); body.add(glint);
-        const lid = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.45), skinMat);
-        lid.scale.set(1.12, 0.55, 0.45); lid.position.set(ex, 0.532, 0.432); body.add(lid);
-        const lash = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.014, 8, 16, Math.PI * 0.82), new THREE.MeshBasicMaterial({ color: 0x2B1E1A }));
-        lash.position.set(ex, 0.518, 0.448); lash.rotation.z = Math.PI * 0.09; body.add(lash);
-        const brow = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.010, 6, 12, Math.PI * 0.7), hairMat);
-        brow.position.set(ex, 0.612, 0.436); brow.rotation.z = Math.PI * 0.15; body.add(brow);
-        const cheek = new THREE.Mesh(new THREE.CircleGeometry(0.072, 16), blushMat);
-        cheek.scale.set(1.25, 0.70, 1); cheek.position.set(ex * 1.48, 0.428, 0.394); cheek.rotation.y = ex < 0 ? -0.28 : 0.28; body.add(cheek);
-      });
-      const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.010, 6, 14, Math.PI * 0.85), new THREE.MeshBasicMaterial({ color: 0xBD7878 }));
-      mouth.position.set(0, 0.376, 0.448); mouth.rotation.z = Math.PI * 0.07; body.add(mouth);
-
-      // 4) 파란 레트로 츄리닝 상의 + 흰 지퍼 + 하이넥 칼라
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.285, 0.48, 22), outfitMat);
+      // 3) 레트로 파란 삼선 츄리닝 상의 + 흰 지퍼 + 하이넥 칼라
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.285, 0.48, 24), outfitMat);
       torso.scale.set(1.04, 1.0, 0.86); torso.position.y = -0.02; body.add(torso);
-      const neckCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.11, 18), outfitMat);
+      const neckCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.11, 20), outfitMat);
       neckCollar.position.y = 0.24; body.add(neckCollar);
       const zip = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.56, 8), stripeMat);
       zip.position.set(0, 0.01, 0.238); body.add(zip);
 
-      // 5) 양팔 피벗 그룹 (자연스러운 팔 흔들기 걷기용!)
+      // 4) 양팔 피벗 그룹 (자연스러운 걷기!)
       const mkArm = (side) => {
         const piv = new THREE.Group(); piv.position.set(side * 0.31, 0.17, 0.01);
         const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.082, 0.36, 14), outfitMat);
@@ -1987,13 +2053,13 @@
           const st = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.34, 0.014), stripeMat);
           st.position.set(side * 0.075, -0.18, zo); st.rotation.z = side * -0.16; piv.add(st);
         });
-        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), skinMat);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 12), skinMat);
         hand.position.set(side * 0.032, -0.37, 0.01); piv.add(hand);
         body.add(piv); return piv;
       };
       const armL = mkArm(-1), armR = mkArm(1);
 
-      // 6) 양다리 피벗 그룹 + 삼선 바지 + 검정 슬리퍼 (자연스러운 다리 교차 걷기용!)
+      // 5) 양다리 피벗 그룹 + 삼선 바지 + 검정 슬리퍼
       const mkLeg = (side) => {
         const piv = new THREE.Group(); piv.position.set(side * 0.125, -0.24, 0);
         const pant = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.085, 0.38, 14), outfitMat);
@@ -2006,7 +2072,7 @@
         sole.position.set(0, -0.43, 0.03); piv.add(sole);
         const strap = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.04, 0.09), slipperMat);
         strap.position.set(0, -0.39, 0.04); piv.add(strap);
-        const toe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), skinMat);
+        const toe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), skinMat);
         toe.scale.set(1.15, 0.45, 0.72); toe.position.set(0, -0.395, 0.105); piv.add(toe);
         body.add(piv); return piv;
       };
@@ -3347,26 +3413,54 @@
         renderSheet();
       });
     } else if (activeTab === 'shop') {
+      const CH_ICON = { doll: ['🧍', '#1E3A8A,#3B82F6'], blob: ['🥫', '#831843,#F472B6'], acorn: ['📦', '#78350F,#F59E0B'], cloud: ['☁️', '#0C4A6E,#38BDF8'], potato: ['🥔', '#713F12,#EAB308'], cat: ['🐤', '#9A3412,#FB923C'], duck: ['🐥', '#713F12,#FDE047'], sweetpotato: ['🍠', '#4C1D95,#A78BFA'] };
+      const ACC_ICON = { crown: '👑', shades: '🕶️', mushhat: '🍄', halo: '😇', headphones: '🎧', bunny: '🐰', cap: '🧢', wings: '🪽', devil: '😈', catEars: '🐱', sword: '⚔️', cape: '🦸', wizard: '🧙', flower: '🌸', bfly: '🦋' };
       h = hdr('👑 꾸미기 & 캐릭터 상점');
-      S.chOwned = S.chOwned || ['blob'];
-      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 구매 · 교체</div>`;
-      CHAR_SHOP.forEach(([k,n,p]) => {
+      S.chOwned = S.chOwned || ['doll'];
+      if (!S.chOwned.includes('doll')) S.chOwned.push('doll');
+      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 변신 스킨 (미리보기 가능!)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
+      CHAR_SHOP.forEach(([k, n, p]) => {
         const own = S.chOwned.includes(k), on = S.kind === k;
-        h += `<div class="row"><div class="info"><b>${n}</b><small>${own?'보유 중':p+'P'}</small></div>`
-          + (own ? `<button class="chip ${on?'ok':''}" data-cs="${k}" data-cm="eq">${on?'사용 중':'변경'}</button>`
-                 : `<button class="chip acc" data-cs="${k}" data-cm="buy" ${S.pts<p?'disabled':''}>${p}P 구매</button>`)
-          + `</div>`;
+        const [ic, bg] = CH_ICON[k] || ['✨', '#1E293B,#475569'];
+        h += `<div style="background:rgba(15,23,42,0.85);border:${on ? '2px solid #FACC15' : '1px solid rgba(255,255,255,0.14)'};border-radius:14px;padding:8px;text-align:center">`
+          + `<div style="height:54px;border-radius:10px;background:linear-gradient(135deg,${bg});display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:6px">${ic}</div>`
+          + `<div style="font-size:11.5px;font-weight:800;color:#F8FAFC;margin-bottom:2px">${n}</div>`
+          + `<div style="font-size:10px;color:#94A3B8;margin-bottom:6px">${own ? (on ? '착용 중' : '보유 중') : p.toLocaleString() + 'P'}</div>`
+          + `<div style="display:flex;gap:4px"><button class="chip" style="flex:1;padding:5px 0;font-size:10px" data-prev-ch="${k}">👁️ 미리보기</button>`
+          + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="eq">${on ? '중' : '착용'}</button>`
+                 : `<button class="chip acc" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="buy" ${S.pts < p ? 'disabled' : ''}>구매</button>`)
+          + `</div></div>`;
       });
-      h += `<div style="font-size:11px;font-weight:800;color:#93C5FD;margin:10px 0 6px">🎀 액세서리 (10종)</div>`;
-      SHOP.forEach(([k,n,p]) => {
+      h += `</div><div style="font-size:11px;font-weight:800;color:#93C5FD;margin:8px 0 6px">🎀 액세서리 (입어보기 가능!)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`;
+      SHOP.forEach(([k, n, p]) => {
         const own = S.own.includes(k), on = S.eq === k;
-        h += `<div class="row"><div class="info"><b>${n}</b><small>${own?'보유 중':p+'P'}</small></div>`
-          + (own ? `<button class="chip ${on?'ok':''}" data-sk="${k}" data-sm="eq">${on?'해제':'장착'}</button>`
-                 : `<button class="chip acc" data-sk="${k}" data-sm="buy" ${S.pts<p?'disabled':''}>${p}P 구매</button>`)
-          + `</div>`;
+        const ic = ACC_ICON[k] || '🎀';
+        h += `<div style="background:rgba(15,23,42,0.85);border:${on ? '2px solid #38BDF8' : '1px solid rgba(255,255,255,0.14)'};border-radius:14px;padding:8px;text-align:center">`
+          + `<div style="height:44px;border-radius:10px;background:rgba(56,189,248,0.12);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:5px">${ic}</div>`
+          + `<div style="font-size:11px;font-weight:800;color:#F8FAFC;margin-bottom:2px">${n}</div>`
+          + `<div style="font-size:10px;color:#94A3B8;margin-bottom:6px">${own ? (on ? '장착 중' : '보유 중') : p.toLocaleString() + 'P'}</div>`
+          + `<div style="display:flex;gap:4px"><button class="chip" style="flex:1;padding:5px 0;font-size:10px" data-prev-eq="${k}">👁️ 입기</button>`
+          + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;padding:5px 0;font-size:10px" data-sk="${k}" data-sm="eq">${on ? '해제' : '장착'}</button>`
+                 : `<button class="chip acc" style="flex:1;padding:5px 0;font-size:10px" data-sk="${k}" data-sm="buy" ${S.pts < p ? 'disabled' : ''}>구매</button>`)
+          + `</div></div>`;
       });
+      h += `</div>`;
       sheet.innerHTML = h;
+      // 4초 라이브 3D 미리보기! (포인트 차감 0!)
+      sheet.querySelectorAll('[data-prev-ch]').forEach(b => b.onclick = () => {
+        const pk = b.dataset.prevCh, orig = S.kind;
+        S.kind = pk; rebuildMe(); toast(`👁️ 4초 미리보기 중! (구매 전)`); sfx('tap');
+        clearTimeout(window.__shopPrevT);
+        window.__shopPrevT = setTimeout(() => { S.kind = orig; rebuildMe(); }, 4000);
+      });
+      sheet.querySelectorAll('[data-prev-eq]').forEach(b => b.onclick = () => {
+        const pe = b.dataset.prevEq, orig = S.eq;
+        S.eq = pe; rebuildMe(); toast(`👁️ 4초 입어보기 중! (구매 전)`); sfx('tap');
+        clearTimeout(window.__shopPrevT);
+        window.__shopPrevT = setTimeout(() => { S.eq = orig; rebuildMe(); }, 4000);
+      });
       sheet.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{
+        clearTimeout(window.__shopPrevT);
         const k = b.dataset.cs, it = CHAR_SHOP.find(x=>x[0]===k);
         if (b.dataset.cm === 'buy') {
           if (S.pts < it[2]) return;
@@ -3378,6 +3472,7 @@
         save(); updatePts(); rebuildMe(); if (typeof syncRoomChar === 'function') syncRoomChar(); renderSheet();
       });
       sheet.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{
+        clearTimeout(window.__shopPrevT);
         const k = b.dataset.sk, it = SHOP.find(x=>x[0]===k);
         if (b.dataset.sm === 'buy') {
           if (S.pts < it[2]) return;
