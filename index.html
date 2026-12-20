@@ -599,7 +599,7 @@
   // ===== 저장 상태 =====
   const KEY = 'kangtong-3d-v1';
   const DEF = {
-    pts: 200000, kind: 'blob', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, test200k: true, crew: '무소속', guestbook: {}, houseLikes: {},
+    pts: 200000, kind: 'starter', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, test200k: true, crew: '무소속', guestbook: {}, houseLikes: {},
     own: [], eq: '', pets: [], pet: '', home: 0,
     room: { wall: 'navy', floor: 'slate', walls: ['cream', 'navy'], floors: ['wood', 'slate'], furn: [], placed: [] },
     stocks: { hold: {}, avg: {} }
@@ -615,7 +615,7 @@
       if (!S.stocks.hold) S.stocks.hold = {};
       if (!p.test10k) { S.pts = Math.max(S.pts || 0, 10000); S.test10k = true; }
       if (!p.test200k) { S.pts = Math.max(S.pts || 0, 200000); S.test200k = true; }
-      if (!p.starterPivot2) { S.kind = 'blob'; S.starterPivot2 = true; }
+      if (!p.starterPivot3) { S.kind = 'starter'; S.starterPivot3 = true; }
       if (!S.stocks.avg) S.stocks.avg = {};
     }
   } catch (e) {}
@@ -623,8 +623,8 @@
   function today() { return new Date().toISOString().slice(0, 10); }
 
   // ===== 데이터 =====
-  const CH_NAMES = { doll: '인형 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
-  const CH_COLS = { doll: 0x3B82F6, blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
+  const CH_NAMES = { starter: '기본 인형', doll: '고퀄 여캐 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+  const CH_COLS = { starter: 0x60A5FA, doll: 0x3B82F6, blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
   const SHOP = [
     ['crown', '왕관', 50],
     ['shades', '선글라스', 30],
@@ -643,11 +643,12 @@
     ['bfly', '🦋 나비 날개', 240]
   ];
   const CHAR_SHOP = [
-    ['blob', '🥫 파스텔 깡통 (기본)', 0],
-    ['acorn', '도토리 깡통', 120],
-    ['cloud', '구름이 깡통', 150],
-    ['potato', '감자 깡통', 180],
-    ['cat', '냥냥이 깡통', 220],
+    ['starter', '🧍 기본 인형 (시작)', 0],
+    ['blob', '🥫 파스텔 깡통 변신', 100],
+    ['acorn', '도토리 깡통 변신', 120],
+    ['cloud', '구름이 깡통 변신', 150],
+    ['potato', '감자 깡통 변신', 180],
+    ['cat', '냥냥이 깡통 변신', 220],
     ['duck', '🐥 하찮은 오리 변신', 160],
     ['sweetpotato', '🍠 멍한 고구마 변신', 180],
     ['doll', '✨ 고퀄 여캐 아바타 (24본)', 500]
@@ -1915,7 +1916,52 @@
     const cheekMat = new THREE.MeshBasicMaterial({ color: 0xF9A8D4, transparent: true, opacity: 0.42 });
     const zf = 0.505;
 
-    if (kind === 'doll' || !kind) {
+    if (kind === 'starter') {
+      // 심플한 시작용 기본 인형 (저퀄·깔끔한 미니 캐릭터 + 팔다리 자연스럽게 교차 걷기!)
+      const rawCol = (typeof localStorage !== 'undefined' && localStorage.getItem('kt_custom_color')) || '#3B82F6';
+      const topCol = new THREE.Color(rawCol);
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xFDE2CF, roughness: 0.72, metalness: 0.0 });
+      const topMat = new THREE.MeshStandardMaterial({ color: beg ? 0x6B7280 : topCol, roughness: 0.7, metalness: 0.0 });
+      const pantMat = new THREE.MeshStandardMaterial({ color: beg ? 0x374151 : 0x1E293B, roughness: 0.75, metalness: 0.0 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.8 });
+      body.position.y = 0;
+      if (isGold) {
+        const gHalo = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.034, 10, 32), new THREE.MeshBasicMaterial({ color: 0xFDE047 }));
+        gHalo.rotation.x = Math.PI / 2; gHalo.position.y = 0.05; g.add(gHalo);
+      }
+      // 몸통
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.25, 0.62, 16), topMat);
+      torso.position.y = 0.98; body.add(torso);
+      // 머리 + 심플 머리숱
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 16), skinMat);
+      head.position.y = 1.62; body.add(head);
+      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.335, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+      hair.position.set(0, 1.65, -0.02); body.add(hair);
+      // 심플 눈 & 볼
+      [-0.105, 0.105].forEach((ex) => {
+        const e = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), eyeMat);
+        e.position.set(ex, 1.61, 0.295); body.add(e);
+      });
+      // 팔 피벗 (양옆 자연스럽게!)
+      const mkArm = (side) => {
+        const p = new THREE.Group(); p.position.set(side * 0.34, 1.24, 0);
+        const a = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.072, 0.48, 10), topMat);
+        a.position.y = -0.22; p.add(a);
+        const h = new THREE.Mesh(new THREE.SphereGeometry(0.078, 10, 10), skinMat);
+        h.position.y = -0.46; p.add(h);
+        body.add(p); return p;
+      };
+      // 다리 피벗
+      const mkLeg = (side) => {
+        const p = new THREE.Group(); p.position.set(side * 0.13, 0.66, 0);
+        const l = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.085, 0.56, 10), pantMat);
+        l.position.y = -0.28; p.add(l);
+        const s = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.1, 0.26), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.7 }));
+        s.position.set(0, -0.58, 0.05); p.add(s);
+        body.add(p); return p;
+      };
+      g.userData.walkLimbs = { armL: mkArm(-1), armR: mkArm(1), legL: mkLeg(-1), legR: mkLeg(1) };
+    } else if (kind === 'doll' || !kind) {
       // 실제 CC0 24본 리깅 3D GLB 아바타 탑재! (VTuber Style Anime Girl Rigged · 12개 CC0 애니메이션 내장!)
       window.__ktGlbMixers = window.__ktGlbMixers || [];
       const mountGlb = (proto, anims) => {
@@ -5921,12 +5967,12 @@
       cm = document.createElement('div');
       cm.id = 'charStartModal';
       cm.style.cssText = 'position:fixed;inset:0;z-index:85;background:rgba(6,8,20,0.88);display:flex;align-items:center;justify-content:center;padding:16px';
-      let pickChar = 'blob';
+      let pickChar = 'starter';
       let pickColor = localStorage.getItem('kt_custom_color') || '#2563EB';
       const CHARS = [
-        { k: 'blob', icon: '🥫', name: '파스텔 깡통' },
-        { k: 'acorn', icon: '🌰', name: '도토리 깡통' },
-        { k: 'potato', icon: '🥔', name: '감자 깡통' }
+        { k: 'starter', icon: '🧍', name: '기본 인형' },
+        { k: 'blob', icon: '🥫', name: '깡통 변신' },
+        { k: 'duck', icon: '🐥', name: '오리 변신' }
       ];
       const COLORS = ['#2563EB', '#F9A8D4', '#FEF3C7', '#C4B5FD'];
       cm.innerHTML = '<div style="width:100%;max-width:340px;background:#0F172A;border:2px solid #A78BFA;border-radius:18px;padding:16px;color:#FFF;box-shadow:0 20px 50px rgba(0,0,0,0.8)">'
