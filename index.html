@@ -4380,7 +4380,7 @@
   const __jumpBtn = document.createElement('button');
   __jumpBtn.id = 'jumpBtn';
   __jumpBtn.innerHTML = '<div style="font-size:22px;line-height:1;margin-bottom:1px">↑</div><div style="font-size:9px;letter-spacing:.6px;opacity:.92">JUMP</div>';
-  __jumpBtn.style.cssText = 'position:fixed;right:96px;bottom:136px;z-index:16;width:66px;height:66px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(96,165,250,0.92),rgba(30,64,175,0.88));border:2.5px solid rgba(255,255,255,0.78);color:#FFFFFF;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,0.55),inset 0 2px 6px rgba(255,255,255,0.35);user-select:none;-webkit-user-select:none;touch-action:none';
+  __jumpBtn.style.cssText = 'position:fixed;right:108px;bottom:24px;z-index:16;width:60px;height:60px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(96,165,250,0.92),rgba(30,64,175,0.88));border:2.5px solid rgba(255,255,255,0.78);color:#FFFFFF;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,0.55),inset 0 2px 6px rgba(255,255,255,0.35);user-select:none;-webkit-user-select:none;touch-action:none';
   __jumpBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); __doJump(); });
   document.body.appendChild(__jumpBtn);
   window.addEventListener('keydown', (e) => {
@@ -5387,7 +5387,7 @@
   const csBoardCtx = csBoardCv.getContext('2d');
   const csBoardTex = new THREE.CanvasTexture(csBoardCv);
   const csWallBoard = new THREE.Mesh(new THREE.PlaneGeometry(20, 7.4), new THREE.MeshBasicMaterial({ map: csBoardTex, side: THREE.DoubleSide }));
-  csWallBoard.position.set(0, 6.2, -16); sceneCasino.add(csWallBoard);
+  csWallBoard.position.set(0, 10.5, -31.8); sceneCasino.add(csWallBoard);
   function __drawCasinoRoomBoard(title, recent) {
     csBoardCtx.fillStyle = '#090D16'; csBoardCtx.fillRect(0, 0, 512, 192);
     csBoardCtx.strokeStyle = '#FACC15'; csBoardCtx.lineWidth = 8; csBoardCtx.strokeRect(4, 4, 504, 184);
@@ -5404,8 +5404,8 @@
   casinoMe.position.set(0, 0, 9); sceneCasino.add(casinoMe);
   const __casinoHud = document.createElement('div');
   __casinoHud.id = 'casinoRoomHud';
-  __casinoHud.style.cssText = 'display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:26;gap:8px;align-items:center;background:rgba(9,13,24,0.92);border:1.5px solid #FACC15;border-radius:999px;padding:6px 12px;color:#FEF08A;font-size:12px;font-weight:900';
-  __casinoHud.innerHTML = `<span id="casinoHudTitle">🎰 VIP 카지노</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:5px 11px;font-weight:900;cursor:pointer">배팅하기 (F)</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.16);color:#FFF;border:0;border-radius:999px;padding:5px 11px;font-weight:800;cursor:pointer">🏛️ 광장으로</button>`;
+  __casinoHud.style.cssText = 'display:none;position:fixed;bottom:98px;left:50%;transform:translateX(-50%);z-index:26;gap:8px;align-items:center;white-space:nowrap;max-width:94vw;background:rgba(9,13,24,0.94);border:1.5px solid #FACC15;border-radius:999px;padding:7px 12px;color:#FEF08A;font-size:12px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,0.45)';
+  __casinoHud.innerHTML = `<span id="casinoHudTitle" style="white-space:nowrap">🎰 VIP</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:6px 13px;font-weight:900;white-space:nowrap;cursor:pointer">배팅하기</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.18);color:#FFF;border:0;border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap;cursor:pointer">🏛️ 광장으로</button>`;
   document.body.appendChild(__casinoHud);
   document.getElementById('casinoHudBet').onclick = () => { betMode = window.__curCasinoZoneId || 'roulette'; activeTab = 'act'; setTab('act'); };
   document.getElementById('casinoHudExit').onclick = () => { viewMode = 'plaza'; __casinoHud.style.display = 'none'; if (document.getElementById('modeTag')) document.getElementById('modeTag').textContent = '광장'; toast('🏛️ 광장으로 돌아왔어요!'); };
@@ -5486,7 +5486,7 @@
       prop.add(cRim);
     }
     // 무대(g)는 광장에서 완전히 분리! 대형 회전 조형물(prop)은 전용 독립 3D 카지노 룸(sceneCasino) 테이블 위로 이동!
-    prop.position.set(0, 2.55, 0);
+    prop.position.set(0, 3.2, 0);
     prop.userData.zoneId = z.id;
     prop.visible = (z.id === 'roulette');
     sceneCasino.add(prop); __ktCasinoProps.push(prop);
@@ -5566,9 +5566,9 @@
     sceneCasino.fog.color.setHex(z.bgHex || 0x090D18);
     csGoldRim.material.color.setHex(z.hex || 0xFACC15);
     csTableRim.material.color.setHex(z.hex || 0xFACC15);
-    casinoMe.position.set(0, 0, 14);
+    casinoMe.position.set(0, 0, 16);
     casinoMe.rotation.y = Math.PI;
-    tYaw = 0; tDist = 22;
+    tYaw = 0; tDist = 20; if (typeof tPitch !== 'undefined') tPitch = 0.28;
     const rankLine = (z.top || []).slice(0, 3).map((r, idx) => `${['🥇','🥈','🥉'][idx]} ${r[0]} ${Number(r[1]).toLocaleString()}P`).join(' · ');
     __drawCasinoRoomBoard(`${z.title} · 전용 독립 룸`, [rankLine, (z.hist || []).slice(-4).join('  ·  ')]);
     document.getElementById('casinoHudTitle').textContent = `${z.title} 독립 룸`;
