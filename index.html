@@ -189,15 +189,13 @@
   }
   #ktQuickDrawer button.gold { background: rgba(252,163,17,0.22); border-color: #FCA311; color: #FEF08A; }
   #casinoRoomHud { top: 82px !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; }
-  /* 하단 엄지 조작부 상향 배치 (안드로이드 하단 제스처 바 여유 확보!) */
-  #joyWrap { bottom: 96px !important; }
-  #chatToggleBtn { bottom: 158px !important; right: 14px !important; top: auto !important; left: auto !important; }
-  #menuToggleBtn { bottom: 98px !important; right: 14px !important; top: auto !important; left: auto !important; }
-  #jumpBtn { bottom: 94px !important; right: 108px !important; top: auto !important; left: auto !important; }
+  /* 하단 순수 조작부 전용! (좌: 이동 조이스틱 · 우: ↑ JUMP) / 채팅·메뉴는 상단 좌측 정렬! */
+  #joyWrap { bottom: 88px !important; left: 18px !important; }
+  #jumpBtn { bottom: 88px !important; right: 20px !important; top: auto !important; left: auto !important; width: 68px !important; height: 68px !important; }
+  #chatToggleBtn { top: 82px !important; left: 12px !important; bottom: auto !important; right: auto !important; padding: 5px 11px !important; font-size: 11px !important; }
+  #menuToggleBtn { top: 82px !important; left: 88px !important; bottom: auto !important; right: auto !important; padding: 5px 11px !important; font-size: 11px !important; }
   @media (min-width: 769px) {
-    #chatToggleBtn { bottom: 88px !important; }
-    #menuToggleBtn { bottom: 26px !important; }
-    #jumpBtn { bottom: 26px !important; right: 116px !important; }
+    #jumpBtn { bottom: 28px !important; right: 28px !important; }
   }
 </style>
 </head>
@@ -2972,9 +2970,9 @@
     const w = WALLS.find(x => x[0] === S.room.wall) || WALLS[0];
     const f = FLOORS.find(x => x[0] === S.room.floor) || FLOORS[0];
     roomWallMat.color.setHex(w[2]);
-    roomWallMat.emissive.setHex(w[2]); roomWallMat.emissiveIntensity = 0.28;
+    roomWallMat.emissive.setHex(w[2]); roomWallMat.emissiveIntensity = 0.08;
     roomFloorMat.color.setHex(f[2]);
-    roomFloorMat.emissive.setHex(f[2]); roomFloorMat.emissiveIntensity = 0.22;
+    roomFloorMat.emissive.setHex(f[2]); roomFloorMat.emissiveIntensity = 0.06;
     roomWallMat.needsUpdate = true; roomFloorMat.needsUpdate = true;
     rWin.material.color.setHex(S.tod === 'night' ? 0x1E3342 : (S.tod === 'day' ? 0x93C5FD : 0xF6B28A));
     FURN.forEach(item => {
