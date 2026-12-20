@@ -3664,6 +3664,7 @@
   // 실시간 접속자 수 소폭 변동 & 전광판 전환 + 초대형 메인 전광판 깜빡임 & NPC 잭팟
   setInterval(() => {
     onlineCnt = Math.max(1180, Math.min(1420, onlineCnt + Math.floor(Math.random() * 11) - 5));
+    if (viewMode !== 'plaza') return;
     if (!cbAlert) bbView = bbView === 'rank' ? 'stock' : 'rank';
     drawBillboard();
     if (typeof jFlash !== 'undefined') {
@@ -3676,7 +3677,7 @@
       } else drawMainJackpot();
     }
     if (activeTab === 'rank') renderSheet();
-  }, 4500);
+  }, 9000);
   // 깡스닥 실시간 가격 틱 (4초마다)
   setInterval(tickMarket, 4000);
   // 주주 배당금 지급 (20초마다 보유 주식 가치의 ~5%, 최소 2P)
@@ -5985,7 +5986,7 @@
       renderAttAndBadges();
     };
     renderAttAndBadges();
-    setInterval(renderAttAndBadges, 4000);
+    setInterval(() => { const eb = document.getElementById('evtBox'); if (eb && eb.style.display !== 'none') renderAttAndBadges(); }, 6000);
 
     // #6 시작 캐릭터 3종 선택 · 컬러 커스텀 · 닉네임 변경 모달
     const savedCustomNick = localStorage.getItem('kt_custom_nick') || '';
@@ -6133,7 +6134,7 @@
       }).join('');
       if (cp) cp.textContent = cnt + '/' + CODEX.length;
     }
-    renderCodex(); setInterval(renderCodex, 4000);
+    renderCodex(); setInterval(() => { const eb = document.getElementById('evtBox'); if (eb && eb.style.display !== 'none') renderCodex(); }, 6000);
     let gPool = +(localStorage.getItem('kt_guild_pool') || 120);
     const ggBtn = document.getElementById('guildDonateBtn');
     function renderGuildPool() {
@@ -6184,7 +6185,7 @@
         toast('💰 경매 매도 완료! +' + pr + 'P'); renderMarket();
       });
     }
-    renderMarket(); setInterval(renderMarket, 8000);
+    renderMarket(); setInterval(() => { const eb = document.getElementById('evtBox'); if (eb && eb.style.display !== 'none') renderMarket(); }, 10000);
     // #8 이벤트 센터 4탭 정리 (한 화면에 깔끔하게!)
     (function setupEvtTabs() {
       const eb = document.getElementById('evtBox');
