@@ -1699,20 +1699,41 @@
         foot.scale.set(1.0, 0.65, 1.25); foot.position.set(fx, -0.66, 0.12); body.add(foot);
       });
     } else {
-      // 1.35:1 황금비율 원통 깡통 몸통 — 티어별 찌그러짐 반영!
-      const canCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 1.18, 28), bodyMat);
-      if (wear === 1) {
-        canCyl.scale.set(1.09, 0.89, 0.92); canCyl.rotation.z = 0.07;
-        const dent1 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.09, 0.06), new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.65 }));
-        dent1.position.set(-0.18, -0.18, 0.46); dent1.rotation.z = -0.22; body.add(dent1);
-      } else if (wear >= 2) {
-        canCyl.scale.set(1.24, 0.72, 0.78); canCyl.rotation.z = 0.14;
-        body.position.y = 0.64;
-        const dent1 = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.11, 0.07), new THREE.MeshBasicMaterial({ color: 0x1E293B, transparent: true, opacity: 0.8 }));
-        dent1.position.set(-0.14, -0.10, 0.42); dent1.rotation.z = -0.28; body.add(dent1);
-        const dent2 = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.10, 0.07), new THREE.MeshBasicMaterial({ color: 0x1E293B, transparent: true, opacity: 0.8 }));
-        dent2.position.set(0.16, 0.14, 0.40); dent2.rotation.z = 0.25; body.add(dent2);
+      // 1.35:1 황금비율 원통 깡통 몸통 — 티어별 실제 3D 정점(Vertex) 찌그러짐 반영!
+      const canGeo = new THREE.CylinderGeometry(0.50, 0.50, 1.18, 32, 12);
+      if (wear >= 1) {
+        const pos = canGeo.attributes.position;
+        for (let vi = 0; vi < pos.count; vi++) {
+          let vx = pos.getX(vi), vy = pos.getY(vi), vz = pos.getZ(vi);
+          const ang = Math.atan2(vz, vx);
+          // 중간 높이일수록 강하게 찌그러지는 실제 금속 주름
+          const hMask = Math.cos(Math.min(1, Math.abs(vy) / 0.59) * (Math.PI / 2));
+          let rMul = 1.0;
+          if (wear === 1) {
+            // 살짝 찌그러짐: 한쪽 옆면이 엄지로 꾹 눌린 듯 안쪽으로 쑥!
+            const sideDent = Math.exp(-Math.pow(ang - 0.85, 2) / 0.35) * 0.20 * hMask;
+            const crinkle = Math.sin(vy * 9.0 + ang * 2.0) * 0.025 * hMask;
+            rMul -= sideDent;
+            rMul += crinkle;
+          } else {
+            // 심하게 찌그러짐(아이언/거지): 허리가 푹 잘록 + 두 군데 깊은 구겨짐 + 아코디언 주름!
+            const waist = 0.16 * hMask;
+            const dA = Math.exp(-Math.pow(ang - 0.75, 2) / 0.32) * 0.28 * hMask;
+            const dB = Math.exp(-Math.pow(ang + 2.1, 2) / 0.38) * 0.24 * hMask;
+            const ripple = Math.sin(vy * 14.0 + ang * 3.0) * 0.055 * hMask;
+            rMul = 1.0 - waist - dA - dB + ripple;
+            // 살짝 삐뚤어진 상체 찌그러짐
+            vx += Math.sin(vy * 4.5) * 0.055;
+            vy *= 0.90;
+          }
+          pos.setXYZ(vi, vx * rMul, vy, vz * rMul);
+        }
+        pos.needsUpdate = true;
+        canGeo.computeVertexNormals();
       }
+      const canCyl = new THREE.Mesh(canGeo, bodyMat);
+      if (wear === 1) { canCyl.rotation.z = 0.05; }
+      else if (wear >= 2) { canCyl.rotation.z = 0.11; body.position.y = 0.71; }
       body.add(canCyl);
       // 위·아래 둥근 은색 금속 림 + 어두운 속안
       const topRim = new THREE.Mesh(new THREE.TorusGeometry(0.50, 0.048, 10, 28), rimMat);
