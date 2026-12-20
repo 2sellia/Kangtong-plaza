@@ -1986,26 +1986,63 @@
     const ch = buildChar(kinds[i % kinds.length], isBeg, isBeg ? '' : (rank === 1 ? 'crown' : (i % 5 === 4 ? 'mushhat' : (i % 5 === 1 ? 'wings' : ''))));
     if (isBeg) decorateBeggar(ch, nPts);
     if (rank <= 12) {
-      // 플래티넘(9~12)부터 오라+스파크 시작! 위로 올라갈수록 압도적 격차!
-      const auraCol = rank === 1 ? 0xFEF08A : (rank === 2 ? 0xEF4444 : (rank === 3 ? 0xC084FC : (rank <= 5 ? 0x38BDF8 : (rank <= 8 ? 0x34D399 : 0x5EEAD4))));
-      const auraSec = rank === 1 ? 0x38BDF8 : (rank === 2 ? 0xF59E0B : (rank === 3 ? 0xF3E8FF : auraCol));
-      // 1층 바닥 오라 링
-      const r1 = new THREE.Mesh(new THREE.RingGeometry(rank === 1 ? 1.15 : 1.0, rank === 1 ? 1.78 : (rank === 2 ? 1.56 : (rank === 3 ? 1.44 : (rank <= 5 ? 1.32 : 1.2))), 32), new THREE.MeshBasicMaterial({ color: auraCol, side: THREE.DoubleSide, transparent: true, opacity: rank <= 3 ? 0.94 : (rank <= 8 ? 0.72 : 0.48) }));
-      r1.rotation.x = -Math.PI / 2; r1.position.y = 0.09; ch.add(r1);
-      // 챌린저·그마: 2중 외곽 바깥 링 + 기울어진 회전 헤일로 토러스!
-      if (rank <= 2) {
-        const r2 = new THREE.Mesh(new THREE.RingGeometry(1.92, 2.08, 36), new THREE.MeshBasicMaterial({ color: auraSec, side: THREE.DoubleSide, transparent: true, opacity: 0.78 }));
-        r2.rotation.x = -Math.PI / 2; r2.position.y = 0.1; ch.add(r2);
-        const halo = new THREE.Mesh(new THREE.TorusGeometry(rank === 1 ? 1.65 : 1.4, 0.055, 8, 36), new THREE.MeshBasicMaterial({ color: auraSec }));
+      // === Piloto Studio 'Roguelike Cosmic VFX' 스타일 고급 코스믹 오라! ===
+      const auraCol = rank === 1 ? 0x00E5FF : (rank === 2 ? 0xF43F5E : (rank === 3 ? 0xC084FC : (rank <= 5 ? 0x38BDF8 : (rank <= 8 ? 0x34D399 : 0x5EEAD4))));
+      const auraSec = rank === 1 ? 0xE0F2FE : (rank === 2 ? 0xFFE4E6 : (rank === 3 ? 0xF3E8FF : 0xFFFFFF));
+      // 1층: 부드러운 방사형 바닥 글로우 디스크 (AdditiveBlending!)
+      const gCv = document.createElement('canvas'); gCv.width = 128; gCv.height = 128;
+      const gCtx = gCv.getContext('2d');
+      const gGrad = gCtx.createRadialGradient(64, 64, 4, 64, 64, 62);
+      const hexStr = '#' + auraCol.toString(16).padStart(6, '0');
+      gGrad.addColorStop(0, '#FFFFFF');
+      gGrad.addColorStop(0.28, hexStr);
+      gGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      gCtx.fillStyle = gGrad; gCtx.fillRect(0, 0, 128, 128);
+      const glowDisk = new THREE.Mesh(
+        new THREE.PlaneGeometry(rank === 1 ? 4.8 : (rank <= 3 ? 3.9 : 3.0), rank === 1 ? 4.8 : (rank <= 3 ? 3.9 : 3.0)),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gCv), transparent: true, opacity: rank === 1 ? 0.92 : (rank <= 3 ? 0.72 : 0.45), depthWrite: false, blending: THREE.AdditiveBlending })
+      );
+      glowDisk.rotation.x = -Math.PI / 2; glowDisk.position.y = 0.06; ch.add(glowDisk);
+      // 2층: 선명한 이중 시질 링
+      const r1 = new THREE.Mesh(new THREE.RingGeometry(rank === 1 ? 1.15 : 1.0, rank === 1 ? 1.32 : 1.14, 40), new THREE.MeshBasicMaterial({ color: auraSec, side: THREE.DoubleSide, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false }));
+      r1.rotation.x = -Math.PI / 2; r1.position.y = 0.1; ch.add(r1);
+      // 챌린저·그마·마스터: 하늘로 솟구치는 순백+시안 코스믹 스카이 빔! (릴스 핵심 연출!)
+      if (rank <= 3) {
+        const beamCnt = rank === 1 ? 4 : (rank === 2 ? 3 : 2);
+        const beamRad = rank === 1 ? 1.95 : (rank === 2 ? 1.65 : 1.45);
+        const beamH = rank === 1 ? 16.0 : (rank === 2 ? 12.0 : 9.5);
+        for (let bi = 0; bi < beamCnt; bi++) {
+          const ba = (bi / beamCnt) * Math.PI * 2 + Math.PI / 4;
+          const bx = Math.cos(ba) * beamRad, bz = Math.sin(ba) * beamRad;
+          // 외곽 컬러 광선
+          const outerB = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.16, 0.34, beamH, 12, 1, true),
+            new THREE.MeshBasicMaterial({ color: auraCol, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
+          );
+          outerB.position.set(bx, beamH * 0.5, bz); ch.add(outerB);
+          // 중심 순백 코어 레이저
+          const coreB = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.05, 0.08, beamH + 0.6, 8, 1, true),
+            new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending })
+          );
+          coreB.position.set(bx, beamH * 0.5, bz); ch.add(coreB);
+          // 바닥 충격파 글로우 스폿
+          const spot = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.5, 1.5),
+            new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gCv), transparent: true, opacity: 0.88, depthWrite: false, blending: THREE.AdditiveBlending })
+          );
+          spot.rotation.x = -Math.PI / 2; spot.position.set(bx, 0.09, bz); ch.add(spot);
+        }
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(rank === 1 ? 1.72 : 1.42, 0.045, 8, 40), new THREE.MeshBasicMaterial({ color: auraSec, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.9 }));
         halo.position.y = rank === 1 ? 1.6 : 1.35; halo.rotation.x = Math.PI / 2.6;
         ch.add(halo); ch.userData.halo = halo;
       }
-      // 다이아(<=5)부터 수직 오라 기둥! (챌린저는 무려 6.4m!)
+      // 다이아(<=5) 이상: 중심 수직 에너지 코어 빔
       if (rank <= 5) {
-        const ph = rank === 1 ? 6.4 : (rank === 2 ? 4.8 : (rank === 3 ? 3.8 : 2.3));
+        const ph = rank === 1 ? 6.8 : (rank === 2 ? 5.0 : (rank === 3 ? 3.8 : 2.5));
         const pil = new THREE.Mesh(
-          new THREE.CylinderGeometry(rank === 1 ? 1.48 : 1.15, rank === 1 ? 1.72 : 1.35, ph, 20, 1, true),
-          new THREE.MeshBasicMaterial({ color: auraCol, transparent: true, opacity: rank === 1 ? 0.24 : (rank === 2 ? 0.18 : (rank === 3 ? 0.14 : 0.085)), side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
+          new THREE.CylinderGeometry(rank === 1 ? 0.92 : 0.72, rank === 1 ? 1.48 : 1.18, ph, 24, 1, true),
+          new THREE.MeshBasicMaterial({ color: auraCol, transparent: true, opacity: rank === 1 ? 0.34 : (rank === 2 ? 0.24 : (rank === 3 ? 0.18 : 0.12)), side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
         );
         pil.position.y = ph * 0.5; ch.add(pil);
       }
