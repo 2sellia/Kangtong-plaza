@@ -3344,11 +3344,13 @@
             baR.style.color = '#6EE7B7';
             baR.textContent = `🎉 대성공! (${desc}) +${prize}P!`;
             addPts(prize, `승리! (${desc}) +${prize}P`, 0x6EE7B7);
+            if (typeof window.__ktPushZoneResult === 'function') window.__ktPushZoneResult(modeNow, (desc || '').slice(0, 6) || 'WIN', true, prize);
           } else {
             baR.style.color = '#FB7185';
             baR.textContent = `😢 아쉽다! (${desc}) -${stake}P`;
             save(); updatePts(); rebuildMe(); sfx('lose');
             toast(S.pts === 0 ? `패배 (${desc}) · 거지로 변신했어요!` : `아쉬워요 (${desc}) -${stake}P`);
+            if (typeof window.__ktPushZoneResult === 'function') window.__ktPushZoneResult(modeNow, (desc || '').slice(0, 6) || 'LOSE', false, stake);
             renderSheet();
           }
           setTimeout(() => { modal.style.display = 'none'; }, 1050);
@@ -3495,6 +3497,7 @@
           toast('⏰ 10초 미리보기 종료 — 원래 모습 복귀!');
         }, 10000);
       };
+      window.__ktStartShopPreview = startShopPreview;
       sheet.querySelectorAll('[data-prev-ch]').forEach(b => b.onclick = () => {
         const pk = b.dataset.prevCh, orig = S.kind, it = CHAR_SHOP.find(x => x[0] === pk);
         const canBuy = !S.chOwned.includes(pk) && S.pts >= it[2];
@@ -3543,11 +3546,28 @@
       PETS.forEach(([k,n,p]) => {
         const own = S.pets.includes(k), on = S.pet === k;
         h += `<div class="row"><div class="info"><b>${n}</b><small>${own?'보유 중':p+'P'}</small></div>`
+          + `<div style="display:flex;gap:5px;align-items:center">`
+          + (!on ? `<button class="chip" style="padding:5px 8px;font-size:11px" data-prev-pk="${k}">👁️ 미리보기</button>` : '')
           + (own ? `<button class="chip ${on?'ok':''}" data-pk="${k}" data-pm="eq">${on?'쉬게 두기':'데려가기'}</button>`
                  : `<button class="chip acc" data-pk="${k}" data-pm="buy" ${S.pts<p?'disabled':''}>${p}P 입양</button>`)
-          + `</div>`;
+          + `</div></div>`;
       });
       sheet.innerHTML = h;
+      sheet.querySelectorAll('[data-prev-pk]').forEach(b => b.onclick = () => {
+        const pk = b.dataset.prevPk, orig = S.pet, it = PETS.find(x => x[0] === pk);
+        if (!it || !window.__ktStartShopPreview) return;
+        const canBuy = !S.pets.includes(pk) && S.pts >= it[2];
+        window.__ktStartShopPreview(
+          it[1],
+          () => { S.pet = pk; rebuildMe(); },
+          () => { S.pet = orig; rebuildMe(); },
+          canBuy ? () => {
+            S.pts -= it[2]; S.pets.push(pk); S.pet = pk; S.likes = (S.likes || 0) + 2;
+            save(); updatePts(); rebuildMe(); sfx('win');
+            toast(`🎉 ${it[1]} 입양 완료!`);
+          } : null
+        );
+      });
       sheet.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{
         const k = b.dataset.pk, it = PETS.find(x=>x[0]===k);
         if (b.dataset.pm === 'buy') {
@@ -3585,15 +3605,32 @@
           + `<div style="font-size:13px;font-weight:900;color:#FFF8EC">${n}</div>`
           + `<div style="font-size:10px;color:#94A3B8;line-height:1.25;min-height:24px">${desc}</div>`
           + `<div style="font-size:10px;font-weight:800;color:#6EE7B7">💰 임대수익 ${rent}</div>`
+          + `<div style="display:flex;gap:4px">`
+          + (!cur ? `<button class="chip" data-prev-hi="${i}" style="padding:5px 7px;font-size:10px;min-width:0">👁️</button>` : '')
           + (owned
-            ? `<button class="chip ${cur?'ok':''}" disabled style="width:100%;min-width:0;padding:5px;font-size:10.5px">${cur?'★ 현재 거주':'보유 완료'}</button>`
+            ? `<button class="chip ${cur?'ok':''}" disabled style="flex:1;min-width:0;padding:5px;font-size:10.5px">${cur?'★ 현재 거주':'보유 완료'}</button>`
             : (next
-              ? `<button class="chip acc" data-hi="${i}" ${S.pts<p?'disabled':''} style="width:100%;min-width:0;padding:5px;font-size:10.5px">${p.toLocaleString()}P 입주</button>`
-              : `<button class="chip" disabled style="width:100%;min-width:0;padding:5px;font-size:10.5px;opacity:.45">이전 단계 필요</button>`))
+              ? `<button class="chip acc" data-hi="${i}" ${S.pts<p?'disabled':''} style="flex:1;min-width:0;padding:5px;font-size:10.5px">${p.toLocaleString()}P 입주</button>`
+              : `<button class="chip" disabled style="flex:1;min-width:0;padding:5px;font-size:10.5px;opacity:.45">이전 단계 필요</button>`))
+          + `</div>`
           + `</div>`;
       });
       h += `</div>`;
       sheet.innerHTML = h;
+      sheet.querySelectorAll('[data-prev-hi]').forEach(b => b.onclick = () => {
+        const i = +b.dataset.prevHi, orig = S.home, info = HOUSES[i], p = info[1];
+        if (!window.__ktStartShopPreview) return;
+        const canBuy = (i === S.home + 1 && S.pts >= p);
+        window.__ktStartShopPreview(
+          `🏠 ${info[0]}`,
+          () => { S.home = i; if (typeof syncMyHouse === 'function') syncMyHouse(); rebuildMe(); if (viewMode === 'plaza') { tYaw = 0; tDist = 26; } },
+          () => { S.home = orig; if (typeof syncMyHouse === 'function') syncMyHouse(); rebuildMe(); },
+          canBuy ? () => {
+            S.pts -= p; S.home = i; save(); updatePts(); if (typeof syncMyHouse === 'function') syncMyHouse(); rebuildMe(); sfx('win');
+            spawnBurst(0, 3, -15.5, 0xFCA311, 24); toast(`🎉 ${info[0]} 입주 완료!`);
+          } : null
+        );
+      });
       sheet.querySelectorAll('[data-hi]').forEach(b=>b.onclick=()=>{
         const i = +b.dataset.hi, p = HOUSES[i][1];
         if (S.pts < p) return;
@@ -5277,6 +5314,92 @@
   megaRim.rotation.x = Math.PI / 2;
   megaRim.position.y = 0.08;
   scenePlaza.add(megaRim);
+
+  // ===== 🎰 카지노 전용 3D 배팅 존 3곳 + 종목별 실시간 결과 전광판 (0 PointLights -> 60fps!) =====
+  const __ktCasinoZones = [
+    { id: 'roulette', title: '🎰 룰렛 존', sub: '황금깡통 x8', x: -14.5, z: -10.5, col: '#FACC15', hex: 0xFACC15, hist: ['x2', '꽝', 'x8', 'x2'] },
+    { id: 'dice',     title: '🎲 홀짝 존', sub: '주사위 딱 7', x: 0,     z: -19.5, col: '#38BDF8', hex: 0x38BDF8, hist: ['홀', '짝', '7', '홀'] },
+    { id: 'coin',     title: '🪙 동전 존', sub: '앞/뒤 x1.95', x: 14.5,  z: -10.5, col: '#FB7185', hex: 0xFB7185, hist: ['앞', '앞', '뒤', '앞'] }
+  ];
+  function __drawZoneBoard(z) {
+    const cx = z.ctx;
+    cx.clearRect(0, 0, 512, 220);
+    cx.fillStyle = '#090D16';
+    if (cx.roundRect) { cx.beginPath(); cx.roundRect(6, 6, 500, 208, 24); cx.fill(); } else cx.fillRect(6, 6, 500, 208);
+    cx.strokeStyle = z.col; cx.lineWidth = 7; cx.stroke();
+    cx.fillStyle = z.col; cx.font = 'bold 40px sans-serif'; cx.textAlign = 'center';
+    cx.fillText(z.title, 256, 56);
+    cx.fillStyle = '#CBD5E1'; cx.font = 'bold 22px sans-serif';
+    cx.fillText(z.sub + ' · 최근 결과', 256, 92);
+    const items = z.hist.slice(-5);
+    const w = 82, gap = 10, startX = 256 - ((items.length * w + (items.length - 1) * gap) / 2);
+    items.forEach((it, i) => {
+      const rx = startX + i * (w + gap);
+      cx.fillStyle = it.includes('꽝') || it === 'LOSE' ? '#450A0A' : (it.includes('x8') || it === '7' ? '#78350F' : '#0F2942');
+      if (cx.roundRect) { cx.beginPath(); cx.roundRect(rx, 110, w, 62, 14); cx.fill(); } else cx.fillRect(rx, 110, w, 62);
+      cx.strokeStyle = i === items.length - 1 ? '#FEF08A' : 'rgba(255,255,255,0.28)'; cx.lineWidth = 3; cx.stroke();
+      cx.fillStyle = '#FFFFFF'; cx.font = 'bold 28px sans-serif';
+      cx.fillText(String(it).slice(0, 4), rx + w / 2, 151);
+    });
+    cx.fillStyle = '#94A3B8'; cx.font = 'bold 18px sans-serif';
+    cx.fillText('다가가면 입장 버튼 자동 표시 (PC: F)', 256, 198);
+    z.tex.needsUpdate = true;
+  }
+  __ktCasinoZones.forEach(z => {
+    const pad = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.3, 32), new THREE.MeshBasicMaterial({ color: z.hex, side: THREE.DoubleSide }));
+    pad.rotation.x = -Math.PI / 2; pad.position.set(z.x, 0.05, z.z); scenePlaza.add(pad);
+    const inner = new THREE.Mesh(new THREE.CircleGeometry(2.6, 32), new THREE.MeshBasicMaterial({ color: z.hex, transparent: true, opacity: 0.16, side: THREE.DoubleSide }));
+    inner.rotation.x = -Math.PI / 2; inner.position.set(z.x, 0.04, z.z); scenePlaza.add(inner);
+    const poleL = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 4.4, 8), new THREE.MeshBasicMaterial({ color: 0x334155 }));
+    poleL.position.set(z.x - 2.3, 2.2, z.z - 2.6); scenePlaza.add(poleL);
+    const poleR = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 4.4, 8), new THREE.MeshBasicMaterial({ color: 0x334155 }));
+    poleR.position.set(z.x + 2.3, 2.2, z.z - 2.6); scenePlaza.add(poleR);
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 220;
+    z.ctx = cv.getContext('2d');
+    z.tex = new THREE.CanvasTexture(cv);
+    const bd = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 2.65), new THREE.MeshBasicMaterial({ map: z.tex, side: THREE.DoubleSide }));
+    bd.position.set(z.x, 4.35, z.z - 2.6); scenePlaza.add(bd);
+    __drawZoneBoard(z);
+  });
+  window.__ktPushZoneResult = (zoneId, label, won) => {
+    const z = __ktCasinoZones.find(it => it.id === zoneId);
+    if (!z) return;
+    z.hist.push(won ? String(label || '승').slice(0, 4) : '꽝');
+    if (z.hist.length > 8) z.hist.shift();
+    __drawZoneBoard(z);
+  };
+  const __zoneBar = document.createElement('button');
+  __zoneBar.id = 'casinoZoneBtn';
+  __zoneBar.style.cssText = 'display:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:22;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,#F59E0B,#D97706);border:2px solid #FEF08A;color:#0F172A;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(245,158,11,0.45)';
+  document.body.appendChild(__zoneBar);
+  let __activeCasinoZone = null;
+  __zoneBar.onclick = () => {
+    if (!__activeCasinoZone) return;
+    betMode = __activeCasinoZone.id;
+    activeTab = 'act';
+    setTab('act');
+    toast(`${__activeCasinoZone.title} 입장!`);
+  };
+  window.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key.toLowerCase() === 'f' && __activeCasinoZone) __zoneBar.click();
+  });
+  setInterval(() => {
+    if (viewMode !== 'plaza' || !me) { __activeCasinoZone = null; __zoneBar.style.display = 'none'; return; }
+    let found = null;
+    for (const z of __ktCasinoZones) {
+      if (Math.hypot(me.position.x - z.x, me.position.z - z.z) < 4.2) { found = z; break; }
+    }
+    if (found) {
+      __activeCasinoZone = found;
+      __zoneBar.textContent = `${found.title} 입장 · 바로 배팅하기 ${window.__ktIsDesktop ? '(F)' : ''}`;
+      __zoneBar.style.display = 'block';
+    } else {
+      __activeCasinoZone = null;
+      __zoneBar.style.display = 'none';
+    }
+  }, 220);
 
   // ===== 🏙️ 도시 분양 부동산 부지 4곳 (🏷️ FOR SALE → 구매 즉시 3D 빌딩 건축!) =====
   const cityLots = [
