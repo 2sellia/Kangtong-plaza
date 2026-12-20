@@ -406,6 +406,19 @@
   <button id="capyToggleRole" class="chip acc" style="min-width:0;padding:4px 9px;font-size:11px">🦫 연기 변장하기</button>
   <button id="capyExitBtn" class="chip" style="min-width:0;padding:4px 9px;font-size:11px">🎪 광장으로</button>
 </div>
+<style>
+  @keyframes coinFlipAnim { 0%{transform:translateY(0) rotateY(0deg) scale(1)} 35%{transform:translateY(-44px) rotateY(720deg) scale(1.18)} 70%{transform:translateY(-14px) rotateY(1260deg) scale(1.08)} 100%{transform:translateY(0) rotateY(1440deg) scale(1)} }
+  @keyframes diceShakeAnim { 0%,100%{transform:rotate(0) scale(1)} 20%{transform:rotate(-16deg) scale(1.12)} 40%{transform:rotate(14deg) scale(1.06)} 60%{transform:rotate(-10deg) scale(1.14)} 80%{transform:rotate(8deg) scale(1.05)} }
+  @keyframes wheelPulse { 0%{box-shadow:0 0 18px rgba(250,204,21,0.45)} 100%{box-shadow:0 0 34px rgba(56,189,248,0.8)} }
+</style>
+<div id="betAnimModal" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(6,8,18,0.78);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px">
+  <div style="width:min(310px,90vw);background:linear-gradient(160deg,#1E1B4B,#0F172A);border:2px solid #FACC15;border-radius:22px;padding:22px 18px;text-align:center;color:#FFF8EC;box-shadow:0 16px 48px rgba(0,0,0,0.72)">
+    <div id="baTitle" style="font-size:15px;font-weight:900;color:#FEF08A;margin-bottom:14px">🪙 동전 던지는 중...</div>
+    <div id="baStage" style="height:132px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px"></div>
+    <div id="baResult" style="font-size:14px;font-weight:800;min-height:24px;color:#E2E8F0">결과 확인 중...</div>
+  </div>
+</div>
+<div id="menuToggleBtnWrap"></div>
 <button id="menuToggleBtn" style="position:fixed;right:14px;bottom:16px;z-index:26;background:linear-gradient(135deg,#FCA311,#D97706);border:2px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:11px 18px;font-size:13px;font-weight:900;box-shadow:0 8px 24px rgba(252,163,17,0.45);cursor:pointer">☰ 메뉴</button>
 <style>
   /* 자주 쓰는 도시·BGM·채팅은 항상 1탭 노출! 전체 UI 글래스모피즘 통일 */
@@ -2752,31 +2765,94 @@
         if (stake <= 0 || S.pts < stake) { toast('포인트가 부족해요!'); return; }
         S.pts -= stake;
         const pick = b.dataset.play;
+        const modeNow = betMode;
         let won = false, mult = 1, desc = '';
-        if (betMode === 'crowd') {
-          const cnt = 1240 + Math.floor(Math.random() * 140);
+        let coinRes = 'head', d1 = 1, d2 = 1, rRes = 'yellow', cnt = 1300;
+        if (modeNow === 'crowd') {
+          cnt = 1240 + Math.floor(Math.random() * 140);
           won = (pick === 'over' && cnt >= 1300) || (pick === 'under' && cnt < 1300);
           mult = pick === 'over' ? 1.6 : 2.6; desc = `접속자 ${cnt}명`;
-        } else if (betMode === 'coin') {
-          const res = Math.random() < 0.5 ? 'head' : 'tail';
-          won = pick === res; mult = 1.95; desc = res === 'head' ? '앞면' : '뒷면';
-        } else if (betMode === 'dice') {
-          const sum = (1+Math.floor(Math.random()*6))+(1+Math.floor(Math.random()*6));
+        } else if (modeNow === 'coin') {
+          coinRes = Math.random() < 0.5 ? 'head' : 'tail';
+          won = pick === coinRes; mult = 1.95; desc = coinRes === 'head' ? '앞면' : '뒷면';
+        } else if (modeNow === 'dice') {
+          d1 = 1 + Math.floor(Math.random() * 6);
+          d2 = 1 + Math.floor(Math.random() * 6);
+          const sum = d1 + d2;
           won = (pick==='seven'&&sum===7)||(pick==='odd'&&sum%2===1)||(pick==='even'&&sum%2===0);
-          mult = pick === 'seven' ? 4.5 : 1.95; desc = `합 ${sum}`;
+          mult = pick === 'seven' ? 4.5 : 1.95; desc = `합 ${sum} (${d1}+${d2})`;
         } else {
           const r = Math.random();
-          const res = r < 0.12 ? 'gold' : (r < 0.56 ? 'yellow' : 'blue');
-          won = pick === res; mult = res === 'gold' ? 8 : 2; desc = res === 'gold' ? '황금 깡통!' : (res === 'yellow' ? '노랑' : '파랑');
+          rRes = r < 0.12 ? 'gold' : (r < 0.56 ? 'yellow' : 'blue');
+          won = pick === rRes; mult = rRes === 'gold' ? 8 : 2; desc = rRes === 'gold' ? '황금 깡통!' : (rRes === 'yellow' ? '노랑' : '파랑');
         }
-        if (won) {
-          const prize = Math.round(stake * mult);
-          addPts(prize, `승리! (${desc}) +${prize}P`, 0x6EE7B7);
+        // 전용 라이브 연출 팝업 오픈!
+        const modal = document.getElementById('betAnimModal');
+        const baT = document.getElementById('baTitle');
+        const baS = document.getElementById('baStage');
+        const baR = document.getElementById('baResult');
+        modal.style.display = 'flex';
+        baR.style.color = '#CBD5E1';
+        baR.textContent = '두근두근... 결과 발표 임박!';
+        sfx('tap');
+        let waitMs = 1400, iv = null;
+        if (modeNow === 'coin') {
+          baT.textContent = '🪙 황금 동전 던지는 중!';
+          baS.innerHTML = `<div id="baCoin" style="width:94px;height:94px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FEF08A,#F59E0B 65%,#92400E);border:4px solid #FFFBEB;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#451A03;animation:coinFlipAnim 1.35s ease-out forwards">?</div>`;
+        } else if (modeNow === 'dice') {
+          baT.textContent = '🎲 홀짝 주사위 굴리는 중!';
+          baS.innerHTML = `<div style="display:flex;gap:14px;animation:diceShakeAnim 0.45s infinite"><div id="baD1" style="width:68px;height:68px;border-radius:14px;background:#FFF8EC;color:#0F172A;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,0.4)">?</div><div id="baD2" style="width:68px;height:68px;border-radius:14px;background:#FFF8EC;color:#0F172A;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,0.4)">?</div></div>`;
+          iv = setInterval(() => {
+            const e1 = document.getElementById('baD1'), e2 = document.getElementById('baD2');
+            if (e1) e1.textContent = 1 + Math.floor(Math.random() * 6);
+            if (e2) e2.textContent = 1 + Math.floor(Math.random() * 6);
+          }, 90);
+        } else if (modeNow === 'roulette') {
+          waitMs = 1850;
+          baT.textContent = '🎡 3색 룰렛 돌아가는 중!';
+          const targetDeg = rRes === 'gold' ? 1800 : (rRes === 'yellow' ? 1870 : 2040);
+          baS.innerHTML = `<div style="position:relative;width:124px;height:124px"><div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:2;font-size:20px;color:#FFFFFF;text-shadow:0 2px 6px #000">▼</div><div id="baWheel" style="width:124px;height:124px;border-radius:50%;border:4px solid #FEF08A;background:conic-gradient(#FACC15 0deg 43deg,#F59E0B 43deg 202deg,#38BDF8 202deg 360deg);transition:transform 1.75s cubic-bezier(.12,.82,.18,1);animation:wheelPulse 0.9s infinite alternate"></div></div>`;
+          requestAnimationFrame(() => { const w = document.getElementById('baWheel'); if (w) w.style.transform = `rotate(${targetDeg}deg)`; });
         } else {
-          save(); updatePts(); rebuildMe(); sfx('lose');
-          toast(S.pts === 0 ? `패배 (${desc}) · 거지로 변신했어요!` : `아쉬워요 (${desc}) -${stake}P`);
-          renderSheet();
+          baT.textContent = '👥 실시간 접속자 집계 중!';
+          baS.innerHTML = `<div style="font-size:38px;font-weight:900;color:#38BDF8" id="baCnt">1,240</div>`;
+          iv = setInterval(() => {
+            const ec = document.getElementById('baCnt');
+            if (ec) ec.textContent = (1240 + Math.floor(Math.random() * 140)).toLocaleString();
+          }, 75);
         }
+        setTimeout(() => {
+          if (iv) clearInterval(iv);
+          if (modeNow === 'coin') {
+            const c = document.getElementById('baCoin');
+            if (c) {
+              c.textContent = coinRes === 'head' ? '앞' : '뒤';
+              c.style.background = coinRes === 'head'
+                ? 'radial-gradient(circle at 30% 30%,#FEF08A,#F59E0B 65%,#92400E)'
+                : 'radial-gradient(circle at 30% 30%,#F8FAFC,#94A3B8 65%,#334155)';
+            }
+          } else if (modeNow === 'dice') {
+            const e1 = document.getElementById('baD1'), e2 = document.getElementById('baD2');
+            if (e1) e1.textContent = d1;
+            if (e2) e2.textContent = d2;
+            const p = e1 && e1.parentElement; if (p) p.style.animation = 'none';
+          } else if (modeNow === 'crowd') {
+            const ec = document.getElementById('baCnt'); if (ec) ec.textContent = cnt.toLocaleString() + '명';
+          }
+          if (won) {
+            const prize = Math.round(stake * mult);
+            baR.style.color = '#6EE7B7';
+            baR.textContent = `🎉 대성공! (${desc}) +${prize}P!`;
+            addPts(prize, `승리! (${desc}) +${prize}P`, 0x6EE7B7);
+          } else {
+            baR.style.color = '#FB7185';
+            baR.textContent = `😢 아쉽다! (${desc}) -${stake}P`;
+            save(); updatePts(); rebuildMe(); sfx('lose');
+            toast(S.pts === 0 ? `패배 (${desc}) · 거지로 변신했어요!` : `아쉬워요 (${desc}) -${stake}P`);
+            renderSheet();
+          }
+          setTimeout(() => { modal.style.display = 'none'; }, 1050);
+        }, waitMs);
       });
     } else if (activeTab === 'stock') {
       const totalVal = MK.reduce((s, m) => s + (S.stocks.hold[m.id] || 0) * m.price, 0);
