@@ -441,6 +441,31 @@
     <button id="onboardCloseBtn" style="width:100%;padding:12px;border-radius:14px;border:0;background:linear-gradient(135deg,#38BDF8,#6366F1);color:#FFFFFF;font-size:14px;font-weight:900;cursor:pointer">🚀 바로 시작하기!</button>
   </div>
 </div>
+<button id="authOpenBtn" style="position:fixed;right:14px;top:124px;z-index:26;background:rgba(15,23,42,0.88);border:1.5px solid #A78BFA;color:#DDD6FE;border-radius:99px;padding:4px 10px;font-size:10px;font-weight:900;cursor:pointer">🔑 로그인</button>
+<div id="authModal" style="display:none;position:fixed;inset:0;z-index:82;background:rgba(6,8,18,0.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px">
+  <div style="width:min(340px,92vw);background:linear-gradient(160deg,#1E1B4B,#0F172A);border:2px solid #A78BFA;border-radius:22px;padding:18px;color:#F8FAFC;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.8)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b style="font-size:15px;color:#FEF08A">🔑 깡통광장 계정 · 로그인</b>
+      <button id="authCloseBtn" class="chip" style="min-width:0;padding:4px 9px;font-size:11px">닫기</button>
+    </div>
+    <div id="authUserBox" style="display:none;background:rgba(52,211,153,0.14);border:1px solid #34D399;border-radius:12px;padding:10px;margin-bottom:10px;font-size:12px;color:#A7F3D0"></div>
+    <div id="authFormBox">
+      <input id="authEmail" type="email" placeholder="이메일 주소" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:13px;margin-bottom:7px" />
+      <input id="authPw" type="password" placeholder="비밀번호 (6자 이상)" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:13px;margin-bottom:9px" />
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <button id="authSignInBtn" class="chip acc" style="flex:1;padding:10px;font-size:12.5px">로그인</button>
+        <button id="authSignUpBtn" class="chip" style="flex:1;padding:10px;font-size:12.5px;border-color:#34D399;color:#A7F3D0">회원가입</button>
+      </div>
+      <div style="font-size:10.5px;color:#94A3B8;margin-bottom:7px">또는 간편 소셜 로그인</div>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <button id="authGoogleBtn" style="flex:1;padding:9px;border-radius:10px;border:0;background:#FFFFFF;color:#111827;font-size:12px;font-weight:900;cursor:pointer">G 구글 로그인</button>
+        <button id="authKakaoBtn" style="flex:1;padding:9px;border-radius:10px;border:0;background:#FEE500;color:#191919;font-size:12px;font-weight:900;cursor:pointer">💬 카카오 로그인</button>
+      </div>
+    </div>
+    <div id="authMsg" style="font-size:11px;color:#FDE047;min-height:16px"></div>
+    <button id="authLogoutBtn" class="chip" style="display:none;width:100%;padding:8px;font-size:11.5px;border-color:#FB7185;color:#FDA4AF;margin-top:6px">로그아웃</button>
+  </div>
+</div>
 <button id="lowSpecBtn" style="position:fixed;right:14px;top:60px;z-index:26;background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.5);color:#CBD5E1;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer">⚡ 고화질</button>
 <button id="partyOpenBtn" style="position:fixed;left:14px;top:94px;z-index:26;background:linear-gradient(135deg,#EC4899,#F59E0B);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:5px 11px;font-size:10.5px;font-weight:900;box-shadow:0 4px 14px rgba(236,72,153,0.45);cursor:pointer">🍻 파티/내기</button>
 <div id="partyModal" style="display:none;position:fixed;inset:0;z-index:78;background:rgba(6,8,18,0.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px">
@@ -4985,6 +5010,85 @@
       };
     }
     setInterval(() => { if (cloudReady && typeof window.__ktSaveCloudNow === 'function') window.__ktSaveCloudNow(); }, 25000);
+    // === 🔑 이메일·비번 회원가입/로그인 + 구글/카카오 소셜 로그인 모달 연결 ===
+    const aBtn = document.getElementById('authOpenBtn');
+    const aModal = document.getElementById('authModal');
+    const aClose = document.getElementById('authCloseBtn');
+    const aMsg = document.getElementById('authMsg');
+    const aForm = document.getElementById('authFormBox');
+    const aUser = document.getElementById('authUserBox');
+    const aOut = document.getElementById('authLogoutBtn');
+    function getSB() {
+      if (sbClient) return sbClient;
+      if (window.supabase && typeof SUPABASE_URL_DEFAULT !== 'undefined') {
+        sbClient = window.supabase.createClient(SUPABASE_URL_DEFAULT, SUPABASE_KEY_DEFAULT);
+      }
+      return sbClient;
+    }
+    async function refreshAuthUI() {
+      const cli = getSB(); if (!cli || !cli.auth) return;
+      const { data } = await cli.auth.getUser();
+      const u = data && data.user;
+      if (u && u.email) {
+        const short = u.email.split('@')[0].slice(0, 8);
+        aBtn.textContent = `👤 ${short}`;
+        aBtn.style.borderColor = '#34D399'; aBtn.style.color = '#A7F3D0';
+        aUser.style.display = 'block'; aUser.textContent = `✅ 로그인됨: ${u.email}`;
+        aForm.style.display = 'none'; aOut.style.display = 'block';
+        sbUid = u.id; cloudReady = true; setPill('☁️ DB 동기화 OK', '#34D399');
+      } else {
+        aBtn.textContent = '🔑 로그인';
+        aBtn.style.borderColor = '#A78BFA'; aBtn.style.color = '#DDD6FE';
+        aUser.style.display = 'none'; aForm.style.display = 'block'; aOut.style.display = 'none';
+      }
+    }
+    if (aBtn && aModal) {
+      aBtn.onclick = () => { aModal.style.display = 'flex'; aMsg.textContent = ''; refreshAuthUI(); sfx('tap'); };
+      aClose.onclick = () => { aModal.style.display = 'none'; };
+      document.getElementById('authSignInBtn').onclick = async () => {
+        const cli = getSB(); if (!cli) return;
+        const email = document.getElementById('authEmail').value.trim();
+        const password = document.getElementById('authPw').value;
+        if (!email || !password) { aMsg.textContent = '이메일과 비밀번호를 입력해 주세요!'; return; }
+        aMsg.textContent = '로그인 중...';
+        const { error } = await cli.auth.signInWithPassword({ email, password });
+        if (error) { aMsg.textContent = '실패: ' + error.message; sfx('lose'); return; }
+        sfx('win'); toast('✅ 로그인 성공! 클라우드 데이터를 불러왔어요!');
+        await refreshAuthUI(); if (window.__ktInitCloud) await window.__ktInitCloud(cli);
+      };
+      document.getElementById('authSignUpBtn').onclick = async () => {
+        const cli = getSB(); if (!cli) return;
+        const email = document.getElementById('authEmail').value.trim();
+        const password = document.getElementById('authPw').value;
+        if (!email || password.length < 6) { aMsg.textContent = '이메일과 비밀번호 6자 이상 입력해 주세요!'; return; }
+        aMsg.textContent = '회원가입 중...';
+        const { data, error } = await cli.auth.signUp({ email, password });
+        if (error) { aMsg.textContent = '실패: ' + error.message; sfx('lose'); return; }
+        sfx('win');
+        aMsg.textContent = data && data.session ? '🎉 가입 완료! 바로 로그인됐어요!' : '📧 가입 확인 메일을 보냈어요! 메일함 확인 후 로그인!';
+        await refreshAuthUI();
+      };
+      async function socialLogin(provider) {
+        const cli = getSB(); if (!cli) return;
+        aMsg.textContent = provider + ' 로그인 연결 중...';
+        const { error } = await cli.auth.signInWithOAuth({
+          provider,
+          options: { redirectTo: 'https://2sellia.github.io/Kangtong-plaza/' }
+        });
+        if (error) aMsg.textContent = 'Supabase에서 ' + provider + ' 프로바이더를 켜 주세요! (' + error.message + ')';
+      }
+      document.getElementById('authGoogleBtn').onclick = () => socialLogin('google');
+      document.getElementById('authKakaoBtn').onclick = () => socialLogin('kakao');
+      aOut.onclick = async () => {
+        const cli = getSB(); if (!cli) return;
+        await cli.auth.signOut();
+        sbUid = null; cloudReady = false;
+        setPill('☁️ 로컬 저장', '#FBBF24');
+        await refreshAuthUI();
+        toast('로그아웃되었습니다.');
+      };
+      setTimeout(refreshAuthUI, 900);
+    }
   })();
   // 서버 3채널(1섭/2섭/3섭) + 우리끼리 비밀 방 코드 + 원클릭 공유/복사!
   const srvBtn = document.getElementById('serverBtn');
