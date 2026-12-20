@@ -5621,121 +5621,120 @@
     const orbTop = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), new THREE.MeshBasicMaterial({ color: 0xFFE599 }));
     orbTop.position.set(bx, 1.52, bz); sceneCasino.add(orbTop);
   });
-  // 8) 실사 PBR CC0 에셋 & HDRI 환경 반사 (Poly Haven wooden_lounge_1k + Mint CC0 샹들리에·촛대!)
-  if (THREE.RGBELoader && THREE.PMREMGenerator && typeof renderer !== 'undefined') {
-    try {
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      pmrem.compileEquirectangularShader();
-      new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('./models/wooden_lounge_1k.hdr', (hdr) => {
-        const envMap = pmrem.fromEquirectangular(hdr).texture;
-        sceneCasino.environment = envMap;
-        sceneRoom.environment = envMap;
-        scenePlaza.environment = envMap;
-        hdr.dispose(); pmrem.dispose();
-      }, undefined, () => {});
-    } catch (e) {}
-  }
-  if (THREE.GLTFLoader) {
-    const csGltf = new THREE.GLTFLoader();
-    csGltf.load('./models/vintage-brass-chandelier.glb', (gltf) => {
-      const ch = gltf.scene;
-      const box = new THREE.Box3().setFromObject(ch);
-      const sz = new THREE.Vector3(); box.getSize(sz);
-      const s = 11.2 / Math.max(sz.x, sz.z, 0.01);
-      ch.scale.setScalar(s);
-      const box2 = new THREE.Box3().setFromObject(ch);
-      const ctr = new THREE.Vector3(); box2.getCenter(ctr);
-      ch.position.set(-ctr.x, 18.8 - box2.max.y, -ctr.z);
-      ch.traverse(o => { if (o.isMesh && o.material) { o.material.metalness = Math.max(o.material.metalness || 0, 0.72); o.material.roughness = Math.min(o.material.roughness ?? 0.35, 0.32); } });
-      csChand.visible = false; csChandIn.visible = false; csChandRod.visible = false;
-      sceneCasino.add(ch);
-    }, undefined, () => {});
-    csGltf.load('./models/antique-brass-candelabra.glb', (gltf) => {
-      const makeCand = (x, y, z) => {
-        const cd = gltf.scene.clone(true);
-        const box = new THREE.Box3().setFromObject(cd);
+  // #3 모바일 첫 로딩 다이어트: 실사 PBR GLB/HDRI는 배팅룸·내 집 진입 시 1회 지연 로딩!
+  let __ktPbrLoaded = false;
+  window.__ktLoadCasinoPBR = () => {
+    if (__ktPbrLoaded) return;
+    __ktPbrLoaded = true;
+    if (THREE.RGBELoader && THREE.PMREMGenerator && typeof renderer !== 'undefined') {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+        new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('./models/wooden_lounge_1k.hdr', (hdr) => {
+          const envMap = pmrem.fromEquirectangular(hdr).texture;
+          sceneCasino.environment = envMap;
+          sceneRoom.environment = envMap;
+          hdr.dispose(); pmrem.dispose();
+        }, undefined, () => {});
+      } catch (e) {}
+    }
+    if (THREE.GLTFLoader) {
+      const csGltf = new THREE.GLTFLoader();
+      csGltf.load('./models/vintage-brass-chandelier.glb', (gltf) => {
+        const ch = gltf.scene;
+        const box = new THREE.Box3().setFromObject(ch);
         const sz = new THREE.Vector3(); box.getSize(sz);
-        const s = 3.2 / Math.max(sz.y, 0.01);
-        cd.scale.setScalar(s);
-        const b2 = new THREE.Box3().setFromObject(cd);
-        cd.position.set(x, y - b2.min.y, z);
-        sceneCasino.add(cd);
-      };
-      makeCand(-33.1, 2.8, -2.0);
-      makeCand(32.5, 2.8, -14.0);
-      // 내 집 실내에도 실사 황동 촛대 1개 배치 (추가 다운로드 0KB!)
-      const rmCand = gltf.scene.clone(true);
-      const rcBox = new THREE.Box3().setFromObject(rmCand);
-      const rcSz = new THREE.Vector3(); rcBox.getSize(rcSz);
-      rmCand.scale.setScalar(1.35 / Math.max(rcSz.y, 0.01));
-      const rcB2 = new THREE.Box3().setFromObject(rmCand);
-      rmCand.position.set(4.8, 1.35 - rcB2.min.y, -4.4);
-      sceneRoom.add(rmCand);
-    }, undefined, () => {});
-    // 실사 체스터필드 가죽 암체어 6개 (중앙 VIP 테이블 둘레!)
-    csGltf.load('./models/leather-armchair.glb', (gltf) => {
-      const baseBox = new THREE.Box3().setFromObject(gltf.scene);
-      const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
-      const s = 3.25 / Math.max(baseSz.x, baseSz.z, 0.01);
-      __csBoxChairs.forEach(bc => { bc.visible = false; });
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2 + 0.52;
-        const ch = gltf.scene.clone(true);
+        const s = 11.2 / Math.max(sz.x, sz.z, 0.01);
         ch.scale.setScalar(s);
-        const b2 = new THREE.Box3().setFromObject(ch);
-        ch.position.set(Math.cos(a) * 9.5, -b2.min.y, Math.sin(a) * 9.5);
-        ch.lookAt(0, 0, 0);
+        const box2 = new THREE.Box3().setFromObject(ch);
+        const ctr = new THREE.Vector3(); box2.getCenter(ctr);
+        ch.position.set(-ctr.x, 18.8 - box2.max.y, -ctr.z);
+        ch.traverse(o => { if (o.isMesh && o.material) { o.material.metalness = Math.max(o.material.metalness || 0, 0.72); o.material.roughness = Math.min(o.material.roughness ?? 0.35, 0.32); } });
+        csChand.visible = false; csChandIn.visible = false; csChandRod.visible = false;
         sceneCasino.add(ch);
-      }
-      // 내 집 실내 실사 체스터필드 암체어 1개!
-      const rCh = gltf.scene.clone(true);
-      rCh.scale.setScalar(2.05 / Math.max(baseSz.x, baseSz.z, 0.01));
-      const rCb = new THREE.Box3().setFromObject(rCh);
-      rCh.position.set(-4.2, -rCb.min.y, -1.2);
-      rCh.rotation.y = Math.PI / 3;
-      sceneRoom.add(rCh);
-    }, undefined, () => {});
-    // 실사 체스터필드 가죽 소파 2개 (좌/우 VIP 라운지 벽!)
-    csGltf.load('./models/tufted-leather-sofa.glb', (gltf) => {
-      const baseBox = new THREE.Box3().setFromObject(gltf.scene);
-      const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
-      const s = 8.4 / Math.max(baseSz.x, 0.01);
-      [[-20.5, -6, Math.PI / 2], [20.5, -6, -Math.PI / 2]].forEach(([sx, sz, ry]) => {
-        const sf = gltf.scene.clone(true);
-        sf.scale.setScalar(s);
-        const b2 = new THREE.Box3().setFromObject(sf);
-        sf.position.set(sx, -b2.min.y, sz);
-        sf.rotation.y = ry;
-        sceneCasino.add(sf);
-      });
-      // 내 집 실내 뒷벽 실사 체스터필드 소파 1개!
-      const rSf = gltf.scene.clone(true);
-      rSf.scale.setScalar(4.4 / Math.max(baseSz.x, 0.01));
-      const rSb = new THREE.Box3().setFromObject(rSf);
-      rSf.position.set(0, -rSb.min.y, -4.6);
-      sceneRoom.add(rSf);
-    }, undefined, () => {});
-    // 실사 야자수 화분 2개 (파노라마 야경 창문 양옆!)
-    csGltf.load('./models/areca-palm-in-white-planter.glb', (gltf) => {
-      const baseBox = new THREE.Box3().setFromObject(gltf.scene);
-      const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
-      const s = 8.8 / Math.max(baseSz.y, 0.01);
-      __csBoxPalms.forEach(bp => { bp.visible = false; });
-      [[-19.5, -28.0], [19.5, -28.0]].forEach(([px, pz]) => {
-        const pl = gltf.scene.clone(true);
-        pl.scale.setScalar(s);
-        const b2 = new THREE.Box3().setFromObject(pl);
-        pl.position.set(px, -b2.min.y, pz);
-        sceneCasino.add(pl);
-      });
-      // 내 집 실내 코너 실사 야자수 화분 1개!
-      const rPl = gltf.scene.clone(true);
-      rPl.scale.setScalar(3.6 / Math.max(baseSz.y, 0.01));
-      const rPb = new THREE.Box3().setFromObject(rPl);
-      rPl.position.set(4.8, -rPb.min.y, 2.2);
-      sceneRoom.add(rPl);
-    }, undefined, () => {});
-  }
+      }, undefined, () => {});
+      csGltf.load('./models/antique-brass-candelabra.glb', (gltf) => {
+        const makeCand = (x, y, z) => {
+          const cd = gltf.scene.clone(true);
+          const box = new THREE.Box3().setFromObject(cd);
+          const sz = new THREE.Vector3(); box.getSize(sz);
+          const s = 3.2 / Math.max(sz.y, 0.01);
+          cd.scale.setScalar(s);
+          const b2 = new THREE.Box3().setFromObject(cd);
+          cd.position.set(x, y - b2.min.y, z);
+          sceneCasino.add(cd);
+        };
+        makeCand(-33.1, 2.8, -2.0);
+        makeCand(32.5, 2.8, -14.0);
+        const rmCand = gltf.scene.clone(true);
+        const rcBox = new THREE.Box3().setFromObject(rmCand);
+        const rcSz = new THREE.Vector3(); rcBox.getSize(rcSz);
+        rmCand.scale.setScalar(1.35 / Math.max(rcSz.y, 0.01));
+        const rcB2 = new THREE.Box3().setFromObject(rmCand);
+        rmCand.position.set(4.8, 1.35 - rcB2.min.y, -4.4);
+        sceneRoom.add(rmCand);
+      }, undefined, () => {});
+      csGltf.load('./models/leather-armchair.glb', (gltf) => {
+        const baseBox = new THREE.Box3().setFromObject(gltf.scene);
+        const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
+        const s = 3.25 / Math.max(baseSz.x, baseSz.z, 0.01);
+        __csBoxChairs.forEach(bc => { bc.visible = false; });
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2 + 0.52;
+          const ch = gltf.scene.clone(true);
+          ch.scale.setScalar(s);
+          const b2 = new THREE.Box3().setFromObject(ch);
+          ch.position.set(Math.cos(a) * 9.5, -b2.min.y, Math.sin(a) * 9.5);
+          ch.lookAt(0, 0, 0);
+          sceneCasino.add(ch);
+        }
+        const rCh = gltf.scene.clone(true);
+        rCh.scale.setScalar(2.05 / Math.max(baseSz.x, baseSz.z, 0.01));
+        const rCb = new THREE.Box3().setFromObject(rCh);
+        rCh.position.set(-4.2, -rCb.min.y, -1.2);
+        rCh.rotation.y = Math.PI / 3;
+        sceneRoom.add(rCh);
+      }, undefined, () => {});
+      csGltf.load('./models/tufted-leather-sofa.glb', (gltf) => {
+        const baseBox = new THREE.Box3().setFromObject(gltf.scene);
+        const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
+        const s = 8.4 / Math.max(baseSz.x, 0.01);
+        [[-20.5, -6, Math.PI / 2], [20.5, -6, -Math.PI / 2]].forEach(([sx, sz, ry]) => {
+          const sf = gltf.scene.clone(true);
+          sf.scale.setScalar(s);
+          const b2 = new THREE.Box3().setFromObject(sf);
+          sf.position.set(sx, -b2.min.y, sz);
+          sf.rotation.y = ry;
+          sceneCasino.add(sf);
+        });
+        const rSf = gltf.scene.clone(true);
+        rSf.scale.setScalar(4.4 / Math.max(baseSz.x, 0.01));
+        const rSb = new THREE.Box3().setFromObject(rSf);
+        rSf.position.set(0, -rSb.min.y, -4.6);
+        sceneRoom.add(rSf);
+      }, undefined, () => {});
+      csGltf.load('./models/areca-palm-in-white-planter.glb', (gltf) => {
+        const baseBox = new THREE.Box3().setFromObject(gltf.scene);
+        const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
+        const s = 8.8 / Math.max(baseSz.y, 0.01);
+        __csBoxPalms.forEach(bp => { bp.visible = false; });
+        [[-19.5, -28.0], [19.5, -28.0]].forEach(([px, pz]) => {
+          const pl = gltf.scene.clone(true);
+          pl.scale.setScalar(s);
+          const b2 = new THREE.Box3().setFromObject(pl);
+          pl.position.set(px, -b2.min.y, pz);
+          sceneCasino.add(pl);
+        });
+        const rPl = gltf.scene.clone(true);
+        rPl.scale.setScalar(3.6 / Math.max(baseSz.y, 0.01));
+        const rPb = new THREE.Box3().setFromObject(rPl);
+        rPl.position.set(4.8, -rPb.min.y, 2.2);
+        sceneRoom.add(rPl);
+      }, undefined, () => {});
+    }
+  };
+  // 내 집 진입 감지 시에도 1회 자동 로드!
+  setInterval(() => { if (viewMode === 'room' || viewMode === 'casino') window.__ktLoadCasinoPBR(); }, 1000);
   // 뒷벽 전광판 골드 프레임 (야경 창문 위쪽에 깔끔 배치!)
   const csBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(17.8, 5.4, 0.35), csBrass);
   csBoardFrame.position.set(0, 15.8, -32.0); sceneCasino.add(csBoardFrame);
@@ -5888,6 +5887,7 @@
     __ktCasinoPortals.forEach((pt, i) => { pt.ring.rotation.z = tt * 1.8 + i; });
   }, 50);
   window.__ktPushZoneResult = (zoneId, label, won) => {
+    if (typeof window.__ktPlayJuice === 'function') window.__ktPlayJuice(!!won);
     const z = __ktCasinoZones.find(it => it.id === zoneId);
     if (!z) return;
     z.hist.push(won ? String(label || '승').slice(0, 4) : '꽝');
@@ -5913,6 +5913,8 @@
   document.body.appendChild(__pcModal);
   let __activeCasinoZone = null, __pendingPortalZone = null, __portalCd = 0;
   function __enterCasinoZone(z, warpNow) {
+    if (typeof window.__ktLoadCasinoPBR === 'function') window.__ktLoadCasinoPBR();
+    if (typeof window.__ktSfx === 'function') window.__ktSfx('portal');
     window.__curCasinoZoneId = z.id;
     viewMode = 'casino';
     // 전용 독립 3D 카지노 룸 테이블 위의 회전 조형물도 선택한 게임(룰렛/홀짝/동전)으로 즉시 전환!
@@ -7312,6 +7314,7 @@
   <button id="kdDrop" class="gold">💸 50P 뿌리기</button>
   <button id="kdBeg" class="gold">🙏 구걸하기</button>
   <button id="kdMute">🔔 알림 토글</button>
+  <button id="kdSfx">🔊 효과음 ON</button>
   <button id="kdReset">↺ 시점 초기화</button>
   <button id="kdDay">☀️ 낮</button>
   <button id="kdSunset">🌇 노을</button>
@@ -7345,6 +7348,84 @@
   wire('kdDrop', () => document.getElementById('throwBtn')?.click());
   wire('kdBeg', () => document.getElementById('begQuickBtn')?.click());
   wire('kdMute', () => { document.getElementById('ktMuteBtn')?.click(); syncMuteLabel(); });
+  // #10 전용 효과음(SFX) 엔진 (0KB Web Audio 합성 · ON/OFF 저장!)
+  let __ktSfxOn = localStorage.getItem('kt_sfx_on') !== '0';
+  let __ktAudioCtx = null;
+  function __getCtx() {
+    if (!__ktAudioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) __ktAudioCtx = new AC(); }
+    if (__ktAudioCtx && __ktAudioCtx.state === 'suspended') __ktAudioCtx.resume().catch(() => {});
+    return __ktAudioCtx;
+  }
+  window.__ktSfx = (kind) => {
+    if (!__ktSfxOn) return;
+    try {
+      const ctx = __getCtx(); if (!ctx) return;
+      const t0 = ctx.currentTime;
+      const beep = (f1, f2, dur, type, vol, delay = 0) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.setValueAtTime(f1, t0 + delay);
+        if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t0 + delay + dur);
+        g.gain.setValueAtTime(vol, t0 + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + delay + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t0 + delay); o.stop(t0 + delay + dur + 0.02);
+      };
+      if (kind === 'click') beep(620, 760, 0.055, 'triangle', 0.05);
+      else if (kind === 'jump') beep(260, 520, 0.14, 'sine', 0.08);
+      else if (kind === 'portal') { beep(340, 880, 0.24, 'sine', 0.09); beep(680, 1280, 0.22, 'triangle', 0.06, 0.08); }
+      else if (kind === 'coin') beep(980, 1480, 0.11, 'triangle', 0.07);
+      else if (kind === 'win') { beep(523, 523, 0.12, 'triangle', 0.09, 0); beep(659, 659, 0.12, 'triangle', 0.09, 0.09); beep(784, 1046, 0.28, 'triangle', 0.11, 0.18); }
+      else if (kind === 'lose') { beep(320, 190, 0.24, 'sawtooth', 0.06, 0); beep(190, 120, 0.22, 'sawtooth', 0.05, 0.14); }
+    } catch (e) {}
+  };
+  const syncSfxLabel = () => { const el = document.getElementById('kdSfx'); if (el) el.textContent = __ktSfxOn ? '🔊 효과음 ON' : '🔇 효과음 OFF'; };
+  wire('kdSfx', () => { __ktSfxOn = !__ktSfxOn; localStorage.setItem('kt_sfx_on', __ktSfxOn ? '1' : '0'); syncSfxLabel(); if (__ktSfxOn) window.__ktSfx('coin'); });
+  syncSfxLabel();
+  document.addEventListener('pointerdown', (e) => { if (e.target && e.target.closest('button')) window.__ktSfx('click'); }, { passive: true });
+  document.getElementById('jumpBtn')?.addEventListener('pointerdown', () => window.__ktSfx('jump'), { passive: true });
+  // #8 타격감 & 연출(Juice): 당첨/꽝 카메라 펀치 + 플래시 + 효과음!
+  const __juiceFlash = document.createElement('div');
+  __juiceFlash.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99;opacity:0;transition:opacity 0.22s ease;';
+  document.body.appendChild(__juiceFlash);
+  window.__ktPlayJuice = (won) => {
+    window.__ktSfx(won ? 'win' : 'lose');
+    __juiceFlash.style.background = won ? 'radial-gradient(circle, rgba(250,204,21,0.34), rgba(250,204,21,0))' : 'radial-gradient(circle, rgba(239,68,68,0.28), rgba(239,68,68,0))';
+    __juiceFlash.style.opacity = '1';
+    setTimeout(() => { __juiceFlash.style.opacity = '0'; }, 240);
+    if (document.body.animate) {
+      document.body.animate(
+        won ? [{ transform: 'scale(1)' }, { transform: 'scale(1.018)' }, { transform: 'scale(1)' }]
+            : [{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }],
+        { duration: won ? 260 : 200, easing: 'ease-out' }
+      );
+    }
+  };
+  // #4 파산 방지 & 무료 부활 구제 루프 (50P 미만 시 자동 노출 · 60초 쿨다운!)
+  let __lastRescueAt = 0;
+  const __rescueBtn = document.createElement('button');
+  __rescueBtn.id = 'ktRescueBtn';
+  __rescueBtn.textContent = '🆘 무료 부활 +200P';
+  __rescueBtn.style.cssText = 'display:none;position:fixed;left:50%;top:164px;transform:translateX(-50%);z-index:68;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#10B981,#047857);border:2px solid #A7F3D0;color:#ECFDF5;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(16,185,129,0.45);';
+  __rescueBtn.onclick = () => {
+    const now = Date.now();
+    if (now - __lastRescueAt < 60000) return;
+    __lastRescueAt = now;
+    if (typeof state !== 'undefined' && typeof state.pts === 'number') {
+      state.pts += 200;
+      if (typeof saveState === 'function') saveState();
+      if (typeof updateHud === 'function') updateHud();
+      if (typeof toast === 'function') toast('🆘 무료 부활 지원금 +200P 지급 완료!');
+    }
+    window.__ktPlayJuice(true);
+    __rescueBtn.style.display = 'none';
+  };
+  document.body.appendChild(__rescueBtn);
+  setInterval(() => {
+    if (typeof state !== 'undefined' && typeof state.pts === 'number') {
+      const canShow = state.pts < 50 && (Date.now() - __lastRescueAt >= 60000);
+      __rescueBtn.style.display = canShow ? 'inline-flex' : 'none';
+    }
+  }, 2500);
   wire('kdReset', () => document.getElementById('camResetBtn')?.click());
   wire('kdDay', () => document.querySelector('[data-tod="day"]')?.click());
   wire('kdSunset', () => document.querySelector('[data-tod="sunset"]')?.click());
