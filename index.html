@@ -879,7 +879,7 @@
     HOME_PLAYLIST[0],
     EDM_PLAYLIST[0]
   ];
-  let bgmAudio = null, bgmAutoZone = true, bgmMode = 'auto', edmIdx = 0, cityIdx = 0, homeIdx = 0, lastZoneKey = '';
+  let bgmAudio = null, bgmAutoZone = true, bgmMode = 'auto', edmIdx = Math.floor(Math.random() * EDM_PLAYLIST.length), cityIdx = Math.floor(Math.random() * CITY_PLAYLIST.length), homeIdx = Math.floor(Math.random() * HOME_PLAYLIST.length), lastZoneKey = '';
   function loadAndPlaySrc(src, label, toastText) {
     const btn = document.getElementById('bgmBtn');
     if (btn) { btn.textContent = label; btn.classList.add('active'); }
@@ -917,12 +917,13 @@
       loadAndPlaySrc(t.src, t.name, '🎵 ' + t.name);
     }
   }
+  function __pickRandDiff(len, cur) { if (len <= 1) return 0; let n = cur; while (n === cur) n = Math.floor(Math.random() * len); return n; }
   function playNextTrack() {
     bgmOn = true;
     const zk = currentZoneKey();
-    if (zk === 'room') homeIdx = (homeIdx + 1) % HOME_PLAYLIST.length;
-    else if (zk === 'city') cityIdx = (cityIdx + 1) % CITY_PLAYLIST.length;
-    else edmIdx = (edmIdx + 1) % EDM_PLAYLIST.length;
+    if (zk === 'room') homeIdx = __pickRandDiff(HOME_PLAYLIST.length, homeIdx);
+    else if (zk === 'city') cityIdx = __pickRandDiff(CITY_PLAYLIST.length, cityIdx);
+    else edmIdx = __pickRandDiff(EDM_PLAYLIST.length, edmIdx);
     playZoneTrack(zk);
   }
   function syncZoneBgm(force) {
@@ -3143,7 +3144,7 @@
   const __muteBtn = document.createElement('button');
   __muteBtn.id = 'ktMuteBtn';
   __muteBtn.textContent = window.__ktMuteAlerts ? '🔕 알림 OFF' : '🔔 알림 ON';
-  __muteBtn.style.cssText = 'position:fixed;bottom:14px;left:192px;z-index:26;padding:4px 9px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(15,23,42,0.88);color:' + (window.__ktMuteAlerts ? '#FB7185' : '#A7F3D0') + ';font-size:11px;font-weight:800;cursor:pointer;';
+  __muteBtn.style.cssText = 'position:fixed;top:96px;left:108px;z-index:26;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.24);background:rgba(15,23,42,0.9);color:' + (window.__ktMuteAlerts ? '#FB7185' : '#A7F3D0') + ';font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;';
   __muteBtn.onclick = () => {
     window.__ktMuteAlerts = !window.__ktMuteAlerts;
     localStorage.setItem('kt_mute_alerts', window.__ktMuteAlerts ? '1' : '0');
@@ -5450,8 +5451,8 @@
   casinoMe.position.set(0, 0, 9); sceneCasino.add(casinoMe);
   const __casinoHud = document.createElement('div');
   __casinoHud.id = 'casinoRoomHud';
-  __casinoHud.style.cssText = 'display:none;position:fixed;bottom:98px;left:50%;transform:translateX(-50%);z-index:26;gap:8px;align-items:center;white-space:nowrap;max-width:94vw;background:rgba(9,13,24,0.94);border:1.5px solid #FACC15;border-radius:999px;padding:7px 12px;color:#FEF08A;font-size:12px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,0.45)';
-  __casinoHud.innerHTML = `<span id="casinoHudTitle" style="white-space:nowrap">🎰 VIP</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:6px 13px;font-weight:900;white-space:nowrap;cursor:pointer">배팅하기</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.18);color:#FFF;border:0;border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap;cursor:pointer">🏛️ 광장으로</button>`;
+  __casinoHud.style.cssText = 'display:none;position:fixed;top:134px;left:50%;transform:translateX(-50%);z-index:26;gap:6px;align-items:center;white-space:nowrap;max-width:94vw;background:rgba(9,13,24,0.94);border:1.5px solid #FACC15;border-radius:999px;padding:5px 10px;color:#FEF08A;font-size:11.5px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,0.45)';
+  __casinoHud.innerHTML = `<span id="casinoHudTitle" style="white-space:nowrap">🎰 VIP</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:5px 11px;font-weight:900;white-space:nowrap;cursor:pointer">배팅</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.18);color:#FFF;border:0;border-radius:999px;padding:5px 10px;font-weight:800;white-space:nowrap;cursor:pointer">🏛️ 광장</button>`;
   document.body.appendChild(__casinoHud);
   document.getElementById('casinoHudBet').onclick = () => { betMode = window.__curCasinoZoneId || 'roulette'; activeTab = 'act'; setTab('act'); };
   document.getElementById('casinoHudExit').onclick = () => { viewMode = 'plaza'; __casinoHud.style.display = 'none'; if (document.getElementById('modeTag')) document.getElementById('modeTag').textContent = '광장'; toast('🏛️ 광장으로 돌아왔어요!'); };
