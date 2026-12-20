@@ -554,9 +554,11 @@
   body.chat-open #begQuickBtn,
   body.chat-open #throwBtn,
   body.chat-open #evtToggleBtn { display: none !important; }
-  /* PC 전용 초경량 모드: 18개 중첩 backdrop-filter 블러 제거로 WebGL 60fps 확보! */
+  /* PC 전용 초경량 모드: 18개 중첩 backdrop-filter 블러 제거로 WebGL 60fps 확보! (버튼 색상은 절대 덮지 않음!) */
   body.is-pc, body.is-pc * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-  body.is-pc #dock, body.is-pc #chatBox, body.is-pc #sheet, body.is-pc .chip, body.is-pc .mini-btn { background-color: rgba(12,16,30,0.92) !important; }
+  body.is-pc #dock, body.is-pc #chatBox, body.is-pc #sheet { background-color: rgba(12,16,30,0.94) !important; }
+  body.is-pc .chip.acc, #pvpAccept { background: #FCA311 !important; color: #0F172A !important; font-weight: 900 !important; border-color: #FEF08A !important; }
+  body.is-pc .chip:not(.acc):not(.active) { color: #F8FAFC !important; }
   #menuToggleBtn { backdrop-filter: blur(12px); letter-spacing: 0.3px; }
   .chip, .mini-btn { backdrop-filter: blur(8px); }
 </style>
@@ -4366,13 +4368,16 @@
     }
   }
   if (window.__ktIsDesktop) {
+    // 광장 전용 무거운 대형 반투명 서치라이트 콘(오버드로우) · 불씨 PC에서 기본 경량화
+    clubBeams.forEach(b => { b.visible = false; });
+    embers.forEach(e => { e.visible = false; });
     __ktFpsEl = document.createElement('button');
     __ktFpsEl.id = 'pcFpsBtn';
     __ktFpsEl.style.cssText = 'position:fixed;left:16px;bottom:122px;z-index:13;padding:5px 10px;border-radius:10px;background:rgba(12,16,30,0.88);border:1px solid rgba(255,255,255,0.22);color:#93C5FD;font-size:11px;font-weight:800;cursor:pointer';
-    __ktFpsEl.textContent = 'FPS -- · ⚡ 초고속 OFF';
+    __ktFpsEl.textContent = 'FPS -- · ⚡ 초고속 ON';
+    __ktFastMode = true;
     __ktFpsEl.onclick = () => { __applyFastMode(!__ktFastMode); };
     document.body.appendChild(__ktFpsEl);
-    if (__ktFastMode) __applyFastMode(true);
   }
   const __ktTgtVec = new THREE.Vector3();
   const __ktMvVec = new THREE.Vector3();
@@ -5958,31 +5963,40 @@
       mpChannel.on('broadcast', { event: 'pos' }, ({ payload }) => {
         if (!payload || payload.id === mpId) return;
         let p = getOrCreatePeer(payload.id, payload.nick, 0x38BDF8);
-        const wantKind = payload.kind || 'starter';
-        if (p.kind !== wantKind && typeof buildChar === 'function') {
+        const isCapyHide = (payload.scene === 'capy' && !!payload.disguise);
+        const wantKind = isCapyHide ? '__capy_hide__' : (payload.kind || 'starter');
+        if (p.kind !== wantKind) {
           try {
             const oldParent = p.g.parent;
             const oldPos = p.g.position.clone();
             if (oldParent) oldParent.remove(p.g);
-            const ng = buildChar(wantKind, payload.act === 'beg', {}, false);
-            ng.position.copy(oldPos);
-            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.055, 8, 24), new THREE.MeshBasicMaterial({ color: 0x34D399 }));
-            halo.rotation.x = Math.PI / 2; halo.position.y = 0.04; ng.add(halo);
-            const tagCv = document.createElement('canvas'); tagCv.width = 280; tagCv.height = 64;
-            const tctx = tagCv.getContext('2d');
-            tctx.fillStyle = 'rgba(15,23,42,0.9)';
-            if (tctx.roundRect) { tctx.beginPath(); tctx.roundRect(10, 8, 260, 48, 22); tctx.fill(); } else tctx.fillRect(10, 8, 260, 48);
-            tctx.strokeStyle = '#34D399'; tctx.lineWidth = 4; tctx.stroke();
-            tctx.fillStyle = '#6EE7B7'; tctx.font = 'bold 26px sans-serif'; tctx.textAlign = 'center';
-            tctx.fillText('🌐 ' + String(payload.nick || payload.id).slice(0, 10), 140, 41);
-            const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tagCv), transparent: true, depthTest: false }));
-            tag.scale.set(2.9, 0.66, 1); tag.position.y = (ng.userData && ng.userData.baseBodyY === 0 ? 3.35 : 2.15); tag.renderOrder = 500; ng.add(tag);
-            p.g = ng; p.kind = wantKind; p.lastActTxt = null; p.actSprite = null;
+            let ng;
+            if (isCapyHide && typeof makeCapyMesh === 'function') {
+              // 카피바라 숨기 완벽 위장: AI 카피바라와 100% 동일한 모델! 닉네임·발밑 링·상태 배지 모두 숨김!
+              ng = makeCapyMesh(true);
+              ng.position.copy(oldPos);
+              ng.userData.isCapyDisguise = true;
+            } else if (typeof buildChar === 'function') {
+              ng = buildChar(wantKind, payload.act === 'beg', {}, false);
+              ng.position.copy(oldPos);
+              const halo = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.055, 8, 24), new THREE.MeshBasicMaterial({ color: 0x34D399 }));
+              halo.rotation.x = Math.PI / 2; halo.position.y = 0.04; ng.add(halo);
+              const tagCv = document.createElement('canvas'); tagCv.width = 280; tagCv.height = 64;
+              const tctx = tagCv.getContext('2d');
+              tctx.fillStyle = 'rgba(15,23,42,0.9)';
+              if (tctx.roundRect) { tctx.beginPath(); tctx.roundRect(10, 8, 260, 48, 22); tctx.fill(); } else tctx.fillRect(10, 8, 260, 48);
+              tctx.strokeStyle = '#34D399'; tctx.lineWidth = 4; tctx.stroke();
+              tctx.fillStyle = '#6EE7B7'; tctx.font = 'bold 26px sans-serif'; tctx.textAlign = 'center';
+              tctx.fillText('🌐 ' + String(payload.nick || payload.id).slice(0, 10), 140, 41);
+              const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tagCv), transparent: true, depthTest: false }));
+              tag.scale.set(2.9, 0.66, 1); tag.position.y = (ng.userData && ng.userData.baseBodyY === 0 ? 3.35 : 2.15); tag.renderOrder = 500; ng.add(tag);
+            }
+            if (ng) { p.g = ng; p.kind = wantKind; p.lastActTxt = null; p.actSprite = null; }
           } catch (e) {}
         }
         p.x = payload.x || 0; p.z = payload.z || 0; p.scene = payload.scene || 'plaza';
         p.tx = p.x; p.tz = p.z; p.ty = payload.y || 0; p.try = (typeof payload.ry === 'number' ? payload.ry : 0);
-        p.moving = !!payload.moving; p.act = payload.act || '';
+        p.moving = !!payload.moving; p.act = isCapyHide ? '' : (payload.act || '');
         const targetScene = p.scene === 'city' ? sceneCity : (p.scene === 'capy' ? sceneCapy : (p.scene === 'guildcity' || p.scene === 'guild' ? sceneGuildCity : scenePlaza));
         if (p.g.parent !== targetScene) { targetScene.add(p.g); p.g.position.set(p.tx, p.ty, p.tz); }
       });
@@ -6042,6 +6056,7 @@
       z: +tgt.position.z.toFixed(2),
       ry: +tgt.rotation.y.toFixed(2),
       kind: S.kind || 'starter',
+      disguise: (viewMode === 'capy' && typeof capyMode !== 'undefined' && capyMode === 'disguise'),
       moving: isMoving,
       act: myAct,
       scene: viewMode
