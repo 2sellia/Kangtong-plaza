@@ -1276,7 +1276,7 @@
   // 산맥
   const mtnCols = [0x2D4554, 0x355060, 0x283E4C];
   for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2, dist = 148 + (i % 3) * 18, h = 18 + (i * 7 % 18), r = 12 + (i % 4) * 4;
+    const a = (i / 16) * Math.PI * 2, dist = 205 + (i % 3) * 24, h = 22 + (i * 7 % 20), r = 16 + (i % 4) * 5;
     const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 6), new THREE.MeshStandardMaterial({ color: mtnCols[i % mtnCols.length], roughness: 0.95, flatShading: true }));
     m.position.set(Math.cos(a) * dist, h / 2 - 1, Math.sin(a) * dist); m.rotation.y = Math.random(); scenePlaza.add(m);
     if (h > 19) {
@@ -3609,7 +3609,7 @@
       let nx = me.position.x + vx * spd;
       let nz = me.position.z + vz * spd;
       const nd = Math.hypot(nx, nz);
-      if (nd > 88.0) { nx = nx / nd * 88.0; nz = nz / nd * 88.0; }
+      if (nd > 122.0) { nx = nx / nd * 122.0; nz = nz / nd * 122.0; }
       if (Date.now() < myJailedUntil) {
         nx = Math.max(jailPos.x - 1.7, Math.min(jailPos.x + 1.7, nx));
         nz = Math.max(jailPos.z - 1.7, Math.min(jailPos.z + 1.7, nz));
@@ -4071,16 +4071,16 @@
     } catch (e) { toast('캡처를 불러오지 못했어요.'); }
   };
   document.getElementById('photoClose').onclick = () => { document.getElementById('photoModal').style.display = 'none'; };
-  // 광장 대확장 (58m 페스티벌 메가 플로어 바닥 추가)
+  // 광장 초초대형 확장 (140m 페스티벌 메가 플로어 바닥!)
   const megaPlazaApron = new THREE.Mesh(
-    new THREE.CircleGeometry(100, 64),
+    new THREE.CircleGeometry(140, 72),
     new THREE.MeshStandardMaterial({ color: 0x0B1120, roughness: 0.72, metalness: 0.25 })
   );
   megaPlazaApron.rotation.x = -Math.PI / 2;
   megaPlazaApron.position.y = -0.06;
   scenePlaza.add(megaPlazaApron);
   const megaRim = new THREE.Mesh(
-    new THREE.TorusGeometry(94.0, 0.35, 10, 64),
+    new THREE.TorusGeometry(132.0, 0.45, 10, 72),
     new THREE.MeshBasicMaterial({ color: 0x38BDF8 })
   );
   megaRim.rotation.x = Math.PI / 2;
