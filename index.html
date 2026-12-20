@@ -245,7 +245,7 @@
 </div>
 <button id="chatToggleBtn" style="position:fixed;right:14px;bottom:84px;z-index:16;background:rgba(15,10,28,0.82);border:1.5px solid rgba(252,163,17,0.65);color:#FFF8EC;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">💬 채팅</button>
 <button id="begQuickBtn" style="position:fixed;right:14px;bottom:128px;z-index:16;background:rgba(120,53,15,0.9);border:1.5px solid #FACC15;color:#FEF08A;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">🙏 구걸하기</button>
-<button id="throwBtn" style="position:fixed;right:14px;bottom:196px;z-index:16;background:linear-gradient(135deg,#F59E0B,#D97706);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:900;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(245,158,11,0.45)">💸 50P 뿌리기</button>
+<button id="throwBtn" style="position:fixed;left:96px;top:148px;z-index:26;background:linear-gradient(135deg,#F59E0B,#D97706);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(245,158,11,0.4);white-space:nowrap">💸 50P 뿌리기</button>
 <div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:262px;max-height:248px;z-index:24;background:rgba(10,6,20,0.94);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
   <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#FCA311;padding:0 2px"><span>💬 채팅</span><button id="chatCloseBtn" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:14px">✕</button></div>
   <div id="chatTabs" style="display:flex;gap:4px">
@@ -259,7 +259,7 @@
     <button id="chatSendBtn" class="chip acc" style="min-width:0;padding:5px 9px;font-size:11px">전송</button>
   </div>
 </div>
-<button id="evtToggleBtn" style="position:fixed;right:14px;bottom:136px;z-index:16;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(147,51,234,0.45)">🎉 이벤트</button>
+<button id="evtToggleBtn" style="position:fixed;left:12px;top:148px;z-index:26;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(147,51,234,0.4);white-space:nowrap">🎉 이벤트</button>
 <div id="evtBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;width:min(340px,calc(100vw - 24px));max-height:62vh;overflow-y:auto;z-index:28;background:rgba(12,6,26,0.97);border:1.5px solid #C084FC;border-radius:18px;padding:12px;color:#FFF8EC;box-shadow:0 16px 42px rgba(0,0,0,0.8);font-size:12px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#E9D5FF;font-size:13.5px">🎉 이벤트 센터</b><button id="evtCloseBtn" style="background:none;border:none;color:#94A3B8;font-size:17px;cursor:pointer">✕</button></div>
   <div id="evtTabs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px">
@@ -502,7 +502,7 @@
   </div>
 </div>
 <button id="lowSpecBtn" style="display:none;position:fixed;right:14px;top:98px;z-index:26;background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.5);color:#CBD5E1;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer">⚡ 고화질</button>
-<button id="partyOpenBtn" style="position:fixed;left:14px;top:124px;z-index:26;background:linear-gradient(135deg,#EC4899,#F59E0B);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:5px 11px;font-size:10.5px;font-weight:900;box-shadow:0 4px 14px rgba(236,72,153,0.45);cursor:pointer">🍻 파티/내기</button>
+<button id="partyOpenBtn" style="position:fixed;left:12px;top:112px;z-index:26;background:linear-gradient(135deg,#EC4899,#F59E0B);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;box-shadow:0 4px 12px rgba(236,72,153,0.4);cursor:pointer;white-space:nowrap">🍻 파티/내기</button>
 <div id="partyModal" style="display:none;position:fixed;inset:0;z-index:78;background:rgba(6,8,18,0.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px">
   <div style="width:min(360px,94vw);max-height:86vh;overflow-y:auto;background:linear-gradient(160deg,#1E1B4B,#0F172A);border:2px solid #FACC15;border-radius:22px;padding:16px;color:#F8FAFC;box-shadow:0 18px 54px rgba(0,0,0,0.78)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -3144,7 +3144,7 @@
   const __muteBtn = document.createElement('button');
   __muteBtn.id = 'ktMuteBtn';
   __muteBtn.textContent = window.__ktMuteAlerts ? '🔕 알림 OFF' : '🔔 알림 ON';
-  __muteBtn.style.cssText = 'position:fixed;top:96px;left:108px;z-index:26;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.24);background:rgba(15,23,42,0.9);color:' + (window.__ktMuteAlerts ? '#FB7185' : '#A7F3D0') + ';font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;';
+  __muteBtn.style.cssText = 'position:fixed;top:112px;left:108px;z-index:26;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.24);background:rgba(15,23,42,0.92);color:' + (window.__ktMuteAlerts ? '#FB7185' : '#A7F3D0') + ';font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;';
   __muteBtn.onclick = () => {
     window.__ktMuteAlerts = !window.__ktMuteAlerts;
     localStorage.setItem('kt_mute_alerts', window.__ktMuteAlerts ? '1' : '0');
@@ -5451,11 +5451,11 @@
   casinoMe.position.set(0, 0, 9); sceneCasino.add(casinoMe);
   const __casinoHud = document.createElement('div');
   __casinoHud.id = 'casinoRoomHud';
-  __casinoHud.style.cssText = 'display:none;position:fixed;top:134px;left:50%;transform:translateX(-50%);z-index:26;gap:6px;align-items:center;white-space:nowrap;max-width:94vw;background:rgba(9,13,24,0.94);border:1.5px solid #FACC15;border-radius:999px;padding:5px 10px;color:#FEF08A;font-size:11.5px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,0.45)';
+  __casinoHud.style.cssText = 'display:none;position:fixed;top:186px;left:50%;transform:translateX(-50%);z-index:26;gap:6px;align-items:center;white-space:nowrap;max-width:94vw;background:rgba(9,13,24,0.94);border:1.5px solid #FACC15;border-radius:999px;padding:5px 10px;color:#FEF08A;font-size:11.5px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,0.45)';
   __casinoHud.innerHTML = `<span id="casinoHudTitle" style="white-space:nowrap">🎰 VIP</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:5px 11px;font-weight:900;white-space:nowrap;cursor:pointer">배팅</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.18);color:#FFF;border:0;border-radius:999px;padding:5px 10px;font-weight:800;white-space:nowrap;cursor:pointer">🏛️ 광장</button>`;
   document.body.appendChild(__casinoHud);
   document.getElementById('casinoHudBet').onclick = () => { betMode = window.__curCasinoZoneId || 'roulette'; activeTab = 'act'; setTab('act'); };
-  document.getElementById('casinoHudExit').onclick = () => { viewMode = 'plaza'; __casinoHud.style.display = 'none'; if (document.getElementById('modeTag')) document.getElementById('modeTag').textContent = '광장'; toast('🏛️ 광장으로 돌아왔어요!'); };
+  document.getElementById('casinoHudExit').onclick = () => { viewMode = 'plaza'; __casinoHud.style.display = 'none'; if (document.getElementById('modeBadge')) document.getElementById('modeBadge').textContent = '광장'; toast('🏛️ 광장으로 돌아왔어요!'); };
   const __ktCasinoProps = [], __ktCasinoPortals = [];
   function __drawZoneBoard(z) {
     const cx = z.ctx;
@@ -5622,7 +5622,7 @@
     __casinoHud.style.display = 'flex';
     __zoneBar.style.display = 'none';
     const __mp = document.querySelector('#topBar span, .mode-tag, #modeTag');
-    if (document.getElementById('modeTag')) document.getElementById('modeTag').textContent = z.title.replace(/^[^\s]+\s/, '');
+    if (document.getElementById('modeBadge')) document.getElementById('modeBadge').textContent = z.title.replace(/^[^\s]+\s/, '');
     betMode = z.id;
     activeTab = 'act';
     // 입장 시 시트가 화면을 가리지 않도록 닫아 둬서 완전히 다른 실내 3D 카지노 공간을 시원하게 먼저 감상!
