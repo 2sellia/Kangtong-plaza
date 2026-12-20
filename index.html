@@ -4834,7 +4834,7 @@
         window.__ktCustomRoom = 'party-' + partyCode;
         const sb = document.getElementById('serverBtn'); if (sb) sb.textContent = `🍻 ${partyCode} 방 ▾`;
         if (typeof connectMultiplayer === 'function' && typeof SUPABASE_URL_DEFAULT !== 'undefined') {
-          connectMultiplayer(localStorage.getItem('kt_sb_url') || SUPABASE_URL_DEFAULT, localStorage.getItem('kt_sb_key') || SUPABASE_KEY_DEFAULT, myNick());
+          connectMultiplayer(localStorage.getItem('kt_sb_url') || SUPABASE_URL_DEFAULT, localStorage.getItem('kt_sb_key') || SUPABASE_ANON_DEFAULT, myNick());
         }
         setTimeout(() => syncMyParty('입장 완료!'), 500);
         syncMyParty('입장 완료!'); sfx('win'); renderMatch();
@@ -5021,7 +5021,7 @@
     function getSB() {
       if (sbClient) return sbClient;
       if (window.supabase && typeof SUPABASE_URL_DEFAULT !== 'undefined') {
-        sbClient = window.supabase.createClient(SUPABASE_URL_DEFAULT, SUPABASE_KEY_DEFAULT);
+        sbClient = window.supabase.createClient(SUPABASE_URL_DEFAULT, SUPABASE_ANON_DEFAULT);
       }
       return sbClient;
     }
@@ -5134,7 +5134,7 @@
       }
       if (typeof connectMultiplayer === 'function' && typeof SUPABASE_URL_DEFAULT !== 'undefined') {
         const u = localStorage.getItem('kt_sb_url') || SUPABASE_URL_DEFAULT;
-        const k = localStorage.getItem('kt_sb_key') || SUPABASE_KEY_DEFAULT;
+        const k = localStorage.getItem('kt_sb_key') || SUPABASE_ANON_DEFAULT;
         connectMultiplayer(u, k, (document.getElementById('mpNick') || {}).value || '플레이어');
       }
       sfx('win');
