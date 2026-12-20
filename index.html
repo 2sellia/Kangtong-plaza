@@ -198,13 +198,12 @@
   <div id="joyKnob" style="width:42px;height:42px;border-radius:50%;background:rgba(252,163,17,0.78);border:2px solid #FFF8EC;box-shadow:0 4px 14px rgba(252,163,17,0.45);pointer-events:none;transition:transform 0.04s"></div>
   <div style="position:absolute;bottom:-18px;font-size:10px;color:rgba(255,255,255,0.68);font-weight:700;letter-spacing:0.3px">이동 조이스틱</div>
 </div>
-<div id="bgmPicker" style="display:none;position:fixed;top:94px;right:14px;z-index:45;background:rgba(12,6,26,0.96);border:1.5px solid #38BDF8;border-radius:14px;padding:10px;min-width:170px;box-shadow:0 12px 32px rgba(0,0,0,0.72);display:none;flex-direction:column;gap:5px">
-  <div style="font-size:11px;font-weight:900;color:#7DD3FC;text-align:center;margin-bottom:2px">🎵 BGM 장르 선택</div>
-  <button class="chip" data-bt="1" style="min-width:0;padding:6px;font-size:11.5px">🔥 EDM 페스티벌 (132)</button>
-  <button class="chip" data-bt="2" style="min-width:0;padding:6px;font-size:11.5px">🎧 힙합 / 트랩 (94)</button>
-  <button class="chip" data-bt="3" style="min-width:0;padding:6px;font-size:11.5px">🌙 로파이 칠 (78)</button>
-  <button class="chip" data-bt="4" style="min-width:0;padding:6px;font-size:11.5px">🎹 하우스 그루브 (122)</button>
-  <button class="chip" data-bt="0" style="min-width:0;padding:6px;font-size:11.5px;color:#FCA5A5;border-color:#EF4444">🔇 음악 끄기</button>
+<div id="bgmPicker" style="display:none;position:fixed;top:94px;right:14px;z-index:45;background:rgba(12,6,26,0.96);border:1.5px solid #38BDF8;border-radius:14px;padding:10px;min-width:190px;box-shadow:0 12px 32px rgba(0,0,0,0.72);flex-direction:column;gap:5px">
+  <div style="font-size:11px;font-weight:900;color:#7DD3FC;text-align:center;margin-bottom:2px">🎵 스튜디오 OST 선택</div>
+  <button class="chip" data-bt="1" style="min-width:0;padding:7px;font-size:11.5px">🏰 메이플 광장 OST</button>
+  <button class="chip" data-bt="2" style="min-width:0;padding:7px;font-size:11.5px">🏘️ 아늑한 마을 / 내 집</button>
+  <button class="chip" data-bt="3" style="min-width:0;padding:7px;font-size:11.5px">🔥 페스티벌 클럽 EDM</button>
+  <button class="chip" data-bt="0" style="min-width:0;padding:7px;font-size:11.5px;color:#FCA5A5;border-color:#EF4444">🔇 음악 끄기</button>
 </div>
 <div id="pvpHud" style="display:none;position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:26;background:rgba(12,6,22,0.92);border:2px solid #FCA311;border-radius:16px;padding:12px 18px;color:#FFF8EC;text-align:center;min-width:250px;box-shadow:0 10px 34px rgba(0,0,0,0.65)">
   <div id="pvpHudTitle" style="font-size:12px;color:#FCA311;font-weight:800;margin-bottom:6px">⚔️ 1:1 DUEL</div>
@@ -802,20 +801,40 @@
   const bassProg = [65.4, 82.4, 73.4, 98.0];
   let bgmTrack = 0; // 0=OFF, 1=EDM(132), 2=힙합(94), 3=로파이(78), 4=하우스(122)
   const BGM_TRACKS = [
-    { name: '🔇 BGM', bpm: 0 },
-    { name: '🔊 EDM', bpm: 132 },
-    { name: '🎧 힙합', bpm: 94 },
-    { name: '🌙 로파이', bpm: 78 },
-    { name: '🎹 하우스', bpm: 122 }
+    { name: '🔇 BGM', src: '' },
+    { name: '🏰 광장 OST', src: 'bgm/plaza-maple.mp3' },
+    { name: '🏘️ 마을 OST', src: 'bgm/town-cozy.mp3' },
+    { name: '🔥 클럽 EDM', src: 'bgm/club-edm.mp3' }
   ];
-  function toggleBgm(force) {
-    if (typeof force === 'boolean') bgmTrack = force ? (bgmTrack || 1) : 0;
-    else bgmTrack = (bgmTrack + 1) % BGM_TRACKS.length;
+  let bgmAudio = null;
+  function playRealBgm(idx) {
+    bgmTrack = idx;
     bgmOn = bgmTrack > 0;
     const btn = document.getElementById('bgmBtn');
-    const info = BGM_TRACKS[bgmTrack];
+    const info = BGM_TRACKS[bgmTrack] || BGM_TRACKS[0];
     if (btn) { btn.textContent = info.name; btn.classList.toggle('active', bgmOn); }
     if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    if (bgmAudio) { try { bgmAudio.pause(); } catch (e) {} }
+    if (!bgmOn || !info.src) { toast('🔇 BGM을 껐어요'); return; }
+    if (!bgmAudio) {
+      bgmAudio = new Audio();
+      bgmAudio.loop = true;
+      bgmAudio.preload = 'auto';
+      bgmAudio.volume = 0.55;
+    }
+    const targetUrl = new URL(info.src, location.href).href;
+    if (bgmAudio.src !== targetUrl) { bgmAudio.src = info.src; }
+    bgmAudio.currentTime = 0;
+    bgmAudio.play().then(() => {
+      toast('🎵 ' + info.name + ' 재생 중!');
+    }).catch(() => {
+      toast('🎵 한 번 더 눌러서 재생해 주세요!');
+    });
+  }
+  function toggleBgm(force) {
+    const next = typeof force === 'boolean' ? (force ? (bgmTrack || 1) : 0) : ((bgmTrack + 1) % BGM_TRACKS.length);
+    playRealBgm(next);
+    return;
     if (bgmOn) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -3761,25 +3780,9 @@
   };
   document.querySelectorAll('#bgmPicker [data-bt]').forEach(btn => {
     btn.onclick = () => {
-      bgmTrack = +btn.dataset.bt;
-      bgmOn = bgmTrack > 0;
       const pk = document.getElementById('bgmPicker');
       if (pk) pk.style.display = 'none';
-      const b = document.getElementById('bgmBtn');
-      const info = BGM_TRACKS[bgmTrack];
-      if (b) { b.textContent = info.name; b.classList.toggle('active', bgmOn); }
-      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
-      if (bgmOn) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!bgmCtx) bgmCtx = new AC();
-        if (bgmCtx.state === 'suspended') bgmCtx.resume();
-        const stepMs = (60000 / info.bpm) / 4;
-        toast(`🎵 장르 변경: ${info.name} (${info.bpm} BPM)`);
-        bgmTrack--; toggleBgm();
-      } else {
-        toast('🔇 BGM을 껐어요');
-      }
+      playRealBgm(+btn.dataset.bt);
     };
   });
   document.getElementById('cityBtn').onclick = () => {
