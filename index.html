@@ -442,6 +442,23 @@
   </div>
 </div>
 <button id="lowSpecBtn" style="position:fixed;right:14px;top:60px;z-index:26;background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.5);color:#CBD5E1;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer">⚡ 고화질</button>
+<button id="partyOpenBtn" style="position:fixed;left:14px;top:94px;z-index:26;background:linear-gradient(135deg,#EC4899,#F59E0B);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:5px 11px;font-size:10.5px;font-weight:900;box-shadow:0 4px 14px rgba(236,72,153,0.45);cursor:pointer">🍻 파티/내기</button>
+<div id="partyModal" style="display:none;position:fixed;inset:0;z-index:78;background:rgba(6,8,18,0.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px">
+  <div style="width:min(360px,94vw);max-height:86vh;overflow-y:auto;background:linear-gradient(160deg,#1E1B4B,#0F172A);border:2px solid #F472B6;border-radius:22px;padding:16px;color:#F8FAFC;box-shadow:0 18px 54px rgba(0,0,0,0.78)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b style="font-size:15px;color:#FEF08A">🍻 파티 · 술자리 · 커피내기</b>
+      <button id="partyCloseBtn" class="chip" style="min-width:0;padding:4px 9px;font-size:11px">닫기</button>
+    </div>
+    <div id="partyTabs" style="display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap">
+      <button class="chip acc" data-pt="wheel" style="min-width:0;padding:5px 8px;font-size:11px">☕돌림판</button>
+      <button class="chip" data-pt="bomb" style="min-width:0;padding:5px 8px;font-size:11px">💣폭탄</button>
+      <button class="chip" data-pt="card" style="min-width:0;padding:5px 8px;font-size:11px">🃏카드</button>
+      <button class="chip" data-pt="react" style="min-width:0;padding:5px 8px;font-size:11px">⚡반응속도</button>
+      <button class="chip" data-pt="num" style="min-width:0;padding:5px 8px;font-size:11px">🔢숫자폭탄</button>
+    </div>
+    <div id="partyBody" style="background:rgba(255,255,255,0.06);border-radius:14px;padding:14px;text-align:center;min-height:175px"></div>
+  </div>
+</div>
 <button id="serverBtn" style="position:fixed;left:14px;top:60px;z-index:26;background:rgba(15,23,42,0.88);border:1.5px solid #38BDF8;color:#BAE6FD;border-radius:99px;padding:5px 11px;font-size:10.5px;font-weight:900;cursor:pointer">🌐 1섭 ▾</button>
 <div id="serverModal" style="display:none;position:fixed;inset:0;z-index:75;background:rgba(6,8,18,0.76);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px">
   <div style="width:min(300px,88vw);background:linear-gradient(155deg,#1E1B4B,#0F172A);border:2px solid #38BDF8;border-radius:20px;padding:18px;color:#F8FAFC;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,0.72)">
@@ -4720,6 +4737,135 @@
     } catch (e) {}
   }
   window.ktBroadcastEvent = broadcastEvent;
+  // === 🍻 파티/술자리/커피내기 5종 올인원 게임 엔진! ===
+  (function initPartyGames() {
+    const pModal = document.getElementById('partyModal');
+    const pOpen = document.getElementById('partyOpenBtn');
+    const pClose = document.getElementById('partyCloseBtn');
+    const pBody = document.getElementById('partyBody');
+    const pTabs = document.getElementById('partyTabs');
+    if (!pModal || !pOpen || !pBody) return;
+    let pMode = 'wheel', bombIv = null, reactTm = null, numSecret = 0, numLo = 1, numHi = 100;
+    const CARDS = {
+      mild: ['오른쪽 사람 장점 1개 말하기','오늘 제일 기분 좋았던 일 공유','셀카 한 장 찍고 카톡방 투척','옆 사람과 3초 눈싸움 (웃으면 패)','나만의 꿀조합 메뉴 추천하기','최근 가장 많이 들은 노래 1소절'],
+      office: ['부장님 vs 전애인과 1박2일 출장?','평생 야근 30분 vs 점심 30분 단축?','월급 2배 주4일(상사 최악) vs 현직 유지?','회식 2차 가면 노래방 첫 곡 무조건 부르기','오늘 회의 중 딴짓한 적 있으면 양심고백','옆 동료한테 커피 쿠폰 쏘기? (또는 칭찬 3개)'],
+      drink: ['오른쪽 사람 칭찬 3개 or 한 잔!','지금 폰 갤러리 마지막 사진 공개 or 한 잔!','막내/제일 최근 입사자 빼고 전원 건배!','3글자 이상 말할 때 영어 쓰면 한 잔!','양쪽 옆 사람과 러브샷/건배!','눈 감고 5초 정확히 세기 (실패 시 원샷!)']
+    };
+    function stopTimers() {
+      if (bombIv) { clearTimeout(bombIv); bombIv = null; }
+      if (reactTm) { clearTimeout(reactTm); reactTm = null; }
+    }
+    function renderParty() {
+      stopTimers();
+      pTabs.querySelectorAll('button').forEach(b => b.classList.toggle('acc', b.dataset.pt === pMode));
+      if (pMode === 'wheel') {
+        pBody.innerHTML = `<div style="font-size:12px;color:#CBD5E1;margin-bottom:8px">참가자 이름을 쉼표(,)로 입력!</div>
+          <input id="pwInput" value="김대리, 박과장, 이주임, 나" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:12.5px;margin-bottom:10px" />
+          <div id="pwRes" style="font-size:26px;font-weight:900;color:#FEF08A;min-height:42px;margin:8px 0">누가 걸릴까?!</div>
+          <button id="pwSpin" class="chip acc" style="width:100%;padding:10px;font-size:13px">🎯 커피/벌칙 돌림판 돌리기!</button>`;
+        document.getElementById('pwSpin').onclick = () => {
+          const list = document.getElementById('pwInput').value.split(',').map(x => x.trim()).filter(Boolean);
+          if (list.length < 2) { toast('최소 2명 이름을 입력해 주세요!'); return; }
+          const resEl = document.getElementById('pwRes');
+          let ticks = 0; sfx('tap');
+          const iv = setInterval(() => {
+            resEl.style.color = '#38BDF8';
+            resEl.textContent = list[Math.floor(Math.random() * list.length)];
+            if (++ticks > 16) {
+              clearInterval(iv);
+              const win = list[Math.floor(Math.random() * list.length)];
+              resEl.style.color = '#F472B6';
+              resEl.textContent = `🎉 당첨: ${win}!!`;
+              sfx('win');
+            }
+          }, 85);
+        };
+      } else if (pMode === 'bomb') {
+        pBody.innerHTML = `<div style="font-size:12px;color:#CBD5E1;margin-bottom:8px">폰을 돌려가며 탭해서 옆 사람에게 패스!</div>
+          <div id="pbIcon" style="font-size:58px;margin:6px 0">🥫</div>
+          <div id="pbTxt" style="font-size:14px;font-weight:800;color:#FEF08A;margin-bottom:10px">시작하면 언제 터질지 몰라요!</div>
+          <button id="pbBtn" class="chip acc" style="width:100%;padding:12px;font-size:14px">🚀 폭탄 시작!</button>`;
+        let armed = false, passes = 0;
+        const btn = document.getElementById('pbBtn'), ico = document.getElementById('pbIcon'), txt = document.getElementById('pbTxt');
+        btn.onclick = () => {
+          if (!armed) {
+            armed = true; passes = 0;
+            ico.textContent = '💣'; txt.style.color = '#FACC15'; txt.textContent = '째깍째깍... 빨리 넘기세요!';
+            btn.textContent = '👉 옆 사람에게 패스! (0회)';
+            sfx('tap');
+            bombIv = setTimeout(() => {
+              armed = false; ico.textContent = '💥'; txt.style.color = '#FB7185';
+              txt.textContent = `꽝!! (${passes}회째 들고 있던 사람 벌칙!)`;
+              btn.textContent = '🔄 다시 시작!'; sfx('lose');
+            }, 5000 + Math.floor(Math.random() * 11000));
+          } else {
+            passes++; sfx('tap');
+            ico.textContent = passes % 2 ? '🔥' : '💣';
+            btn.textContent = `👉 옆 사람에게 패스! (${passes}회)`;
+          }
+        };
+      } else if (pMode === 'card') {
+        pBody.innerHTML = `<div style="display:flex;gap:5px;justify-content:center;margin-bottom:12px">
+          <button class="chip" data-dk="mild" style="min-width:0;padding:5px 9px;font-size:11px">순한맛</button>
+          <button class="chip" data-dk="office" style="min-width:0;padding:5px 9px;font-size:11px">직장인</button>
+          <button class="chip acc" data-dk="drink" style="min-width:0;padding:5px 9px;font-size:11px">술자리🔥</button>
+        </div>
+        <div id="pcCard" style="min-height:92px;display:flex;align-items:center;justify-content:center;background:#0F172A;border:1.5px solid #F472B6;border-radius:14px;padding:14px;font-size:14.5px;font-weight:800;line-height:1.5;color:#FFF8EC">위 난이도 버튼을 눌러 카드를 뽑아 보세요!</div>`;
+        pBody.querySelectorAll('[data-dk]').forEach(b => b.onclick = () => {
+          const arr = CARDS[b.dataset.dk];
+          document.getElementById('pcCard').textContent = arr[Math.floor(Math.random() * arr.length)];
+          sfx('win');
+        });
+      } else if (pMode === 'react') {
+        pBody.innerHTML = `<div id="prBox" style="height:122px;border-radius:14px;background:#1E293B;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#FEF08A;cursor:pointer;margin-bottom:10px">여기를 눌러 시작!</div>
+          <div style="font-size:11.5px;color:#94A3B8">초록색으로 변하는 순간 제일 먼저 탭!</div>`;
+        const box = document.getElementById('prBox');
+        let st = 'idle', t0 = 0;
+        box.onclick = () => {
+          if (st === 'idle' || st === 'done') {
+            st = 'wait'; box.style.background = '#991B1B'; box.style.color = '#FFF'; box.textContent = '기다리세요... 🤫';
+            reactTm = setTimeout(() => {
+              st = 'go'; t0 = performance.now();
+              box.style.background = '#10B981'; box.style.color = '#052E16'; box.textContent = '지금!! 눌러!! ⚡';
+            }, 1500 + Math.floor(Math.random() * 2800));
+          } else if (st === 'wait') {
+            clearTimeout(reactTm); st = 'done';
+            box.style.background = '#475569'; box.style.color = '#FCA5A5'; box.textContent = '반칙!! 너무 빨리 눌렀어요! (다시 탭)';
+            sfx('lose');
+          } else if (st === 'go') {
+            const ms = Math.round(performance.now() - t0); st = 'done';
+            box.style.background = '#1D4ED8'; box.style.color = '#FEF08A'; box.textContent = `⚡ ${ms}ms 기록!! (다시 탭)`;
+            sfx('win');
+          }
+        };
+      } else {
+        if (!numSecret) { numSecret = 1 + Math.floor(Math.random() * 100); numLo = 1; numHi = 100; }
+        pBody.innerHTML = `<div style="font-size:12px;color:#CBD5E1;margin-bottom:6px">현재 범위: <b id="pnRange" style="color:#38BDF8">${numLo} ~ ${numHi}</b></div>
+          <input id="pnInp" type="number" min="1" max="100" placeholder="숫자 입력" style="width:100%;padding:9px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:15px;text-align:center;margin-bottom:8px" />
+          <div id="pnRes" style="font-size:14px;font-weight:800;color:#FEF08A;min-height:26px;margin-bottom:8px">폭탄 숫자를 피해 보세요!</div>
+          <button id="pnBtn" class="chip acc" style="width:100%;padding:10px;font-size:13px">🔢 확인!</button>`;
+        document.getElementById('pnBtn').onclick = () => {
+          const v = parseInt(document.getElementById('pnInp').value, 10);
+          const res = document.getElementById('pnRes'), rg = document.getElementById('pnRange');
+          if (isNaN(v) || v < 1 || v > 100) { toast('1~100 사이 숫자를 입력해 주세요!'); return; }
+          if (v === numSecret) {
+            res.style.color = '#FB7185'; res.textContent = `💥 꽝!! 폭탄 숫자 ${numSecret} 당첨!!`;
+            sfx('lose'); numSecret = 1 + Math.floor(Math.random() * 100); numLo = 1; numHi = 100;
+            rg.textContent = '새 게임 준비!';
+          } else if (v < numSecret) {
+            numLo = Math.max(numLo, v + 1); rg.textContent = `${numLo} ~ ${numHi}`;
+            res.style.color = '#6EE7B7'; res.textContent = `UP! ${v}보다 커요!`; sfx('tap');
+          } else {
+            numHi = Math.min(numHi, v - 1); rg.textContent = `${numLo} ~ ${numHi}`;
+            res.style.color = '#38BDF8'; res.textContent = `DOWN! ${v}보다 작아요!`; sfx('tap');
+          }
+        };
+      }
+    }
+    pOpen.onclick = () => { pModal.style.display = 'flex'; renderParty(); sfx('tap'); };
+    pClose.onclick = () => { stopTimers(); pModal.style.display = 'none'; };
+    pTabs.querySelectorAll('button').forEach(b => b.onclick = () => { pMode = b.dataset.pt; renderParty(); sfx('tap'); });
+  })();
   // 서버 3채널(1섭/2섭/3섭) 원클릭 스위처!
   const srvBtn = document.getElementById('serverBtn');
   const srvModal = document.getElementById('serverModal');
