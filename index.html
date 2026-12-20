@@ -2340,7 +2340,7 @@
   ];
   AD_SLOTS.forEach(([tag, msg], idx) => {
     const ang = (idx / AD_SLOTS.length) * Math.PI * 2;
-    const r = 31.2;
+    const r = 46.8;
     const acv = document.createElement('canvas'); acv.width = 512; acv.height = 112;
     const acx = acv.getContext('2d');
     const bg = acx.createLinearGradient(0, 0, 512, 112);
@@ -5412,27 +5412,34 @@
   const __ktCasinoProps = [], __ktCasinoPortals = [];
   function __drawZoneBoard(z) {
     const cx = z.ctx;
-    cx.clearRect(0, 0, 512, 220);
+    cx.clearRect(0, 0, 512, 260);
     cx.fillStyle = '#090D16';
-    if (cx.roundRect) { cx.beginPath(); cx.roundRect(6, 6, 500, 208, 24); cx.fill(); } else cx.fillRect(6, 6, 500, 208);
+    if (cx.roundRect) { cx.beginPath(); cx.roundRect(6, 6, 500, 248, 22); cx.fill(); } else cx.fillRect(6, 6, 500, 248);
     cx.strokeStyle = z.col; cx.lineWidth = 8; cx.stroke();
-    cx.fillStyle = z.col; cx.font = 'bold 42px sans-serif'; cx.textAlign = 'center';
-    cx.fillText(z.title, 256, 58);
-    cx.fillStyle = '#CBD5E1'; cx.font = 'bold 22px sans-serif';
-    cx.fillText(z.sub + ' · 실시간 결과판', 256, 94);
+    cx.fillStyle = z.col; cx.font = 'bold 34px sans-serif'; cx.textAlign = 'center';
+    cx.fillText(z.title + ' · 랭킹', 256, 48);
+    // 최근 결과 칩 5개
     const items = z.hist.slice(-5);
-    const w = 82, gap = 10, startX = 256 - ((items.length * w + (items.length - 1) * gap) / 2);
+    const w = 78, gap = 10, startX = 256 - ((items.length * w + (items.length - 1) * gap) / 2);
     items.forEach((it, i) => {
       const rx = startX + i * (w + gap);
       cx.fillStyle = it.includes('꽝') || it === 'LOSE' ? '#450A0A' : (it.includes('x8') || it === '7' ? '#78350F' : '#0F2942');
-      if (cx.roundRect) { cx.beginPath(); cx.roundRect(rx, 110, w, 62, 14); cx.fill(); } else cx.fillRect(rx, 110, w, 62);
-      cx.strokeStyle = i === items.length - 1 ? '#FEF08A' : 'rgba(255,255,255,0.28)'; cx.lineWidth = 3; cx.stroke();
-      cx.fillStyle = '#FFFFFF'; cx.font = 'bold 28px sans-serif';
-      cx.fillText(String(it).slice(0, 4), rx + w / 2, 151);
+      if (cx.roundRect) { cx.beginPath(); cx.roundRect(rx, 64, w, 46, 10); cx.fill(); } else cx.fillRect(rx, 64, w, 46);
+      cx.strokeStyle = i === items.length - 1 ? '#FEF08A' : 'rgba(255,255,255,0.28)'; cx.lineWidth = 2.5; cx.stroke();
+      cx.fillStyle = '#FFFFFF'; cx.font = 'bold 23px sans-serif';
+      cx.fillText(String(it).slice(0, 4), rx + w / 2, 95);
     });
-    cx.fillStyle = '#FEF08A'; cx.font = 'bold 17px sans-serif';
-    const topStr = (z.top || []).slice(0, 3).map((r, idx) => `${['🥇','🥈','🥉'][idx]}${r[0]} ${Number(r[1]).toLocaleString()}P`).join('  ·  ');
-    cx.fillText(topStr || '포탈 진입 시 전용 룸 이동!', 256, 198);
+    // 종목별 TOP 3 랭킹 (잘림 없이 깔끔한 3줄 레이아웃!)
+    const medals = ['🥇 1위', '🥈 2위', '🥉 3위'];
+    (z.top || []).slice(0, 3).forEach((r, idx) => {
+      const ry = 132 + idx * 38;
+      cx.fillStyle = idx === 0 ? 'rgba(250,204,21,0.18)' : 'rgba(255,255,255,0.06)';
+      cx.fillRect(28, ry, 456, 32);
+      cx.fillStyle = idx === 0 ? '#FEF08A' : '#E2E8F0'; cx.font = 'bold 20px sans-serif'; cx.textAlign = 'left';
+      cx.fillText(`${medals[idx]}  ${String(r[0]).slice(0, 10)}`, 42, ry + 23);
+      cx.fillStyle = '#6EE7B7'; cx.textAlign = 'right';
+      cx.fillText(`${Number(r[1]).toLocaleString()}P`, 470, ry + 23);
+    });
     z.tex.needsUpdate = true;
   }
   __ktCasinoZones.forEach(z => {
@@ -5445,18 +5452,16 @@
     rim1.rotation.x = Math.PI / 2; rim1.position.y = 0.36; g.add(rim1);
     const carpet = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 0.08, 32), new THREE.MeshStandardMaterial({ color: 0x1E1B4B, roughness: 0.85 }));
     carpet.position.y = 0.38; g.add(carpet);
-    // 2) 네온 아치 기둥 4개 + 골드 캡
-    [[-3.6, -2.8], [3.6, -2.8], [-3.8, 2.2], [3.8, 2.2]].forEach(([ox, oz], idx) => {
-      const h = idx < 2 ? 6.2 : 1.7;
-      const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, h, 10), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.65, roughness: 0.3 }));
+    // 2) 낮은 네온 볼라드 4개만 배치 (시야 가리는 빈 검은 기둥 아치 제거!)
+    [[-3.6, -2.8], [3.6, -2.8], [-3.8, 2.2], [3.8, 2.2]].forEach(([ox, oz]) => {
+      const h = 1.4;
+      const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, h, 10), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.65, roughness: 0.3 }));
       pil.position.set(ox, h / 2 + 0.36, oz); g.add(pil);
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(idx < 2 ? 0.28 : 0.22, 10, 10), new THREE.MeshBasicMaterial({ color: z.hex }));
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), new THREE.MeshBasicMaterial({ color: z.hex }));
       cap.position.set(ox, h + 0.45, oz); g.add(cap);
     });
-    const archTop = new THREE.Mesh(new THREE.BoxGeometry(7.8, 0.28, 0.36), new THREE.MeshBasicMaterial({ color: z.hex }));
-    archTop.position.set(0, 6.6, -2.8); g.add(archTop);
-    // 3) 텍스처 생성 (전광판 겹침 방지를 위해 무대 위 중복 판은 제거 → 코너 바깥쪽 대형 전광판 딱 1장만 광장 안쪽을 향해 표시!)
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 220;
+    // 3) 텍스처 생성 (260px 높이 — TOP 3가 3줄로 안 잘리고 선명하게 표시!)
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 260;
     z.ctx = cv.getContext('2d');
     z.tex = new THREE.CanvasTexture(cv);
     __drawZoneBoard(z);
@@ -5490,10 +5495,10 @@
     bPoleL.position.set(-2.6, 2.6, 0); bGrp.add(bPoleL);
     const bPoleR = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 5.2, 8), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.6 }));
     bPoleR.position.set(2.6, 2.6, 0); bGrp.add(bPoleR);
-    const pBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(9.6, 4.3, 0.28), new THREE.MeshStandardMaterial({ color: 0x0B1120, metalness: 0.5, roughness: 0.4 }));
-    pBoardFrame.position.set(0, 6.2, -0.18); bGrp.add(pBoardFrame);
-    const pBoard = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 3.9), new THREE.MeshBasicMaterial({ map: z.tex, side: THREE.DoubleSide }));
-    pBoard.position.set(0, 6.2, 0.02); bGrp.add(pBoard);
+    const pBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(10.0, 5.2, 0.28), new THREE.MeshStandardMaterial({ color: 0x0B1120, metalness: 0.5, roughness: 0.4 }));
+    pBoardFrame.position.set(0, 6.6, -0.18); bGrp.add(pBoardFrame);
+    const pBoard = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 4.8), new THREE.MeshBasicMaterial({ map: z.tex, side: THREE.DoubleSide }));
+    pBoard.position.set(0, 6.6, 0.02); bGrp.add(pBoard);
     bGrp.lookAt(0, 0, 0);
     scenePlaza.add(bGrp);
     const pg = new THREE.Group();
