@@ -187,6 +187,14 @@
   <div id="joyKnob" style="width:42px;height:42px;border-radius:50%;background:rgba(252,163,17,0.78);border:2px solid #FFF8EC;box-shadow:0 4px 14px rgba(252,163,17,0.45);pointer-events:none;transition:transform 0.04s"></div>
   <div style="position:absolute;bottom:-18px;font-size:10px;color:rgba(255,255,255,0.68);font-weight:700;letter-spacing:0.3px">이동 조이스틱</div>
 </div>
+<div id="bgmPicker" style="display:none;position:fixed;top:94px;right:14px;z-index:45;background:rgba(12,6,26,0.96);border:1.5px solid #38BDF8;border-radius:14px;padding:10px;min-width:170px;box-shadow:0 12px 32px rgba(0,0,0,0.72);display:none;flex-direction:column;gap:5px">
+  <div style="font-size:11px;font-weight:900;color:#7DD3FC;text-align:center;margin-bottom:2px">🎵 BGM 장르 선택</div>
+  <button class="chip" data-bt="1" style="min-width:0;padding:6px;font-size:11.5px">🔥 EDM 페스티벌 (132)</button>
+  <button class="chip" data-bt="2" style="min-width:0;padding:6px;font-size:11.5px">🎧 힙합 / 트랩 (94)</button>
+  <button class="chip" data-bt="3" style="min-width:0;padding:6px;font-size:11.5px">🌙 로파이 칠 (78)</button>
+  <button class="chip" data-bt="4" style="min-width:0;padding:6px;font-size:11.5px">🎹 하우스 그루브 (122)</button>
+  <button class="chip" data-bt="0" style="min-width:0;padding:6px;font-size:11.5px;color:#FCA5A5;border-color:#EF4444">🔇 음악 끄기</button>
+</div>
 <div id="pvpHud" style="display:none;position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:26;background:rgba(12,6,22,0.92);border:2px solid #FCA311;border-radius:16px;padding:12px 18px;color:#FFF8EC;text-align:center;min-width:250px;box-shadow:0 10px 34px rgba(0,0,0,0.65)">
   <div id="pvpHudTitle" style="font-size:12px;color:#FCA311;font-weight:800;margin-bottom:6px">⚔️ 1:1 DUEL</div>
   <div style="display:flex;align-items:center;justify-content:space-around;gap:14px">
@@ -2088,12 +2096,12 @@
 
   const roomFloorMat = new THREE.MeshStandardMaterial({ color: 0xB98B63, roughness: 0.8 });
   const roomWallMat = new THREE.MeshStandardMaterial({ color: 0xF4EFE6, roughness: 0.88 });
-  const rFloor = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.35, 7.2), roomFloorMat); rFloor.position.y = -0.175; sceneRoom.add(rFloor);
-  // 바닥 네온 테두리 (어두운 배경 위에서 방 윤곽이 또렷하게!)
-  const rEdge = new THREE.Mesh(new THREE.BoxGeometry(8.36, 0.08, 7.36), new THREE.MeshBasicMaterial({ color: 0xFCA311 })); rEdge.position.y = -0.32; sceneRoom.add(rEdge);
-  const rBack = new THREE.Mesh(new THREE.BoxGeometry(8.2, 4.4, 0.3), roomWallMat); rBack.position.set(0, 2.2, -3.5); sceneRoom.add(rBack);
-  const rLeft = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4.4, 7.2), roomWallMat); rLeft.position.set(-4.0, 2.2, 0); sceneRoom.add(rLeft);
-  const rWin = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.8, 0.14), new THREE.MeshBasicMaterial({ color: 0x93C5FD })); rWin.position.set(0, 2.5, -3.32); sceneRoom.add(rWin);
+  const rFloor = new THREE.Mesh(new THREE.BoxGeometry(24.0, 0.35, 20.0), roomFloorMat); rFloor.position.y = -0.175; sceneRoom.add(rFloor);
+  // 바닥 네온 테두리 (24x20 초대형 펜트하우스 홀!)
+  const rEdge = new THREE.Mesh(new THREE.BoxGeometry(24.4, 0.08, 20.4), new THREE.MeshBasicMaterial({ color: 0xFCA311 })); rEdge.position.y = -0.32; sceneRoom.add(rEdge);
+  const rBack = new THREE.Mesh(new THREE.BoxGeometry(24.0, 6.2, 0.35), roomWallMat); rBack.position.set(0, 3.1, -10.0); sceneRoom.add(rBack);
+  const rLeft = new THREE.Mesh(new THREE.BoxGeometry(0.35, 6.2, 20.0), roomWallMat); rLeft.position.set(-12.0, 3.1, 0); sceneRoom.add(rLeft);
+  const rWin = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.2, 0.14), new THREE.MeshBasicMaterial({ color: 0x93C5FD })); rWin.position.set(0, 3.4, -9.8); sceneRoom.add(rWin);
 
   const furnMeshes = {};
   // 침대
@@ -2101,34 +2109,34 @@
   const bBase = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.5, 1.5), new THREE.MeshStandardMaterial({ color: 0x7A4E2D })); bBase.position.y = 0.25; gBed.add(bBase);
   const bMat = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.28, 1.35), new THREE.MeshStandardMaterial({ color: 0xFFF8F0 })); bMat.position.y = 0.56; gBed.add(bMat);
   const bBlk = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3, 1.36), new THREE.MeshStandardMaterial({ color: 0x93C5FD })); bBlk.position.set(0.34, 0.58, 0); gBed.add(bBlk);
-  gBed.position.set(-2.2, 0, -2.1); sceneRoom.add(gBed); furnMeshes.bed = gBed;
+  gBed.position.set(-7.2, 0, -6.2); sceneRoom.add(gBed); furnMeshes.bed = gBed;
   // 책상
   const gDesk = new THREE.Group();
   const dTop = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 1.1), new THREE.MeshStandardMaterial({ color: 0x9C6B3D })); dTop.position.y = 1.05; gDesk.add(dTop);
   [[-0.9,-0.4],[0.9,-0.4],[-0.9,0.4],[0.9,0.4]].forEach(([x,z])=>{ const l = new THREE.Mesh(new THREE.BoxGeometry(0.12,1.05,0.12), new THREE.MeshStandardMaterial({color:0x7A4E2D})); l.position.set(x,0.52,z); gDesk.add(l); });
   const mon = new THREE.Mesh(new THREE.BoxGeometry(0.85,0.52,0.08), new THREE.MeshBasicMaterial({ color: 0x7DD3FC })); mon.position.set(0,1.42,-0.18); gDesk.add(mon);
-  gDesk.position.set(2.2, 0, -2.2); sceneRoom.add(gDesk); furnMeshes.desk = gDesk;
+  gDesk.position.set(7.2, 0, -6.2); sceneRoom.add(gDesk); furnMeshes.desk = gDesk;
   // 화분
   const gPlant = new THREE.Group();
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.26,0.52,10), new THREE.MeshStandardMaterial({color:0xC9734F})); pot.position.y=0.26; gPlant.add(pot);
   const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55,0), new THREE.MeshStandardMaterial({color:0x52B788,flatShading:true})); leaf.position.y=0.92; gPlant.add(leaf);
-  gPlant.position.set(-3.1, 0, 1.9); sceneRoom.add(gPlant); furnMeshes.plant = gPlant;
+  gPlant.position.set(-9.5, 0, 5.8); sceneRoom.add(gPlant); furnMeshes.plant = gPlant;
   // 소파
   const gSofa = new THREE.Group();
   const sSeat = new THREE.Mesh(new THREE.BoxGeometry(2.5,0.55,1.1), new THREE.MeshStandardMaterial({color:0xE07A5F})); sSeat.position.y=0.3; gSofa.add(sSeat);
   const sBack = new THREE.Mesh(new THREE.BoxGeometry(2.5,0.75,0.35), new THREE.MeshStandardMaterial({color:0xC9644A})); sBack.position.set(0,0.78,-0.4); gSofa.add(sBack);
-  gSofa.position.set(0.2, 0, 1.8); sceneRoom.add(gSofa); furnMeshes.sofa = gSofa;
+  gSofa.position.set(0, 0, 4.8); sceneRoom.add(gSofa); furnMeshes.sofa = gSofa;
   // 무드등
   const gLamp = new THREE.Group();
   const lp = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,2.2,8), new THREE.MeshStandardMaterial({color:0x475569})); lp.position.y=1.1; gLamp.add(lp);
   const lShade = new THREE.Mesh(new THREE.ConeGeometry(0.45,0.55,10), new THREE.MeshBasicMaterial({color:0xFFE082})); lShade.position.y=2.2; gLamp.add(lShade);
   const lPt = new THREE.PointLight(0xFFD580, 1.8, 9); lPt.position.set(0,2.0,0); gLamp.add(lPt);
-  gLamp.position.set(3.1, 0, 1.6); sceneRoom.add(gLamp); furnMeshes.lamp = gLamp;
+  gLamp.position.set(9.2, 0, 4.8); sceneRoom.add(gLamp); furnMeshes.lamp = gLamp;
   // 벽 액자
   const gFrame = new THREE.Group();
   gFrame.add(new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.0, 0.12), new THREE.MeshStandardMaterial({ color: 0x7A4E2D })));
   const art = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.78, 0.14), new THREE.MeshBasicMaterial({ color: 0xFDE68A })); gFrame.add(art);
-  gFrame.position.set(-2.3, 2.55, -3.32); sceneRoom.add(gFrame); furnMeshes.frame = gFrame;
+  gFrame.position.set(-7.0, 3.6, -9.8); sceneRoom.add(gFrame); furnMeshes.frame = gFrame;
 
   let roomMe = null;
   function syncRoomChar() {
@@ -2205,8 +2213,8 @@
             if (typeof rebuildRoom === 'function') rebuildRoom();
             document.getElementById('modeBadge').textContent = '내 집 실내';
             document.getElementById('cityBtn').textContent = '🏘️ 도시로';
-            yaw = tYaw = 0.0; pitch = tPitch = 0.36; dist = tDist = 16.5;
-            toast('🏠 넓고 쾌적한 내 집으로 입장!');
+            yaw = tYaw = 0.0; pitch = tPitch = 0.42; dist = tDist = 24.5;
+            toast('🏠 24×20 초대형 펜트하우스 내 집 입장!');
           } else {
             toast(`🏠 ${h.owner}의 집(${h.desc}) 구경 중!`);
             pushChat('시스템', `★ 나님이 ${h.owner}의 [${h.desc}]에 놀러 갔어요!`, '#6EE7B7');
@@ -3167,7 +3175,33 @@
   // ===== 고정 버튼 연결 =====
   document.querySelectorAll('#dock button').forEach(b => b.onclick = () => { sfx('tap'); setTab(b.dataset.tab); });
   document.querySelectorAll('[data-tod]').forEach(b => b.onclick = () => { sfx('tap'); applyTod(b.dataset.tod); });
-  document.getElementById('bgmBtn').onclick = () => toggleBgm();
+  document.getElementById('bgmBtn').onclick = () => {
+    const pk = document.getElementById('bgmPicker');
+    if (pk) pk.style.display = pk.style.display === 'flex' ? 'none' : 'flex';
+  };
+  document.querySelectorAll('#bgmPicker [data-bt]').forEach(btn => {
+    btn.onclick = () => {
+      bgmTrack = +btn.dataset.bt;
+      bgmOn = bgmTrack > 0;
+      const pk = document.getElementById('bgmPicker');
+      if (pk) pk.style.display = 'none';
+      const b = document.getElementById('bgmBtn');
+      const info = BGM_TRACKS[bgmTrack];
+      if (b) { b.textContent = info.name; b.classList.toggle('active', bgmOn); }
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      if (bgmOn) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!bgmCtx) bgmCtx = new AC();
+        if (bgmCtx.state === 'suspended') bgmCtx.resume();
+        const stepMs = (60000 / info.bpm) / 4;
+        toast(`🎵 장르 변경: ${info.name} (${info.bpm} BPM)`);
+        bgmTrack--; toggleBgm();
+      } else {
+        toast('🔇 BGM을 껐어요');
+      }
+    };
+  });
   document.getElementById('cityBtn').onclick = () => {
     sfx('tap');
     if (viewMode === 'visit') {
@@ -3200,7 +3234,7 @@
   };
   document.getElementById('camResetBtn').onclick = () => {
     sfx('tap');
-    if (viewMode === 'room') { tYaw = 0.0; tPitch = 0.36; tDist = 16.5; }
+    if (viewMode === 'room') { tYaw = 0.0; tPitch = 0.42; tDist = 24.5; }
     else { tYaw = 0.0; tPitch = 0.28; tDist = 15.5; }
   };
   // 첫 터치/클릭 시 브라우저 자동재생 제한 해제용 BGM 스타트
@@ -3369,8 +3403,8 @@
       const vx = fwdX * (-joyY) + rgtX * joyX;
       const vz = fwdZ * (-joyY) + rgtZ * joyX;
       if (viewMode === 'room' && typeof roomMe !== 'undefined' && roomMe) {
-        roomMe.position.x = Math.max(-7.5, Math.min(7.5, roomMe.position.x + vx * 6.4 * dt));
-        roomMe.position.z = Math.max(-6.5, Math.min(6.5, roomMe.position.z + vz * 6.4 * dt));
+        roomMe.position.x = Math.max(-10.6, Math.min(10.6, roomMe.position.x + vx * 8.5 * dt));
+        roomMe.position.z = Math.max(-8.6, Math.min(8.6, roomMe.position.z + vz * 8.5 * dt));
         roomMe.rotation.y = Math.atan2(vx, vz);
         roomMe.position.y = Math.abs(Math.sin(t * 14)) * 0.14;
       } else if (viewMode === 'visit' && visitMe) {
@@ -3418,7 +3452,7 @@
     const tgt = viewMode === 'pvp'
       ? new THREE.Vector3(0, 1.0, 0)
       : (viewMode === 'room'
-        ? new THREE.Vector3(typeof roomMe !== 'undefined' && roomMe ? roomMe.position.x : 0, 1.5, typeof roomMe !== 'undefined' && roomMe ? roomMe.position.z : 0)
+        ? new THREE.Vector3((typeof roomMe !== 'undefined' && roomMe ? roomMe.position.x : 0) * 0.35, 1.4, (typeof roomMe !== 'undefined' && roomMe ? roomMe.position.z : 0) * 0.35 - 1.2)
         : (viewMode === 'visit'
           ? new THREE.Vector3(visitMe ? visitMe.position.x : 0, 1.8, visitMe ? visitMe.position.z : 0)
           : (viewMode === 'city'
