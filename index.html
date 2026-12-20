@@ -2423,8 +2423,10 @@
 
     const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true }));
-    // 닉네임 플레이트가 캐릭터 머리/얼굴을 가리지 않도록 아담하게 줄이고 머리 위로 쏙 올림!
-    sp.scale.set(t.w * 0.68, t.h * 0.68, 1); sp.position.set(0, 3.05, 0);
+    // 닉네임 플레이트를 깔끔한 모바일 사이즈(최대 2.55×0.74)로 줄이고 머리 위(y=3.22)로 넉넉히 올려 얼굴/고양이 헤드폰 100% 노출!
+    const nw = Math.min(t.w * 0.44, 2.55);
+    const nh = Math.min(t.h * 0.44, 0.74);
+    sp.scale.set(nw, nh, 1); sp.position.set(0, 3.22, 0);
     return sp;
   }
   const myCurRank = () => (typeof getRankList === 'function') ? (getRankList().findIndex(x => x.me) + 1) : 5;
@@ -4374,9 +4376,13 @@
         me.userData.walkLimbs.armL.rotation.x = -sw * 0.8;
         me.userData.walkLimbs.armR.rotation.x = sw * 0.8;
       } else {
-        me.position.y = Math.abs(Math.sin(t * 10.0)) * 0.085;
-        me.rotation.x = 0.075;
-        me.rotation.z = Math.sin(t * 10.0) * 0.055;
+        // GLB 단일 메쉬용: 과한 점프 없이 부드럽고 자연스러운 걸음 리듬(약한 보빙 + 살랑 스웨이 + 자연스러운 전진 틸트)
+        const targetY = Math.abs(Math.sin(t * 8.2)) * 0.042;
+        const targetX = 0.055;
+        const targetZ = Math.sin(t * 8.2) * 0.038;
+        me.position.y += (targetY - me.position.y) * 0.25;
+        me.rotation.x += (targetX - me.rotation.x) * 0.18;
+        me.rotation.z += (targetZ - me.rotation.z) * 0.18;
       }
       }
     } else {
