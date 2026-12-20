@@ -194,7 +194,12 @@
     <div style="font-size:18px;font-weight:900;color:#FB7185">VS</div>
     <div><div id="pvpOpName" style="font-size:11px;color:#F9A8D4">상대</div><div id="pvpOpRoll" style="font-size:32px;font-weight:900;color:#FCA311">🎲</div></div>
   </div>
-  <div id="pvpHudRes" style="font-size:13px;font-weight:800;margin-top:6px;color:#E2E8F0">주사위 굴리는 중...</div>
+  <div id="pvpHudRes" style="font-size:13px;font-weight:800;margin-top:6px;color:#E2E8F0">하나를 선택해 주세요!</div>
+  <div id="pvpChoices" style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+    <button class="chip" data-rps="0" style="flex:1;min-width:0;padding:8px 4px;font-size:13px;font-weight:900;border-color:#38BDF8;color:#7DD3FC">✌️ 가위</button>
+    <button class="chip" data-rps="1" style="flex:1;min-width:0;padding:8px 4px;font-size:13px;font-weight:900;border-color:#FACC15;color:#FEF08A">✊ 바위</button>
+    <button class="chip" data-rps="2" style="flex:1;min-width:0;padding:8px 4px;font-size:13px;font-weight:900;border-color:#34D399;color:#6EE7B7">🖐️ 보</button>
+  </div>
 </div>
 <div id="userPop" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:28;background:rgba(12,6,22,0.96);border:2px solid #FCA311;border-radius:18px;padding:24px 18px 16px;min-width:265px;color:#FFF8EC;box-shadow:0 16px 42px rgba(0,0,0,0.75);overflow:visible">
   <div id="upWings" style="position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:240px;height:68px;pointer-events:none;display:flex;align-items:center;justify-content:center"></div>
@@ -2217,49 +2222,63 @@
     yaw = tYaw = 0; pitch = tPitch = 0.22; dist = tDist = 9.4;
     sheet.classList.remove('open'); activeTab = '';
     const hud = document.getElementById('pvpHud');
+    const choicesEl = document.getElementById('pvpChoices');
+    const rpsEmoji = ['✌️', '✊', '🖐️'];
+    const rpsName = ['가위', '바위', '보'];
     document.getElementById('pvpHudTitle').textContent = `⚔️ 1:1 DUEL · 판돈 ${stake}P`;
     document.getElementById('pvpOpName').textContent = oppName;
-    document.getElementById('pvpHudRes').textContent = '주사위 굴리는 중...';
+    document.getElementById('pvpMyRoll').textContent = '❓';
+    document.getElementById('pvpOpRoll').textContent = '❓';
+    document.getElementById('pvpHudRes').textContent = '✌️ 가위 · ✊ 바위 · 🖐️ 보 중 하나를 선택하세요!';
+    choicesEl.style.display = 'flex';
     hud.style.display = 'block';
     updatePts();
 
-    // 주사위 빠르게 회전 연출!
-    const rollIv = setInterval(() => {
-      document.getElementById('pvpMyRoll').textContent = 2 + Math.floor(Math.random() * 11);
-      document.getElementById('pvpOpRoll').textContent = 2 + Math.floor(Math.random() * 11);
-    }, 90);
+    let locked = false;
+    choicesEl.querySelectorAll('[data-rps]').forEach(btn => {
+      btn.onclick = () => {
+        if (locked) return;
+        locked = true;
+        const myPick = +btn.dataset.rps;
+        const opPick = Math.floor(Math.random() * 3);
+        choicesEl.style.display = 'none';
+        document.getElementById('pvpMyRoll').textContent = rpsEmoji[myPick];
+        document.getElementById('pvpOpRoll').textContent = rpsEmoji[opPick];
+        sfx('tap');
 
-    setTimeout(() => {
-      clearInterval(rollIv);
-      const meD = (1 + Math.floor(Math.random() * 6)) + (1 + Math.floor(Math.random() * 6));
-      const opD = (1 + Math.floor(Math.random() * 6)) + (1 + Math.floor(Math.random() * 6));
-      document.getElementById('pvpMyRoll').textContent = meD;
-      document.getElementById('pvpOpRoll').textContent = opD;
+        if (myPick === opPick) {
+          pvpWinner = 2;
+          document.getElementById('pvpHudRes').textContent = `🤝 무승부 (${rpsName[myPick]} vs ${rpsName[opPick]})! 다시 선택하세요!`;
+          setTimeout(() => {
+            locked = false;
+            document.getElementById('pvpMyRoll').textContent = '❓';
+            document.getElementById('pvpOpRoll').textContent = '❓';
+            choicesEl.style.display = 'flex';
+          }, 950);
+          return;
+        }
 
-      if (meD > opD) {
-        pvpWinner = 1;
-        const prize = stake * 2;
-        document.getElementById('pvpHudRes').textContent = `🏆 승리! +${prize}P`;
-        addPts(prize, `⚔️ PvP 승리! (${meD} vs ${opD}) +${prize}P`, 0xFFD166);
-      } else if (meD === opD) {
-        pvpWinner = 2;
-        document.getElementById('pvpHudRes').textContent = `🤝 무승부! (${stake}P 환급)`;
-        addPts(stake, `⚔️ PvP 무승부! (${meD} vs ${opD}) 환급`);
-      } else {
-        pvpWinner = -1;
-        document.getElementById('pvpHudRes').textContent = `💥 패배... -${stake}P`;
-        save(); updatePts(); rebuildMe(); sfx('lose');
-        if (typeof pushBigWin === 'function') pushBigWin(oppName, `PvP 승리 vs 나`, stake * 2);
-      }
+        const win = (myPick === 0 && opPick === 2) || (myPick === 1 && opPick === 0) || (myPick === 2 && opPick === 1);
+        if (win) {
+          pvpWinner = 1;
+          const prize = stake * 2;
+          document.getElementById('pvpHudRes').textContent = `🏆 승리! (${rpsName[myPick]} vs ${rpsName[opPick]}) +${prize}P`;
+          addPts(prize, `⚔️ PvP 승리! (${rpsName[myPick]} vs ${rpsName[opPick]}) +${prize}P`, 0xFFD166);
+        } else {
+          pvpWinner = -1;
+          document.getElementById('pvpHudRes').textContent = `💥 패배... (${rpsName[myPick]} vs ${rpsName[opPick]}) -${stake}P`;
+          save(); updatePts(); rebuildMe(); sfx('lose');
+          if (typeof pushBigWin === 'function') pushBigWin(oppName, `PvP 승리 vs 나`, stake * 2);
+        }
 
-      // 결과 여운 감상 뒤 페스티벌 광장으로 자동 복귀!
-      setTimeout(() => {
-        hud.style.display = 'none';
-        viewMode = 'plaza';
-        tYaw = 0.0; tPitch = 0.28; tDist = 15.5;
-        updatePts();
-      }, 2200);
-    }, 1700);
+        setTimeout(() => {
+          hud.style.display = 'none';
+          viewMode = 'plaza';
+          tYaw = 0.0; tPitch = 0.28; tDist = 15.5;
+          updatePts();
+        }, 2100);
+      };
+    });
   }
   function showPvpChallenge(name, stake) {
     if (pvpIncoming || S.pts < 10) return;
