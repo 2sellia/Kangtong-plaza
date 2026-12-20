@@ -1615,7 +1615,8 @@
   __canGr.addColorStop(1.0, '#CDE8F0'); // 은은한 아이스 블루/민트
   __canCx.fillStyle = __canGr; __canCx.fillRect(0, 0, 64, 128);
   const __pastelCanTex = new THREE.CanvasTexture(__canCv);
-  function buildChar(kind, beg, eq = '', isGold = false) {
+  function buildChar(kind, beg, eq = '', isGold = false, rank = 1) {
+    const wear = beg ? 2 : (rank >= 23 ? 2 : (rank >= 13 ? 1 : 0)); // 0=멀쩡, 1=살짝망가짐, 2=심하게망가짐!
     const g = new THREE.Group();
     const bodyMat = isGold
       ? new THREE.MeshStandardMaterial({ color: 0xFFD700, emissive: 0xB45309, emissiveIntensity: 0.35, metalness: 0.92, roughness: 0.14 })
@@ -1636,10 +1637,18 @@
       const bMat2 = new THREE.MeshStandardMaterial({ color: 0xFB923C, roughness: 0.45 });
       const dBody = new THREE.Mesh(new THREE.SphereGeometry(0.56, 22, 18), dMat);
       dBody.scale.set(1.0, 1.12, 0.96); body.add(dBody);
-      [-0.08, 0, 0.08].forEach((hx, i) => {
+      // 티어별 털 빠짐 반영! (0=3가닥 풍성, 1=1가닥+반창고, 2=완전대머리+반창고+쳐진날개!)
+      const hArr = wear === 0 ? [-0.08, 0, 0.08] : (wear === 1 ? [0] : []);
+      hArr.forEach((hx, i) => {
         const hair = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.022, 0.22 + (i===1?0.06:0), 6), dMat);
         hair.position.set(hx, 0.7, 0); hair.rotation.z = hx * -2.2; body.add(hair);
       });
+      if (wear >= 1) {
+        const patch = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.09, 0.04), new THREE.MeshBasicMaterial({ color: 0xFEF3C7 }));
+        patch.position.set(0.18, 0.44, 0.34); patch.rotation.z = -0.35; body.add(patch);
+        const cross = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.05), new THREE.MeshBasicMaterial({ color: 0xF87171 }));
+        cross.position.set(0.18, 0.44, 0.345); body.add(cross);
+      }
       [-0.19, 0.19].forEach(ex => {
         const e = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), eyeMat); e.position.set(ex, 0.12, 0.52); body.add(e);
       });
@@ -1647,7 +1656,10 @@
       bill.position.set(0, 0.0, 0.58); body.add(bill);
       [-0.58, 0.58].forEach(wx => {
         const wing = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), dMat);
-        wing.scale.set(0.55, 1.15, 0.85); wing.position.set(wx, -0.08, 0); wing.rotation.z = wx < 0 ? 0.35 : -0.35; body.add(wing);
+        wing.scale.set(0.55, 1.15, 0.85);
+        wing.position.set(wx, wear === 2 ? -0.22 : -0.08, 0);
+        wing.rotation.z = wx < 0 ? (wear === 2 ? 0.72 : 0.35) : (wear === 2 ? -0.72 : -0.35);
+        body.add(wing);
       });
       [-0.22, 0.22].forEach(fx => {
         const ft = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.32), bMat2); ft.position.set(fx, -0.64, 0.12); body.add(ft);
@@ -1659,6 +1671,19 @@
       spBody.scale.set(0.96, 1.24, 0.92); body.add(spBody);
       const topIn = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10), new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.55 }));
       topIn.scale.set(1.0, 0.45, 0.95); topIn.position.set(0, 0.62, 0); body.add(topIn);
+      // 티어별 이빨자국 파손 반영! (1=한 입 베어문 자국, 2=양쪽 큼직하게 앙!)
+      if (wear >= 1) {
+        const bite1 = new THREE.Mesh(new THREE.SphereGeometry(0.21, 10, 8), new THREE.MeshStandardMaterial({ color: 0xFDE047, roughness: 0.6 }));
+        bite1.scale.set(0.95, 0.85, 0.7); bite1.position.set(0.38, 0.24, 0.22); body.add(bite1);
+        const tooth1 = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.032, 6, 12), new THREE.MeshBasicMaterial({ color: 0x4C1D24 }));
+        tooth1.position.set(0.39, 0.24, 0.27); tooth1.rotation.y = 0.6; body.add(tooth1);
+      }
+      if (wear >= 2) {
+        const bite2 = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), new THREE.MeshStandardMaterial({ color: 0xFDE047, roughness: 0.6 }));
+        bite2.scale.set(0.95, 0.9, 0.72); bite2.position.set(-0.38, -0.06, 0.22); body.add(bite2);
+        const tooth2 = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.035, 6, 12), new THREE.MeshBasicMaterial({ color: 0x4C1D24 }));
+        tooth2.position.set(-0.39, -0.06, 0.28); tooth2.rotation.y = -0.6; body.add(tooth2);
+      }
       [-0.18, 0.18].forEach(ex => {
         const e = new THREE.Mesh(new THREE.SphereGeometry(0.066, 12, 10), eyeMat); e.position.set(ex, 0.08, 0.47); body.add(e);
         const ck = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), cheekMat);
@@ -1674,8 +1699,20 @@
         foot.scale.set(1.0, 0.65, 1.25); foot.position.set(fx, -0.66, 0.12); body.add(foot);
       });
     } else {
-      // 1.35:1 황금비율 원통 깡통 몸통 (반지름 0.50, 높이 1.35!)
+      // 1.35:1 황금비율 원통 깡통 몸통 — 티어별 찌그러짐 반영!
       const canCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 1.18, 28), bodyMat);
+      if (wear === 1) {
+        canCyl.scale.set(1.09, 0.89, 0.92); canCyl.rotation.z = 0.07;
+        const dent1 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.09, 0.06), new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.65 }));
+        dent1.position.set(-0.18, -0.18, 0.46); dent1.rotation.z = -0.22; body.add(dent1);
+      } else if (wear >= 2) {
+        canCyl.scale.set(1.24, 0.72, 0.78); canCyl.rotation.z = 0.14;
+        body.position.y = 0.64;
+        const dent1 = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.11, 0.07), new THREE.MeshBasicMaterial({ color: 0x1E293B, transparent: true, opacity: 0.8 }));
+        dent1.position.set(-0.14, -0.10, 0.42); dent1.rotation.z = -0.28; body.add(dent1);
+        const dent2 = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.10, 0.07), new THREE.MeshBasicMaterial({ color: 0x1E293B, transparent: true, opacity: 0.8 }));
+        dent2.position.set(0.16, 0.14, 0.40); dent2.rotation.z = 0.25; body.add(dent2);
+      }
       body.add(canCyl);
       // 위·아래 둥근 은색 금속 림 + 어두운 속안
       const topRim = new THREE.Mesh(new THREE.TorusGeometry(0.50, 0.048, 10, 28), rimMat);
@@ -2045,8 +2082,9 @@
     const oldPos = me.position.clone(), oldRot = me.rotation.y;
     scenePlaza.remove(me);
     const isBeg = S.pts < 10;
-    const isChamp = !isBeg && myCurRank() === 1;
-    me = buildChar(S.kind, isBeg, S.eq, isChamp);
+    const myR = isBeg ? 25 : myCurRank();
+    const isChamp = !isBeg && myR === 1;
+    me = buildChar(S.kind, isBeg, S.eq, isChamp, myR);
     if (isBeg) decorateBeggar(me, S.pts);
     me.add(makeNameTag(myTagText(), true, isBeg ? 25 : myCurRank()));
     me.position.copy(oldPos); me.rotation.y = oldRot; scenePlaza.add(me);
@@ -2155,7 +2193,7 @@
     const nPts = npcPtsList[i];
     const isBeg = nPts < 10;
     const nm = npcNames[i % npcNames.length];
-    const ch = buildChar(kinds[i % kinds.length], isBeg, isBeg ? '' : (rank === 1 ? 'crown' : (i % 5 === 4 ? 'mushhat' : (i % 5 === 1 ? 'wings' : ''))), !isBeg && rank === 1);
+    const ch = buildChar(kinds[i % kinds.length], isBeg, isBeg ? '' : (rank === 1 ? 'crown' : (i % 5 === 4 ? 'mushhat' : (i % 5 === 1 ? 'wings' : ''))), !isBeg && rank === 1, rank);
     if (isBeg) decorateBeggar(ch, nPts);
     if (rank <= 12) {
       // === AAA 고급 그라데이션 코스믹 오라 (눈부심 0% · 실크 페이드 광선 + 회전 마법진 시질!) ===
