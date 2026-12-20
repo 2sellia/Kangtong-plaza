@@ -5485,8 +5485,11 @@
       const cRim = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.09, 8, 28), new THREE.MeshBasicMaterial({ color: 0xFB7185 }));
       prop.add(cRim);
     }
-    g.add(prop); __ktCasinoProps.push(prop);
-    scenePlaza.add(g);
+    // 무대(g)는 광장에서 완전히 분리! 대형 회전 조형물(prop)은 전용 독립 3D 카지노 룸(sceneCasino) 테이블 위로 이동!
+    prop.position.set(0, 2.55, 0);
+    prop.userData.zoneId = z.id;
+    prop.visible = (z.id === 'roulette');
+    sceneCasino.add(prop); __ktCasinoProps.push(prop);
 
     // 5) 그림판 배치대로 코너 안쪽엔 네온 포탈, 바깥쪽(z.bx, z.bz)엔 해당 종목 랭킹 전광판 딱 1장(광장 중앙 응시)!
     const bGrp = new THREE.Group();
@@ -5556,6 +5559,8 @@
   function __enterCasinoZone(z, warpNow) {
     window.__curCasinoZoneId = z.id;
     viewMode = 'casino';
+    // 전용 독립 3D 카지노 룸 테이블 위의 회전 조형물도 선택한 게임(룰렛/홀짝/동전)으로 즉시 전환!
+    __ktCasinoProps.forEach(p => { if (p.userData && p.userData.zoneId) p.visible = (p.userData.zoneId === z.id); });
     // 각 포탈마다 완전히 다른 테마 컬러의 독립 3D 카지노 룸으로 전환!
     sceneCasino.background.setHex(z.bgHex || 0x090D18);
     sceneCasino.fog.color.setHex(z.bgHex || 0x090D18);
