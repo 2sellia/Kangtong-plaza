@@ -1,0 +1,18 @@
+{
+  "name": "깡통광장 3D",
+  "short_name": "깡통광장",
+  "description": "파스텔 펄 깡통 마스코트들과 함께 노는 3D 소셜 파티 광장 · 도시 부동산 · 카피바라 온천!",
+  "start_url": "/Kangtong-plaza/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "og-thumb.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
