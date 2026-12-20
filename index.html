@@ -2423,7 +2423,8 @@
 
     const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true }));
-    sp.scale.set(t.w * 1.24, t.h * 1.32, 1); sp.position.set(0, 2.95, 0);
+    // 닉네임 플레이트가 캐릭터 머리/얼굴을 가리지 않도록 아담하게 줄이고 머리 위로 쏙 올림!
+    sp.scale.set(t.w * 0.68, t.h * 0.68, 1); sp.position.set(0, 3.05, 0);
     return sp;
   }
   const myCurRank = () => (typeof getRankList === 'function') ? (getRankList().findIndex(x => x.me) + 1) : 5;
@@ -4363,14 +4364,19 @@
       me.position.x = nx; me.position.z = nz;
       targetPos.set(nx, 0, nz);
       me.rotation.y = Math.atan2(vx, vz);
-      // 점프 없이 자연스러운 팔·다리 교차 걷기!
-      me.position.y = Math.abs(Math.sin(t * 9.5)) * 0.028;
+      // 점프 없이 자연스러운 걷기 (뼈대 있는 캐릭터는 팔·다리 교차, GLB 단일 메쉬는 경쾌한 틸트·스웨이·보빙!)
       if (me.userData && me.userData.walkLimbs) {
+        me.position.y = Math.abs(Math.sin(t * 9.5)) * 0.028;
+        me.rotation.x = 0; me.rotation.z = 0;
         const sw = Math.sin(t * 9.5) * 0.52;
         me.userData.walkLimbs.legL.rotation.x = sw;
         me.userData.walkLimbs.legR.rotation.x = -sw;
         me.userData.walkLimbs.armL.rotation.x = -sw * 0.8;
         me.userData.walkLimbs.armR.rotation.x = sw * 0.8;
+      } else {
+        me.position.y = Math.abs(Math.sin(t * 10.0)) * 0.085;
+        me.rotation.x = 0.075;
+        me.rotation.z = Math.sin(t * 10.0) * 0.055;
       }
       }
     } else {
@@ -4379,6 +4385,9 @@
         const wl = me.userData.walkLimbs;
         wl.legL.rotation.x *= 0.8; wl.legR.rotation.x *= 0.8;
         wl.armL.rotation.x *= 0.8; wl.armR.rotation.x *= 0.8;
+      } else if (me) {
+        me.rotation.x *= 0.82;
+        me.rotation.z *= 0.82;
       }
       if (viewMode === 'plaza' && me && me.position.y > 0.005) me.position.y *= Math.max(0, 1 - dt * 14);
       if (viewMode === 'city' && cityMe && cityMe.position.y > 0.005) cityMe.position.y *= Math.max(0, 1 - dt * 14);
