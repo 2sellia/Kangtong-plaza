@@ -255,6 +255,22 @@
     <div style="font-weight:800;color:#99F6E4;margin-bottom:4px">🦫 신규 미니게임 · 카피바라 잡기!</div>
     <button id="capyEnterBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#2DD4BF;color:#CCFBF1;font-weight:900">♨️ 카피바라 온천 맵 입장하기</button>
   </div>
+  <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(250,204,21,0.14);border:1px solid #FACC15">
+    <div style="font-weight:800;color:#FEF08A;margin-bottom:4px">🔨 광장 협동 레이드 · 황금 피냐타</div>
+    <button id="pinataBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#FACC15;color:#FEF08A;font-weight:800">🥫 거대 황금 깡통 피냐타 소환!</button>
+  </div>
+  <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.06)">
+    <div style="font-weight:800;color:#93C5FD;margin-bottom:4px">📋 일일 퀘스트 3종</div>
+    <div id="questBox" style="display:flex;flex-direction:column;gap:4px;font-size:11px"></div>
+  </div>
+  <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.06)">
+    <div style="font-weight:800;color:#FCA5A5;margin-bottom:4px">🚩 주간 길드전 (1위 깃발 게양!)</div>
+    <div id="guildWarBox" style="display:flex;flex-direction:column;gap:3px;font-size:11px"></div>
+  </div>
+  <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.06)">
+    <div style="font-weight:800;color:#F9A8D4;margin-bottom:4px">🏠 주간 베스트 하우스 투표 (+5P)</div>
+    <div id="houseVoteBox" style="display:flex;flex-direction:column;gap:3px;font-size:11px"></div>
+  </div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.06)">
     <div style="font-weight:800;color:#FEF08A;margin-bottom:4px">🎰 누적 잭팟 풀: <span id="jpPool">500</span>P</div>
     <button id="jpBuyBtn" class="chip acc" style="width:100%;min-width:0;padding:6px;font-size:11.5px">🎫 10P 복권 응모 (전광판 잭팟!)</button>
@@ -947,10 +963,10 @@
   sceneCity.fog = new THREE.FogExp2(0x1E293B, 0.0085);
   sceneCity.add(new THREE.HemisphereLight(0xDBEAFE, 0x334155, 1.15));
   const citySun = new THREE.DirectionalLight(0xFEF3C7, 1.35); citySun.position.set(18, 28, 20); sceneCity.add(citySun);
-  const cityGround = new THREE.Mesh(new THREE.PlaneGeometry(160, 120), new THREE.MeshStandardMaterial({ color: 0x1A3327, roughness: 0.96 }));
+  const cityGround = new THREE.Mesh(new THREE.PlaneGeometry(260, 200), new THREE.MeshStandardMaterial({ color: 0x1A3327, roughness: 0.96 }));
   cityGround.rotation.x = -Math.PI / 2; sceneCity.add(cityGround);
-  // 십자 대교차로 + 중앙 분수대 로터리 + 횡단보도!
-  const cityCross = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 112), new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.85 }));
+  // 십자 대교차로 + 중앙 분수대 로터리 + 횡단보도! (260x200 메가 시티!)
+  const cityCross = new THREE.Mesh(new THREE.PlaneGeometry(11.0, 188), new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.85 }));
   cityCross.rotation.x = -Math.PI / 2; cityCross.position.y = 0.02; sceneCity.add(cityCross);
   // 중앙 원형 광장 분수대 (도시 랜드마크!)
   const fBase = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 4.1, 0.45, 24), new THREE.MeshStandardMaterial({ color: 0x94A3B8, roughness: 0.55 }));
@@ -2322,6 +2338,23 @@
         dragging = false; return;
       }
       if (viewMode === 'city') {
+        if (typeof cityLotHits !== 'undefined' && cityLotHits.length) {
+          const lhits = ray.intersectObjects(cityLotHits);
+          if (lhits.length) {
+            const lot = lhits[0].object.userData;
+            if (lot.owned) { toast(`🏢 [${lot.name}] 내가 소유한 건물이에요! (+${lot.rent}P/분)`); }
+            else if (S.pts < lot.price) { toast(`💸 포인트가 부족해요! (${lot.price}P 필요)`); }
+            else {
+              S.pts -= lot.price; lot.owned = true;
+              S.ownedLots = S.ownedLots || []; if (S.ownedLots.indexOf(lot.id) < 0) S.ownedLots.push(lot.id);
+              save(); updatePts(); rebuildMe(); sfx('win');
+              if (typeof buildLotTower === 'function') buildLotTower(lot);
+              toast(`🎉 [${lot.name}] 매입 완료! 내 3D 빌딩이 세워졌어요!`);
+              pushChat('🏙️ 부동산', `★ 나님이 [${lot.name}]을 ${lot.price}P에 매입해 건물을 올렸습니다!!`, '#38BDF8', 'all');
+            }
+            dragging = false; return;
+          }
+        }
         const chits = ray.intersectObjects(cityHouseHits);
         if (chits.length) {
           const h = chits[0].object.userData;
@@ -3100,7 +3133,9 @@
     throwCd = Date.now() + 5000;
     S.pts -= 50;
     S.likes = (S.likes || 0) + 5;
+    S.qDrop = (S.qDrop || 0) + 1;
     save(); updatePts(); rebuildMe(); sfx('win');
+    if (typeof renderQuests === 'function') renderQuests();
     for (let i = 0; i < 10; i++) {
       const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
       const a = (i / 10) * Math.PI * 2 + Math.random() * 0.35;
@@ -3600,8 +3635,8 @@
         capyMe.position.y = Math.abs(Math.sin(t * 11)) * 0.12;
       } else if (viewMode === 'city' && cityMe) {
         const cSpd = 6.2 * (typeof speedMul === 'number' ? speedMul : 1.0) * dt;
-        cityMe.position.x = Math.max(-62, Math.min(62, cityMe.position.x + vx * cSpd));
-        cityMe.position.z = Math.max(-42, Math.min(42, cityMe.position.z + vz * cSpd));
+        cityMe.position.x = Math.max(-110, Math.min(110, cityMe.position.x + vx * cSpd));
+        cityMe.position.z = Math.max(-80, Math.min(80, cityMe.position.z + vz * cSpd));
         cityMe.rotation.y = Math.atan2(vx, vz);
         cityMe.position.y = Math.abs(Math.sin(t * 14)) * 0.22;
       } else {
@@ -3816,6 +3851,8 @@
       prog: 0
     });
     toast('🥕 먹이를 톡 건네는 중... 냠냠!');
+    S.qCapy = (S.qCapy || 0) + 1; save();
+    if (typeof renderQuests === 'function') renderQuests();
     sfx('tap');
     setTimeout(() => {
       capyFeedBusy = false;
@@ -4086,6 +4123,161 @@
   megaRim.rotation.x = Math.PI / 2;
   megaRim.position.y = 0.08;
   scenePlaza.add(megaRim);
+
+  // ===== 🏙️ 도시 분양 부동산 부지 4곳 (🏷️ FOR SALE → 구매 즉시 3D 빌딩 건축!) =====
+  const cityLots = [
+    { id: 'lot1', name: '리버뷰 A구역', price: 300, rent: 15, x: -46, z: -26, col: 0x38BDF8, h: 11, owned: false },
+    { id: 'lot2', name: '스카이라인 B구역', price: 500, rent: 30, x: 46, z: -26, col: 0xA855F7, h: 16, owned: false },
+    { id: 'lot3', name: '코너 상가 C구역', price: 800, rent: 55, x: -46, z: 26, col: 0xF59E0B, h: 20, owned: false },
+    { id: 'lot4', name: '펜트하우스 특구 D', price: 1200, rent: 90, x: 46, z: 26, col: 0xEC4899, h: 26, owned: false }
+  ];
+  const cityLotHits = [];
+  const cityLotGroups = {};
+  function makeLotSign(text, bg, fg) {
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 80;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = bg; ctx.fillRect(4, 4, 248, 72);
+    ctx.strokeStyle = fg; ctx.lineWidth = 5; ctx.strokeRect(4, 4, 248, 72);
+    ctx.fillStyle = fg; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, 128, 40);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false }));
+    sp.scale.set(9.2, 2.9, 1);
+    return sp;
+  }
+  function buildLotTower(lot) {
+    const g = cityLotGroups[lot.id]; if (!g) return;
+    while (g.children.length) g.remove(g.children[0]);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(16, 0.5, 14), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    base.position.y = 0.25; g.add(base);
+    if (lot.owned) {
+      const tw = new THREE.Mesh(new THREE.BoxGeometry(10.5, lot.h, 9.5), new THREE.MeshStandardMaterial({ color: lot.col, metalness: 0.45, roughness: 0.3 }));
+      tw.position.y = lot.h / 2 + 0.5; g.add(tw);
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.8, 10.4), new THREE.MeshBasicMaterial({ color: 0xFEF08A }));
+      roof.position.y = lot.h + 0.9; g.add(roof);
+      const sp = makeLotSign(`★ 나 소유 · ${lot.name}`, '#0F172A', '#FEF08A');
+      sp.position.y = lot.h + 3.2; g.add(sp);
+    } else {
+      const border = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.6, 0.4), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+      border.position.set(0, 0.5, 6.8); g.add(border);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 4.2, 8), new THREE.MeshStandardMaterial({ color: 0x94A3B8 }));
+      post.position.set(0, 2.1, 0); g.add(post);
+      const sp = makeLotSign(`분양 중 · ${lot.price}P`, '#1E1B4B', '#FACC15');
+      sp.position.y = 5.4; g.add(sp);
+    }
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(16, lot.owned ? lot.h + 2 : 7, 14), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    hit.position.y = lot.owned ? lot.h / 2 : 3.5; hit.userData = lot; g.add(hit);
+    const oldIdx = cityLotHits.findIndex(m => m.userData.id === lot.id);
+    if (oldIdx >= 0) cityLotHits.splice(oldIdx, 1);
+    cityLotHits.push(hit);
+  }
+  cityLots.forEach(lot => {
+    lot.owned = (S.ownedLots || []).indexOf(lot.id) >= 0;
+    const g = new THREE.Group(); g.position.set(lot.x, 0, lot.z);
+    sceneCity.add(g); cityLotGroups[lot.id] = g;
+    buildLotTower(lot);
+  });
+
+  // ===== 🔨 2번: 거대 황금 깡통 피냐타 레이드 (HP 10/10 폭발!) =====
+  let pinataMesh = null, pinataHp = 0;
+  function spawnPinata() {
+    if (viewMode !== 'plaza') { toast('🎪 광장으로 돌아가서 피냐타를 소환하세요!'); return; }
+    if (pinataMesh) scenePlaza.remove(pinataMesh);
+    pinataHp = 10;
+    const g = new THREE.Group();
+    const can = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 4.2, 20), new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.75, roughness: 0.2 }));
+    can.position.y = 2.6; g.add(can);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(2.16, 2.16, 0.7, 20), new THREE.MeshBasicMaterial({ color: 0xEC4899 }));
+    band.position.y = 2.6; g.add(band);
+    g.position.set(me.position.x, 0, me.position.z - 8);
+    scenePlaza.add(g);
+    pinataMesh = g;
+    pushChat('🔨 레이드', '거대 황금 깡통 피냐타 출현!! 10번 때려 부수세요! (HP 10/10)', '#FACC15', 'all');
+    toast('🔨 황금 깡통 피냐타 소환! 버튼/광장 클릭으로 때리세요!');
+  }
+  document.getElementById('pinataBtn').onclick = () => {
+    if (!pinataMesh) { spawnPinata(); return; }
+    pinataHp--;
+    pinataMesh.rotation.z = (Math.random() - 0.5) * 0.45;
+    setTimeout(() => { if (pinataMesh) pinataMesh.rotation.z = 0; }, 160);
+    sfx('tap');
+    if (pinataHp <= 0) {
+      const px = pinataMesh.position.x, pz = pinataMesh.position.z;
+      scenePlaza.remove(pinataMesh); pinataMesh = null;
+      sfx('win');
+      for (let i = 0; i < 16; i++) {
+        const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+        const a = (i / 16) * Math.PI * 2, r = 2 + Math.random() * 7;
+        c.position.set(px + Math.cos(a) * r, 4 + Math.random() * 4, pz + Math.sin(a) * r);
+        c.userData = { val: 10, vy: 0.08 + Math.random() * 0.05 };
+        scenePlaza.add(c); airdropCoins.push(c);
+      }
+      S.qPinata = (S.qPinata || 0) + 1; save(); renderQuests();
+      pushChat('🎆 대성공!', '거대 황금 깡통 피냐타 폭발!! 동전 16개(+10P)가 쏟아졌습니다!!', '#FACC15', 'all');
+      toast('💥 피냐타 폭발!! 황금 동전 16개가 흩어졌어요!');
+    } else {
+      toast(`🔨 깡! 피냐타 남은 HP: ${pinataHp}/10`);
+    }
+  };
+
+  // ===== 📋 3번: 일일 퀘스트 3종 · 🚩 4번: 길드전 깃발 · 🏠 5번: 베스트 하우스 투표 =====
+  function renderQuests() {
+    const qb = document.getElementById('questBox'); if (!qb) return;
+    const qs = [
+      { id: 'drop', label: '💸 50P 뿌리기', cur: S.qDrop || 0, max: 1, rew: 40, done: !!S.qdDrop },
+      { id: 'capy', label: '🥕 카피바라 먹이', cur: S.qCapy || 0, max: 3, rew: 50, done: !!S.qdCapy },
+      { id: 'pin', label: '🔨 피냐타 깨기', cur: S.qPinata || 0, max: 1, rew: 60, done: !!S.qdPin }
+    ];
+    qb.innerHTML = qs.map(q => {
+      const ok = q.cur >= q.max && !q.done;
+      return `<div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+        <span>${q.label} (${Math.min(q.cur,q.max)}/${q.max})</span>
+        <button class="chip ${ok ? 'acc' : ''}" data-q="${q.id}" style="min-width:0;padding:2px 7px;font-size:10px">${q.done ? '완료' : (ok ? `+${q.rew}P 받기` : `+${q.rew}P`)}</button>
+      </div>`;
+    }).join('');
+    qb.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const id = b.dataset.q;
+      if (id === 'drop' && (S.qDrop || 0) >= 1 && !S.qdDrop) { S.qdDrop = true; S.pts += 40; toast('📋 퀘스트 보상 +40P!'); }
+      else if (id === 'capy' && (S.qCapy || 0) >= 3 && !S.qdCapy) { S.qdCapy = true; S.pts += 50; toast('📋 퀘스트 보상 +50P!'); }
+      else if (id === 'pin' && (S.qPinata || 0) >= 1 && !S.qdPin) { S.qdPin = true; S.pts += 60; toast('📋 퀘스트 보상 +60P!'); }
+      else return;
+      save(); updatePts(); rebuildMe(); sfx('win'); renderQuests();
+    });
+  }
+  function renderGuildWar() {
+    const gb = document.getElementById('guildWarBox'); if (!gb) return;
+    const guilds = [
+      { n: '황금깡통단', p: 18420 + (S.pts > 0 ? Math.floor(S.pts * 0.4) : 0), c: '#FACC15' },
+      { n: '네온폭주족', p: 16200, c: '#38BDF8' },
+      { n: '종이박스파', p: 11850, c: '#A78BFA' },
+      { n: '주사위교단', p: 9740, c: '#FB7185' }
+    ].sort((a,b) => b.p - a.p);
+    gb.innerHTML = guilds.map((g, i) => `<div style="display:flex;justify-content:space-between"><span style="color:${g.c}">${i+1}위 ${g.n}</span><b>${g.p.toLocaleString()}P</b></div>`).join('');
+  }
+  // 광장 메인 무대 옆 1위 길드 3D 깃발!
+  const gFlagPole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 13, 8), new THREE.MeshStandardMaterial({ color: 0xCBD5E1 }));
+  gFlagPole.position.set(16.5, 6.5, -13.5); scenePlaza.add(gFlagPole);
+  const gFlagMesh = new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.2, 0.18), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+  gFlagMesh.position.set(19.3, 11.2, -13.5); scenePlaza.add(gFlagMesh);
+
+  function renderHouseVotes() {
+    const hb = document.getElementById('houseVoteBox'); if (!hb) return;
+    S.hVotes = S.hVotes || { m: 142, d: 98, me: 87 };
+    const list = [
+      { k: 'm', n: '말랑킹 황금 궁전', v: S.hVotes.m },
+      { k: 'd', n: '도토리부자 빌라', v: S.hVotes.d },
+      { k: 'me', n: '★ 나 48×40 대저택', v: S.hVotes.me }
+    ];
+    hb.innerHTML = list.map(it => `<div style="display:flex;justify-content:space-between;align-items:center">
+      <span>${it.n} (❤️${it.v})</span>
+      <button class="chip" data-hv="${it.k}" style="min-width:0;padding:2px 6px;font-size:10px">투표</button>
+    </div>`).join('');
+    hb.querySelectorAll('button').forEach(b => b.onclick = () => {
+      S.hVotes[b.dataset.hv]++; S.pts += 5; save(); updatePts(); sfx('win');
+      toast('❤️ 베스트 하우스 투표 완료! +5P 감사 보상!');
+      renderHouseVotes();
+    });
+  }
+  renderQuests(); renderGuildWar(); renderHouseVotes();
   // === 🌐 Supabase Realtime 멀티플레이 엔진 ===
   const SUPABASE_URL_DEFAULT = 'https://eztrfdwkwjvdgblkgvzc.supabase.co';
   const SUPABASE_ANON_DEFAULT = 'sb_publishable_g1N12aZ4Qhnz7u2ovhgAxA_QaZDb8OX';
