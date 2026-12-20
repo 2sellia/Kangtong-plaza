@@ -597,7 +597,7 @@
   // ===== 저장 상태 =====
   const KEY = 'kangtong-3d-v1';
   const DEF = {
-    pts: 10000, kind: 'doll', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, crew: '무소속', guestbook: {}, houseLikes: {},
+    pts: 200000, kind: 'doll', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, test200k: true, crew: '무소속', guestbook: {}, houseLikes: {},
     own: [], eq: '', pets: [], pet: '', home: 0,
     room: { wall: 'navy', floor: 'slate', walls: ['cream', 'navy'], floors: ['wood', 'slate'], furn: [], placed: [] },
     stocks: { hold: {}, avg: {} }
@@ -612,6 +612,7 @@
       S.stocks = Object.assign({}, DEF.stocks, p.stocks || {});
       if (!S.stocks.hold) S.stocks.hold = {};
       if (!p.test10k) { S.pts = Math.max(S.pts || 0, 10000); S.test10k = true; }
+      if (!p.test200k) { S.pts = Math.max(S.pts || 0, 200000); S.test200k = true; }
       if (!p.dollPivot) { S.kind = 'doll'; S.dollPivot = true; }
       if (!S.stocks.avg) S.stocks.avg = {};
     }
