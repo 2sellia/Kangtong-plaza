@@ -5629,6 +5629,8 @@
       new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('./models/wooden_lounge_1k.hdr', (hdr) => {
         const envMap = pmrem.fromEquirectangular(hdr).texture;
         sceneCasino.environment = envMap;
+        sceneRoom.environment = envMap;
+        scenePlaza.environment = envMap;
         hdr.dispose(); pmrem.dispose();
       }, undefined, () => {});
     } catch (e) {}
@@ -5661,6 +5663,14 @@
       };
       makeCand(-33.1, 2.8, -2.0);
       makeCand(32.5, 2.8, -14.0);
+      // 내 집 실내에도 실사 황동 촛대 1개 배치 (추가 다운로드 0KB!)
+      const rmCand = gltf.scene.clone(true);
+      const rcBox = new THREE.Box3().setFromObject(rmCand);
+      const rcSz = new THREE.Vector3(); rcBox.getSize(rcSz);
+      rmCand.scale.setScalar(1.35 / Math.max(rcSz.y, 0.01));
+      const rcB2 = new THREE.Box3().setFromObject(rmCand);
+      rmCand.position.set(4.8, 1.35 - rcB2.min.y, -4.4);
+      sceneRoom.add(rmCand);
     }, undefined, () => {});
     // 실사 체스터필드 가죽 암체어 6개 (중앙 VIP 테이블 둘레!)
     csGltf.load('./models/leather-armchair.glb', (gltf) => {
@@ -5677,6 +5687,22 @@
         ch.lookAt(0, 0, 0);
         sceneCasino.add(ch);
       }
+      // 내 집 실내 실사 체스터필드 암체어 1개!
+      const rCh = gltf.scene.clone(true);
+      rCh.scale.setScalar(2.05 / Math.max(baseSz.x, baseSz.z, 0.01));
+      const rCb = new THREE.Box3().setFromObject(rCh);
+      rCh.position.set(-4.2, -rCb.min.y, -1.2);
+      rCh.rotation.y = Math.PI / 3;
+      sceneRoom.add(rCh);
+      // 광장 VIP 외곽 라운지 실사 가죽 암체어 4개!
+      [[-18, 22], [18, 22], [-18, -14], [18, -14]].forEach(([px, pz]) => {
+        const pCh = gltf.scene.clone(true);
+        pCh.scale.setScalar(2.45 / Math.max(baseSz.x, baseSz.z, 0.01));
+        const pCb = new THREE.Box3().setFromObject(pCh);
+        pCh.position.set(px, -pCb.min.y, pz);
+        pCh.lookAt(0, 0, 0);
+        scenePlaza.add(pCh);
+      });
     }, undefined, () => {});
     // 실사 체스터필드 가죽 소파 2개 (좌/우 VIP 라운지 벽!)
     csGltf.load('./models/tufted-leather-sofa.glb', (gltf) => {
@@ -5691,6 +5717,12 @@
         sf.rotation.y = ry;
         sceneCasino.add(sf);
       });
+      // 내 집 실내 뒷벽 실사 체스터필드 소파 1개!
+      const rSf = gltf.scene.clone(true);
+      rSf.scale.setScalar(4.4 / Math.max(baseSz.x, 0.01));
+      const rSb = new THREE.Box3().setFromObject(rSf);
+      rSf.position.set(0, -rSb.min.y, -4.6);
+      sceneRoom.add(rSf);
     }, undefined, () => {});
     // 실사 야자수 화분 2개 (파노라마 야경 창문 양옆!)
     csGltf.load('./models/areca-palm-in-white-planter.glb', (gltf) => {
@@ -5704,6 +5736,20 @@
         const b2 = new THREE.Box3().setFromObject(pl);
         pl.position.set(px, -b2.min.y, pz);
         sceneCasino.add(pl);
+      });
+      // 내 집 실내 코너 실사 야자수 화분 1개!
+      const rPl = gltf.scene.clone(true);
+      rPl.scale.setScalar(3.6 / Math.max(baseSz.y, 0.01));
+      const rPb = new THREE.Box3().setFromObject(rPl);
+      rPl.position.set(4.8, -rPb.min.y, 2.2);
+      sceneRoom.add(rPl);
+      // 광장 외곽 4방 실사 야자수 화분 4개!
+      [[-24, 18], [24, 18], [-24, -18], [24, -18]].forEach(([px, pz]) => {
+        const pPl = gltf.scene.clone(true);
+        pPl.scale.setScalar(6.2 / Math.max(baseSz.y, 0.01));
+        const pPb = new THREE.Box3().setFromObject(pPl);
+        pPl.position.set(px, -pPb.min.y, pz);
+        scenePlaza.add(pPl);
       });
     }, undefined, () => {});
   }
