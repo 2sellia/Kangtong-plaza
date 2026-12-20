@@ -1591,84 +1591,109 @@
     }
   }
 
-  // ===== 3D 캐릭터 + 꾸미기 6종 =====
+  // ===== 3D 공식 마스코트: 파스텔 펄 1.35:1 하찮은 깡통 (can_FINAL_PASTEL_10!) + 꾸미기 =====
+  const __canCv = document.createElement('canvas'); __canCv.width = 64; __canCv.height = 128;
+  const __canCx = __canCv.getContext('2d');
+  const __canGr = __canCx.createLinearGradient(0, 0, 0, 128);
+  __canGr.addColorStop(0.0, '#F9DCE6'); // 영롱한 베이비 핑크
+  __canGr.addColorStop(0.5, '#E8ECF1'); // 실버 펄
+  __canGr.addColorStop(1.0, '#CDE8F0'); // 은은한 아이스 블루/민트
+  __canCx.fillStyle = __canGr; __canCx.fillRect(0, 0, 64, 128);
+  const __pastelCanTex = new THREE.CanvasTexture(__canCv);
   function buildChar(kind, beg, eq = '', isGold = false) {
     const g = new THREE.Group();
-    const col = beg ? 0x7D8A97 : (CH_COLS[kind] || 0xFF8FA3);
     const bodyMat = isGold
       ? new THREE.MeshStandardMaterial({ color: 0xFFD700, emissive: 0xB45309, emissiveIntensity: 0.35, metalness: 0.92, roughness: 0.14 })
-      : new THREE.MeshStandardMaterial({ color: col, roughness: 0.55 });
-    const body = new THREE.Group(); body.position.y = 0.72; g.add(body);
+      : (beg
+        ? new THREE.MeshStandardMaterial({ color: 0x8A94A0, roughness: 0.78, metalness: 0.28 })
+        : new THREE.MeshStandardMaterial({ map: __pastelCanTex, metalness: 0.38, roughness: 0.32 }));
+    const rimMat = isGold
+      ? new THREE.MeshStandardMaterial({ color: 0xFEF08A, metalness: 0.9, roughness: 0.15 })
+      : new THREE.MeshStandardMaterial({ color: beg ? 0x6B7280 : 0xD1D5DB, metalness: 0.72, roughness: 0.28 });
+    const body = new THREE.Group(); body.position.y = 0.78; g.add(body);
 
-    if (kind === 'acorn') {
-      body.add(new THREE.Mesh(new THREE.SphereGeometry(0.62, 22, 16), bodyMat));
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.68, 22, 12, 0, Math.PI*2, 0, Math.PI*0.46), new THREE.MeshStandardMaterial({ color: beg ? 0x56606B : 0x7A4E2D, roughness: 0.8 }));
-      cap.position.y = 0.04; body.add(cap);
-      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.08,0.25,8), new THREE.MeshStandardMaterial({ color: 0x5E3A1F })); st.position.y = 0.78; body.add(st);
-    } else if (kind === 'cloud') {
-      [[0,0.14,0,0.52],[-0.42,-0.02,0,0.38],[0.42,-0.02,0,0.38]].forEach(p=>{
-        const pf = new THREE.Mesh(new THREE.SphereGeometry(p[3],16,12), bodyMat); pf.position.set(p[0],p[1],p[2]); body.add(pf);
-      });
-    } else if (kind === 'cat') {
-      body.add(new THREE.Mesh(new THREE.SphereGeometry(0.62,24,18), bodyMat));
-      [-0.36,0.36].forEach(ex=>{
-        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24,0.46,4), bodyMat); ear.position.set(ex,0.62,0); ear.rotation.y=Math.PI/4; body.add(ear);
-        const inEar = new THREE.Mesh(new THREE.ConeGeometry(0.13,0.28,4), new THREE.MeshBasicMaterial({ color: 0xFDA4AF }));
-        inEar.position.set(ex,0.58,0.12); inEar.rotation.y=Math.PI/4; body.add(inEar);
-      });
-    } else if (kind === 'potato') {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.64,24,18), bodyMat); b.scale.set(1.12,0.92,0.96); body.add(b);
-      [-0.46,0.46].forEach(ex => {
-        const re = new THREE.Mesh(new THREE.SphereGeometry(0.17,12,10), bodyMat); re.position.set(ex,0.46,0.02); body.add(re);
-      });
-    } else {
-      body.add(new THREE.Mesh(new THREE.SphereGeometry(0.62,24,18), bodyMat));
-      // 말랑이 귀여운 새싹 포인트!
-      if (!beg) {
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.032,0.24,8), new THREE.MeshStandardMaterial({ color: 0x16A34A }));
-        stem.position.set(0,0.7,0); body.add(stem);
-        const lf1 = new THREE.Mesh(new THREE.SphereGeometry(0.11,10,8), new THREE.MeshStandardMaterial({ color: 0x4ADE80 }));
-        lf1.scale.set(1.5,0.45,0.8); lf1.position.set(0.12,0.82,0); lf1.rotation.z=0.35; body.add(lf1);
-        const lf2 = new THREE.Mesh(new THREE.SphereGeometry(0.09,10,8), new THREE.MeshStandardMaterial({ color: 0x22C55E }));
-        lf2.scale.set(1.4,0.45,0.8); lf2.position.set(-0.1,0.8,0); lf2.rotation.z=-0.4; body.add(lf2);
+    // 1.35:1 황금비율 원통 깡통 몸통 (반지름 0.50, 높이 1.35!)
+    const canCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 1.18, 28), bodyMat);
+    body.add(canCyl);
+    // 위·아래 둥근 은색 금속 림 + 어두운 속안
+    const topRim = new THREE.Mesh(new THREE.TorusGeometry(0.50, 0.048, 10, 28), rimMat);
+    topRim.rotation.x = Math.PI / 2; topRim.position.y = 0.59; body.add(topRim);
+    const botRim = new THREE.Mesh(new THREE.TorusGeometry(0.50, 0.045, 10, 28), rimMat);
+    botRim.rotation.x = Math.PI / 2; botRim.position.y = -0.59; body.add(botRim);
+    const inner = new THREE.Mesh(new THREE.CircleGeometry(0.47, 24), new THREE.MeshBasicMaterial({ color: 0x1E293B }));
+    inner.rotation.x = -Math.PI / 2; inner.position.y = 0.57; body.add(inner);
+    // 살짝 삐딱하게 열린 뚜껑 + 따개 링!
+    const lidG = new THREE.Group(); lidG.position.set(-0.38, 0.62, 0); lidG.rotation.z = 0.24;
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.49, 0.045, 24), rimMat);
+    lid.position.set(0.38, 0, 0); lidG.add(lid);
+    const pull = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.018, 6, 12), rimMat);
+    pull.rotation.x = Math.PI / 2; pull.position.set(0.62, 0.04, 0); lidG.add(pull);
+    body.add(lidG);
+
+    // 하찮고 귀여운 점 눈 + 일자 미소 입(ㅡ‿ㅡ) + 옅은 볼터치!
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+    const cheekMat = new THREE.MeshBasicMaterial({ color: 0xF9A8D4, transparent: true, opacity: 0.42 });
+    const zf = 0.505;
+    [-0.20, 0.20].forEach(ex => {
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), eyeMat);
+      e.scale.set(1, 1.05, 0.65); e.position.set(ex, 0.06, zf); body.add(e);
+      const ck = new THREE.Mesh(new THREE.SphereGeometry(0.078, 10, 8), cheekMat);
+      ck.scale.set(1.25, 0.62, 0.3); ck.position.set(ex * 1.48, -0.05, zf - 0.01); body.add(ck);
+    });
+    const mLine = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.026, 0.03), eyeMat);
+    mLine.position.set(0, -0.05, zf); body.add(mLine);
+    [-0.095, 0.095].forEach(mx => {
+      const mc = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.072, 0.03), eyeMat);
+      mc.position.set(mx, -0.042, zf); mc.rotation.z = mx < 0 ? 0.35 : -0.35; body.add(mc);
+    });
+    // 앙증맞은 양팔 + 둥근 은빛 발
+    [-0.56, 0.56].forEach(hx => {
+      const arm = new THREE.Mesh(new THREE.SphereGeometry(0.125, 10, 8), rimMat);
+      arm.scale.set(0.75, 1.45, 0.78); arm.position.set(hx, -0.14, 0.08);
+      arm.rotation.z = hx < 0 ? 0.32 : -0.32; body.add(arm);
+    });
+    [-0.21, 0.21].forEach(fx => {
+      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), rimMat);
+      foot.scale.set(1.0, 0.65, 1.3); foot.position.set(fx, -0.66, 0.14); body.add(foot);
+    });
+
+    // 종류별 시그니처 소품 (can_FINAL_PASTEL_10!)
+    if (!beg) {
+      if (kind === 'mallang') {
+        // #3 주황 유자 귤!
+        const yuzu = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), new THREE.MeshStandardMaterial({ color: 0xFB923C, roughness: 0.42 }));
+        yuzu.position.set(0.12, 0.96, 0); body.add(yuzu);
+        const yLeaf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ color: 0x22C55E }));
+        yLeaf.scale.set(1.6, 0.4, 0.8); yLeaf.position.set(0.22, 1.2, 0); yLeaf.rotation.z = 0.4; body.add(yLeaf);
+      } else if (kind === 'acorn') {
+        // #2 종이박스 속에 쏙!
+        const box = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.56, 1.06), new THREE.MeshStandardMaterial({ color: 0xC49A6C, roughness: 0.92 }));
+        box.position.y = -0.34; body.add(box);
+      } else if (kind === 'cloud') {
+        // #5 뚜껑 위 하얀 오리 인형!
+        const dk = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 }));
+        dk.position.set(0.1, 0.9, 0); body.add(dk);
+        const dhd = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 }));
+        dhd.position.set(0.1, 1.08, 0.08); body.add(dhd);
+        const dbk = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, 0.12), new THREE.MeshBasicMaterial({ color: 0xFB923C }));
+        dbk.position.set(0.1, 1.06, 0.2); body.add(dbk);
+      } else if (kind === 'cat') {
+        // #1 노란 오리 부리 가면!
+        const beak = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.13, 0.22), new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.4 }));
+        beak.position.set(0, -0.04, zf + 0.06); body.add(beak);
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 6), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+        tuft.position.set(0.05, 0.92, 0); body.add(tuft);
+      } else if (kind === 'potato') {
+        // #10 빨강 라바콘 모자!
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.56, 12), new THREE.MeshStandardMaterial({ color: 0xEF4444, roughness: 0.5 }));
+        cone.position.set(0.16, 1.04, 0); body.add(cone);
+        const cBand = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.09, 12), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+        cBand.position.set(0.16, 1.02, 0); body.add(cBand);
       }
     }
-
-    // 초롱초롱 큰 눈 + 이중 흰색 반짝이 하이라이트 + 볼터치 + 콩 코 + 미소 입!
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
-    const shineMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
-    const cheekMat = new THREE.MeshBasicMaterial({ color: 0xFF8FB1, transparent: true, opacity: 0.72 });
-    const zf = kind === 'cloud' ? 0.50 : 0.57;
-    [-0.22, 0.22].forEach(ex => {
-      const e = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 12), eyeMat);
-      e.scale.set(0.95, 1.15, 0.65); e.position.set(ex, 0.08, zf); body.add(e);
-      const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), shineMat);
-      s1.position.set(ex - 0.032, 0.125, zf + 0.055); body.add(s1);
-      const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), shineMat);
-      s2.position.set(ex + 0.032, 0.045, zf + 0.052); body.add(s2);
-      // 복숭아빛 빵빵 볼터치
-      const ck = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 8), cheekMat);
-      ck.scale.set(1.25, 0.62, 0.3); ck.position.set(ex * 1.62, -0.06, zf - 0.03); body.add(ck);
-    });
-    // 앙증맞은 코 & 미소 입
-    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), new THREE.MeshBasicMaterial({ color: 0x374151 }));
-    nose.scale.set(1.3, 0.85, 0.7); nose.position.set(0, -0.01, zf + 0.035); body.add(nose);
-    const smile = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 6, 12, Math.PI), eyeMat);
-    smile.position.set(0, -0.065, zf + 0.02); smile.rotation.z = Math.PI; body.add(smile);
-    // 통통한 양팔 젤리 손 + 아기 발 + 뽀짝 꼬리!
-    [-0.61, 0.61].forEach(hx => {
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), bodyMat);
-      hand.scale.set(0.9, 1.15, 0.85); hand.position.set(hx, -0.14, 0.14); body.add(hand);
-    });
-    [-0.24, 0.24].forEach(fx => {
-      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), bodyMat);
-      foot.scale.set(1.05, 0.68, 1.32); foot.position.set(fx, -0.54, 0.12); body.add(foot);
-    });
-    const tail = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshStandardMaterial({ color: isGold ? 0xFEF08A : 0xFFFFFF, roughness: 0.6 }));
-    tail.position.set(0, -0.24, -0.58); body.add(tail);
     if (beg) {
       [-1, 1].forEach(sg => {
-        const br = new THREE.Mesh(new THREE.BoxGeometry(0.22,0.05,0.04), eyeMat); br.position.set(sg*0.22,0.22,zf+0.03); br.rotation.z=sg*0.35; body.add(br);
+        const br = new THREE.Mesh(new THREE.BoxGeometry(0.22,0.05,0.04), eyeMat); br.position.set(sg*0.20,0.20,zf+0.03); br.rotation.z=sg*0.35; body.add(br);
       });
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.16,0.26,12), new THREE.MeshStandardMaterial({ color:0xCBD5E1, metalness:0.6, roughness:0.3 }));
       can.position.set(0.32,-0.18,zf+0.06); body.add(can);
