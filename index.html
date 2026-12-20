@@ -3578,7 +3578,7 @@
 
     // 카메라
     // 조이스틱으로 내 캐릭터 직접 이동 (현재 카메라 방향 기준!)
-    if (joyActive && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'visit' || viewMode === 'room') && (Math.abs(joyX) > 0.06 || Math.abs(joyY) > 0.06)) {
+    if (joyActive && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'visit' || viewMode === 'room' || viewMode === 'capy') && (Math.abs(joyX) > 0.06 || Math.abs(joyY) > 0.06)) {
       const fwdX = -Math.sin(yaw), fwdZ = -Math.cos(yaw);
       const rgtX = Math.cos(yaw), rgtZ = -Math.sin(yaw);
       const vx = fwdX * (-joyY) + rgtX * joyX;
@@ -3785,31 +3785,73 @@
     if (tBtn) tBtn.textContent = capyMode === 'disguise' ? '🔍 잡기 모드로' : '🦫 연기 변장하기';
   }
   rebuildCapyMe();
+  let capyFeedBusy = false;
+  const capySnacks = [];
   function handleCapyTap(rc) {
     if (capyMode === 'disguise') { toast('연기 중에는 조용히 숨어 있어야 해요! (잡기 모드로 전환)'); return; }
+    if (capyFeedBusy) return;
     const hits = rc.intersectObjects(capyHits, false);
     if (!hits.length) return;
     const idx = hits[0].object.userData.idx;
     const cm = capyList[idx];
     if (!cm) return;
-    if (cm.userData.isFake) {
-      S.pts = Math.max(0, S.pts - 30); save(); updatePts(); rebuildMe(); sfx('lose');
-      toast(`😱 앗!! 사람(${cm.userData.fakeName})이었다! 연기 당해서 -30P 뺏겼어요!`);
-      pushChat('🦫 카피바라', `푸하핫!! ${cm.userData.fakeName}: 나 카피바라 아닌데 속았네 ㅋㅋ +30P 꿀꺽!`, '#FB7185', 'all');
-    } else {
-      S.pts += 25; save(); updatePts(); rebuildMe(); sfx('win');
-      toast('🎉 진짜 카피바라 검거 성공!! +25P 획득!');
-      pushChat('♨️ 온천', '★ 나님이 진짜 카피바라를 잡아서 +25P를 획득했어요!', '#2DD4BF', 'all');
-    }
-    // 잡힌 자리에서 먼 곳으로 리스폰!
-    const na = Math.random() * Math.PI * 2, nr = 13.5 + Math.random() * 10;
-    cm.position.set(Math.cos(na) * nr, 0, Math.sin(na) * nr);
-    cm.userData.tx = cm.position.x; cm.userData.tz = cm.position.z;
-    cm.userData.isFake = Math.random() < 0.36;
-    cm.userData.fakeName = cm.userData.isFake ? fakeNames[Math.floor(Math.random() * fakeNames.length)] : null;
+    capyFeedBusy = true;
+    // 내 캐릭터가 카피바라를 향해 돌아서서 꾸벅 먹이 던지기 모션!
+    const dx = cm.position.x - capyMe.position.x, dz = cm.position.z - capyMe.position.z;
+    capyMe.rotation.y = Math.atan2(dx, dz);
+    capyMe.rotation.x = 0.42;
+    setTimeout(() => { if (capyMe) capyMe.rotation.x = 0; }, 380);
+    // 3D 당근/유자 먹이 포물선 투척!
+    const snack = new THREE.Group();
+    const sBody = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.52, 8), new THREE.MeshStandardMaterial({ color: 0xFB923C, roughness: 0.4 }));
+    sBody.rotation.z = Math.PI / 2; snack.add(sBody);
+    const sLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.08, 0.14), new THREE.MeshBasicMaterial({ color: 0x22C55E }));
+    sLeaf.position.x = -0.28; snack.add(sLeaf);
+    snack.position.set(capyMe.position.x, 1.35, capyMe.position.z);
+    sceneCapy.add(snack);
+    capySnacks.push({
+      mesh: snack,
+      sx: capyMe.position.x, sz: capyMe.position.z,
+      tx: cm.position.x, tz: cm.position.z,
+      prog: 0
+    });
+    toast('🥕 먹이를 톡 건네는 중... 냠냠!');
+    sfx('tap');
+    setTimeout(() => {
+      capyFeedBusy = false;
+      if (cm.userData.isFake) {
+        S.pts = Math.max(0, S.pts - 30); save(); updatePts(); rebuildMe(); sfx('lose');
+        toast(`😱 앗!! 사람(${cm.userData.fakeName})이었다! 연기 당해서 -30P 뺏겼어요!`);
+        pushChat('🦫 카피바라', `푸하핫!! ${cm.userData.fakeName}: 먹이 맛있게 잘 먹었다 ㅋㅋ 사람인데 속았네! +30P 꿀꺽!`, '#FB7185', 'all');
+      } else {
+        S.pts += 25; save(); updatePts(); rebuildMe(); sfx('win');
+        toast('🥕 진짜 카피바라 냠냠 검거 성공!! +25P 획득!');
+        pushChat('♨️ 온천', '★ 나님이 먹이로 진짜 카피바라를 길들여 +25P를 획득했어요!', '#2DD4BF', 'all');
+      }
+      // 잡힌 자리에서 먼 곳으로 리스폰!
+      const na = Math.random() * Math.PI * 2, nr = 13.5 + Math.random() * 10;
+      cm.position.set(Math.cos(na) * nr, 0, Math.sin(na) * nr);
+      cm.userData.tx = cm.position.x; cm.userData.tz = cm.position.z;
+      cm.userData.isFake = Math.random() < 0.36;
+      cm.userData.fakeName = cm.userData.isFake ? fakeNames[Math.floor(Math.random() * fakeNames.length)] : null;
+    }, 620);
   }
   function updateCapyScene(t, dt) {
     if (viewMode !== 'capy') return;
+    // 먹이 포물선 비행 애니메이션
+    for (let i = capySnacks.length - 1; i >= 0; i--) {
+      const sk = capySnacks[i];
+      sk.prog += dt * 1.9;
+      if (sk.prog >= 1) { sceneCapy.remove(sk.mesh); capySnacks.splice(i, 1); continue; }
+      const p = sk.prog;
+      sk.mesh.position.set(
+        sk.sx + (sk.tx - sk.sx) * p,
+        1.25 + Math.sin(p * Math.PI) * 2.4,
+        sk.sz + (sk.tz - sk.sz) * p
+      );
+      sk.mesh.rotation.y += dt * 12;
+      sk.mesh.rotation.x += dt * 8;
+    }
     capyList.forEach(cm => {
       const dx = cm.userData.tx - cm.position.x;
       const dz = cm.userData.tz - cm.position.z;
