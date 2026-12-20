@@ -198,12 +198,12 @@
   <div id="joyKnob" style="width:42px;height:42px;border-radius:50%;background:rgba(252,163,17,0.78);border:2px solid #FFF8EC;box-shadow:0 4px 14px rgba(252,163,17,0.45);pointer-events:none;transition:transform 0.04s"></div>
   <div style="position:absolute;bottom:-18px;font-size:10px;color:rgba(255,255,255,0.68);font-weight:700;letter-spacing:0.3px">이동 조이스틱</div>
 </div>
-<div id="bgmPicker" style="display:none;position:fixed;top:94px;right:14px;z-index:45;background:rgba(12,6,26,0.96);border:1.5px solid #38BDF8;border-radius:14px;padding:10px;min-width:205px;box-shadow:0 12px 32px rgba(0,0,0,0.72);flex-direction:column;gap:5px">
-  <div style="font-size:11px;font-weight:900;color:#7DD3FC;text-align:center;margin-bottom:2px">🎵 맵 자동 OST & EDM 6곡 순환</div>
-  <button class="chip" data-bt="auto" style="min-width:0;padding:7px;font-size:11.5px;border-color:#34D399;color:#A7F3D0">✨ 맵 자동 맞춤 재생 (추천)</button>
-  <button class="chip" data-bt="next_edm" style="min-width:0;padding:7px;font-size:11.5px;border-color:#F59E0B;color:#FDE68A">⏭ 다음 광장 EDM 넘기기</button>
-  <button class="chip" data-bt="1" style="min-width:0;padding:6px;font-size:11px">🏰 도시 OST (메이플 감성)</button>
-  <button class="chip" data-bt="2" style="min-width:0;padding:6px;font-size:11px">🏘️ 내 집 OST (따뜻한 오르골)</button>
+<div id="bgmPicker" style="display:none;position:fixed;top:94px;right:14px;z-index:45;background:rgba(12,6,26,0.96);border:1.5px solid #38BDF8;border-radius:14px;padding:10px;min-width:190px;box-shadow:0 12px 32px rgba(0,0,0,0.72);flex-direction:column;gap:5px">
+  <div style="font-size:11px;font-weight:900;color:#7DD3FC;text-align:center;margin-bottom:2px">🎵 배경음악</div>
+  <button class="chip" data-bt="auto" style="min-width:0;padding:7px;font-size:11.5px;border-color:#34D399;color:#A7F3D0">✨ 맵 자동 재생</button>
+  <button class="chip" data-bt="next_track" style="min-width:0;padding:7px;font-size:11.5px;border-color:#F59E0B;color:#FDE68A">⏭ 다음 곡 넘기기</button>
+  <button class="chip" data-bt="1" style="min-width:0;padding:6px;font-size:11px">🏰 도시 OST</button>
+  <button class="chip" data-bt="2" style="min-width:0;padding:6px;font-size:11px">🏘️ 내 집 OST</button>
   <button class="chip" data-bt="0" style="min-width:0;padding:6px;font-size:11px;color:#FCA5A5;border-color:#EF4444">🔇 음악 끄기</button>
 </div>
 <div id="pvpHud" style="display:none;position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:26;background:rgba(12,6,22,0.92);border:2px solid #FCA311;border-radius:16px;padding:12px 18px;color:#FFF8EC;text-align:center;min-width:250px;box-shadow:0 10px 34px rgba(0,0,0,0.65)">
@@ -801,22 +801,37 @@
   const padProg = [[261.6,329.6,392.0],[329.6,392.0,493.9],[293.7,349.2,440.0],[392.0,493.9,587.3]];
   const bassProg = [65.4, 82.4, 73.4, 98.0];
   let bgmTrack = 0; // 0=OFF, 1=EDM(132), 2=힙합(94), 3=로파이(78), 4=하우스(122)
+  const CITY_PLAYLIST = [
+    { name: '🏰 도시 1/4', src: 'bgm/plaza-maple.mp3' },
+    { name: '🏰 도시 2/4', src: 'bgm/city-2-harbor.mp3' },
+    { name: '🏰 도시 3/4', src: 'bgm/city-3-market.mp3' },
+    { name: '🏰 도시 4/4', src: 'bgm/city-4-sunset.mp3' }
+  ];
+  const HOME_PLAYLIST = [
+    { name: '🏘️ 내 집 1/4', src: 'bgm/town-cozy.mp3' },
+    { name: '🏘️ 내 집 2/4', src: 'bgm/home-2-morning.mp3' },
+    { name: '🏘️ 내 집 3/4', src: 'bgm/home-3-harp.mp3' },
+    { name: '🏘️ 내 집 4/4', src: 'bgm/home-4-cafe.mp3' }
+  ];
   const EDM_PLAYLIST = [
-    { name: '🔥 EDM 1/6', title: '페스티벌 메인스테이지', src: 'bgm/club-edm.mp3' },
-    { name: '⚡ EDM 2/6', title: '퓨처 베이스', src: 'bgm/edm-2-futurebass.mp3' },
-    { name: '🌅 EDM 3/6', title: '프로그레시브 하우스', src: 'bgm/edm-3-proghouse.mp3' },
-    { name: '🌴 EDM 4/6', title: '트로피컬 하우스', src: 'bgm/edm-4-tropical.mp3' },
-    { name: '🔊 EDM 5/6', title: '네온 일렉트로 바운스', src: 'bgm/edm-5-bounce.mp3' },
-    { name: '🌌 EDM 6/6', title: '멜로딕 레이저 트랜스', src: 'bgm/edm-6-trance.mp3' }
+    { name: '🔥 EDM 1/9', src: 'bgm/club-edm.mp3' },
+    { name: '⚡ EDM 2/9', src: 'bgm/edm-2-futurebass.mp3' },
+    { name: '🌅 EDM 3/9', src: 'bgm/edm-3-proghouse.mp3' },
+    { name: '🌴 EDM 4/9', src: 'bgm/edm-4-tropical.mp3' },
+    { name: '🔊 EDM 5/9', src: 'bgm/edm-5-bounce.mp3' },
+    { name: '🌌 EDM 6/9', src: 'bgm/edm-6-trance.mp3' },
+    { name: '🥁 EDM 7/9', src: 'bgm/edm-7-basshouse.mp3' },
+    { name: '✨ EDM 8/9', src: 'bgm/edm-8-kawaii.mp3' },
+    { name: '🚀 EDM 9/9', src: 'bgm/edm-9-synthwave.mp3' }
   ];
   const BGM_TRACKS = [
     { name: '🔇 BGM', src: '' },
-    { name: '🏰 도시 OST', src: 'bgm/plaza-maple.mp3' },
-    { name: '🏘️ 내 집 OST', src: 'bgm/town-cozy.mp3' },
+    CITY_PLAYLIST[0],
+    HOME_PLAYLIST[0],
     EDM_PLAYLIST[0]
   ];
-  let bgmAudio = null, bgmAutoZone = true, edmIdx = 0, lastZoneKey = '';
-  function loadAndPlaySrc(src, label, loopFlag, toastText) {
+  let bgmAudio = null, bgmAutoZone = true, bgmMode = 'auto', edmIdx = 0, cityIdx = 0, homeIdx = 0, lastZoneKey = '';
+  function loadAndPlaySrc(src, label, toastText) {
     const btn = document.getElementById('bgmBtn');
     if (btn) { btn.textContent = label; btn.classList.add('active'); }
     if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
@@ -826,38 +841,46 @@
       bgmAudio.volume = 0.55;
       bgmAudio.addEventListener('ended', () => {
         if (!bgmOn) return;
-        if (bgmAutoZone && typeof viewMode !== 'undefined' && (viewMode === 'plaza' || viewMode === 'guild')) {
-          playNextEdm();
-        } else {
-          bgmAudio.currentTime = 0; bgmAudio.play().catch(() => {});
-        }
+        playNextTrack();
       });
     }
-    bgmAudio.loop = !!loopFlag;
+    bgmAudio.loop = false;
     const targetUrl = new URL(src, location.href).href;
     if (bgmAudio.src !== targetUrl) { bgmAudio.src = src; bgmAudio.currentTime = 0; }
-    bgmAudio.play().then(() => { if (toastText) toast(toastText); }).catch(() => { toast('🎵 한 번 더 눌러서 재생해 주세요!'); });
+    bgmAudio.play().then(() => { if (toastText) toast(toastText); }).catch(() => { toast('🎵 한 번 더 눌러 주세요'); });
   }
-  function playNextEdm() {
-    bgmAutoZone = true; bgmOn = true;
-    edmIdx = (edmIdx + 1) % EDM_PLAYLIST.length;
-    const t = EDM_PLAYLIST[edmIdx];
-    loadAndPlaySrc(t.src, t.name, false, '🎵 광장 EDM: ' + t.title + ' (' + (edmIdx + 1) + '/' + EDM_PLAYLIST.length + ')');
+  function currentZoneKey() {
+    if (bgmMode === 'city') return 'city';
+    if (bgmMode === 'room') return 'room';
+    const vm = typeof viewMode !== 'undefined' ? viewMode : 'plaza';
+    return (vm === 'room' || vm === 'visit') ? 'room' : ((vm === 'city' || vm === 'capy') ? 'city' : 'plaza');
+  }
+  function playZoneTrack(zk) {
+    lastZoneKey = zk;
+    if (zk === 'room') {
+      const t = HOME_PLAYLIST[homeIdx];
+      loadAndPlaySrc(t.src, t.name, '🎵 ' + t.name);
+    } else if (zk === 'city') {
+      const t = CITY_PLAYLIST[cityIdx];
+      loadAndPlaySrc(t.src, t.name, '🎵 ' + t.name);
+    } else {
+      const t = EDM_PLAYLIST[edmIdx];
+      loadAndPlaySrc(t.src, t.name, '🎵 ' + t.name);
+    }
+  }
+  function playNextTrack() {
+    bgmOn = true;
+    const zk = currentZoneKey();
+    if (zk === 'room') homeIdx = (homeIdx + 1) % HOME_PLAYLIST.length;
+    else if (zk === 'city') cityIdx = (cityIdx + 1) % CITY_PLAYLIST.length;
+    else edmIdx = (edmIdx + 1) % EDM_PLAYLIST.length;
+    playZoneTrack(zk);
   }
   function syncZoneBgm(force) {
     if (!bgmOn || !bgmAutoZone) return;
-    const vm = typeof viewMode !== 'undefined' ? viewMode : 'plaza';
-    const zk = (vm === 'room' || vm === 'visit') ? 'room' : ((vm === 'city' || vm === 'capy') ? 'city' : 'plaza');
+    const zk = currentZoneKey();
     if (!force && zk === lastZoneKey) return;
-    lastZoneKey = zk;
-    if (zk === 'room') {
-      loadAndPlaySrc('bgm/town-cozy.mp3', '🏘️ 내 집 OST', true, '🎵 내 집 OST (따뜻한 오르골)');
-    } else if (zk === 'city') {
-      loadAndPlaySrc('bgm/plaza-maple.mp3', '🏰 도시 OST', true, '🎵 도시 OST (메이플 감성)');
-    } else {
-      const t = EDM_PLAYLIST[edmIdx];
-      loadAndPlaySrc(t.src, t.name, false, '🎵 광장 EDM: ' + t.title + ' (' + (edmIdx + 1) + '/' + EDM_PLAYLIST.length + ')');
-    }
+    playZoneTrack(zk);
   }
   setInterval(() => { if (bgmOn && bgmAutoZone) syncZoneBgm(false); }, 1000);
   function playRealBgm(idx) {
@@ -871,14 +894,14 @@
       return;
     }
     bgmTrack = idx; bgmOn = true; bgmAutoZone = false;
-    const info = BGM_TRACKS[idx] || BGM_TRACKS[1];
-    loadAndPlaySrc(info.src, info.name, true, '🎵 ' + info.name + ' 재생 중!');
+    bgmMode = idx === 1 ? 'city' : (idx === 2 ? 'room' : 'plaza');
+    playZoneTrack(bgmMode);
   }
   function toggleBgm(force) {
     if (typeof force === 'boolean') {
-      if (force) { bgmOn = true; bgmAutoZone = true; syncZoneBgm(true); }
+      if (force) { bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; syncZoneBgm(true); }
       else playRealBgm(0);
-    } else if (!bgmOn) { bgmOn = true; bgmAutoZone = true; syncZoneBgm(true); }
+    } else if (!bgmOn) { bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; syncZoneBgm(true); }
     else playRealBgm(0);
     return;
     if (bgmOn) {
@@ -3829,8 +3852,8 @@
       const pk = document.getElementById('bgmPicker');
       if (pk) pk.style.display = 'none';
       const v = btn.dataset.bt;
-      if (v === 'auto') { bgmOn = true; bgmAutoZone = true; syncZoneBgm(true); }
-      else if (v === 'next_edm') { playNextEdm(); }
+      if (v === 'auto') { bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; syncZoneBgm(true); }
+      else if (v === 'next_track') { playNextTrack(); }
       else { playRealBgm(+v); }
     };
   });
