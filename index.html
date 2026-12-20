@@ -1790,13 +1790,23 @@
     bbScreens.push(scr);
   }
 
-  // 광장 둘레 전광판 배치 (확대된 서브 전광판 6개 r = 39.5!)
-  [0.78, 1.57, 2.36, 3.14, 3.92, 5.5].forEach((a, i) => {
-    const r = 39.5;
-    const x = Math.cos(a) * r, z = Math.sin(a) * r;
-    const rotY = Math.atan2(-x, -z);
-    addBillboard(x, z, rotY, i % 2 === 1);
+  // 기존 r=39.5 중복 서브 전광판 6개 제거 (코너 배팅 랭킹 전광판과 겹침 완전 해소!)
+  // 왼쪽 아래(↙) 코너에 종합 배팅 랭킹 TOP 5 전광판 딱 1장만 광장 중앙을 향해 배치!
+  const overallBoardGrp = new THREE.Group();
+  overallBoardGrp.position.set(-31, 0, 28);
+  const ovP = new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.6 });
+  [-2.8, 2.8].forEach(ox => {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 5.2, 8), ovP);
+    p.position.set(ox, 2.6, 0); overallBoardGrp.add(p);
   });
+  const ovFrame = new THREE.Mesh(new THREE.BoxGeometry(9.6, 4.8, 0.28), new THREE.MeshStandardMaterial({ color: 0x0B1120, metalness: 0.5, roughness: 0.4 }));
+  ovFrame.position.set(0, 6.2, -0.18); overallBoardGrp.add(ovFrame);
+  const ovScr = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 4.4), new THREE.MeshBasicMaterial({ map: bbStockTex, side: THREE.DoubleSide }));
+  ovScr.position.set(0, 6.2, 0.02); ovScr.userData = { tab: 'rank' };
+  overallBoardGrp.add(ovScr);
+  overallBoardGrp.lookAt(0, 0, 0);
+  scenePlaza.add(overallBoardGrp);
+  bbScreens.push(ovScr);
 
   // ===== 초대형 메인 전광판 (BIG WIN / 잭팟 당첨자) =====
   const BIG_WINS = [
@@ -1882,7 +1892,7 @@
   mainScr.position.set(0, 12.6, 0.52);
   mainScr.userData = { tab: 'rank' };
   mainStage.add(mainScr);
-  mainStage.position.set(0, 0, -38.8);
+  mainStage.position.set(0, 0, -58.5);
   scenePlaza.add(mainStage);
   bbScreens.push(mainScr);
   drawMainJackpot();
