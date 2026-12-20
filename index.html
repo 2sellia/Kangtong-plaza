@@ -1597,6 +1597,28 @@
 
   function drawMainJackpot() {
     const c = jCtx;
+    if (window.__ktPartyPlayers && window.__ktPartyPlayers.length > 0) {
+      const pList = [...window.__ktPartyPlayers].sort((a, b) => b.pts - a.pts);
+      c.fillStyle = '#09071A'; c.fillRect(0, 0, 1024, 512);
+      c.strokeStyle = jFlash % 2 === 0 ? '#F472B6' : '#FACC15';
+      c.lineWidth = 14; c.strokeRect(10, 10, 1004, 492);
+      c.fillStyle = '#231338'; c.fillRect(24, 24, 976, 92);
+      c.fillStyle = '#FEF08A'; c.font = 'bold 44px sans-serif'; c.textAlign = 'center';
+      c.fillText(`🍻 파티 내기 전용판 · ${window.__ktPartyPenalty || '벌칙 내기'}`, 512, 86);
+      pList.slice(0, 6).forEach((p, i) => {
+        const y = 136 + i * 58;
+        const isLast = i === pList.length - 1;
+        c.fillStyle = i === 0 ? 'rgba(250,204,21,0.22)' : (isLast ? 'rgba(251,113,133,0.22)' : 'rgba(255,255,255,0.07)');
+        c.fillRect(42, y, 940, 48);
+        c.fillStyle = i === 0 ? '#FEF08A' : (isLast ? '#FDA4AF' : '#F8FAFC');
+        c.font = 'bold 30px sans-serif'; c.textAlign = 'left';
+        c.fillText(`${i === 0 ? '👑 1위 ' : (isLast ? '🥫 꼴찌 ' : (i + 1) + '위 ')}${p.name}`, 72, y + 34);
+        c.textAlign = 'right';
+        c.fillText(`${p.pts}P`, 950, y + 34);
+      });
+      jTex.needsUpdate = true;
+      return;
+    }
     c.fillStyle = '#07040C'; c.fillRect(0, 0, 1024, 512);
     // 강렬한 골드/크림슨 네온 프레임
     c.strokeStyle = jFlash % 2 === 0 ? '#FCA311' : '#EF4444';
@@ -4749,36 +4771,60 @@
     const pClose = document.getElementById('partyCloseBtn');
     const pBody = document.getElementById('partyBody');
     if (!pModal || !pOpen || !pBody) return;
-    let players = [], turn = 0, stake = 50, penalty = '아메리카노 쏘기 ☕', lastMsg = '';
+    let players = [], turn = 0, stake = 50, penalty = '아메리카노 쏘기 ☕', lastMsg = '', busy = false, partyCode = '';
+    function syncPartyBoard() {
+      window.__ktPartyPlayers = players.length ? players : null;
+      window.__ktPartyPenalty = penalty;
+      if (typeof drawMainJackpot === 'function') drawMainJackpot();
+    }
+    function partyRoomUrl() {
+      return 'https://2sellia.github.io/Kangtong-plaza/?room=party-' + encodeURIComponent(partyCode || 'main');
+    }
     function renderSetup() {
-      pBody.innerHTML = `<div style="font-size:11.5px;color:#CBD5E1;margin-bottom:5px;text-align:left">참가자 (쉼표로 구분 · 전원 100P 시작)</div>
-        <input id="pmNames" value="김대리, 박과장, 이주임, 나" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:12.5px;margin-bottom:8px" />
-        <div style="font-size:11.5px;color:#CBD5E1;margin-bottom:5px;text-align:left">꼴찌(거지 깡통) 벌칙</div>
-        <input id="pmPen" value="${penalty}" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FEF08A;font-size:12.5px;margin-bottom:12px" />
-        <button id="pmStart" class="chip acc" style="width:100%;padding:11px;font-size:13.5px;font-weight:900">🎲 배팅 내기 대회 시작!</button>`;
+      window.__ktPartyPlayers = null; if (typeof drawMainJackpot === 'function') drawMainJackpot();
+      pBody.innerHTML = `<div style="font-size:11.5px;color:#CBD5E1;margin-bottom:4px;text-align:left">참가자 (쉼표로 구분 · 전원 100P 시작)</div>
+        <input id="pmNames" value="김대리, 박과장, 이주임, 나" style="width:100%;padding:7px 9px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:12.5px;margin-bottom:7px" />
+        <div style="font-size:11.5px;color:#CBD5E1;margin-bottom:4px;text-align:left">꼴찌(거지 깡통) 벌칙 & 전용 방 코드</div>
+        <div style="display:flex;gap:5px;margin-bottom:10px">
+          <input id="pmPen" value="${penalty}" style="flex:1.4;min-width:0;padding:7px 9px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FEF08A;font-size:12px" />
+          <input id="pmCode" value="${partyCode || '회식1'}" placeholder="방코드" style="flex:0.8;min-width:0;padding:7px 8px;border-radius:10px;border:1px solid #38BDF8;background:#0F172A;color:#BAE6FD;font-size:12px" />
+        </div>
+        <button id="pmStart" class="chip acc" style="width:100%;padding:11px;font-size:13.5px;font-weight:900">🎲 전용 방 만들고 내기 시작!</button>`;
       document.getElementById('pmStart').onclick = () => {
         const ns = document.getElementById('pmNames').value.split(',').map(x => x.trim()).filter(Boolean);
         if (ns.length < 2) { toast('최소 2명 이름을 입력해 주세요!'); return; }
         penalty = (document.getElementById('pmPen').value || '커피 쏘기').trim();
+        partyCode = (document.getElementById('pmCode').value || 'party').trim().slice(0, 12);
         players = ns.map(name => ({ name, pts: 100 }));
-        turn = 0; stake = 50; lastMsg = '첫 번째 차례! 동전·홀짝을 골라 주세요!';
-        sfx('win'); renderMatch();
+        turn = 0; stake = 50; busy = false; lastMsg = '동전·홀짝을 골라 주세요! (1.35초 라이브 연출)';
+        // 참가자 전용 방 자동 이동!
+        window.__ktCustomRoom = 'party-' + partyCode;
+        const sb = document.getElementById('serverBtn'); if (sb) sb.textContent = `🍻 ${partyCode} 방 ▾`;
+        if (typeof connectMultiplayer === 'function' && typeof SUPABASE_URL_DEFAULT !== 'undefined') {
+          connectMultiplayer(localStorage.getItem('kt_sb_url') || SUPABASE_URL_DEFAULT, localStorage.getItem('kt_sb_key') || SUPABASE_KEY_DEFAULT, (document.getElementById('mpNick') || {}).value || '플레이어');
+        }
+        syncPartyBoard(); sfx('win'); renderMatch();
+        toast(`🍻 [${partyCode}] 전용 내기 방 & 전광판 ON!`);
       };
     }
     function renderMatch() {
+      syncPartyBoard();
       const sorted = [...players].sort((a, b) => b.pts - a.pts);
       const bankrupt = players.find(p => p.pts <= 0);
       const cur = players[turn % players.length];
-      let html = '';
+      let html = `<div style="display:flex;gap:5px;margin-bottom:7px">
+        <button id="pmShare" style="flex:1;padding:6px;border-radius:9px;border:0;background:linear-gradient(135deg,#FACC15,#F59E0B);color:#1A0B02;font-size:11px;font-weight:900;cursor:pointer">📲 내기방 공유</button>
+        <button id="pmCopy" class="chip" style="flex:0.8;min-width:0;padding:6px;font-size:11px;border-color:#38BDF8;color:#BAE6FD">📋 복사</button>
+      </div>`;
       if (bankrupt) {
-        html = `<div style="font-size:28px;margin:4px 0">🥫💥</div>
+        html += `<div style="font-size:32px;margin:4px 0">🥫💥</div>
           <div style="font-size:16px;font-weight:900;color:#FB7185;margin-bottom:4px">[${bankrupt.name}] 파산 거지 등극!!</div>
           <div style="font-size:13px;color:#FEF08A;font-weight:800;margin-bottom:10px">벌칙 당첨: ${penalty}</div>`;
       } else {
-        const stNow = Math.min(cur.pts, stake === 'all' ? cur.pts : stake);
-        html = `<div style="font-size:11px;color:#94A3B8;margin-bottom:2px">벌칙: <b style="color:#FEF08A">${penalty}</b></div>
+        html += `<div style="font-size:11px;color:#94A3B8;margin-bottom:2px">전용방: <b style="color:#38BDF8">${partyCode}</b> · 벌칙: <b style="color:#FEF08A">${penalty}</b></div>
           <div style="font-size:16px;font-weight:900;color:#38BDF8;margin-bottom:6px">차례: ${cur.name} (${cur.pts}P)</div>
-          <div style="display:flex;gap:4px;justify-content:center;margin-bottom:8px">
+          <div id="pmAnimStage" style="min-height:46px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#FEF08A;background:rgba(15,23,42,0.8);border-radius:12px;margin-bottom:7px">${lastMsg.startsWith('🎉') || lastMsg.startsWith('😢') ? lastMsg : '🎲 배팅 대기 중'}</div>
+          <div style="display:flex;gap:4px;justify-content:center;margin-bottom:7px">
             ${[20, 50, 'all'].map(a => `<button class="chip ${stake===a?'acc':''}" data-ps="${a}" style="min-width:0;padding:4px 10px;font-size:11px">${a==='all'?'올인!':a+'P'}</button>`).join('')}
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
@@ -4786,37 +4832,67 @@
             <button class="chip" data-pb="tail" style="min-width:0;padding:9px;font-size:12px">🪙 뒷면 (x2)</button>
             <button class="chip" data-pb="odd" style="min-width:0;padding:9px;font-size:12px">🎲 홀 (x2)</button>
             <button class="chip" data-pb="even" style="min-width:0;padding:9px;font-size:12px">🎲 짝 (x2)</button>
-          </div>
-          <div style="font-size:11.5px;color:#FDE047;min-height:18px;margin-bottom:8px">${lastMsg}</div>`;
+          </div>`;
       }
       html += `<div style="background:rgba(15,23,42,0.75);border-radius:10px;padding:8px 10px;text-align:left;font-size:11.5px;margin-bottom:8px">`
         + sorted.map((p, i) => `<div style="display:flex;justify-content:space-between;padding:2px 0;color:${i===0?'#FEF08A':(i===sorted.length-1?'#FB7185':'#E2E8F0')}">
             <span>${i===0?'👑':(i===sorted.length-1?'🥫':'•')} ${p.name}</span><b>${p.pts}P</b></div>`).join('')
-        + `</div><div style="display:flex;gap:5px"><button id="pmReset" class="chip" style="flex:1;padding:7px;font-size:11px">🔄 새 게임</button></div>`;
+        + `</div><button id="pmReset" class="chip" style="width:100%;padding:7px;font-size:11px">🔄 새 게임 / 전광판 복귀</button>`;
       pBody.innerHTML = html;
       document.getElementById('pmReset').onclick = renderSetup;
+      const u = partyRoomUrl();
+      document.getElementById('pmCopy').onclick = () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(() => toast('📋 내기방 링크 복사 완료!')).catch(() => prompt('복사하세요!', u));
+        else prompt('복사하세요!', u);
+      };
+      document.getElementById('pmShare').onclick = () => {
+        const msg = `🍻 깡통광장 [${partyCode}] 내기 전용 방! 벌칙: ${penalty}! 들어와서 한 판 붙자!`;
+        if (navigator.share) navigator.share({ title: '깡통광장 내기방', text: msg, url: u }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(msg + '\n' + u).then(() => toast('📋 내기방 초대 복사 완료!'));
+      };
       if (bankrupt) {
         pushChat('🍻 내기종료', `🥫 [${bankrupt.name}] 파산 거지 등극! 벌칙: ${penalty}!`, '#FB7185', 'all');
         return;
       }
       pBody.querySelectorAll('[data-ps]').forEach(b => b.onclick = () => {
+        if (busy) return;
         stake = b.dataset.ps === 'all' ? 'all' : +b.dataset.ps; renderMatch(); sfx('tap');
       });
       pBody.querySelectorAll('[data-pb]').forEach(b => b.onclick = () => {
+        if (busy) return;
+        busy = true;
         const bet = b.dataset.pb;
         const stNow = Math.min(cur.pts, stake === 'all' ? cur.pts : stake);
-        let won = false, label = '';
-        if (bet === 'head' || bet === 'tail') {
-          const r = Math.random() < 0.5 ? 'head' : 'tail';
-          won = bet === r; label = r === 'head' ? '앞면' : '뒷면';
-        } else {
-          const n = 1 + Math.floor(Math.random() * 6);
-          won = (bet === 'odd' && n % 2 === 1) || (bet === 'even' && n % 2 === 0);
-          label = `주사위 ${n}`;
-        }
-        if (won) { cur.pts += stNow; lastMsg = `🎉 ${cur.name} 승리(${label})! +${stNow}P`; sfx('win'); }
-        else { cur.pts = Math.max(0, cur.pts - stNow); lastMsg = `😢 ${cur.name} 패배(${label})! -${stNow}P`; sfx('lose'); }
-        turn++; renderMatch();
+        const stage = document.getElementById('pmAnimStage');
+        const isCoin = (bet === 'head' || bet === 'tail');
+        sfx('tap');
+        let ticks = 0;
+        const iv = setInterval(() => {
+          ticks++;
+          if (stage) {
+            stage.style.fontSize = '24px';
+            stage.style.color = ticks % 2 ? '#38BDF8' : '#FACC15';
+            stage.textContent = isCoin
+              ? (ticks % 2 ? '🪙 앞면...?' : '🟡 뒷면...?')
+              : `🎲 ${1 + Math.floor(Math.random() * 6)} 굴러가는 중...`;
+          }
+          if (ticks >= 14) {
+            clearInterval(iv);
+            let won = false, label = '';
+            if (isCoin) {
+              const r = Math.random() < 0.5 ? 'head' : 'tail';
+              won = bet === r; label = r === 'head' ? '앞면' : '뒷면';
+            } else {
+              const n = 1 + Math.floor(Math.random() * 6);
+              won = (bet === 'odd' && n % 2 === 1) || (bet === 'even' && n % 2 === 0);
+              label = `주사위 ${n}`;
+            }
+            if (won) { cur.pts += stNow; lastMsg = `🎉 ${cur.name} 승리(${label}) +${stNow}P`; sfx('win'); }
+            else { cur.pts = Math.max(0, cur.pts - stNow); lastMsg = `😢 ${cur.name} 패배(${label}) -${stNow}P`; sfx('lose'); }
+            turn++; busy = false;
+            renderMatch();
+          }
+        }, 95);
       });
     }
     pOpen.onclick = () => { pModal.style.display = 'flex'; if (!players.length) renderSetup(); else renderMatch(); sfx('tap'); };
