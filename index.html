@@ -262,6 +262,11 @@
 <button id="evtToggleBtn" style="position:fixed;right:14px;bottom:136px;z-index:16;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(147,51,234,0.45)">🎉 이벤트</button>
 <div id="evtBox" style="display:none;position:fixed;right:14px;bottom:244px;width:258px;max-height:360px;overflow-y:auto;z-index:22;background:rgba(12,6,26,0.94);border:1.5px solid #C084FC;border-radius:16px;padding:12px;color:#FFF8EC;box-shadow:0 12px 32px rgba(0,0,0,0.72);font-size:12px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#E9D5FF">🎉 페스티벌 이벤트 센터</b><button id="evtCloseBtn" style="background:none;border:none;color:#94A3B8;font-size:15px;cursor:pointer">✕</button></div>
+  <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.55)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b style="color:#FDE047">📅 7일 출석 체크</b><span id="attDayLbl" style="font-size:10.5px;color:#FEF08A">1일차</span></div>
+    <button id="attClaimBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#FACC15;color:#FEF08A;font-weight:900">🎁 오늘 출석 보상 받기</button>
+    <div id="badgeBox" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-size:10px"></div>
+  </div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(20,184,166,0.16);border:1px solid #2DD4BF">
     <div style="font-weight:800;color:#99F6E4;margin-bottom:4px">🦫 신규 미니게임 · 카피바라 잡기!</div>
     <button id="capyEnterBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#2DD4BF;color:#CCFBF1;font-weight:900">♨️ 카피바라 온천 맵 입장하기</button>
@@ -5363,9 +5368,20 @@
         if (!payload || payload.id === mpId) return;
         const p = getOrCreatePeer(payload.id, payload.nick, 0x38BDF8);
         p.x = payload.x || 0; p.z = payload.z || 0; p.scene = payload.scene || 'plaza';
-        const targetScene = p.scene === 'city' ? sceneCity : scenePlaza;
+        const targetScene = p.scene === 'city' ? sceneCity : (p.scene === 'capy' ? sceneCapy : (p.scene === 'guild' ? sceneGuildCity : scenePlaza));
         if (p.g.parent !== targetScene) targetScene.add(p.g);
         p.g.position.set(p.x, 0, p.z);
+      });
+      mpChannel.on('broadcast', { event: 'capy_sync' }, ({ payload }) => {
+        if (!payload || payload.id === mpId) return;
+        const p = getOrCreatePeer(payload.id, payload.nick || '카피바라', 0x2DD4BF);
+        if (p.g.parent !== sceneCapy) sceneCapy.add(p.g);
+        p.g.position.set(payload.x || 0, 0, payload.z || 0);
+      });
+      mpChannel.on('broadcast', { event: 'pvp_rps' }, ({ payload }) => {
+        if (!payload || payload.id === mpId) return;
+        window.__ktLastRemoteRps = payload;
+        toast('⚔️ ' + (payload.nick || '상대') + '님이 가위바위보 선택 완료!');
       });
       mpChannel.on('broadcast', { event: 'chat' }, ({ payload }) => {
         if (!payload || payload.id === mpId) return;
@@ -5402,6 +5418,95 @@
     mpChannel.send({ type: 'broadcast', event: 'pos', payload: { id: mpId, nick: mpNickEl.value.trim() || '유저', x: +tgt.position.x.toFixed(2), z: +tgt.position.z.toFixed(2), scene: viewMode } });
   }, 180);
   if (SUPABASE_URL_DEFAULT && SUPABASE_ANON_DEFAULT) connectMultiplayer(SUPABASE_URL_DEFAULT, SUPABASE_ANON_DEFAULT, mpNickEl.value);
+  // === #2 거리별 닉네임/날개 겹침 자동 페이드 + #4 30초 튜토리얼 + #5 7일 출석·업적 배지 ===
+  setInterval(() => {
+    try {
+      if (typeof viewMode === 'undefined' || viewMode !== 'plaza' || typeof camera === 'undefined') return;
+      const cx = camera.position.x, cz = camera.position.z;
+      const tmp = new THREE.Vector3();
+      scenePlaza.traverse(obj => {
+        if (!obj.isSprite || !obj.material) return;
+        if (obj.renderOrder >= 900) return; // keep speech bubbles crisp
+        obj.getWorldPosition(tmp);
+        const d = Math.hypot(tmp.x - cx, tmp.z - cz);
+        obj.material.opacity = d < 18 ? 1.0 : (d < 30 ? Math.max(0.22, 1.0 - (d - 18) / 15) : 0.08);
+      });
+    } catch (e) {}
+  }, 180);
+
+  (function initLaunchPolish() {
+    // #3 live sync helpers
+    window.__ktSendCapy = (x, z) => { try { if (mpChannel) mpChannel.send({ type: 'broadcast', event: 'capy_sync', payload: { id: mpId, nick: mpNickEl ? mpNickEl.value : '유저', x, z } }); } catch (e) {} };
+    window.__ktSendRps = (choice) => { try { if (mpChannel) mpChannel.send({ type: 'broadcast', event: 'pvp_rps', payload: { id: mpId, nick: mpNickEl ? mpNickEl.value : '유저', choice } }); } catch (e) {} };
+
+    // #4 first 30s tutorial strip
+    if (!localStorage.getItem('kt_tut_done')) {
+      const tut = document.createElement('div');
+      tut.id = 'tutStrip';
+      tut.style.cssText = 'position:fixed;bottom:148px;left:50%;transform:translateX(-50%);z-index:25;background:rgba(15,23,42,0.92);border:1.5px solid #38BDF8;color:#E0F2FE;padding:7px 13px;border-radius:99px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,0.55);white-space:nowrap';
+      let step = 1;
+      tut.innerHTML = '<span>🎯 튜토리얼 1/2: 화면 조이스틱으로 걸어 보세요!</span><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
+      document.body.appendChild(tut);
+      document.getElementById('tutSkip').onclick = () => { localStorage.setItem('kt_tut_done', '1'); tut.remove(); };
+      const jChk = setInterval(() => {
+        if (step === 1 && typeof joyActive !== 'undefined' && joyActive) {
+          step = 2;
+          tut.innerHTML = '<span>🎉 튜토리얼 2/2: <b>50P 뿌리기</b>나 <b>이벤트</b>를 눌러 보세요!</span><button id="tutClaim" style="background:#10B981;border:none;color:#052E16;border-radius:99px;padding:3px 9px;font-weight:900;font-size:10.5px;cursor:pointer">완료 +100P</button>';
+          document.getElementById('tutClaim').onclick = () => {
+            localStorage.setItem('kt_tut_done', '1');
+            if (typeof S !== 'undefined') { S.pts = (S.pts || 0) + 100; if (typeof save === 'function') save(); if (typeof renderTop === 'function') renderTop(); }
+            toast('🎁 튜토리얼 완료! +100P 지급!');
+            tut.remove();
+            clearInterval(jChk);
+          };
+        }
+      }, 300);
+    }
+
+    // #5 7-day attendance + 5 achievement badges
+    const REWARDS = [50, 80, 100, 120, 150, 200, 300];
+    const lbl = document.getElementById('attDayLbl');
+    const btn = document.getElementById('attClaimBtn');
+    const bBox = document.getElementById('badgeBox');
+    const today = new Date().toISOString().slice(0, 10);
+    let streak = +(localStorage.getItem('kt_att_days') || 0);
+    const last = localStorage.getItem('kt_att_last') || '';
+    function renderAttAndBadges() {
+      if (lbl) lbl.textContent = (streak || 0) + '/7일';
+      if (btn) {
+        if (last === today || localStorage.getItem('kt_att_last') === today) {
+          btn.textContent = '✅ 오늘 출석 완료'; btn.disabled = true; btn.style.opacity = '0.6';
+        } else {
+          const nextR = REWARDS[streak % 7];
+          btn.textContent = '🎁 ' + ((streak % 7) + 1) + '일차 출석 +' + nextR + 'P';
+        }
+      }
+      if (bBox) {
+        const ptsNow = (typeof S !== 'undefined' && S.pts) || 0;
+        const likesNow = (typeof S !== 'undefined' && S.likes) || 0;
+        const badges = [
+          { t: '👟 첫걸음', ok: !!localStorage.getItem('kt_tut_done') },
+          { t: '💰 큰손', ok: ptsNow >= 3000 },
+          { t: '❤️ 인싸', ok: likesNow >= 10 },
+          { t: '📅 3일 개근', ok: streak >= 3 },
+          { t: '👑 7일 전설', ok: streak >= 7 }
+        ];
+        bBox.innerHTML = badges.map(b => '<span style="padding:2px 6px;border-radius:99px;border:1px solid ' + (b.ok ? '#34D399;background:rgba(16,185,129,0.22);color:#A7F3D0' : 'rgba(148,163,184,0.35);color:#94A3B8') + '">' + b.t + '</span>').join('');
+      }
+    }
+    if (btn) btn.onclick = () => {
+      if (localStorage.getItem('kt_att_last') === today) return;
+      const reward = REWARDS[streak % 7];
+      streak = (streak % 7) + 1;
+      localStorage.setItem('kt_att_days', String(streak));
+      localStorage.setItem('kt_att_last', today);
+      if (typeof S !== 'undefined') { S.pts = (S.pts || 0) + reward; if (typeof save === 'function') save(); if (typeof renderTop === 'function') renderTop(); }
+      toast('📅 ' + streak + '일차 출석 보상 +' + reward + 'P!');
+      renderAttAndBadges();
+    };
+    renderAttAndBadges();
+    setInterval(renderAttAndBadges, 4000);
+  })();
   animate();
 })();
 </script>
