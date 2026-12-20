@@ -1750,24 +1750,24 @@
   const bbStockMat = new THREE.MeshBasicMaterial({ map: bbStockTex });
 
   function drawStockCanvas(c) {
-    c.fillStyle = '#0B1622'; c.fillRect(0, 0, 512, 320);
-    c.strokeStyle = cbAlert ? '#FB7185' : '#6EE7B7'; c.lineWidth = 6; c.strokeRect(8, 8, 496, 304);
-    c.fillStyle = cbAlert ? '#421622' : '#12292D'; c.fillRect(14, 14, 484, 58);
-    c.fillStyle = cbAlert ? '#FB7185' : '#6EE7B7'; c.beginPath(); c.arc(38, 43, 8, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#0B1020'; c.fillRect(0, 0, 512, 320);
+    c.strokeStyle = '#FACC15'; c.lineWidth = 6; c.strokeRect(8, 8, 496, 304);
+    c.fillStyle = '#1E1B4B'; c.fillRect(14, 14, 484, 58);
+    c.fillStyle = '#FACC15'; c.beginPath(); c.arc(38, 43, 8, 0, Math.PI * 2); c.fill();
     c.font = 'bold 24px sans-serif'; c.textAlign = 'left';
-    c.fillText(cbAlert ? '서킷브레이커 발동!' : '깡스닥 LIVE 시세', 58, 51);
-    c.fillStyle = '#DCE8EE'; c.font = 'bold 18px sans-serif'; c.textAlign = 'right';
-    c.fillText('실시간 수요 연동', 480, 50);
-    MK.forEach((m, i) => {
-      const y = 84 + i * 44, diff = m.price - m.prev, pct = ((m.price - m.base) / m.base) * 100;
-      c.fillStyle = m.halt > 0 ? 'rgba(251,113,133,0.22)' : (i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.02)');
+    c.fillText('🏆 배팅 랭킹 TOP 5', 58, 51);
+    c.fillStyle = '#93C5FD'; c.font = 'bold 17px sans-serif'; c.textAlign = 'right';
+    c.fillText('룰렛 · 홀짝 · 동전', 480, 50);
+    const ranks = (typeof getRankList === 'function' ? getRankList() : []).slice(0, 5);
+    const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+    ranks.forEach((row, i) => {
+      const y = 84 + i * 44;
+      c.fillStyle = row.me ? 'rgba(250,204,21,0.22)' : (i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.02)');
       c.fillRect(22, y, 468, 36);
-      c.fillStyle = '#E2E8F0'; c.font = 'bold 20px sans-serif'; c.textAlign = 'left';
-      c.fillText(m.name, 34, y + 25);
-      c.fillStyle = m.halt > 0 ? '#FB7185' : '#94A3B8'; c.font = 'bold 15px sans-serif';
-      c.fillText(m.halt > 0 ? '정지' : m.cat, 195, y + 24);
-      c.fillStyle = diff >= 0 ? '#6EE7B7' : '#FB7185'; c.font = 'bold 20px sans-serif'; c.textAlign = 'right';
-      c.fillText(`${m.price}P (${pct >= 0 ? '+' : ''}${pct.toFixed(0)}%)`, 476, y + 25);
+      c.fillStyle = i === 0 ? '#FEF08A' : '#F8FAFC'; c.font = 'bold 20px sans-serif'; c.textAlign = 'left';
+      c.fillText(`${medals[i] || (i+1)}  ${String(row.name || '유저').slice(0, 10)}`, 34, y + 25);
+      c.fillStyle = '#6EE7B7'; c.font = 'bold 20px sans-serif'; c.textAlign = 'right';
+      c.fillText(`${(row.pts || 0).toLocaleString()}P`, 476, y + 25);
     });
     bbStockTex.needsUpdate = true;
   }
@@ -5323,9 +5323,9 @@
 
   // ===== 🎰 VIP 카지노 3D 파빌리온 + 바깥쪽 워프 포탈 3개 + 독립 3D 카지노 룸(sceneCasino)! =====
   const __ktCasinoZones = [
-    { id: 'roulette', title: '🎰 룰렛 VIP', sub: '황금깡통 x8', x: -18, z: -18, px: -22, pz: -20, col: '#FACC15', hex: 0xFACC15, hist: ['x2', '꽝', 'x8', 'x2'] },
-    { id: 'dice',     title: '🎲 홀짝 VIP', sub: '주사위 딱 7', x: 0,   z: -24, px: 0,   pz: -28, col: '#38BDF8', hex: 0x38BDF8, hist: ['홀', '짝', '7', '홀'] },
-    { id: 'coin',     title: '🪙 동전 VIP', sub: '앞/뒤 x1.95', x: 18,  z: -18, px: 22,  pz: -20, col: '#FB7185', hex: 0xFB7185, hist: ['앞', '앞', '뒤', '앞'] }
+    { id: 'roulette', title: '🎰 룰렛 VIP', sub: '황금깡통 x8', x: -18, z: -18, px: -22, pz: -20, col: '#FACC15', hex: 0xFACC15, bgHex: 0x1A1204, hist: ['x2', '꽝', 'x8', 'x2'], top: [['★ 나', 200000], ['말랑킹', 1840], ['냥냥타워', 1220]] },
+    { id: 'dice',     title: '🎲 홀짝 VIP', sub: '주사위 딱 7', x: 0,   z: -24, px: 0,   pz: -28, col: '#38BDF8', hex: 0x38BDF8, bgHex: 0x061326, hist: ['홀', '짝', '7', '홀'], top: [['★ 나', 200000], ['구름요정', 2250], ['도토리부자', 1450]] },
+    { id: 'coin',     title: '🪙 동전 VIP', sub: '앞/뒤 x1.95', x: 18,  z: -18, px: 22,  pz: -20, col: '#FB7185', hex: 0xFB7185, bgHex: 0x200816, hist: ['앞', '앞', '뒤', '앞'], top: [['★ 나', 200000], ['도토리부자', 1600], ['감자대장', 980]] }
   ];
   const sceneCasino = new THREE.Scene();
   sceneCasino.background = new THREE.Color(0x090D18);
@@ -5387,8 +5387,9 @@
       cx.fillStyle = '#FFFFFF'; cx.font = 'bold 28px sans-serif';
       cx.fillText(String(it).slice(0, 4), rx + w / 2, 151);
     });
-    cx.fillStyle = '#94A3B8'; cx.font = 'bold 18px sans-serif';
-    cx.fillText('포탈 진입 시 자동 순간이동 + 배팅 오픈', 256, 198);
+    cx.fillStyle = '#FEF08A'; cx.font = 'bold 17px sans-serif';
+    const topStr = (z.top || []).slice(0, 3).map((r, idx) => `${['🥇','🥈','🥉'][idx]}${r[0]} ${Number(r[1]).toLocaleString()}P`).join('  ·  ');
+    cx.fillText(topStr || '포탈 진입 시 전용 룸 이동!', 256, 198);
     z.tex.needsUpdate = true;
   }
   __ktCasinoZones.forEach(z => {
@@ -5499,17 +5500,23 @@
   function __enterCasinoZone(z, warpNow) {
     window.__curCasinoZoneId = z.id;
     viewMode = 'casino';
+    // 각 포탈마다 완전히 다른 테마 컬러의 독립 3D 카지노 룸으로 전환!
+    sceneCasino.background.setHex(z.bgHex || 0x090D18);
+    sceneCasino.fog.color.setHex(z.bgHex || 0x090D18);
+    csGoldRim.material.color.setHex(z.hex || 0xFACC15);
+    csTableRim.material.color.setHex(z.hex || 0xFACC15);
     casinoMe.position.set(0, 0, 9);
     casinoMe.rotation.y = Math.PI;
     tYaw = 0; tDist = 17;
-    __drawCasinoRoomBoard(z.title + ' · 전용 룸', z.hist);
-    document.getElementById('casinoHudTitle').textContent = z.title + ' 룸';
+    const rankLine = (z.top || []).slice(0, 3).map((r, idx) => `${['🥇','🥈','🥉'][idx]} ${r[0]} ${Number(r[1]).toLocaleString()}P`).join(' · ');
+    __drawCasinoRoomBoard(`${z.title} · 전용 독립 룸`, [rankLine, (z.hist || []).slice(-4).join('  ·  ')]);
+    document.getElementById('casinoHudTitle').textContent = `${z.title} 독립 룸`;
     __casinoHud.style.display = 'flex';
     betMode = z.id;
     activeTab = 'act';
     setTab('act');
     if (typeof sfx === 'function') try { sfx('win'); } catch (e) {}
-    toast(`✨ ${z.title} 전용 룸 입장!`);
+    toast(`✨ ${z.title} 독립 룸으로 이동했어요!`);
   }
   document.getElementById('pcCancel').onclick = () => { __pcModal.style.display = 'none'; __portalCd = Date.now() + 4500; __pendingPortalZone = null; };
   document.getElementById('pcEnter').onclick = () => {
