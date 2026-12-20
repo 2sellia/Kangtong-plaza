@@ -2536,8 +2536,14 @@
   }
   const myCurRank = () => (typeof getRankList === 'function') ? (getRankList().findIndex(x => x.me) + 1) : 5;
   const myTagText = () => {
-    const base = S.pts < 10 ? (S.pts <= 2 ? '⛈️ 전설거지' : (S.pts <= 5 ? '🌧️ 숙련거지' : '🥫 초보거지')) : '★ 나';
-    return (S.crew && S.crew !== '무소속') ? `[${S.crew}] ${base}` : base;
+    const nick = (typeof window !== 'undefined' && window.__ktMyNick) || '★ 나';
+    const base = S.pts < 10 ? (S.pts <= 2 ? '⛈️ 전설거지' : (S.pts <= 5 ? '🌧️ 숙련거지' : '🥫 초보거지')) : nick;
+    const parts = [];
+    if (S.title) parts.push(`[${S.title}]`);
+    else if (S.crew && S.crew !== '무소속') parts.push(`[${S.crew}]`);
+    parts.push(base);
+    if (S.partner) parts.push((S.married ? '💍' : '💕') + S.partner);
+    return parts.join(' ');
   };
   if (S.pts < 10) decorateBeggar(me, S.pts);
   me.add(makeNameTag(myTagText(), true, S.pts < 10 ? 25 : myCurRank()));
@@ -6175,6 +6181,73 @@
     }
   }
   ['pointerdown', 'click'].forEach(ev => document.addEventListener(ev, __closeAllPanelsOnOutside, true));
+    const eb0 = document.getElementById('evtBox');
+    if (eb0 && !document.getElementById('coupleTitleBox')) {
+      const box = document.createElement('div');
+      box.id = 'coupleTitleBox';
+      box.style.cssText = 'margin-top:10px;background:rgba(15,23,42,0.92);border:1px solid rgba(244,114,182,0.55);border-radius:14px;padding:10px';
+      const TITLES = ['', '챌린저', '큰손', '인싸', '럭키가이', '광장스타', '사랑꾼', '품절'];
+      const CANDIDATES = ['말랑킹', '도토리부자', '구름요정', '냥냥타워', '감자대장'];
+      const renderCT = () => {
+        const partner = S.partner || '';
+        const married = !!S.married;
+        box.innerHTML = `<div style="font-size:12px;font-weight:900;color:#F9A8D4;margin-bottom:6px">🏷️ 닉네임 칭호 장착 (닉네임 옆 표시!)</div>`
+          + `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px">`
+          + TITLES.map(tt => `<button data-set-title="${tt}" style="padding:4px 8px;border-radius:999px;font-size:10.5px;font-weight:800;border:${(S.title||'')===tt?'1.5px solid #FACC15':'1px solid rgba(255,255,255,0.16)'};background:${(S.title||'')===tt?'rgba(250,204,21,0.22)':'rgba(255,255,255,0.06)'};color:#FFF">${tt ? '['+tt+']' : '없음'}</button>`).join('')
+          + `</div>`
+          + `<div style="font-size:12px;font-weight:900;color:#FBCFE8;margin-bottom:6px">${married ? '💍 행복한 결혼 생활 중!' : (partner ? '💕 달달한 연애 중!' : '💌 연인 고백 · 💍 결혼하기')}</div>`
+          + (partner
+            ? `<div style="font-size:11.5px;color:#FFF;background:rgba(244,114,182,0.14);border-radius:10px;padding:8px;margin-bottom:6px"><b>${married ? '💍 배우자' : '💕 연인'}:</b> ${partner} ${married ? '· 결혼 완료!' : '· D+1'}</div>`
+              + `<div style="display:flex;gap:6px">`
+              + (!married ? `<button id="ctMarryBtn" style="flex:1;padding:7px;border:0;border-radius:10px;background:linear-gradient(135deg,#F472B6,#F59E0B);color:#0B0E17;font-weight:900;font-size:11px">💍 결혼식 올리기 (500P)</button>` : '')
+              + `<button id="ctGiftBtn" style="flex:1;padding:7px;border:0;border-radius:10px;background:#EC4899;color:#FFF;font-weight:800;font-size:11px">🎁 선물 (30P · ❤️+5)</button>`
+              + `<button id="ctBreakBtn" style="padding:7px 10px;border:1px solid rgba(255,255,255,0.2);border-radius:10px;background:transparent;color:#CBD5E1;font-weight:700;font-size:11px">💔 이별</button>`
+              + `</div>`
+            : `<div style="display:flex;gap:5px;margin-bottom:6px"><input id="ctPartnerInp" placeholder="친구 닉네임 직접 입력..." style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0B1220;color:#FFF;font-size:11px">`
+              + `<button id="ctConfessBtn" style="padding:6px 10px;border:0;border-radius:8px;background:#EC4899;color:#FFF;font-weight:900;font-size:11px">💌 고백 (50P)</button></div>`
+              + `<div style="display:flex;flex-wrap:wrap;gap:4px">${CANDIDATES.map(cn => `<button data-pick-ct="${cn}" style="padding:4px 8px;border-radius:999px;border:1px solid rgba(244,114,182,0.35);background:rgba(244,114,182,0.1);color:#FBCFE8;font-size:10px;font-weight:700">${cn}</button>`).join('')}</div>`);
+        box.querySelectorAll('[data-set-title]').forEach(b => b.onclick = () => {
+          S.title = b.dataset.setTitle; save(); rebuildMe(); sfx('tap');
+          toast(S.title ? `🏷️ [${S.title}] 칭호 장착!` : '칭호를 해제했어요!');
+          renderCT();
+        });
+        box.querySelectorAll('[data-pick-ct]').forEach(b => b.onclick = () => {
+          const inp = document.getElementById('ctPartnerInp'); if (inp) inp.value = b.dataset.pickCt;
+        });
+        const cf = document.getElementById('ctConfessBtn');
+        if (cf) cf.onclick = () => {
+          const nm = (document.getElementById('ctPartnerInp')?.value || '').trim() || '구름요정';
+          if (S.pts < 50) { toast('포인트가 부족해요 (50P 필요)'); return; }
+          S.pts -= 50; S.partner = nm; S.married = false; S.title = '사랑꾼'; S.likes = (S.likes || 0) + 5;
+          save(); updatePts(); rebuildMe(); sfx('win');
+          pushChat('💞 깡통 큐피드', `축하해요! ${(window.__ktMyNick||'★ 나')} ♥ ${nm} 연인이 탄생했어요!!`, '#F472B6');
+          toast(`💕 ${nm}님과 연인이 되었어요! (❤️+5)`); renderCT();
+        };
+        const mb = document.getElementById('ctMarryBtn');
+        if (mb) mb.onclick = () => {
+          if (S.pts < 500) { toast('결혼식 비용 500P가 필요해요!'); return; }
+          S.pts -= 500; S.married = true; S.title = '품절'; S.likes = (S.likes || 0) + 20;
+          save(); updatePts(); rebuildMe(); sfx('win');
+          if (typeof spawnBurst === 'function') spawnBurst(me.position.x, 1.5, me.position.z, 0xFDE047, 26);
+          pushChat('💍 깡통 웨딩홀', `🎊 경축!! ${(window.__ktMyNick||'★ 나')} ♥ ${S.partner} 결혼식을 올렸습니다!! 모두 축하해 주세요!!`, '#FACC15');
+          toast(`💍 ${S.partner}님과 결혼 완료!! (❤️+20)`); renderCT();
+        };
+        const gb = document.getElementById('ctGiftBtn');
+        if (gb) gb.onclick = () => {
+          if (S.pts < 30) { toast('30P가 필요해요!'); return; }
+          S.pts -= 30; S.likes = (S.likes || 0) + 5; save(); updatePts(); sfx('win');
+          pushChat(S.partner, `고마워 자기야!! 최고다 최고 💕`, '#F9A8D4');
+          toast(`🎁 ${S.partner}님에게 선물 완료! (❤️+5)`);
+        };
+        const br = document.getElementById('ctBreakBtn');
+        if (br) br.onclick = () => {
+          const old = S.partner; S.partner = ''; S.married = false; if (S.title === '품절' || S.title === '사랑꾼') S.title = '';
+          save(); rebuildMe(); sfx('tap'); toast(`💔 ${old}님과 각자의 길을 걷기로 했어요.`); renderCT();
+        };
+      };
+      renderCT();
+      eb0.appendChild(box);
+    }
   animate();
 })();
 </script>
