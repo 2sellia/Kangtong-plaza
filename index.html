@@ -1519,12 +1519,12 @@
   const msMat = new THREE.MeshStandardMaterial({ color: 0x110B14, roughness: 0.35, metalness: 0.78 });
   [-11.2, 11.2].forEach(px => {
     const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.9, 16.0, 0.9), msMat);
-    pillar.position.set(px, 8.0, 0); mainStage.add(pillar);
+    pillar.position.set(px, 8.0, -1.2); mainStage.add(pillar);
   });
   const mainFrame = new THREE.Mesh(new THREE.BoxGeometry(28.0, 14.0, 0.78), msMat);
   mainFrame.position.set(0, 12.6, 0); mainStage.add(mainFrame);
   const mainScr = new THREE.Mesh(new THREE.PlaneGeometry(26.6, 12.8), new THREE.MeshBasicMaterial({ map: jTex }));
-  mainScr.position.set(0, 12.6, 0.42);
+  mainScr.position.set(0, 12.6, 0.52);
   mainScr.userData = { tab: 'rank' };
   mainStage.add(mainScr);
   mainStage.position.set(0, 0, -38.8);
