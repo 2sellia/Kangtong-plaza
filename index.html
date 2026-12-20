@@ -577,6 +577,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <script>
 (function(){
   if (!window.THREE) { document.getElementById('fallback').style.display = 'flex'; return; }
@@ -1915,10 +1916,36 @@
     const zf = 0.505;
 
     if (kind === 'doll' || !kind) {
-      // 실제 CC0 3D GLB 아바타 탑재! (VTuber Style Anime Girl · 1.8MB · 19,396 tris · 상업용 OK!)
-      const mountGlb = (proto) => {
-        const clone = proto.clone(true);
+      // 실제 CC0 24본 리깅 3D GLB 아바타 탑재! (VTuber Style Anime Girl Rigged · 12개 CC0 애니메이션 내장!)
+      window.__ktGlbMixers = window.__ktGlbMixers || [];
+      const mountGlb = (proto, anims) => {
+        const clone = (THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
+          ? THREE.SkeletonUtils.clone(proto)
+          : proto.clone(true);
         body.add(clone);
+        if (anims && anims.length) {
+          const mixer = new THREE.AnimationMixer(clone);
+          const actions = {};
+          anims.forEach((clip) => {
+            if (clip && clip.name) actions[clip.name] = mixer.clipAction(clip);
+          });
+          let curName = '';
+          const playAnim = (name, fade = 0.2) => {
+            const next = actions[name] || actions['Idle'];
+            if (!next || curName === name) return;
+            const prev = curName ? actions[curName] : null;
+            next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(fade).play();
+            if (prev && prev !== next) prev.fadeOut(fade);
+            curName = name;
+            g.userData.glbActive = name;
+          };
+          g.userData.glbMixer = mixer;
+          g.userData.glbActions = actions;
+          g.userData.playAnim = playAnim;
+          playAnim('Idle', 0.01);
+          window.__ktGlbMixers.push({ g, mixer });
+          if (window.__ktGlbMixers.length > 60) window.__ktGlbMixers = window.__ktGlbMixers.filter((it) => it && it.g);
+        }
       };
       body.position.y = 0;
       if (isGold) {
@@ -1927,14 +1954,14 @@
         gHalo.rotation.x = Math.PI / 2; gHalo.position.y = 0.05; g.add(gHalo);
       }
       if (window.__vtuberGirlProto) {
-        mountGlb(window.__vtuberGirlProto);
+        mountGlb(window.__vtuberGirlProto, window.__vtuberGirlAnims);
       } else {
         window.__vtuberGirlWaiters = window.__vtuberGirlWaiters || [];
         window.__vtuberGirlWaiters.push(mountGlb);
         if (!window.__vtuberGirlLoading && THREE.GLTFLoader) {
           window.__vtuberGirlLoading = true;
           const gltfLoader = new THREE.GLTFLoader();
-          gltfLoader.load('models/vtuber-style-anime-girl.glb', (gltf) => {
+          gltfLoader.load('models/vtuber-style-anime-girl-rigged.glb', (gltf) => {
             const root = gltf.scene || gltf.scenes[0];
             // 박스 측정 후 높이 2.35로 정규화 + 발바닥 y=0 착지 + X/Z 정중앙 정렬!
             const box = new THREE.Box3().setFromObject(root);
@@ -1947,6 +1974,7 @@
             root.traverse((obj) => {
               if (!obj.isMesh) return;
               obj.castShadow = false; obj.receiveShadow = false;
+              obj.frustumCulled = false;
               const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
               mats.forEach((m) => {
                 if (!m) return;
@@ -1960,13 +1988,13 @@
                 m.needsUpdate = true;
               });
             });
-            const wrap = new THREE.Group();
-            wrap.add(root);
-            window.__vtuberGirlProto = wrap;
-            (window.__vtuberGirlWaiters || []).forEach((fn) => { try { fn(wrap); } catch(e){} });
+            const anims = gltf.animations || [];
+            window.__vtuberGirlProto = root;
+            window.__vtuberGirlAnims = anims;
+            (window.__vtuberGirlWaiters || []).forEach((fn) => { try { fn(root, anims); } catch(e){} });
             window.__vtuberGirlWaiters = [];
           }, undefined, (err) => {
-            console.warn('GLB load failed:', err);
+            console.warn('Rigged GLB load failed:', err);
           });
         }
       }
@@ -4204,6 +4232,12 @@
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
+    if (window.__ktGlbMixers && window.__ktGlbMixers.length) {
+      for (let i = 0; i < window.__ktGlbMixers.length; i++) {
+        const it = window.__ktGlbMixers[i];
+        if (it && it.mixer) it.mixer.update(dt);
+      }
+    }
 
     // VIP 디스코볼 + 네온 링 회전 & 서치라이트 스윙
     discoBall.rotation.y = t * 0.9;
@@ -4366,8 +4400,11 @@
       me.position.x = nx; me.position.z = nz;
       targetPos.set(nx, 0, nz);
       me.rotation.y = Math.atan2(vx, vz);
-      // 점프 없이 자연스러운 걷기 (뼈대 있는 캐릭터는 팔·다리 교차, GLB 단일 메쉬는 경쾌한 틸트·스웨이·보빙!)
-      if (me.userData && me.userData.walkLimbs) {
+      // 진짜 24본 리깅 GLB는 Walk 애니메이션 재생! 그 외 캐릭터는 팔·다리 교차 걷기
+      if (me.userData && me.userData.playAnim) {
+        me.position.y = 0; me.rotation.x = 0; me.rotation.z = 0;
+        me.userData.playAnim('Walk', 0.16);
+      } else if (me.userData && me.userData.walkLimbs) {
         me.position.y = Math.abs(Math.sin(t * 9.5)) * 0.028;
         me.rotation.x = 0; me.rotation.z = 0;
         const sw = Math.sin(t * 9.5) * 0.52;
@@ -4376,7 +4413,6 @@
         me.userData.walkLimbs.armL.rotation.x = -sw * 0.8;
         me.userData.walkLimbs.armR.rotation.x = sw * 0.8;
       } else {
-        // GLB 단일 메쉬용: 과한 점프 없이 부드럽고 자연스러운 걸음 리듬(약한 보빙 + 살랑 스웨이 + 자연스러운 전진 틸트)
         const targetY = Math.abs(Math.sin(t * 8.2)) * 0.042;
         const targetX = 0.055;
         const targetZ = Math.sin(t * 8.2) * 0.038;
@@ -4386,8 +4422,15 @@
       }
       }
     } else {
-      // 멈추면 차렷 자세로 부드럽게 복귀!
-      if (me && me.userData && me.userData.walkLimbs) {
+      // 멈추면 Idle(자연스러운 숨쉬기 대기)로 부드럽게 복귀!
+      if (me && me.userData && me.userData.playAnim) {
+        me.rotation.x = 0; me.rotation.z = 0;
+        if (activeEmo === 'dance' && me.userData.glbActions && me.userData.glbActions['Dance']) {
+          me.userData.playAnim('Dance', 0.18);
+        } else {
+          me.userData.playAnim('Idle', 0.22);
+        }
+      } else if (me && me.userData && me.userData.walkLimbs) {
         const wl = me.userData.walkLimbs;
         wl.legL.rotation.x *= 0.8; wl.legR.rotation.x *= 0.8;
         wl.armL.rotation.x *= 0.8; wl.armR.rotation.x *= 0.8;
