@@ -463,12 +463,23 @@
 <div id="serverModal" style="display:none;position:fixed;inset:0;z-index:75;background:rgba(6,8,18,0.76);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px">
   <div style="width:min(300px,88vw);background:linear-gradient(155deg,#1E1B4B,#0F172A);border:2px solid #38BDF8;border-radius:20px;padding:18px;color:#F8FAFC;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,0.72)">
     <div style="font-size:15px;font-weight:900;color:#FEF08A;margin-bottom:12px">🌐 서버 채널 선택 (친구 전용 방)</div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
-      <button class="chip acc" data-srv="1" style="width:100%;padding:10px;font-size:12.5px">🌍 1섭 · 메인 광장 (공개)</button>
-      <button class="chip" data-srv="2" style="width:100%;padding:10px;font-size:12.5px;border-color:#34D399;color:#A7F3D0">🏡 2섭 · 친구 아지트</button>
-      <button class="chip" data-srv="3" style="width:100%;padding:10px;font-size:12.5px;border-color:#F472B6;color:#FBCFE8">🔒 3섭 · 프라이빗 방</button>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px">
+      <button class="chip acc" data-srv="1" style="width:100%;padding:9px;font-size:12px">🌍 1섭 · 메인 광장 (공개)</button>
+      <button class="chip" data-srv="2" style="width:100%;padding:9px;font-size:12px;border-color:#34D399;color:#A7F3D0">🏡 2섭 · 친구 아지트</button>
+      <button class="chip" data-srv="3" style="width:100%;padding:9px;font-size:12px;border-color:#F472B6;color:#FBCFE8">🔒 3섭 · 프라이빗 방</button>
     </div>
-    <div id="srvLinkHint" style="font-size:10.5px;color:#94A3B8;margin-bottom:10px">친구에게 ?ch=2 / ?ch=3 링크를 보내면 같은 방으로 모여요!</div>
+    <div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:9px;margin-bottom:10px">
+      <div style="font-size:11px;color:#FEF08A;font-weight:800;margin-bottom:5px">✨ 우리끼리 비밀 방 코드 만들기</div>
+      <div style="display:flex;gap:5px">
+        <input id="srvRoomInp" placeholder="예: 회식, 1234" style="flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:12px" />
+        <button id="srvRoomGo" class="chip acc" style="min-width:0;padding:6px 10px;font-size:11px">입장</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">
+      <button id="srvShareBtn" style="width:100%;padding:10px;border-radius:12px;border:0;background:linear-gradient(135deg,#FACC15,#F59E0B);color:#1A0B02;font-size:12.5px;font-weight:900;cursor:pointer">📲 카톡/문자로 이 방 바로 공유</button>
+      <button id="srvCopyBtn" class="chip" style="width:100%;padding:8px;font-size:11.5px;border-color:#38BDF8;color:#BAE6FD">📋 초대 링크 원클릭 복사</button>
+    </div>
+    <div id="srvLinkHint" style="font-size:10px;color:#94A3B8;margin-bottom:8px;word-break:break-all"></div>
     <button id="serverCloseBtn" class="chip" style="width:100%;padding:7px;font-size:11.5px">닫기</button>
   </div>
 </div>
@@ -4866,20 +4877,33 @@
     pClose.onclick = () => { stopTimers(); pModal.style.display = 'none'; };
     pTabs.querySelectorAll('button').forEach(b => b.onclick = () => { pMode = b.dataset.pt; renderParty(); sfx('tap'); });
   })();
-  // 서버 3채널(1섭/2섭/3섭) 원클릭 스위처!
+  // 서버 3채널(1섭/2섭/3섭) + 우리끼리 비밀 방 코드 + 원클릭 공유/복사!
   const srvBtn = document.getElementById('serverBtn');
   const srvModal = document.getElementById('serverModal');
+  function currentInviteUrl() {
+    const base = 'https://2sellia.github.io/Kangtong-plaza/';
+    if (window.__ktCustomRoom) return base + '?room=' + encodeURIComponent(window.__ktCustomRoom);
+    const ch = window.__ktServerCh || '1';
+    return ch === '1' ? base : (base + '?ch=' + ch);
+  }
+  function updateInviteHint() {
+    const h = document.getElementById('srvLinkHint');
+    if (h) h.textContent = '초대 링크: ' + currentInviteUrl();
+  }
   if (srvBtn && srvModal) {
-    const qCh = new URLSearchParams(location.search).get('ch');
-    if (qCh === '2' || qCh === '3') { window.__ktServerCh = qCh; srvBtn.textContent = qCh === '2' ? '🏡 2섭 ▾' : '🔒 3섭 ▾'; }
-    srvBtn.onclick = () => { srvModal.style.display = 'flex'; sfx('tap'); };
+    const qp = new URLSearchParams(location.search);
+    const qRoom = qp.get('room');
+    const qCh = qp.get('ch');
+    if (qRoom) { window.__ktCustomRoom = qRoom; srvBtn.textContent = `🔑 ${qRoom} 방 ▾`; }
+    else if (qCh === '2' || qCh === '3') { window.__ktServerCh = qCh; srvBtn.textContent = qCh === '2' ? '🏡 2섭 ▾' : '🔒 3섭 ▾'; }
+    updateInviteHint();
+    srvBtn.onclick = () => { updateInviteHint(); srvModal.style.display = 'flex'; sfx('tap'); };
     document.getElementById('serverCloseBtn').onclick = () => { srvModal.style.display = 'none'; };
-    srvModal.querySelectorAll('[data-srv]').forEach(b => b.onclick = () => {
-      const ch = b.dataset.srv;
-      window.__ktServerCh = ch;
-      srvBtn.textContent = ch === '1' ? '🌐 1섭 ▾' : (ch === '2' ? '🏡 2섭 ▾' : '🔒 3섭 ▾');
-      srvModal.style.display = 'none';
-      // 기존 서버 피어 아바타 정리
+    function joinRoom(customCode, ch) {
+      window.__ktCustomRoom = customCode || '';
+      window.__ktServerCh = ch || '1';
+      srvBtn.textContent = customCode ? `🔑 ${customCode} 방 ▾` : (ch === '1' ? '🌐 1섭 ▾' : (ch === '2' ? '🏡 2섭 ▾' : '🔒 3섭 ▾'));
+      updateInviteHint();
       if (typeof peers !== 'undefined') {
         Object.values(peers).forEach(p => { if (p && p.g && p.g.parent) p.g.parent.remove(p.g); });
         Object.keys(peers).forEach(k => delete peers[k]);
@@ -4890,9 +4914,40 @@
         connectMultiplayer(u, k, (document.getElementById('mpNick') || {}).value || '플레이어');
       }
       sfx('win');
-      toast(`${ch}섭으로 이동했어요! (친구에게 ?ch=${ch} 링크 공유!)`);
-      pushChat('🌐 서버', `${ch}섭 채널로 이동했습니다! (?ch=${ch})`, '#38BDF8', 'all');
+    }
+    srvModal.querySelectorAll('[data-srv]').forEach(b => b.onclick = () => {
+      joinRoom('', b.dataset.srv);
+      toast(`${b.dataset.srv}섭으로 이동! 아래 '공유/복사'로 친구를 불러요!`);
     });
+    const rGo = document.getElementById('srvRoomGo');
+    if (rGo) rGo.onclick = () => {
+      const code = (document.getElementById('srvRoomInp').value || '').trim().slice(0, 12);
+      if (!code) { toast('방 코드를 입력해 주세요! (예: 회식, 1234)'); return; }
+      joinRoom(code, '1');
+      toast(`🔑 [${code}] 비밀 방 입장 완료! 링크를 공유해 보세요!`);
+    };
+    const cpBtn = document.getElementById('srvCopyBtn');
+    if (cpBtn) cpBtn.onclick = () => {
+      const url = currentInviteUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => { toast('📋 초대 링크 복사 완료! 카톡에 붙여넣으세요!'); sfx('win'); })
+          .catch(() => prompt('이 링크를 복사해서 친구에게 보내세요!', url));
+      } else { prompt('이 링크를 복사해서 친구에게 보내세요!', url); }
+    };
+    const shBtn = document.getElementById('srvShareBtn');
+    if (shBtn) shBtn.onclick = () => {
+      const url = currentInviteUrl();
+      const label = window.__ktCustomRoom ? `[${window.__ktCustomRoom}] 비밀 방` : `${window.__ktServerCh || '1'}섭`;
+      const txt = `우리 지금 깡통광장 3D ${label}에 모여 있어요! 들어와서 놀자 🥫🎉`;
+      if (navigator.share) {
+        navigator.share({ title: '깡통광장 3D 초대', text: txt, url }).catch(() => {});
+      } else {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt + '\n' + url).then(() => toast('📋 초대 메시지+링크 복사 완료! 카톡에 붙여넣으세요!'))
+            .catch(() => prompt('복사해서 카톡에 보내세요!', url));
+        } else { prompt('복사해서 카톡에 보내세요!', url); }
+      }
+    };
   }
   // === 🌐 Supabase Realtime 멀티플레이 엔진 ===
   const SUPABASE_URL_DEFAULT = 'https://eztrfdwkwjvdgblkgvzc.supabase.co';
@@ -4981,7 +5036,7 @@
       window.__ktServerCh = srvNames[curCh] ? curCh : '1';
       const sBtn = document.getElementById('serverBtn');
       if (sBtn) sBtn.textContent = srvLabels[window.__ktServerCh] || '🌐 1섭 ▾';
-      mpChannel = client.channel(srvNames[window.__ktServerCh] || 'kangtong-plaza-main', { config: { presence: { key: mpId } } });
+      mpChannel = client.channel(window.__ktCustomRoom ? ('kangtong-plaza-room-' + window.__ktCustomRoom) : (srvNames[window.__ktServerCh] || 'kangtong-plaza-main'), { config: { presence: { key: mpId } } });
       mpChannel.on('presence', { event: 'sync' }, () => {
         const st = mpChannel.presenceState();
         const cnt = Object.keys(st).length;
