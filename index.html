@@ -1936,7 +1936,7 @@
       hairBack.scale.set(1.06, 1.0, 0.78);
       body.add(hairBack);
       [-0.36, 0.36].forEach(sx => {
-        const sideLock = new THREE.Mesh(new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.11, 0.32, 6, 10) : new THREE.CylinderGeometry(0.10, 0.13, 0.46, 10), hairMat);
+        const sideLock = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.13, 0.46, 10), hairMat);
         sideLock.position.set(sx, 0.43, 0.16);
         body.add(sideLock);
       });
