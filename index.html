@@ -5694,15 +5694,6 @@
       rCh.position.set(-4.2, -rCb.min.y, -1.2);
       rCh.rotation.y = Math.PI / 3;
       sceneRoom.add(rCh);
-      // 광장 VIP 외곽 라운지 실사 가죽 암체어 4개!
-      [[-18, 22], [18, 22], [-18, -14], [18, -14]].forEach(([px, pz]) => {
-        const pCh = gltf.scene.clone(true);
-        pCh.scale.setScalar(2.45 / Math.max(baseSz.x, baseSz.z, 0.01));
-        const pCb = new THREE.Box3().setFromObject(pCh);
-        pCh.position.set(px, -pCb.min.y, pz);
-        pCh.lookAt(0, 0, 0);
-        scenePlaza.add(pCh);
-      });
     }, undefined, () => {});
     // 실사 체스터필드 가죽 소파 2개 (좌/우 VIP 라운지 벽!)
     csGltf.load('./models/tufted-leather-sofa.glb', (gltf) => {
@@ -5743,14 +5734,6 @@
       const rPb = new THREE.Box3().setFromObject(rPl);
       rPl.position.set(4.8, -rPb.min.y, 2.2);
       sceneRoom.add(rPl);
-      // 광장 외곽 4방 실사 야자수 화분 4개!
-      [[-24, 18], [24, 18], [-24, -18], [24, -18]].forEach(([px, pz]) => {
-        const pPl = gltf.scene.clone(true);
-        pPl.scale.setScalar(6.2 / Math.max(baseSz.y, 0.01));
-        const pPb = new THREE.Box3().setFromObject(pPl);
-        pPl.position.set(px, -pPb.min.y, pz);
-        scenePlaza.add(pPl);
-      });
     }, undefined, () => {});
   }
   // 뒷벽 전광판 골드 프레임 (야경 창문 위쪽에 깔끔 배치!)
