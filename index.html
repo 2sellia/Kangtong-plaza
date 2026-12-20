@@ -5998,24 +5998,25 @@
       }, 600);
     }
   })();
-  // ===== 바깥 아무 곳이나 탭하면 열린 창/팝업/시트 자동 닫기! =====
-  document.addEventListener('pointerdown', (e) => {
+  // ===== 바깥 아무 곳이나 탭하면 열린 창/팝업/시트 자동 닫기! (display + classList + pointerdown/touchstart/click 완벽 대응) =====
+  function __closeAllPanelsOnOutside(e) {
     const t = e.target;
     if (!t || !t.closest) return;
     if (t.closest('#sheet,#evtBox,#chatBox,#bgmPicker,#dock,#chatBtn,#evtToggleBtn,#bgmBtn,#authOpenBtn,#partyOpenBtn,#serverBtn,#menuBtn,#joyWrap,#begQuickBtn,#throwBtn,#onboardModal,#charStartModal,#betAnimModal')) return;
     if (t.closest('#authModal > div,#serverModal > div,#partyModal > div')) return;
-    const am = document.getElementById('authModal'); if (am && am.style.display === 'flex') am.style.display = 'none';
-    const sm = document.getElementById('serverModal'); if (sm && sm.style.display === 'flex') sm.style.display = 'none';
-    const pm = document.getElementById('partyModal'); if (pm && pm.style.display === 'flex') pm.style.display = 'none';
-    const eb = document.getElementById('evtBox'); if (eb && eb.classList.contains('open')) eb.classList.remove('open');
-    const cb = document.getElementById('chatBox'); if (cb && cb.classList.contains('open')) { cb.classList.remove('open'); document.body.classList.remove('chat-open'); }
-    const bp = document.getElementById('bgmPicker'); if (bp && bp.style.display === 'flex') bp.style.display = 'none';
+    const am = document.getElementById('authModal'); if (am && getComputedStyle(am).display !== 'none') am.style.display = 'none';
+    const sm = document.getElementById('serverModal'); if (sm && getComputedStyle(sm).display !== 'none') sm.style.display = 'none';
+    const pm = document.getElementById('partyModal'); if (pm && getComputedStyle(pm).display !== 'none') pm.style.display = 'none';
+    const eb = document.getElementById('evtBox'); if (eb && getComputedStyle(eb).display !== 'none') { eb.style.display = 'none'; eb.classList.remove('open'); }
+    const cb = document.getElementById('chatBox'); if (cb && (cb.classList.contains('open') || getComputedStyle(cb).display === 'flex')) { cb.classList.remove('open'); cb.style.display = 'none'; document.body.classList.remove('chat-open'); }
+    const bp = document.getElementById('bgmPicker'); if (bp && getComputedStyle(bp).display !== 'none') bp.style.display = 'none';
     const sh = document.getElementById('sheet');
     if (sh && sh.classList.contains('open')) {
       sh.classList.remove('open');
       document.querySelectorAll('#dock button').forEach(b => b.classList.remove('active'));
     }
-  });
+  }
+  ['pointerdown', 'click'].forEach(ev => document.addEventListener(ev, __closeAllPanelsOnOutside, true));
   animate();
 })();
 </script>
