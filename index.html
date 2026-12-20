@@ -251,6 +251,10 @@
 <button id="evtToggleBtn" style="position:fixed;right:14px;bottom:136px;z-index:16;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(147,51,234,0.45)">🎉 이벤트</button>
 <div id="evtBox" style="display:none;position:fixed;right:14px;bottom:244px;width:258px;max-height:360px;overflow-y:auto;z-index:22;background:rgba(12,6,26,0.94);border:1.5px solid #C084FC;border-radius:16px;padding:12px;color:#FFF8EC;box-shadow:0 12px 32px rgba(0,0,0,0.72);font-size:12px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#E9D5FF">🎉 페스티벌 이벤트 센터</b><button id="evtCloseBtn" style="background:none;border:none;color:#94A3B8;font-size:15px;cursor:pointer">✕</button></div>
+  <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(20,184,166,0.16);border:1px solid #2DD4BF">
+    <div style="font-weight:800;color:#99F6E4;margin-bottom:4px">🦫 신규 미니게임 · 카피바라 잡기!</div>
+    <button id="capyEnterBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#2DD4BF;color:#CCFBF1;font-weight:900">♨️ 카피바라 온천 맵 입장하기</button>
+  </div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.06)">
     <div style="font-weight:800;color:#FEF08A;margin-bottom:4px">🎰 누적 잭팟 풀: <span id="jpPool">500</span>P</div>
     <button id="jpBuyBtn" class="chip acc" style="width:100%;min-width:0;padding:6px;font-size:11.5px">🎫 10P 복권 응모 (전광판 잭팟!)</button>
@@ -371,6 +375,12 @@
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b id="gbTitle">📝 집들이 방명록</b><button id="gbLikeBtn" class="chip" style="min-width:0;padding:3px 8px;font-size:11px;color:#FB7185;border-color:#FB7185">❤️ 집 추천</button></div>
   <div id="gbList" style="max-height:54px;overflow-y:auto;color:#CBD5E1;margin-bottom:5px;line-height:1.35"></div>
   <div style="display:flex;gap:4px"><input id="gbInput" placeholder="방명록 한마디..." maxlength="30" style="flex:1;min-width:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:4px 7px;color:#FFF8EC;font-size:11px"><button id="gbSendBtn" class="chip acc" style="min-width:0;padding:4px 9px;font-size:11px">등록</button></div>
+</div>
+<div id="capyHud" style="display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(13,28,26,0.92);border:1.5px solid #2DD4BF;border-radius:16px;padding:8px 12px;color:#CCFBF1;box-shadow:0 8px 24px rgba(0,0,0,0.55);align-items:center;gap:8px;font-size:11.5px;max-width:94vw;flex-wrap:wrap;justify-content:center">
+  <b id="capyRoleTxt" style="color:#5EEAD4">🔍 잡기 모드</b>
+  <span id="capyStatTxt" style="color:#FEF08A">진짜 +25P / 가짜 -30P</span>
+  <button id="capyToggleRole" class="chip acc" style="min-width:0;padding:4px 9px;font-size:11px">🦫 연기 변장하기</button>
+  <button id="capyExitBtn" class="chip" style="min-width:0;padding:4px 9px;font-size:11px">🎪 광장으로</button>
 </div>
 <button id="menuToggleBtn" style="position:fixed;right:14px;bottom:16px;z-index:26;background:linear-gradient(135deg,#FCA311,#D97706);border:2px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:11px 18px;font-size:13px;font-weight:900;box-shadow:0 8px 24px rgba(252,163,17,0.45);cursor:pointer">☰ 메뉴</button>
 <style>
@@ -2303,10 +2313,14 @@
     lx = x; ly = y;
   }
   function onUp(x, y) {
-    if (dragging && !moved && (viewMode === 'plaza' || viewMode === 'city')) {
+    if (dragging && !moved && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'capy')) {
       ptr.x = (x / window.innerWidth) * 2 - 1;
       ptr.y = -(y / window.innerHeight) * 2 + 1;
       ray.setFromCamera(ptr, camera);
+      if (viewMode === 'capy' && typeof handleCapyTap === 'function') {
+        handleCapyTap(ray);
+        dragging = false; return;
+      }
       if (viewMode === 'city') {
         const chits = ray.intersectObjects(cityHouseHits);
         if (chits.length) {
@@ -3579,6 +3593,11 @@
         visitMe.position.z = Math.max(-8.6, Math.min(8.6, visitMe.position.z + vz * 10.5 * dt));
         visitMe.rotation.y = Math.atan2(vx, vz);
         visitMe.position.y = Math.abs(Math.sin(t * 14)) * 0.18;
+      } else if (viewMode === 'capy' && typeof capyMe !== 'undefined' && capyMe) {
+        capyMe.position.x = Math.max(-32, Math.min(32, capyMe.position.x + vx * 8.5 * dt));
+        capyMe.position.z = Math.max(-32, Math.min(32, capyMe.position.z + vz * 8.5 * dt));
+        capyMe.rotation.y = Math.atan2(vx, vz);
+        capyMe.position.y = Math.abs(Math.sin(t * 11)) * 0.12;
       } else if (viewMode === 'city' && cityMe) {
         const cSpd = 6.2 * (typeof speedMul === 'number' ? speedMul : 1.0) * dt;
         cityMe.position.x = Math.max(-62, Math.min(62, cityMe.position.x + vx * cSpd));
@@ -3622,9 +3641,11 @@
         ? new THREE.Vector3((typeof roomMe !== 'undefined' && roomMe ? roomMe.position.x : 0) * 0.35, 1.4, (typeof roomMe !== 'undefined' && roomMe ? roomMe.position.z : 0) * 0.35 - 1.2)
         : (viewMode === 'visit'
           ? new THREE.Vector3(visitMe ? visitMe.position.x : 0, 1.8, visitMe ? visitMe.position.z : 0)
-          : (viewMode === 'city'
-            ? new THREE.Vector3(cityMe ? cityMe.position.x : 0, 2.0, cityMe ? cityMe.position.z : 0)
-            : new THREE.Vector3(me.position.x, 1.85, me.position.z))));
+          : (viewMode === 'capy' && typeof capyMe !== 'undefined' && capyMe
+            ? new THREE.Vector3(capyMe.position.x, 1.8, capyMe.position.z)
+            : (viewMode === 'city'
+              ? new THREE.Vector3(cityMe ? cityMe.position.x : 0, 2.0, cityMe ? cityMe.position.z : 0)
+              : new THREE.Vector3(me.position.x, 1.85, me.position.z)))));
     lookTarget.lerp(tgt, Math.min(1, dt * 7));
     camera.position.set(
       lookTarget.x + Math.sin(yaw) * Math.cos(pitch) * dist,
@@ -3665,9 +3686,182 @@
     // 방명록 잔상 원천 차단 (집 구경 모드 아닐 땐 무조건 숨김!)
     const gbEl = document.getElementById('guestbookBar');
     if (gbEl && viewMode !== 'visit' && gbEl.style.display !== 'none') gbEl.style.display = 'none';
+    const cHud = document.getElementById('capyHud');
+    if (cHud) cHud.style.display = viewMode === 'capy' ? 'flex' : 'none';
+    if (typeof updateCapyScene === 'function') updateCapyScene(t, dt);
     if (typeof updateExtras === 'function') updateExtras(dt);
-    renderer.render(viewMode === 'pvp' ? scenePvp : (viewMode === 'room' ? sceneRoom : (viewMode === 'visit' ? sceneVisit : (viewMode === 'city' ? sceneCity : scenePlaza))), camera);
+    renderer.render(viewMode === 'pvp' ? scenePvp : (viewMode === 'room' ? sceneRoom : (viewMode === 'visit' ? sceneVisit : (viewMode === 'capy' ? sceneCapy : (viewMode === 'city' ? sceneCity : scenePlaza)))), camera);
   }
+
+  // ===== 🦫 신규 전용 맵: 카피바라 잡기 노천온천 (sceneCapy) =====
+  const sceneCapy = new THREE.Scene();
+  sceneCapy.background = new THREE.Color(0x0D1F1D);
+  sceneCapy.fog = new THREE.FogExp2(0x0D1F1D, 0.014);
+  sceneCapy.add(new THREE.HemisphereLight(0xCCFBF1, 0x1E3A2F, 1.15));
+  const cSun = new THREE.DirectionalLight(0xFFF3C4, 1.0); cSun.position.set(14, 24, 12); sceneCapy.add(cSun);
+  // 잔디 바닥 + 중앙 터키석 노천온천 연못 + 목조 데크 링
+  const cGround = new THREE.Mesh(new THREE.CircleGeometry(42, 48), new THREE.MeshStandardMaterial({ color: 0x2F5E4E, roughness: 0.92 }));
+  cGround.rotation.x = -Math.PI / 2; sceneCapy.add(cGround);
+  const cPond = new THREE.Mesh(new THREE.CircleGeometry(10.5, 40), new THREE.MeshBasicMaterial({ color: 0x2DD4BF, transparent: true, opacity: 0.82 }));
+  cPond.rotation.x = -Math.PI / 2; cPond.position.y = 0.06; sceneCapy.add(cPond);
+  const cRim = new THREE.Mesh(new THREE.RingGeometry(10.3, 12.2, 40), new THREE.MeshStandardMaterial({ color: 0x8D6E63, roughness: 0.9, side: THREE.DoubleSide }));
+  cRim.rotation.x = -Math.PI / 2; cRim.position.y = 0.08; sceneCapy.add(cRim);
+  // 대나무 숲 14그루 + 붉은 등불 6개
+  for (let i = 0; i < 14; i++) {
+    const ba = (i / 14) * Math.PI * 2;
+    const br = 24 + (i % 3) * 4;
+    const bSt = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 11 + (i % 3) * 3, 8), new THREE.MeshStandardMaterial({ color: 0x3F8F5A }));
+    bSt.position.set(Math.cos(ba) * br, 5.5, Math.sin(ba) * br); sceneCapy.add(bSt);
+    const bLeaf = new THREE.Mesh(new THREE.DodecahedronGeometry(2.1, 0), new THREE.MeshStandardMaterial({ color: 0x52B788, flatShading: true }));
+    bLeaf.position.set(Math.cos(ba) * br, 10.5 + (i % 3) * 2.5, Math.sin(ba) * br); sceneCapy.add(bLeaf);
+  }
+  for (let i = 0; i < 6; i++) {
+    const la = (i / 6) * Math.PI * 2 + 0.25;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 4.2, 6), new THREE.MeshStandardMaterial({ color: 0x5D4037 }));
+    pole.position.set(Math.cos(la) * 14.5, 2.1, Math.sin(la) * 14.5); sceneCapy.add(pole);
+    const lant = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 10), new THREE.MeshBasicMaterial({ color: 0xFB7185 }));
+    lant.position.set(Math.cos(la) * 14.5, 4.3, Math.sin(la) * 14.5); sceneCapy.add(lant);
+  }
+  function makeCapyMesh(withYuzu = true) {
+    const g = new THREE.Group();
+    const fur = new THREE.MeshStandardMaterial({ color: 0x9C6B43, roughness: 0.85 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x5C3A21, roughness: 0.9 });
+    // 통통한 식빵 몸통 + 주둥이 + 귀 + 발 + 졸린 눈
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.88, 1.85), fur); body.position.y = 0.68; g.add(body);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.72, 0.92), fur); head.position.set(0, 1.05, 0.85); g.add(head);
+    const snout = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.42), dark); snout.position.set(0, 0.92, 1.32); g.add(snout);
+    [[-0.3, 1.44, 0.62], [0.3, 1.44, 0.62]].forEach(([x,y,z]) => {
+      const e = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.2, 0.14), dark); e.position.set(x,y,z); g.add(e);
+    });
+    [[-0.38, 0.22, 0.56], [0.38, 0.22, 0.56], [-0.38, 0.22, -0.56], [0.38, 0.22, -0.56]].forEach(([x,y,z]) => {
+      const f = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.44, 0.28), dark); f.position.set(x,y,z); g.add(f);
+    });
+    [[-0.44, 1.12, 0.96], [0.44, 1.12, 0.96]].forEach(([x,y,z]) => {
+      const eye = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0x111111 })); eye.position.set(x,y,z); g.add(eye);
+    });
+    if (withYuzu) {
+      const yuzu = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.4 }));
+      yuzu.position.set(0, 1.54, 0.85); g.add(yuzu);
+      const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 0.22), new THREE.MeshBasicMaterial({ color: 0x22C55E }));
+      leaf.position.set(0.08, 1.74, 0.85); leaf.rotation.z = 0.4; g.add(leaf);
+    }
+    return g;
+  }
+  const capyList = [];
+  const capyHits = [];
+  const fakeNames = ['연기장인_민수', '카피인척_수지', '가짜유자_준', '온천스파이_영', '사람임ㅋㅋ'];
+  for (let i = 0; i < 14; i++) {
+    const isFake = i >= 9; // 9마리 진짜 NPC 카피바라 + 5마리 연기 중인 유저!
+    const cm = makeCapyMesh(true);
+    const a = (i / 14) * Math.PI * 2;
+    const rad = 13.5 + (i % 3) * 4.2;
+    cm.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.2, 2.4), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    hit.position.y = 1.0;
+    hit.userData = { idx: i };
+    cm.add(hit); capyHits.push(hit);
+    cm.userData = {
+      isFake,
+      fakeName: isFake ? fakeNames[i % fakeNames.length] : null,
+      tx: cm.position.x, tz: cm.position.z,
+      wait: Math.random() * 2,
+      ph: Math.random() * Math.PI * 2
+    };
+    sceneCapy.add(cm); capyList.push(cm);
+  }
+  let capyMode = 'hunt'; // 'hunt' | 'disguise'
+  let capyMe = null;
+  let capySurviveTimer = 0;
+  function rebuildCapyMe() {
+    const ox = capyMe ? capyMe.position.x : 0;
+    const oz = capyMe ? capyMe.position.z : 16.5;
+    if (capyMe) sceneCapy.remove(capyMe);
+    capyMe = capyMode === 'disguise' ? makeCapyMesh(true) : buildChar(S.kind, S.pts === 0, S.eq);
+    capyMe.position.set(ox, 0, oz);
+    sceneCapy.add(capyMe);
+    const rTxt = document.getElementById('capyRoleTxt');
+    const tBtn = document.getElementById('capyToggleRole');
+    if (rTxt) rTxt.textContent = capyMode === 'disguise' ? '🦫 연기 변장 중! (8초 생존 +30P)' : '🔍 잡기 모드 (탭해서 검거!)';
+    if (tBtn) tBtn.textContent = capyMode === 'disguise' ? '🔍 잡기 모드로' : '🦫 연기 변장하기';
+  }
+  rebuildCapyMe();
+  function handleCapyTap(rc) {
+    if (capyMode === 'disguise') { toast('연기 중에는 조용히 숨어 있어야 해요! (잡기 모드로 전환)'); return; }
+    const hits = rc.intersectObjects(capyHits, false);
+    if (!hits.length) return;
+    const idx = hits[0].object.userData.idx;
+    const cm = capyList[idx];
+    if (!cm) return;
+    if (cm.userData.isFake) {
+      S.pts = Math.max(0, S.pts - 30); save(); updatePts(); rebuildMe(); sfx('lose');
+      toast(`😱 앗!! 사람(${cm.userData.fakeName})이었다! 연기 당해서 -30P 뺏겼어요!`);
+      pushChat('🦫 카피바라', `푸하핫!! ${cm.userData.fakeName}: 나 카피바라 아닌데 속았네 ㅋㅋ +30P 꿀꺽!`, '#FB7185', 'all');
+    } else {
+      S.pts += 25; save(); updatePts(); rebuildMe(); sfx('win');
+      toast('🎉 진짜 카피바라 검거 성공!! +25P 획득!');
+      pushChat('♨️ 온천', '★ 나님이 진짜 카피바라를 잡아서 +25P를 획득했어요!', '#2DD4BF', 'all');
+    }
+    // 잡힌 자리에서 먼 곳으로 리스폰!
+    const na = Math.random() * Math.PI * 2, nr = 13.5 + Math.random() * 10;
+    cm.position.set(Math.cos(na) * nr, 0, Math.sin(na) * nr);
+    cm.userData.tx = cm.position.x; cm.userData.tz = cm.position.z;
+    cm.userData.isFake = Math.random() < 0.36;
+    cm.userData.fakeName = cm.userData.isFake ? fakeNames[Math.floor(Math.random() * fakeNames.length)] : null;
+  }
+  function updateCapyScene(t, dt) {
+    if (viewMode !== 'capy') return;
+    capyList.forEach(cm => {
+      const dx = cm.userData.tx - cm.position.x;
+      const dz = cm.userData.tz - cm.position.z;
+      const d = Math.hypot(dx, dz);
+      if (d < 0.6) {
+        cm.userData.wait -= dt;
+        if (cm.userData.wait <= 0) {
+          const a = Math.random() * Math.PI * 2, r = 13 + Math.random() * 10;
+          cm.userData.tx = Math.cos(a) * r; cm.userData.tz = Math.sin(a) * r;
+          cm.userData.wait = 1.5 + Math.random() * 3.0;
+        }
+      } else {
+        const sp = cm.userData.isFake ? 2.6 : 1.7; // 연기 중인 유저는 살짝 더 빠름! (눈썰미 포인트!)
+        cm.position.x += (dx / d) * sp * dt;
+        cm.position.z += (dz / d) * sp * dt;
+        cm.rotation.y = Math.atan2(dx, dz);
+        cm.position.y = Math.abs(Math.sin(t * 7 + cm.userData.ph)) * 0.08;
+      }
+    });
+    if (capyMode === 'disguise') {
+      capySurviveTimer += dt;
+      if (capySurviveTimer >= 8.0) {
+        capySurviveTimer = 0;
+        S.pts += 30; save(); updatePts(); rebuildMe(); sfx('win');
+        toast('🎭 완벽한 카피바라 연기 성공! 술래 속이고 +30P 획득!');
+        pushChat('♨️ 온천', '★ 나님이 카피바라 연기 완벽 성공! +30P 챙겼어요 🦫', '#FACC15', 'all');
+      }
+    }
+  }
+  document.getElementById('capyEnterBtn').onclick = () => {
+    document.getElementById('evtBox').style.display = 'none';
+    viewMode = 'capy';
+    capyMode = 'hunt';
+    capySurviveTimer = 0;
+    rebuildCapyMe();
+    document.getElementById('modeBadge').textContent = '카피바라 온천';
+    yaw = tYaw = 0.0; pitch = tPitch = 0.44; dist = tDist = 20.0;
+    sfx('win');
+    toast('♨️ 카피바라 온천 입장! 탭해서 진짜(+25P)를 찾거나 변장(+30P)하세요!');
+  };
+  document.getElementById('capyToggleRole').onclick = () => {
+    capyMode = capyMode === 'hunt' ? 'disguise' : 'hunt';
+    capySurviveTimer = 0;
+    rebuildCapyMe(); sfx('tap');
+    toast(capyMode === 'disguise' ? '🦫 유자 올린 카피바라로 변장 완료! 8초 숨으면 +30P!' : '🔍 잡기 모드! 진짜 카피바라를 탭해 보세요!');
+  };
+  document.getElementById('capyExitBtn').onclick = () => {
+    viewMode = 'plaza';
+    document.getElementById('modeBadge').textContent = '광장';
+    yaw = tYaw = 0.0; pitch = tPitch = 0.28; dist = tDist = 15.5;
+    sfx('tap');
+  };
   // === 8대 아침 신규 기능 패키지 (8번·9번 제외, 메인 스코프 직결!) ===
   function showSpeechBubble(txt) {
     attachSpeechBubble(viewMode === 'city' ? cityMe : me, txt, true);
