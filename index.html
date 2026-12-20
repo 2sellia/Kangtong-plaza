@@ -5395,85 +5395,181 @@
     { id: 'roulette', title: '🎰 룰렛 VIP', sub: '황금깡통 x8', x: 31,  z: 28,  px: 31,  pz: 28,  bx: 31,  bz: 28,  col: '#FACC15', hex: 0xFACC15, bgHex: 0x1A1204, hist: ['x2', '꽝', 'x8', 'x2'], top: [['★ 나', 200000], ['말랑킹', 1840], ['냥냥타워', 1220]] }
   ];
   const sceneCasino = new THREE.Scene();
-  sceneCasino.background = new THREE.Color(0x090D18);
-  sceneCasino.fog = new THREE.FogExp2(0x090D18, 0.0085);
-  sceneCasino.add(new THREE.HemisphereLight(0xFEF3C7, 0x1E1B4B, 1.38));
-  const csSun = new THREE.DirectionalLight(0xFDE68A, 1.15); csSun.position.set(24, 38, 21); sceneCasino.add(csSun);
-  const csFloor = new THREE.Mesh(new THREE.CircleGeometry(45, 48), new THREE.MeshStandardMaterial({ color: 0x17112B, roughness: 0.55, metalness: 0.25 }));
+  sceneCasino.background = new THREE.Color(0x130A06);
+  sceneCasino.fog = new THREE.FogExp2(0x130A06, 0.0082);
+  sceneCasino.add(new THREE.HemisphereLight(0xFFDDA1, 0x241009, 1.32));
+  const csSun = new THREE.DirectionalLight(0xFFE0A3, 1.05); csSun.position.set(18, 34, 22); sceneCasino.add(csSun);
+  const csFill = new THREE.DirectionalLight(0x8C3A1E, 0.55); csFill.position.set(-20, 14, -14); sceneCasino.add(csFill);
+
+  // ===== 고퀄 개츠비-느와르 VIP 카지노 라운지 텍스처 팩 (0 PointLight · 초경량!) =====
+  // 1) 다크 마호가니 파케이 바닥
+  const csWoodCv = document.createElement('canvas'); csWoodCv.width = 256; csWoodCv.height = 256;
+  const cw = csWoodCv.getContext('2d');
+  cw.fillStyle = '#1D0F09'; cw.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 32) {
+    cw.fillStyle = (y / 32) % 2 === 0 ? '#27140B' : '#1A0D07'; cw.fillRect(0, y, 256, 30);
+    cw.strokeStyle = 'rgba(212,175,55,0.08)'; cw.strokeRect(0, y, 256, 32);
+  }
+  const csWoodTex = new THREE.CanvasTexture(csWoodCv); csWoodTex.wrapS = csWoodTex.wrapT = THREE.RepeatWrapping; csWoodTex.repeat.set(10, 10);
+  const csFloor = new THREE.Mesh(new THREE.CircleGeometry(45, 48), new THREE.MeshStandardMaterial({ map: csWoodTex, roughness: 0.42, metalness: 0.18 }));
   csFloor.rotation.x = -Math.PI / 2; sceneCasino.add(csFloor);
-  const csGoldRim = new THREE.Mesh(new THREE.TorusGeometry(42.5, 0.32, 10, 48), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+  const csGoldRim = new THREE.Mesh(new THREE.TorusGeometry(42.5, 0.28, 10, 48), new THREE.MeshBasicMaterial({ color: 0xD4AF37 }));
   csGoldRim.rotation.x = Math.PI / 2; csGoldRim.position.y = 0.08; sceneCasino.add(csGoldRim);
-  const csTable = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 7.3, 1.35, 32), new THREE.MeshStandardMaterial({ color: 0x065F46, roughness: 0.7 }));
+
+  // 2) 버건디 & 골드 페르시안 카펫 (중앙 테이블 아래!)
+  const rugCv = document.createElement('canvas'); rugCv.width = 512; rugCv.height = 512;
+  const rg = rugCv.getContext('2d');
+  rg.fillStyle = '#4A0D16'; rg.fillRect(0, 0, 512, 512);
+  rg.strokeStyle = '#D4AF37'; rg.lineWidth = 18; rg.strokeRect(20, 20, 472, 472);
+  rg.strokeStyle = '#8B1E2E'; rg.lineWidth = 8; rg.strokeRect(48, 48, 416, 416);
+  rg.strokeStyle = 'rgba(212,175,55,0.55)'; rg.lineWidth = 6; rg.beginPath(); rg.arc(256, 256, 152, 0, Math.PI * 2); rg.stroke();
+  rg.beginPath(); rg.arc(256, 256, 118, 0, Math.PI * 2); rg.stroke();
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    rg.fillStyle = 'rgba(212,175,55,0.35)';
+    rg.beginPath(); rg.arc(256 + Math.cos(a) * 135, 256 + Math.sin(a) * 135, 7, 0, Math.PI * 2); rg.fill();
+  }
+  const rugTex = new THREE.CanvasTexture(rugCv);
+  const csRug = new THREE.Mesh(new THREE.PlaneGeometry(34, 34), new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.9 }));
+  csRug.rotation.x = -Math.PI / 2; csRug.position.set(0, 0.04, 0); sceneCasino.add(csRug);
+
+  // 3) 중앙 VIP 버건디 펠트 테이블 + 다크 월넛 림 + 칩 스택 + 6개 벨벳 암체어!
+  const csTable = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 7.2, 1.35, 36), new THREE.MeshStandardMaterial({ color: 0x5C0F1C, roughness: 0.82 }));
   csTable.position.y = 0.675; sceneCasino.add(csTable);
-  const csTableRim = new THREE.Mesh(new THREE.TorusGeometry(6.95, 0.22, 10, 36), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
-  csTableRim.rotation.x = Math.PI / 2; csTableRim.position.y = 1.38; sceneCasino.add(csTableRim);
-  // 포탈 입장 실내 건축 1.5배 초대형 확장 (72x66x19m!)
-  const csWallMat = new THREE.MeshStandardMaterial({ color: 0x161028, roughness: 0.75 });
+  const csWalnutRim = new THREE.Mesh(new THREE.TorusGeometry(6.85, 0.42, 12, 40), new THREE.MeshStandardMaterial({ color: 0x261208, roughness: 0.28, metalness: 0.35 }));
+  csWalnutRim.rotation.x = Math.PI / 2; csWalnutRim.position.y = 1.32; sceneCasino.add(csWalnutRim);
+  const csTableRim = new THREE.Mesh(new THREE.TorusGeometry(6.5, 0.1, 8, 40), new THREE.MeshBasicMaterial({ color: 0xD4AF37 }));
+  csTableRim.rotation.x = Math.PI / 2; csTableRim.position.y = 1.4; sceneCasino.add(csTableRim);
+  const csVelvet = new THREE.MeshStandardMaterial({ color: 0x560E1B, roughness: 0.78 });
+  const csBrass = new THREE.MeshStandardMaterial({ color: 0xD4AF37, metalness: 0.82, roughness: 0.25 });
+  const csWoodDark = new THREE.MeshStandardMaterial({ color: 0x221008, roughness: 0.35, metalness: 0.2 });
+  // 테이블 위 포커 칩 스택 3묶음
+  [[-4.2, 2.2, 0x991B1B], [4.0, 2.8, 0x111827], [1.2, -4.6, 0xF5EFE6]].forEach(([cx, cz, col]) => {
+    for (let s = 0; s < 5; s++) {
+      const chip = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.1, 14), new THREE.MeshStandardMaterial({ color: col, roughness: 0.4 }));
+      chip.position.set(cx, 1.42 + s * 0.11, cz); sceneCasino.add(chip);
+    }
+  });
+  // 테이블 둘러싼 버건디 벨벳 암체어 6개
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + 0.52;
+    const ch = new THREE.Group();
+    ch.position.set(Math.cos(a) * 9.2, 0, Math.sin(a) * 9.2);
+    ch.lookAt(0, 0, 0);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.65, 2.1), csVelvet); seat.position.y = 0.85; ch.add(seat);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.2, 0.5), csVelvet); back.position.set(0, 1.9, -0.85); ch.add(back);
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 0.56), csBrass); trim.position.set(0, 3.0, -0.85); ch.add(trim);
+    [[-0.85, -0.85], [0.85, -0.85], [-0.85, 0.85], [0.85, 0.85]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.72, 6), csWoodDark); leg.position.set(lx, 0.36, lz); ch.add(leg);
+    });
+    sceneCasino.add(ch);
+  }
+
+  // 4) 다크 마호가니 실내 건축 (4면 벽 + 골드 몰딩 + 천장!)
+  const csWallMat = new THREE.MeshStandardMaterial({ color: 0x1D0E08, roughness: 0.65, metalness: 0.15 });
   [[0, 9.5, -33, 72, 19, 1.0], [0, 9.5, 33, 72, 19, 1.0], [-36, 9.5, 0, 1.0, 19, 66], [36, 9.5, 0, 1.0, 19, 66]].forEach(([wx, wy, wz, ww, wh, wd]) => {
     const wm = new THREE.Mesh(new THREE.BoxGeometry(ww, wh, wd), csWallMat);
     wm.position.set(wx, wy, wz); sceneCasino.add(wm);
   });
-  const csCeiling = new THREE.Mesh(new THREE.BoxGeometry(72, 0.8, 66), new THREE.MeshStandardMaterial({ color: 0x0B0816, roughness: 0.9 }));
+  const csCeiling = new THREE.Mesh(new THREE.BoxGeometry(72, 0.8, 66), new THREE.MeshStandardMaterial({ color: 0x120804, roughness: 0.85 }));
   csCeiling.position.set(0, 19.0, 0); sceneCasino.add(csCeiling);
-  [[-24, -18], [24, -18], [-24, 6], [24, 6], [-15, -27], [15, -27]].forEach(([px, pz]) => {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, 18.8, 12), new THREE.MeshStandardMaterial({ color: 0x27203F, metalness: 0.55, roughness: 0.35 }));
+  // 골드 몰딩 기둥 6개
+  [[-26, -18], [26, -18], [-26, 6], [26, 6], [-16, -29], [16, -29]].forEach(([px, pz]) => {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.22, 18.8, 12), csWoodDark);
     col.position.set(px, 9.4, pz); sceneCasino.add(col);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.1, 8, 20), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
-    ring.rotation.x = Math.PI / 2; ring.position.set(px, 15.2, pz); sceneCasino.add(ring);
+    [2.6, 15.6].forEach(ry => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.1, 8, 20), csBrass);
+      ring.rotation.x = Math.PI / 2; ring.position.set(px, ry, pz); sceneCasino.add(ring);
+    });
   });
-  const csChand = new THREE.Mesh(new THREE.TorusGeometry(6.3, 0.22, 8, 32), new THREE.MeshBasicMaterial({ color: 0xFEF08A }));
-  csChand.rotation.x = Math.PI / 2; csChand.position.set(0, 16.5, 0); sceneCasino.add(csChand);
-  // 럭셔리 카지노 인테리어 (0 PointLight — 초경량 60fps 유지!)
-  // 1) 레드카펫 입장로 + 골드 기둥 라인
-  const csCarpet = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.08, 22), new THREE.MeshStandardMaterial({ color: 0x7F1D1D, roughness: 0.85 }));
-  csCarpet.position.set(0, 0.04, 18.5); sceneCasino.add(csCarpet);
-  [[-3.6, 12], [3.6, 12], [-3.6, 19], [3.6, 19], [-3.6, 26], [3.6, 26]].forEach(([bx, bz]) => {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 1.5, 8), new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.8, roughness: 0.2 }));
-    post.position.set(bx, 0.75, bz); sceneCasino.add(post);
-    const orbTop = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 10), new THREE.MeshBasicMaterial({ color: 0xFEF08A }));
-    orbTop.position.set(bx, 1.58, bz); sceneCasino.add(orbTop);
+
+  // 5) 뒷벽 시티 야경 파노라마 창문 + 버건디 벨벳 커튼!
+  const skyCv = document.createElement('canvas'); skyCv.width = 1024; skyCv.height = 512;
+  const sc = skyCv.getContext('2d');
+  const sg = sc.createLinearGradient(0, 0, 0, 512);
+  sg.addColorStop(0, '#070914'); sg.addColorStop(0.55, '#19142B'); sg.addColorStop(1, '#331E18');
+  sc.fillStyle = sg; sc.fillRect(0, 0, 1024, 512);
+  // 야경 빌딩 실루엣 & 따뜻한 황금 창문 불빛!
+  for (let i = 0; i < 24; i++) {
+    const bx = i * 44 + (i % 3) * 4, bw = 28 + (i % 4) * 10, bh = 120 + ((i * 73) % 240);
+    sc.fillStyle = i % 2 === 0 ? '#0B0B14' : '#120E18';
+    sc.fillRect(bx, 512 - bh, bw, bh);
+    for (let wy = 512 - bh + 12; wy < 500; wy += 14) {
+      for (let wx = bx + 5; wx < bx + bw - 6; wx += 9) {
+        if (((wx * 13 + wy * 7) % 11) > 4) {
+          sc.fillStyle = ((wx + wy) % 3 === 0) ? '#FFD27F' : '#F59E0B';
+          sc.fillRect(wx, wy, 4, 7);
+        }
+      }
+    }
+  }
+  // 창살 프레임
+  sc.strokeStyle = '#120905'; sc.lineWidth = 14;
+  sc.strokeRect(0, 0, 1024, 512);
+  [256, 512, 768].forEach(lx => { sc.beginPath(); sc.moveTo(lx, 0); sc.lineTo(lx, 512); sc.stroke(); });
+  const skyTex = new THREE.CanvasTexture(skyCv);
+  const csWindow = new THREE.Mesh(new THREE.PlaneGeometry(34, 15.5), new THREE.MeshBasicMaterial({ map: skyTex }));
+  csWindow.position.set(0, 8.2, -32.2); sceneCasino.add(csWindow);
+  // 좌/우 버건디 벨벳 커튼
+  [-17.8, 17.8].forEach(cx => {
+    const curt = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.2, 18.2, 10), csVelvet);
+    curt.position.set(cx, 9.1, -31.3); sceneCasino.add(curt);
+    const tie = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.14, 8, 18), csBrass);
+    tie.rotation.x = Math.PI / 2; tie.position.set(cx, 6.8, -31.3); sceneCasino.add(tie);
   });
-  // 2) 대리석 바닥 이중 골드 링 + 테이블 앞 장식 링
-  const csFloorIn = new THREE.Mesh(new THREE.RingGeometry(11.5, 12.2, 48), new THREE.MeshBasicMaterial({ color: 0xFACC15, side: THREE.DoubleSide }));
-  csFloorIn.rotation.x = -Math.PI / 2; csFloorIn.position.y = 0.05; sceneCasino.add(csFloorIn);
-  const csFloorMid = new THREE.Mesh(new THREE.RingGeometry(21.5, 22.1, 48), new THREE.MeshBasicMaterial({ color: 0xA855F7, side: THREE.DoubleSide }));
-  csFloorMid.rotation.x = -Math.PI / 2; csFloorMid.position.y = 0.05; sceneCasino.add(csFloorMid);
-  // 3) 2단 샹들리에 + 천장 웜골드 조명 패널 6개
-  const csChandIn = new THREE.Mesh(new THREE.TorusGeometry(3.5, 0.18, 8, 28), new THREE.MeshBasicMaterial({ color: 0xFDE68A }));
-  csChandIn.rotation.x = Math.PI / 2; csChandIn.position.set(0, 15.2, 0); sceneCasino.add(csChandIn);
-  const csChandRod = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.8, 8), new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.85 }));
-  csChandRod.position.set(0, 17.2, 0); sceneCasino.add(csChandRod);
-  [[-18, -14], [18, -14], [-18, 12], [18, 12], [0, -18], [0, 18]].forEach(([lx, lz]) => {
-    const lp = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.15, 2.2), new THREE.MeshBasicMaterial({ color: 0xFEF3C7 }));
-    lp.position.set(lx, 18.5, lz); sceneCasino.add(lp);
+
+  // 6) 3단 크리스탈 & 황동 샹들리에 (촛불 16개!)
+  const csChand = new THREE.Mesh(new THREE.TorusGeometry(6.3, 0.24, 10, 36), csBrass);
+  csChand.rotation.x = Math.PI / 2; csChand.position.set(0, 15.8, 0); sceneCasino.add(csChand);
+  const csChandIn = new THREE.Mesh(new THREE.TorusGeometry(3.8, 0.2, 10, 28), csBrass);
+  csChandIn.rotation.x = Math.PI / 2; csChandIn.position.set(0, 14.5, 0); sceneCasino.add(csChandIn);
+  const csChandRod = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 5.2, 8), csBrass);
+  csChandRod.position.set(0, 16.5, 0); sceneCasino.add(csChandRod);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshBasicMaterial({ color: 0xFFE599 }));
+    bulb.position.set(Math.cos(a) * 6.3, 16.15, Math.sin(a) * 6.3); sceneCasino.add(bulb);
+  }
+
+  // 7) 좌측 황금 액자 유화 + 우측 백라이트 바 캐비닛 + 실내 야자수 + 벽 조명
+  const artCv = document.createElement('canvas'); artCv.width = 256; artCv.height = 192;
+  const ac = artCv.getContext('2d');
+  const ag = ac.createLinearGradient(0, 0, 256, 192);
+  ag.addColorStop(0, '#3B2314'); ag.addColorStop(0.5, '#7C4D25'); ag.addColorStop(1, '#1C0F08');
+  ac.fillStyle = ag; ac.fillRect(0, 0, 256, 192);
+  ac.strokeStyle = '#D4AF37'; ac.lineWidth = 10; ac.strokeRect(5, 5, 246, 182);
+  ac.fillStyle = '#FFE4A3'; ac.beginPath(); ac.arc(128, 72, 26, 0, Math.PI * 2); ac.fill();
+  const csArt = new THREE.Mesh(new THREE.PlaneGeometry(11, 8.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(artCv) }));
+  csArt.rotation.y = Math.PI / 2; csArt.position.set(-35.1, 9.2, -6); sceneCasino.add(csArt);
+  // 우측 바 캐비닛 (따뜻한 황금 조명 + 위스키 병 실루엣!)
+  const csBar = new THREE.Mesh(new THREE.BoxGeometry(2.2, 11.5, 18), csWoodDark);
+  csBar.position.set(34.2, 6.2, -6); sceneCasino.add(csBar);
+  [3.5, 6.2, 8.9].forEach(by => {
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.25, 16.4), new THREE.MeshBasicMaterial({ color: 0xFFD27F }));
+    shelf.position.set(33.0, by, -6); sceneCasino.add(shelf);
   });
-  // 4) 벽면 네온 골드/퍼플 트리밍 바 (사방 고급스러운 카지노 라인!)
-  [[0, 2.0, -32.4, 70, 0.25, 0.2], [0, 16.2, -32.4, 70, 0.25, 0.2], [-35.4, 2.0, 0, 0.2, 0.25, 64], [35.4, 2.0, 0, 0.2, 0.25, 64]].forEach(([nx, ny, nz, nw, nh, nd]) => {
-    const nb = new THREE.Mesh(new THREE.BoxGeometry(nw, nh, nd), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
-    nb.position.set(nx, ny, nz); sceneCasino.add(nb);
+  // 벽면 브래킷 웜 램프 4개
+  [[-34.8, 7.5, 8], [-34.8, 7.5, -20], [34.8, 7.5, 8], [34.8, 7.5, -20]].forEach(([lx, ly, lz]) => {
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 10), new THREE.MeshBasicMaterial({ color: 0xFFE599 }));
+    lamp.position.set(lx, ly, lz); sceneCasino.add(lamp);
   });
-  // 5) VIP 가죽 부스 소파 4세트 (좌우 라운지 좌석!)
-  const sofaMat = new THREE.MeshStandardMaterial({ color: 0x4C1D95, roughness: 0.65 });
-  const tblMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.5, roughness: 0.35 });
-  [[-18, -6, 1], [18, -6, -1], [-18, 12, 1], [18, 12, -1]].forEach(([sx, sz, dir]) => {
-    const sg = new THREE.Group();
-    sg.position.set(sx, 0, sz);
-    const base = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.9, 6.2), sofaMat);
-    base.position.y = 0.45; sg.add(base);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(0.7, 2.2, 6.2), sofaMat);
-    back.position.set(-dir * 1.75, 1.1, 0); sg.add(back);
-    const cTbl = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.75, 16), tblMat);
-    cTbl.position.set(dir * 2.8, 0.375, 0); sg.add(cTbl);
-    sceneCasino.add(sg);
+  // 레드카펫 입장로 + 골드 볼라드
+  const csCarpet = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.08, 17), csVelvet);
+  csCarpet.position.set(0, 0.04, 21.5); sceneCasino.add(csCarpet);
+  [[-3.4, 15], [3.4, 15], [-3.4, 22], [3.4, 22], [-3.4, 29], [3.4, 29]].forEach(([bx, bz]) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 1.45, 8), csBrass);
+    post.position.set(bx, 0.72, bz); sceneCasino.add(post);
+    const orbTop = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), new THREE.MeshBasicMaterial({ color: 0xFFE599 }));
+    orbTop.position.set(bx, 1.52, bz); sceneCasino.add(orbTop);
   });
-  // 6) 뒷벽 전광판 골드 프레임
-  const csBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(20.9, 8.2, 0.4), new THREE.MeshStandardMaterial({ color: 0x0B1120, metalness: 0.6, roughness: 0.35 }));
-  csBoardFrame.position.set(0, 10.5, -32.15); sceneCasino.add(csBoardFrame);
+  // 뒷벽 전광판 골드 프레임 (야경 창문 위쪽에 깔끔 배치!)
+  const csBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(17.8, 5.4, 0.35), csBrass);
+  csBoardFrame.position.set(0, 15.8, -32.0); sceneCasino.add(csBoardFrame);
   const csBoardCv = document.createElement('canvas'); csBoardCv.width = 512; csBoardCv.height = 192;
   const csBoardCtx = csBoardCv.getContext('2d');
   const csBoardTex = new THREE.CanvasTexture(csBoardCv);
-  const csWallBoard = new THREE.Mesh(new THREE.PlaneGeometry(20, 7.4), new THREE.MeshBasicMaterial({ map: csBoardTex, side: THREE.DoubleSide }));
-  csWallBoard.position.set(0, 10.5, -31.8); sceneCasino.add(csWallBoard);
+  const csWallBoard = new THREE.Mesh(new THREE.PlaneGeometry(17.0, 4.9), new THREE.MeshBasicMaterial({ map: csBoardTex, side: THREE.DoubleSide }));
+  csWallBoard.position.set(0, 15.8, -31.78); sceneCasino.add(csWallBoard);
   function __drawCasinoRoomBoard(title, recent) {
     csBoardCtx.fillStyle = '#090D16'; csBoardCtx.fillRect(0, 0, 512, 192);
     csBoardCtx.strokeStyle = '#FACC15'; csBoardCtx.lineWidth = 8; csBoardCtx.strokeRect(4, 4, 504, 184);
