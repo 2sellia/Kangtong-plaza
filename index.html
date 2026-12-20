@@ -945,6 +945,27 @@
       bgmAudio.play().then(() => { __bgmAutoStarted = true; }).catch(() => { bgmOn = false; });
     }
   }
+  // Immediate autoplay attempt (works on desktop/PWA/allowed browsers) + guaranteed synchronous play on Start button!
+  try {
+    if (!localStorage.getItem('kt_bgm_muted') && bgmAudio) {
+      bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; edmIdx = 0; lastZoneKey = 'plaza';
+      const bb0 = document.getElementById('bgmBtn');
+      if (bb0) { bb0.textContent = EDM_PLAYLIST[0].name; bb0.classList.add('active'); }
+      bgmAudio.play().then(() => { __bgmAutoStarted = true; }).catch(() => { bgmOn = false; if (bb0) { bb0.textContent = '🔇 BGM'; bb0.classList.remove('active'); } });
+    }
+    const obModal0 = document.getElementById('onboardModal');
+    if (obModal0) {
+      const obStart = obModal0.querySelector('button');
+      if (obStart) obStart.addEventListener('click', () => {
+        if (!localStorage.getItem('kt_bgm_muted') && bgmAudio) {
+          bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; edmIdx = 0; lastZoneKey = 'plaza';
+          const bb1 = document.getElementById('bgmBtn');
+          if (bb1) { bb1.textContent = EDM_PLAYLIST[0].name; bb1.classList.add('active'); }
+          bgmAudio.play().then(() => { __bgmAutoStarted = true; }).catch(() => {});
+        }
+      });
+    }
+  } catch (e) {}
   ['pointerdown', 'touchstart', 'mousedown', 'click'].forEach(ev => window.addEventListener(ev, tryFirstTouchBgm, { passive: true }));
   function playRealBgm(idx) {
     if (idx === 0) {
