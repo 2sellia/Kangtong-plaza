@@ -1610,22 +1610,62 @@
         const pf = new THREE.Mesh(new THREE.SphereGeometry(p[3],16,12), bodyMat); pf.position.set(p[0],p[1],p[2]); body.add(pf);
       });
     } else if (kind === 'cat') {
-      body.add(new THREE.Mesh(new THREE.SphereGeometry(0.62,22,16), bodyMat));
+      body.add(new THREE.Mesh(new THREE.SphereGeometry(0.62,24,18), bodyMat));
       [-0.36,0.36].forEach(ex=>{
-        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.22,0.42,4), bodyMat); ear.position.set(ex,0.62,0); ear.rotation.y=Math.PI/4; body.add(ear);
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24,0.46,4), bodyMat); ear.position.set(ex,0.62,0); ear.rotation.y=Math.PI/4; body.add(ear);
+        const inEar = new THREE.Mesh(new THREE.ConeGeometry(0.13,0.28,4), new THREE.MeshBasicMaterial({ color: 0xFDA4AF }));
+        inEar.position.set(ex,0.58,0.12); inEar.rotation.y=Math.PI/4; body.add(inEar);
       });
     } else if (kind === 'potato') {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.64,22,16), bodyMat); b.scale.set(1.12,0.92,0.96); body.add(b);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.64,24,18), bodyMat); b.scale.set(1.12,0.92,0.96); body.add(b);
+      [-0.46,0.46].forEach(ex => {
+        const re = new THREE.Mesh(new THREE.SphereGeometry(0.17,12,10), bodyMat); re.position.set(ex,0.46,0.02); body.add(re);
+      });
     } else {
-      body.add(new THREE.Mesh(new THREE.SphereGeometry(0.62,22,16), bodyMat));
+      body.add(new THREE.Mesh(new THREE.SphereGeometry(0.62,24,18), bodyMat));
+      // 말랑이 귀여운 새싹 포인트!
+      if (!beg) {
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.032,0.24,8), new THREE.MeshStandardMaterial({ color: 0x16A34A }));
+        stem.position.set(0,0.7,0); body.add(stem);
+        const lf1 = new THREE.Mesh(new THREE.SphereGeometry(0.11,10,8), new THREE.MeshStandardMaterial({ color: 0x4ADE80 }));
+        lf1.scale.set(1.5,0.45,0.8); lf1.position.set(0.12,0.82,0); lf1.rotation.z=0.35; body.add(lf1);
+        const lf2 = new THREE.Mesh(new THREE.SphereGeometry(0.09,10,8), new THREE.MeshStandardMaterial({ color: 0x22C55E }));
+        lf2.scale.set(1.4,0.45,0.8); lf2.position.set(-0.1,0.8,0); lf2.rotation.z=-0.4; body.add(lf2);
+      }
     }
 
-    // 눈
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x1F2937 });
-    const zf = kind === 'cloud' ? 0.48 : 0.56;
+    // 초롱초롱 큰 눈 + 이중 흰색 반짝이 하이라이트 + 볼터치 + 콩 코 + 미소 입!
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+    const shineMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+    const cheekMat = new THREE.MeshBasicMaterial({ color: 0xFF8FB1, transparent: true, opacity: 0.72 });
+    const zf = kind === 'cloud' ? 0.50 : 0.57;
     [-0.22, 0.22].forEach(ex => {
-      const e = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), eyeMat); e.position.set(ex, 0.06, zf); body.add(e);
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 12), eyeMat);
+      e.scale.set(0.95, 1.15, 0.65); e.position.set(ex, 0.08, zf); body.add(e);
+      const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), shineMat);
+      s1.position.set(ex - 0.032, 0.125, zf + 0.055); body.add(s1);
+      const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), shineMat);
+      s2.position.set(ex + 0.032, 0.045, zf + 0.052); body.add(s2);
+      // 복숭아빛 빵빵 볼터치
+      const ck = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 8), cheekMat);
+      ck.scale.set(1.25, 0.62, 0.3); ck.position.set(ex * 1.62, -0.06, zf - 0.03); body.add(ck);
     });
+    // 앙증맞은 코 & 미소 입
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), new THREE.MeshBasicMaterial({ color: 0x374151 }));
+    nose.scale.set(1.3, 0.85, 0.7); nose.position.set(0, -0.01, zf + 0.035); body.add(nose);
+    const smile = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 6, 12, Math.PI), eyeMat);
+    smile.position.set(0, -0.065, zf + 0.02); smile.rotation.z = Math.PI; body.add(smile);
+    // 통통한 양팔 젤리 손 + 아기 발 + 뽀짝 꼬리!
+    [-0.61, 0.61].forEach(hx => {
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), bodyMat);
+      hand.scale.set(0.9, 1.15, 0.85); hand.position.set(hx, -0.14, 0.14); body.add(hand);
+    });
+    [-0.24, 0.24].forEach(fx => {
+      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), bodyMat);
+      foot.scale.set(1.05, 0.68, 1.32); foot.position.set(fx, -0.54, 0.12); body.add(foot);
+    });
+    const tail = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshStandardMaterial({ color: isGold ? 0xFEF08A : 0xFFFFFF, roughness: 0.6 }));
+    tail.position.set(0, -0.24, -0.58); body.add(tail);
     if (beg) {
       [-1, 1].forEach(sg => {
         const br = new THREE.Mesh(new THREE.BoxGeometry(0.22,0.05,0.04), eyeMat); br.position.set(sg*0.22,0.22,zf+0.03); br.rotation.z=sg*0.35; body.add(br);
