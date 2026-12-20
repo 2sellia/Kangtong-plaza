@@ -441,7 +441,7 @@
     <button id="onboardCloseBtn" style="width:100%;padding:12px;border-radius:14px;border:0;background:linear-gradient(135deg,#38BDF8,#6366F1);color:#FFFFFF;font-size:14px;font-weight:900;cursor:pointer">🚀 바로 시작하기!</button>
   </div>
 </div>
-<button id="authOpenBtn" style="position:fixed;right:14px;top:162px;z-index:26;background:rgba(15,23,42,0.88);border:1.5px solid #A78BFA;color:#DDD6FE;border-radius:99px;padding:4px 10px;font-size:10px;font-weight:900;cursor:pointer">🔑 로그인</button>
+<button id="authOpenBtn" style="position:fixed;right:14px;top:98px;z-index:26;background:rgba(15,23,42,0.88);border:1.5px solid #A78BFA;color:#DDD6FE;border-radius:99px;padding:4px 10px;font-size:10px;font-weight:900;cursor:pointer">🔑 로그인</button>
 <div id="authModal" style="display:none;position:fixed;inset:0;z-index:82;background:rgba(6,8,18,0.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px">
   <div style="width:min(340px,92vw);background:linear-gradient(160deg,#1E1B4B,#0F172A);border:2px solid #A78BFA;border-radius:22px;padding:18px;color:#F8FAFC;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.8)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -466,7 +466,7 @@
     <button id="authLogoutBtn" class="chip" style="display:none;width:100%;padding:8px;font-size:11.5px;border-color:#FB7185;color:#FDA4AF;margin-top:6px">로그아웃</button>
   </div>
 </div>
-<button id="lowSpecBtn" style="position:fixed;right:14px;top:98px;z-index:26;background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.5);color:#CBD5E1;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer">⚡ 고화질</button>
+<button id="lowSpecBtn" style="display:none;position:fixed;right:14px;top:98px;z-index:26;background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.5);color:#CBD5E1;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer">⚡ 고화질</button>
 <button id="partyOpenBtn" style="position:fixed;left:14px;top:124px;z-index:26;background:linear-gradient(135deg,#EC4899,#F59E0B);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:5px 11px;font-size:10.5px;font-weight:900;box-shadow:0 4px 14px rgba(236,72,153,0.45);cursor:pointer">🍻 파티/내기</button>
 <div id="partyModal" style="display:none;position:fixed;inset:0;z-index:78;background:rgba(6,8,18,0.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px">
   <div style="width:min(360px,94vw);max-height:86vh;overflow-y:auto;background:linear-gradient(160deg,#1E1B4B,#0F172A);border:2px solid #FACC15;border-radius:22px;padding:16px;color:#F8FAFC;box-shadow:0 18px 54px rgba(0,0,0,0.78)">
@@ -4938,7 +4938,7 @@
     let sbClient = null, sbUid = null, saveTimer = null, cloudReady = false;
     const pill = document.createElement('div');
     pill.id = 'cloudStatusPill';
-    pill.style.cssText = 'position:fixed;right:14px;top:131px;z-index:26;background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.45);color:#CBD5E1;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800';
+    pill.style.cssText = 'display:none;position:fixed;right:14px;top:131px;z-index:26;background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.45);color:#CBD5E1;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800';
     pill.textContent = '☁️ DB 대기';
     document.body.appendChild(pill);
     function setPill(txt, col) {
