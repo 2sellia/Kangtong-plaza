@@ -599,7 +599,7 @@
   // ===== 저장 상태 =====
   const KEY = 'kangtong-3d-v1';
   const DEF = {
-    pts: 200000, kind: 'doll', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, test200k: true, crew: '무소속', guestbook: {}, houseLikes: {},
+    pts: 200000, kind: 'blob', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, test200k: true, crew: '무소속', guestbook: {}, houseLikes: {},
     own: [], eq: '', pets: [], pet: '', home: 0,
     room: { wall: 'navy', floor: 'slate', walls: ['cream', 'navy'], floors: ['wood', 'slate'], furn: [], placed: [] },
     stocks: { hold: {}, avg: {} }
@@ -615,7 +615,7 @@
       if (!S.stocks.hold) S.stocks.hold = {};
       if (!p.test10k) { S.pts = Math.max(S.pts || 0, 10000); S.test10k = true; }
       if (!p.test200k) { S.pts = Math.max(S.pts || 0, 200000); S.test200k = true; }
-      if (!p.dollPivot) { S.kind = 'doll'; S.dollPivot = true; }
+      if (!p.starterPivot2) { S.kind = 'blob'; S.starterPivot2 = true; }
       if (!S.stocks.avg) S.stocks.avg = {};
     }
   } catch (e) {}
@@ -643,14 +643,14 @@
     ['bfly', '🦋 나비 날개', 240]
   ];
   const CHAR_SHOP = [
-    ['doll', '🧍 인형 아바타', 0],
-    ['blob', '🥫 파스텔 깡통 변신', 100],
+    ['blob', '🥫 파스텔 깡통 (기본)', 0],
     ['acorn', '도토리 깡통', 120],
     ['cloud', '구름이 깡통', 150],
     ['potato', '감자 깡통', 180],
     ['cat', '냥냥이 깡통', 220],
     ['duck', '🐥 하찮은 오리 변신', 160],
-    ['sweetpotato', '🍠 멍한 고구마 변신', 180]
+    ['sweetpotato', '🍠 멍한 고구마 변신', 180],
+    ['doll', '✨ 고퀄 여캐 아바타 (24본)', 500]
   ];
   const PETS = [
     ['chick', '병아리', 40, 0xFFD84D],
@@ -2451,10 +2451,10 @@
 
     const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true }));
-    // 닉네임 플레이트를 깔끔한 모바일 사이즈(최대 2.55×0.74)로 줄이고 머리 위(y=3.22)로 넉넉히 올려 얼굴/고양이 헤드폰 100% 노출!
-    const nw = Math.min(t.w * 0.44, 2.55);
-    const nh = Math.min(t.h * 0.44, 0.74);
-    sp.scale.set(nw, nh, 1); sp.position.set(0, 3.22, 0);
+    // 닉네임 플레이트를 선명하게 키우되(최대 3.30×0.96), 머리 위(y=3.48)로 여유 있게 배치해 얼굴/헤드폰을 가리지 않음!
+    const nw = Math.min(t.w * 0.56, 3.30);
+    const nh = Math.min(t.h * 0.56, 0.96);
+    sp.scale.set(nw, nh, 1); sp.position.set(0, 3.48, 0);
     return sp;
   }
   const myCurRank = () => (typeof getRankList === 'function') ? (getRankList().findIndex(x => x.me) + 1) : 5;
@@ -5921,12 +5921,12 @@
       cm = document.createElement('div');
       cm.id = 'charStartModal';
       cm.style.cssText = 'position:fixed;inset:0;z-index:85;background:rgba(6,8,20,0.88);display:flex;align-items:center;justify-content:center;padding:16px';
-      let pickChar = (typeof S !== 'undefined' && S.kind) || 'doll';
+      let pickChar = 'blob';
       let pickColor = localStorage.getItem('kt_custom_color') || '#2563EB';
       const CHARS = [
-        { k: 'doll', icon: '🧍', name: '인형 아바타' },
-        { k: 'blob', icon: '🥫', name: '깡통 변신' },
-        { k: 'duck', icon: '🐥', name: '오리 변신' }
+        { k: 'blob', icon: '🥫', name: '파스텔 깡통' },
+        { k: 'acorn', icon: '🌰', name: '도토리 깡통' },
+        { k: 'potato', icon: '🥔', name: '감자 깡통' }
       ];
       const COLORS = ['#2563EB', '#F9A8D4', '#FEF3C7', '#C4B5FD'];
       cm.innerHTML = '<div style="width:100%;max-width:340px;background:#0F172A;border:2px solid #A78BFA;border-radius:18px;padding:16px;color:#FFF;box-shadow:0 20px 50px rgba(0,0,0,0.8)">'
