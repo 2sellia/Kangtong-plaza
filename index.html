@@ -234,8 +234,13 @@
 </div>
 <button id="chatToggleBtn" style="position:fixed;right:14px;bottom:84px;z-index:16;background:rgba(15,10,28,0.82);border:1.5px solid rgba(252,163,17,0.65);color:#FFF8EC;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">💬 채팅</button>
 <button id="begQuickBtn" style="position:fixed;right:14px;bottom:128px;z-index:16;background:rgba(120,53,15,0.9);border:1.5px solid #FACC15;color:#FEF08A;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">🙏 구걸하기</button>
-<div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:248px;max-height:220px;z-index:16;background:rgba(10,6,20,0.88);border:1.5px solid rgba(255,255,255,0.2);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
-  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#FCA311;padding:0 2px"><span>💬 광장 전체 채팅</span><button id="chatCloseBtn" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:14px">✕</button></div>
+<div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:262px;max-height:248px;z-index:16;background:rgba(10,6,20,0.9);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#FCA311;padding:0 2px"><span>💬 채팅</span><button id="chatCloseBtn" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:14px">✕</button></div>
+  <div id="chatTabs" style="display:flex;gap:4px">
+    <button class="chip acc" data-ch="all" style="flex:1;min-width:0;padding:4px 0;font-size:10.5px">🌐 전체</button>
+    <button class="chip" data-ch="guild" style="flex:1;min-width:0;padding:4px 0;font-size:10.5px">🛡️ 길드</button>
+    <button class="chip" data-ch="friend" style="flex:1;min-width:0;padding:4px 0;font-size:10.5px">👥 친구</button>
+  </div>
   <div id="chatLog" style="flex:1;overflow-y:auto;max-height:132px;display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.35;color:#E2E8F0;padding-right:2px"></div>
   <div style="display:flex;gap:4px">
     <input id="chatInput" placeholder="메시지 입력..." maxlength="40" style="flex:1;min-width:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:5px 8px;color:#FFF8EC;font-size:11.5px;outline:none">
@@ -2151,12 +2156,12 @@
 
   const roomFloorMat = new THREE.MeshStandardMaterial({ color: 0xB98B63, roughness: 0.8 });
   const roomWallMat = new THREE.MeshStandardMaterial({ color: 0xF4EFE6, roughness: 0.88 });
-  const rFloor = new THREE.Mesh(new THREE.BoxGeometry(24.0, 0.35, 20.0), roomFloorMat); rFloor.position.y = -0.175; sceneRoom.add(rFloor);
-  // 바닥 네온 테두리 (24x20 초대형 펜트하우스 홀!)
-  const rEdge = new THREE.Mesh(new THREE.BoxGeometry(24.4, 0.08, 20.4), new THREE.MeshBasicMaterial({ color: 0xFCA311 })); rEdge.position.y = -0.32; sceneRoom.add(rEdge);
-  const rBack = new THREE.Mesh(new THREE.BoxGeometry(24.0, 6.2, 0.35), roomWallMat); rBack.position.set(0, 3.1, -10.0); sceneRoom.add(rBack);
-  const rLeft = new THREE.Mesh(new THREE.BoxGeometry(0.35, 6.2, 20.0), roomWallMat); rLeft.position.set(-12.0, 3.1, 0); sceneRoom.add(rLeft);
-  const rWin = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.2, 0.14), new THREE.MeshBasicMaterial({ color: 0x93C5FD })); rWin.position.set(0, 3.4, -9.8); sceneRoom.add(rWin);
+  const rFloor = new THREE.Mesh(new THREE.BoxGeometry(48.0, 0.4, 40.0), roomFloorMat); rFloor.position.y = -0.2; sceneRoom.add(rFloor);
+  // 바닥 네온 테두리 (48x40 초대형 대저택 홀 — 2배 확장!)
+  const rEdge = new THREE.Mesh(new THREE.BoxGeometry(48.6, 0.08, 40.6), new THREE.MeshBasicMaterial({ color: 0xFCA311 })); rEdge.position.y = -0.36; sceneRoom.add(rEdge);
+  const rBack = new THREE.Mesh(new THREE.BoxGeometry(48.0, 9.5, 0.4), roomWallMat); rBack.position.set(0, 4.75, -20.0); sceneRoom.add(rBack);
+  const rLeft = new THREE.Mesh(new THREE.BoxGeometry(0.4, 9.5, 40.0), roomWallMat); rLeft.position.set(-24.0, 4.75, 0); sceneRoom.add(rLeft);
+  const rWin = new THREE.Mesh(new THREE.BoxGeometry(13.6, 5.4, 0.16), new THREE.MeshBasicMaterial({ color: 0x93C5FD })); rWin.position.set(0, 5.2, -19.75); sceneRoom.add(rWin);
 
   const furnMeshes = {};
   // 침대
@@ -2164,34 +2169,34 @@
   const bBase = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.5, 1.5), new THREE.MeshStandardMaterial({ color: 0x7A4E2D })); bBase.position.y = 0.25; gBed.add(bBase);
   const bMat = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.28, 1.35), new THREE.MeshStandardMaterial({ color: 0xFFF8F0 })); bMat.position.y = 0.56; gBed.add(bMat);
   const bBlk = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3, 1.36), new THREE.MeshStandardMaterial({ color: 0x93C5FD })); bBlk.position.set(0.34, 0.58, 0); gBed.add(bBlk);
-  gBed.position.set(-7.2, 0, -6.2); sceneRoom.add(gBed); furnMeshes.bed = gBed;
+  gBed.position.set(-14.5, 0, -12.5); sceneRoom.add(gBed); furnMeshes.bed = gBed;
   // 책상
   const gDesk = new THREE.Group();
   const dTop = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 1.1), new THREE.MeshStandardMaterial({ color: 0x9C6B3D })); dTop.position.y = 1.05; gDesk.add(dTop);
   [[-0.9,-0.4],[0.9,-0.4],[-0.9,0.4],[0.9,0.4]].forEach(([x,z])=>{ const l = new THREE.Mesh(new THREE.BoxGeometry(0.12,1.05,0.12), new THREE.MeshStandardMaterial({color:0x7A4E2D})); l.position.set(x,0.52,z); gDesk.add(l); });
   const mon = new THREE.Mesh(new THREE.BoxGeometry(0.85,0.52,0.08), new THREE.MeshBasicMaterial({ color: 0x7DD3FC })); mon.position.set(0,1.42,-0.18); gDesk.add(mon);
-  gDesk.position.set(7.2, 0, -6.2); sceneRoom.add(gDesk); furnMeshes.desk = gDesk;
+  gDesk.position.set(14.5, 0, -12.5); sceneRoom.add(gDesk); furnMeshes.desk = gDesk;
   // 화분
   const gPlant = new THREE.Group();
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.26,0.52,10), new THREE.MeshStandardMaterial({color:0xC9734F})); pot.position.y=0.26; gPlant.add(pot);
   const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55,0), new THREE.MeshStandardMaterial({color:0x52B788,flatShading:true})); leaf.position.y=0.92; gPlant.add(leaf);
-  gPlant.position.set(-9.5, 0, 5.8); sceneRoom.add(gPlant); furnMeshes.plant = gPlant;
+  gPlant.position.set(-19.0, 0, 11.5); sceneRoom.add(gPlant); furnMeshes.plant = gPlant;
   // 소파
   const gSofa = new THREE.Group();
   const sSeat = new THREE.Mesh(new THREE.BoxGeometry(2.5,0.55,1.1), new THREE.MeshStandardMaterial({color:0xE07A5F})); sSeat.position.y=0.3; gSofa.add(sSeat);
   const sBack = new THREE.Mesh(new THREE.BoxGeometry(2.5,0.75,0.35), new THREE.MeshStandardMaterial({color:0xC9644A})); sBack.position.set(0,0.78,-0.4); gSofa.add(sBack);
-  gSofa.position.set(0, 0, 4.8); sceneRoom.add(gSofa); furnMeshes.sofa = gSofa;
+  gSofa.position.set(0, 0, 9.5); sceneRoom.add(gSofa); furnMeshes.sofa = gSofa;
   // 무드등
   const gLamp = new THREE.Group();
   const lp = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,2.2,8), new THREE.MeshStandardMaterial({color:0x475569})); lp.position.y=1.1; gLamp.add(lp);
   const lShade = new THREE.Mesh(new THREE.ConeGeometry(0.45,0.55,10), new THREE.MeshBasicMaterial({color:0xFFE082})); lShade.position.y=2.2; gLamp.add(lShade);
-  const lPt = new THREE.PointLight(0xFFD580, 1.8, 9); lPt.position.set(0,2.0,0); gLamp.add(lPt);
-  gLamp.position.set(9.2, 0, 4.8); sceneRoom.add(gLamp); furnMeshes.lamp = gLamp;
+  const lPt = new THREE.PointLight(0xFFD580, 1.8, 16); lPt.position.set(0,2.0,0); gLamp.add(lPt);
+  gLamp.position.set(18.5, 0, 9.5); sceneRoom.add(gLamp); furnMeshes.lamp = gLamp;
   // 벽 액자
   const gFrame = new THREE.Group();
-  gFrame.add(new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.0, 0.12), new THREE.MeshStandardMaterial({ color: 0x7A4E2D })));
-  const art = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.78, 0.14), new THREE.MeshBasicMaterial({ color: 0xFDE68A })); gFrame.add(art);
-  gFrame.position.set(-7.0, 3.6, -9.8); sceneRoom.add(gFrame); furnMeshes.frame = gFrame;
+  gFrame.add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 0.14), new THREE.MeshStandardMaterial({ color: 0x7A4E2D })));
+  const art = new THREE.Mesh(new THREE.BoxGeometry(1.85, 1.28, 0.16), new THREE.MeshBasicMaterial({ color: 0xFDE68A })); gFrame.add(art);
+  gFrame.position.set(-14.0, 5.2, -19.72); sceneRoom.add(gFrame); furnMeshes.frame = gFrame;
 
   let roomMe = null;
   function syncRoomChar() {
@@ -2268,8 +2273,8 @@
             if (typeof rebuildRoom === 'function') rebuildRoom();
             document.getElementById('modeBadge').textContent = '내 집 실내';
             document.getElementById('cityBtn').textContent = '🏘️ 도시로';
-            yaw = tYaw = 0.0; pitch = tPitch = 0.42; dist = tDist = 24.5;
-            toast('🏠 24×20 초대형 펜트하우스 내 집 입장!');
+            yaw = tYaw = 0.0; pitch = tPitch = 0.42; dist = tDist = 36.0;
+            toast('🏠 48×40 초대형 대저택 내 집 입장!');
           } else {
             toast(`🏠 ${h.owner}의 집(${h.desc}) 구경 중!`);
             pushChat('시스템', `★ 나님이 ${h.owner}의 [${h.desc}]에 놀러 갔어요!`, '#6EE7B7');
@@ -2444,9 +2449,9 @@
       sceneRoom.background = new THREE.Color(0x1E293B);
       sceneRoom.scale.setScalar(1.0);
       // 하단 패널 위로 방이 선명하게 보이도록 정면 위쪽 코너로 카메라 스냅!
-      yaw = tYaw = 0.52;
+      yaw = tYaw = 0.48;
       pitch = tPitch = 0.42;
-      dist = tDist = 18.0;
+      dist = tDist = 36.0;
       lookTarget.set(0, -1.4, 0);
       sheet.style.maxHeight = '34vh';
       syncRoomDecor();
@@ -2804,24 +2809,41 @@
     }
   }, 20000);
 
-  // ===== 광장 전체 채팅창 로직 =====
+  // ===== 광장 3채널 채팅창 로직 (전체 / 길드 / 친구) =====
   const chatBox = document.getElementById('chatBox');
   const chatLog = document.getElementById('chatLog');
   const chatInput = document.getElementById('chatInput');
-  function pushChat(who, text, col = '#6EE7B7') {
+  let chatChannel = 'all';
+  const chatLogs = { all: [], guild: [], friend: [] };
+  function renderChatLog() {
     if (!chatLog) return;
-    const row = document.createElement('div');
-    row.innerHTML = `<b style="color:${col}">${who}:</b> ${text.replace(/[<>]/g, '')}`;
-    chatLog.appendChild(row);
-    while (chatLog.children.length > 35) chatLog.removeChild(chatLog.firstChild);
+    chatLog.innerHTML = chatLogs[chatChannel].map(r =>
+      `<div><b style="color:${r.col}">${r.who}:</b> ${r.text.replace(/[<>]/g, '')}</div>`
+    ).join('');
     chatLog.scrollTop = chatLog.scrollHeight;
   }
-  pushChat('시스템', '깡통광장 페스티벌 전체 채팅에 오신 걸 환영해요!', '#FCA311');
-  pushChat('말랑킹', '오늘 황금깡통주 분위기 미쳤다 🔥', '#00F5D4');
-  pushChat('구름요정', '50P PvP 대결 뜰 사람 손!', '#F9A8D4');
+  function pushChat(who, text, col = '#6EE7B7', ch = 'all') {
+    const target = chatLogs[ch] ? ch : 'all';
+    chatLogs[target].push({ who, text, col });
+    if (chatLogs[target].length > 35) chatLogs[target].shift();
+    if (target === chatChannel) renderChatLog();
+  }
+  pushChat('시스템', '깡통광장 페스티벌 전체 채팅에 오신 걸 환영해요!', '#FCA311', 'all');
+  pushChat('말랑킹', '오늘 황금깡통주 분위기 미쳤다 🔥', '#00F5D4', 'all');
+  pushChat('구름요정', '50P PvP 대결 뜰 사람 손!', '#F9A8D4', 'all');
+  pushChat('길드마스터', '길드 채널에 오신 걸 환영해요! 오늘 레이드 모임 있어요 🛡️', '#60A5FA', 'guild');
+  pushChat('시스템', '친한 친구들과 여기서 따로 수다 떨어 보세요! 👥', '#A7F3D0', 'friend');
+  document.querySelectorAll('#chatTabs button').forEach(btn => {
+    btn.onclick = () => {
+      chatChannel = btn.dataset.ch;
+      document.querySelectorAll('#chatTabs button').forEach(b => b.classList.toggle('acc', b === btn));
+      chatInput.placeholder = chatChannel === 'guild' ? '길드 메시지 입력...' : (chatChannel === 'friend' ? '친구 메시지 입력...' : '전체 메시지 입력...');
+      renderChatLog(); sfx('tap');
+    };
+  });
   document.getElementById('chatToggleBtn').onclick = () => {
     chatBox.style.display = chatBox.style.display === 'none' ? 'flex' : 'none';
-    sfx('tap');
+    renderChatLog(); sfx('tap');
   };
   document.getElementById('chatCloseBtn').onclick = () => { chatBox.style.display = 'none'; };
   const sendChat = () => {
@@ -2830,19 +2852,21 @@
     chatInput.value = ''; sfx('tap');
     const hasBad = badWords.some(w => v.toLowerCase().includes(w));
     if (hasBad) {
-      pushChat('🚨 ★ 나 (악성)', '*** [욕설 필터됨]', '#EF4444');
+      pushChat('🚨 ★ 나 (악성)', '*** [욕설 필터됨]', '#EF4444', chatChannel);
       sendMeToJail('욕설 사용');
       return;
     }
-    pushChat('★ 나', v, '#FCA311');
+    const chLabel = chatChannel === 'guild' ? '🛡️ ★ 나' : (chatChannel === 'friend' ? '👥 ★ 나' : '★ 나');
+    const chCol = chatChannel === 'guild' ? '#60A5FA' : (chatChannel === 'friend' ? '#34D399' : '#FCA311');
+    pushChat(chLabel, v, chCol, chatChannel);
     // 5번: 3D 머리 위 말풍선 채팅 (4.5초간 추적!)
     if (typeof showSpeechBubble === 'function') showSpeechBubble(v);
-    if (typeof mpBroadcastChat === 'function') mpBroadcastChat(v);
+    if (chatChannel === 'all' && typeof mpBroadcastChat === 'function') mpBroadcastChat(v);
     if (S.pts < 15 && (v.includes('한푼') || v.includes('구걸') || v.includes('살려'))) {
       setTimeout(() => {
         const amt = 3 + Math.floor(Math.random() * 5);
         S.pts += amt; save(); updatePts(); rebuildMe(); sfx('win');
-        pushChat('말랑킹', `에효 불쌍하니까 ${amt}P 준다... 힘내라!`, '#00F5D4');
+        pushChat('말랑킹', `에효 불쌍하니까 ${amt}P 준다... 힘내라!`, '#00F5D4', 'all');
         toast(`🪙 말랑킹님이 ${amt}P 적선했어요!`);
       }, 900);
     }
@@ -3289,7 +3313,7 @@
   };
   document.getElementById('camResetBtn').onclick = () => {
     sfx('tap');
-    if (viewMode === 'room') { tYaw = 0.0; tPitch = 0.42; tDist = 24.5; }
+    if (viewMode === 'room') { tYaw = 0.0; tPitch = 0.42; tDist = 36.0; }
     else { tYaw = 0.0; tPitch = 0.28; tDist = 15.5; }
   };
   // 첫 터치/클릭 시 브라우저 자동재생 제한 해제용 BGM 스타트
@@ -3458,8 +3482,8 @@
       const vx = fwdX * (-joyY) + rgtX * joyX;
       const vz = fwdZ * (-joyY) + rgtZ * joyX;
       if (viewMode === 'room' && typeof roomMe !== 'undefined' && roomMe) {
-        roomMe.position.x = Math.max(-10.6, Math.min(10.6, roomMe.position.x + vx * 8.5 * dt));
-        roomMe.position.z = Math.max(-8.6, Math.min(8.6, roomMe.position.z + vz * 8.5 * dt));
+        roomMe.position.x = Math.max(-21.5, Math.min(21.5, roomMe.position.x + vx * 10.5 * dt));
+        roomMe.position.z = Math.max(-17.5, Math.min(17.5, roomMe.position.z + vz * 10.5 * dt));
         roomMe.rotation.y = Math.atan2(vx, vz);
         roomMe.position.y = Math.abs(Math.sin(t * 14)) * 0.14;
       } else if (viewMode === 'visit' && visitMe) {
