@@ -4908,6 +4908,84 @@
     pOpen.onclick = () => { pModal.style.display = 'flex'; if (!joined) renderSetup(); else renderMatch(); sfx('tap'); };
     pClose.onclick = () => { pModal.style.display = 'none'; };
   })();
+  // === ☁️ Supabase 자동 익명 로그인 + profiles DB 클라우드 저장/불러오기 ===
+  (function setupCloudSave() {
+    let sbClient = null, sbUid = null, saveTimer = null, cloudReady = false;
+    const pill = document.createElement('div');
+    pill.id = 'cloudStatusPill';
+    pill.style.cssText = 'position:fixed;right:14px;top:94px;z-index:26;background:rgba(15,23,42,0.82);border:1px solid rgba(148,163,184,0.45);color:#CBD5E1;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800';
+    pill.textContent = '☁️ DB 대기';
+    document.body.appendChild(pill);
+    function setPill(txt, col) {
+      pill.textContent = txt; pill.style.borderColor = col; pill.style.color = col;
+    }
+    window.__ktSaveCloudNow = async function() {
+      if (!cloudReady || !sbClient || !sbUid || typeof S === 'undefined') return;
+      try {
+        const nick = ((document.getElementById('mpNick') || {}).value || '플레이어').trim();
+        await sbClient.from('profiles').upsert({
+          id: sbUid,
+          nickname: nick,
+          pts: Math.max(0, Math.floor(S.pts || 0)),
+          likes: Math.max(0, Math.floor(S.likes || 0)),
+          kind: S.kind || 'blob',
+          eq: S.eq || '',
+          guild: S.crew || '황금깡통단',
+          updated_at: new Date().toISOString()
+        });
+        setPill('☁️ DB 저장됨', '#34D399');
+      } catch (e) {}
+    };
+    window.__ktQueueCloudSave = function() {
+      if (!cloudReady) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { window.__ktSaveCloudNow(); }, 1800);
+    };
+    window.__ktInitCloud = async function(client) {
+      if (cloudReady || !client || !client.auth) return;
+      sbClient = client;
+      try {
+        let { data: sessData } = await client.auth.getSession();
+        let user = sessData && sessData.session && sessData.session.user;
+        if (!user) {
+          const { data: anonData, error: anonErr } = await client.auth.signInAnonymously();
+          if (anonErr || !anonData || !anonData.user) {
+            setPill('☁️ 로컬 저장', '#FBBF24');
+            pill.title = 'Supabase > Auth > Providers에서 Anonymous Sign-Ins를 켜면 클라우드 저장 활성화!';
+            return;
+          }
+          user = anonData.user;
+        }
+        sbUid = user.id;
+        const { data: row } = await client.from('profiles').select('*').eq('id', sbUid).maybeSingle();
+        cloudReady = true;
+        if (row && typeof S !== 'undefined') {
+          if (typeof row.pts === 'number' && row.pts > S.pts) {
+            S.pts = row.pts; if (typeof updatePts === 'function') updatePts();
+          }
+          if (typeof row.likes === 'number' && row.likes > (S.likes || 0)) S.likes = row.likes;
+          if (row.kind) S.kind = row.kind;
+          if (row.guild) S.crew = row.guild;
+          setPill('☁️ DB 동기화 OK', '#34D399');
+        } else {
+          await window.__ktSaveCloudNow();
+        }
+      } catch (e) {
+        setPill('☁️ 로컬 저장', '#FBBF24');
+      }
+    };
+    // 기존 save() 호출 시 클라우드 자동 백업 훅 연결
+    if (typeof save === 'function' && !window.__ktSaveWrapped) {
+      window.__ktSaveWrapped = true;
+      const origSave = save;
+      window.save = function() {
+        const r = origSave.apply(this, arguments);
+        if (typeof window.__ktQueueCloudSave === 'function') window.__ktQueueCloudSave();
+        return r;
+      };
+    }
+    setInterval(() => { if (cloudReady && typeof window.__ktSaveCloudNow === 'function') window.__ktSaveCloudNow(); }, 25000);
+  })();
   // 서버 3채널(1섭/2섭/3섭) + 우리끼리 비밀 방 코드 + 원클릭 공유/복사!
   const srvBtn = document.getElementById('serverBtn');
   const srvModal = document.getElementById('serverModal');
@@ -5102,6 +5180,7 @@
           await mpChannel.track({ nick, joinedAt: Date.now() });
           localStorage.setItem('kt_mp_url', url); localStorage.setItem('kt_mp_key', key); localStorage.setItem('kt_mp_nick', nick);
           toast('🌐 실시간 멀티플레이 서버 연결 성공!');
+          if (typeof window.__ktInitCloud === 'function') window.__ktInitCloud(client);
         }
       });
     } catch (e) { mpStatus.textContent = '연결 오류: ' + e.message; }
