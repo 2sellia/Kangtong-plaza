@@ -583,14 +583,16 @@
   if (!window.THREE) { document.getElementById('fallback').style.display = 'flex'; return; }
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+    renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   } catch (e) {
     document.getElementById('fallback').style.display = 'flex'; return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const __isDesktop = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && window.innerWidth >= 768;
+  window.__ktIsDesktop = __isDesktop;
+  renderer.setPixelRatio(__isDesktop ? Math.min(window.devicePixelRatio || 1, 1.15) : Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = !__isDesktop;
+  renderer.shadowMap.type = THREE.BasicShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -1951,17 +1953,25 @@
         h.position.y = -0.46; p.add(h);
         body.add(p); return p;
       };
-      // 다리 피벗
+      // 바닥 접지용 반투명 그림자 원판 (공중 부양 착시 완벽 제거!)
+      const shadowDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(0.46, 20),
+        new THREE.MeshBasicMaterial({ color: 0x020617, transparent: true, opacity: 0.48, depthWrite: false })
+      );
+      shadowDisc.rotation.x = -Math.PI / 2; shadowDisc.position.y = 0.015; g.add(shadowDisc);
+      // 다리 피벗 (바닥 y=0 정확히 접지!)
       const mkLeg = (side) => {
-        const p = new THREE.Group(); p.position.set(side * 0.13, 0.66, 0);
-        const l = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.085, 0.56, 10), pantMat);
-        l.position.y = -0.28; p.add(l);
+        const p = new THREE.Group(); p.position.set(side * 0.13, 0.68, 0);
+        const l = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.085, 0.58, 10), pantMat);
+        l.position.y = -0.29; p.add(l);
         const s = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.1, 0.26), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.7 }));
-        s.position.set(0, -0.58, 0.05); p.add(s);
+        s.position.set(0, -0.63, 0.05); p.add(s);
         body.add(p); return p;
       };
       g.userData.walkLimbs = { armL: mkArm(-1), armR: mkArm(1), legL: mkLeg(-1), legR: mkLeg(1) };
+      g.userData.baseBodyY = 0;
     } else if (kind === 'doll' || !kind) {
+      g.userData.baseBodyY = 0;
       // 실제 CC0 24본 리깅 3D GLB 아바타 탑재! (VTuber Style Anime Girl Rigged · 12개 CC0 애니메이션 내장!)
       window.__ktGlbMixers = window.__ktGlbMixers || [];
       const mountGlb = (proto, anims) => {
@@ -4275,9 +4285,43 @@
 
   // ===== 렌더 루프 =====
   const clock = new THREE.Clock();
+  // PC 키보드 조작 (WASD/방향키 이동 · Shift 달리기 · Q/E 회전 · Enter 채팅!)
+  const __ktKeys = {};
+  let kbActive = false, kbX = 0, kbY = 0, kbSprint = false;
+  window.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'enter') {
+      const cb = document.getElementById('chatBox');
+      const ci = document.getElementById('chatInput');
+      if (cb && ci) { cb.classList.add('open'); ci.focus(); e.preventDefault(); }
+      return;
+    }
+    if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','q','e','shift'].includes(k)) {
+      __ktKeys[k] = true;
+      if (k.startsWith('arrow')) e.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', (e) => { __ktKeys[e.key.toLowerCase()] = false; });
+  window.addEventListener('blur', () => { for (const k in __ktKeys) __ktKeys[k] = false; });
+  if (window.__ktIsDesktop && joyWrap) {
+    joyWrap.style.display = 'none';
+    const hint = document.createElement('div');
+    hint.id = 'pcKeyHint';
+    hint.style.cssText = 'position:fixed;left:16px;bottom:84px;z-index:12;padding:7px 12px;border-radius:12px;background:rgba(15,10,28,0.68);border:1px solid rgba(255,255,255,0.2);color:#E2E8F0;font-size:11.5px;font-weight:700;backdrop-filter:blur(6px);pointer-events:none;letter-spacing:0.2px';
+    hint.innerHTML = '<b>WASD</b> 이동 · <b>Shift</b> 달리기 · <b>Q/E</b> 회전 · <b>휠</b> 줌 · <b>Enter</b> 채팅';
+    document.body.appendChild(hint);
+  }
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
+    kbX = ((__ktKeys['d'] || __ktKeys['arrowright']) ? 1 : 0) - ((__ktKeys['a'] || __ktKeys['arrowleft']) ? 1 : 0);
+    kbY = ((__ktKeys['s'] || __ktKeys['arrowdown']) ? 1 : 0) - ((__ktKeys['w'] || __ktKeys['arrowup']) ? 1 : 0);
+    kbActive = (kbX !== 0 || kbY !== 0);
+    kbSprint = !!__ktKeys['shift'];
+    if (__ktKeys['q']) tYaw += 2.1 * dt;
+    if (__ktKeys['e']) tYaw -= 2.1 * dt;
     if (window.__ktGlbMixers && window.__ktGlbMixers.length) {
       for (let i = 0; i < window.__ktGlbMixers.length; i++) {
         const it = window.__ktGlbMixers[i];
@@ -4324,13 +4368,14 @@
 
     clouds.forEach(c => { c.userData.angle += c.userData.speed * dt; c.position.x = Math.cos(c.userData.angle)*c.userData.rad; c.position.z = Math.sin(c.userData.angle)*c.userData.rad; });
 
-    // 캐릭터 이동 & 펫 추적
+    // 캐릭터 이동 & 펫 추적 (baseBodyY 보존으로 인형/GLB 공중부양 완벽 차단!)
+    const meBy = (me && me.userData && typeof me.userData.baseBodyY === 'number') ? me.userData.baseBodyY : 0.72;
     const mv = targetPos.clone().sub(me.position), mvD = mv.length();
     if (mvD > 0.08) {
       mv.normalize().multiplyScalar(Math.min(mvD, dt * 4.8));
       me.position.add(mv); me.rotation.y = Math.atan2(mv.x, mv.z);
-      me.userData.body.position.y = 0.72 + Math.abs(Math.sin(t * 14)) * 0.22;
-    } else me.userData.body.position.y = 0.72 + Math.sin(t * 3.2) * 0.05;
+      me.userData.body.position.y = meBy > 0 ? (meBy + Math.abs(Math.sin(t * 14)) * 0.22) : 0;
+    } else me.userData.body.position.y = meBy > 0 ? (meBy + Math.sin(t * 3.2) * 0.05) : 0;
     if (myPet) {
       const px = me.position.x - Math.sin(me.rotation.y + 0.8) * 1.15;
       const pz = me.position.z - Math.cos(me.rotation.y + 0.8) * 1.15;
@@ -4347,7 +4392,8 @@
         n.position.x = Math.cos(n.userData.angle)*n.userData.rad; n.position.z = Math.sin(n.userData.angle)*n.userData.rad;
         n.rotation.y = -n.userData.angle + (n.userData.speed > 0 ? 0 : Math.PI);
       }
-      n.userData.body.position.y = 0.72 + Math.abs(Math.sin(t * 4.2 + n.userData.ph)) * 0.14;
+      const nBy = (n.userData && typeof n.userData.baseBodyY === 'number') ? n.userData.baseBodyY : 0.72;
+      n.userData.body.position.y = nBy > 0 ? (nBy + Math.abs(Math.sin(t * 4.2 + n.userData.ph)) * 0.14) : 0;
       if (n.userData.halo) { n.userData.halo.rotation.z = t * 1.4; n.userData.halo.rotation.y = t * 0.9; }
       if (n.userData.auraOrbs) {
         n.userData.auraOrbs.forEach((orb, idx) => {
@@ -4387,7 +4433,10 @@
       }
     });
 
-    if (roomMe) roomMe.userData.body.position.y = 0.72 + Math.sin(t * 3.2) * 0.05;
+    if (roomMe) {
+      const rBy = (roomMe.userData && typeof roomMe.userData.baseBodyY === 'number') ? roomMe.userData.baseBodyY : 0.72;
+      roomMe.userData.body.position.y = rBy > 0 ? (rBy + Math.sin(t * 3.2) * 0.05) : 0;
+    }
 
     // 파티클 버스트 업데이트
     for (let i = bursts.length - 1; i >= 0; i--) {
@@ -4399,14 +4448,19 @@
     }
 
     // 카메라
-    // 조이스틱으로 내 캐릭터 직접 이동 (현재 카메라 방향 기준!)
-    if (joyActive && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'visit' || viewMode === 'room' || viewMode === 'capy' || viewMode === 'guildcity') && (Math.abs(joyX) > 0.06 || Math.abs(joyY) > 0.06)) {
+    // 조이스틱 또는 PC 키보드(WASD/방향키)로 내 캐릭터 직접 이동 (현재 카메라 방향 기준!)
+    const inX = joyActive ? joyX : kbX;
+    const inY = joyActive ? joyY : kbY;
+    const moveActive = (joyActive || kbActive);
+    if (moveActive && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'visit' || viewMode === 'room' || viewMode === 'capy' || viewMode === 'guildcity') && (Math.abs(inX) > 0.06 || Math.abs(inY) > 0.06)) {
       const fwdX = -Math.sin(yaw), fwdZ = -Math.cos(yaw);
       const rgtX = Math.cos(yaw), rgtZ = -Math.sin(yaw);
-      let vx = fwdX * (-joyY) + rgtX * joyX;
-      let vz = fwdZ * (-joyY) + rgtZ * joyX;
+      let vx = fwdX * (-inY) + rgtX * inX;
+      let vz = fwdZ * (-inY) + rgtZ * inX;
       const vLen = Math.hypot(vx, vz);
+      const sprintMul = kbSprint ? 1.48 : 1.0;
       if (vLen > 1) { vx /= vLen; vz /= vLen; }
+      vx *= sprintMul; vz *= sprintMul;
       if (viewMode === 'room' && typeof roomMe !== 'undefined' && roomMe) {
         roomMe.position.x = Math.max(-21.5, Math.min(21.5, roomMe.position.x + vx * 10.5 * dt));
         roomMe.position.z = Math.max(-17.5, Math.min(17.5, roomMe.position.z + vz * 10.5 * dt));
