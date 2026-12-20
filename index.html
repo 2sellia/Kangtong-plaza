@@ -4336,9 +4336,43 @@
     hint.innerHTML = '<b>WASD</b> 이동 · <b>Shift</b> 달리기 · <b>Q/E</b> 회전 · <b>휠</b> 줌 · <b>Enter</b> 채팅';
     document.body.appendChild(hint);
   }
+  // PC FPS 실시간 측정 배지 + 1클릭 초고속(저사양) 토글!
+  let __ktFpsCnt = 0, __ktFpsLast = performance.now(), __ktFastMode = (localStorage.getItem('kt_fast_pc') === '1');
+  let __ktFpsEl = null;
+  function __applyFastMode(on) {
+    __ktFastMode = !!on;
+    localStorage.setItem('kt_fast_pc', on ? '1' : '0');
+    renderer.setPixelRatio(on ? 0.78 : (window.__ktIsDesktop ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5)));
+    clubBeams.forEach(b => { b.visible = !on; });
+    embers.forEach(e => { e.visible = !on; });
+    if (__ktFpsEl) {
+      __ktFpsEl.style.borderColor = on ? 'rgba(34,197,94,0.75)' : 'rgba(255,255,255,0.22)';
+    }
+  }
+  if (window.__ktIsDesktop) {
+    __ktFpsEl = document.createElement('button');
+    __ktFpsEl.id = 'pcFpsBtn';
+    __ktFpsEl.style.cssText = 'position:fixed;left:16px;bottom:122px;z-index:13;padding:5px 10px;border-radius:10px;background:rgba(12,16,30,0.88);border:1px solid rgba(255,255,255,0.22);color:#93C5FD;font-size:11px;font-weight:800;cursor:pointer';
+    __ktFpsEl.textContent = 'FPS -- · ⚡ 초고속 OFF';
+    __ktFpsEl.onclick = () => { __applyFastMode(!__ktFastMode); };
+    document.body.appendChild(__ktFpsEl);
+    if (__ktFastMode) __applyFastMode(true);
+  }
+  const __ktTgtVec = new THREE.Vector3();
+  const __ktMvVec = new THREE.Vector3();
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
+    if (__ktFpsEl) {
+      __ktFpsCnt++;
+      const nowMs = performance.now();
+      if (nowMs - __ktFpsLast >= 600) {
+        const fps = Math.round(__ktFpsCnt * 1000 / (nowMs - __ktFpsLast));
+        __ktFpsEl.textContent = `FPS ${fps} · ⚡ 초고속 ${__ktFastMode ? 'ON' : 'OFF'}`;
+        __ktFpsEl.style.color = fps >= 50 ? '#4ADE80' : (fps >= 30 ? '#FACC15' : '#FB7185');
+        __ktFpsCnt = 0; __ktFpsLast = nowMs;
+      }
+    }
     kbX = ((__ktKeys['d'] || __ktKeys['arrowright']) ? 1 : 0) - ((__ktKeys['a'] || __ktKeys['arrowleft']) ? 1 : 0);
     kbY = ((__ktKeys['s'] || __ktKeys['arrowdown']) ? 1 : 0) - ((__ktKeys['w'] || __ktKeys['arrowup']) ? 1 : 0);
     kbActive = (kbX !== 0 || kbY !== 0);
@@ -4352,48 +4386,47 @@
       }
     }
 
-    // VIP 디스코볼 + 네온 링 회전 & 서치라이트 스윙
-    discoBall.rotation.y = t * 0.9;
-    flameOuter.rotation.x = t * 1.1; flameOuter.rotation.y = t * 0.7;
-    flameInner.rotation.z = -t * 1.3; flameInner.rotation.x = Math.PI / 2 + Math.sin(t) * 0.4;
-    const pulse = 0.85 + Math.sin(t * 5.2) * 0.25;
-    fireLight.intensity = TOD[S.tod].fireI * pulse;
-    fireLight2.intensity = (TOD[S.tod].club || 0.2) * (1.6 + Math.cos(t * 4.5) * 0.6);
-    neonRings.forEach((r, i) => {
-      r.material.opacity = (TOD[S.tod].club > 0 ? 0.58 : 0.18) + (TOD[S.tod].club > 0 ? Math.abs(Math.sin(t * 2.8 + i * 1.1)) * 0.38 : 0);
-    });
-    clubBeams.forEach(b => {
-      b.rotation.x = Math.sin(t * 1.4 + b.userData.phase) * 0.42;
-      b.rotation.z = Math.cos(t * 1.15 + b.userData.phase) * 0.42;
-    });
-    eqBars.forEach(bar => {
-      const h = Math.max(0.28, bar.userData.baseH + Math.abs(Math.sin(t * 5.6 + bar.userData.phase)) * 2.15);
-      bar.scale.y = h;
-      bar.position.y = 0.2 + h * 0.5;
-    });
-    if (TOD[S.tod].club > 0) {
-      danceTiles.forEach(tile => {
-        const beat = Math.sin(t * 4.2 + tile.userData.ph);
-        tile.material.emissive.setHex(beat > 0.45 ? tile.userData.col : 0x000000);
-        tile.material.emissiveIntensity = beat > 0.45 ? (beat - 0.45) * 0.95 : 0;
+    // VIP 디스코볼 + 네온 링 회전 & 서치라이트 스윙 (광장 화면일 때만 연산!)
+    if (viewMode === 'plaza') {
+      discoBall.rotation.y = t * 0.9;
+      flameOuter.rotation.x = t * 1.1; flameOuter.rotation.y = t * 0.7;
+      flameInner.rotation.z = -t * 1.3; flameInner.rotation.x = Math.PI / 2 + Math.sin(t) * 0.4;
+      const pulse = 0.85 + Math.sin(t * 5.2) * 0.25;
+      fireLight.intensity = TOD[S.tod].fireI * pulse;
+      fireLight2.intensity = (TOD[S.tod].club || 0.2) * (1.6 + Math.cos(t * 4.5) * 0.6);
+      neonRings.forEach((r, i) => {
+        r.material.opacity = (TOD[S.tod].club > 0 ? 0.58 : 0.18) + (TOD[S.tod].club > 0 ? Math.abs(Math.sin(t * 2.8 + i * 1.1)) * 0.38 : 0);
       });
-    } else {
-      danceTiles.forEach(tile => { tile.material.emissiveIntensity = 0; });
+      if (!__ktFastMode) {
+        clubBeams.forEach(b => {
+          b.rotation.x = Math.sin(t * 1.4 + b.userData.phase) * 0.42;
+          b.rotation.z = Math.cos(t * 1.15 + b.userData.phase) * 0.42;
+        });
+        embers.forEach(e => {
+          const p = (e.userData.ph + t * 0.28) % 1;
+          e.position.set(Math.cos(e.userData.ang+t*0.6)*e.userData.rad, 0.6+p*4.8, Math.sin(e.userData.ang+t*0.6)*e.userData.rad);
+          e.rotation.y = t * 2.2;
+          e.scale.setScalar(0.5 + Math.sin(p * Math.PI) * 0.75);
+        });
+      }
+      eqBars.forEach(bar => {
+        const h = Math.max(0.28, bar.userData.baseH + Math.abs(Math.sin(t * 5.6 + bar.userData.phase)) * 2.15);
+        bar.scale.y = h;
+        bar.position.y = 0.2 + h * 0.5;
+      });
+      if (TOD[S.tod].club > 0 && !__ktFastMode) {
+        danceTiles.forEach(tile => {
+          const beat = Math.sin(t * 4.2 + tile.userData.ph);
+          tile.material.emissive.setHex(beat > 0.45 ? tile.userData.col : 0x000000);
+          tile.material.emissiveIntensity = beat > 0.45 ? (beat - 0.45) * 0.95 : 0;
+        });
+      }
+      clouds.forEach(c => { c.userData.angle += c.userData.speed * dt; c.position.x = Math.cos(c.userData.angle)*c.userData.rad; c.position.z = Math.sin(c.userData.angle)*c.userData.rad; });
     }
-    embers.forEach(e => {
-      const p = (e.userData.ph + t * 0.28) % 1;
-      e.position.set(Math.cos(e.userData.ang+t*0.6)*e.userData.rad, 0.6+p*4.8, Math.sin(e.userData.ang+t*0.6)*e.userData.rad);
-      e.rotation.y = t * 2.2;
-      e.scale.setScalar(0.5 + Math.sin(p * Math.PI) * 0.75);
-    });
-
-    // 구름 천천히 공전
-
-    clouds.forEach(c => { c.userData.angle += c.userData.speed * dt; c.position.x = Math.cos(c.userData.angle)*c.userData.rad; c.position.z = Math.sin(c.userData.angle)*c.userData.rad; });
 
     // 캐릭터 이동 & 펫 추적 (baseBodyY 보존으로 인형/GLB 공중부양 완벽 차단!)
     const meBy = (me && me.userData && typeof me.userData.baseBodyY === 'number') ? me.userData.baseBodyY : 0.72;
-    const mv = targetPos.clone().sub(me.position), mvD = mv.length();
+    const mv = __ktMvVec.copy(targetPos).sub(me.position), mvD = mv.length();
     if (mvD > 0.08) {
       mv.normalize().multiplyScalar(Math.min(mvD, dt * 4.8));
       me.position.add(mv); me.rotation.y = Math.atan2(mv.x, mv.z);
@@ -4583,18 +4616,18 @@
     pitch += (tPitch - pitch) * Math.min(1, dt * 8);
     dist += (tDist - dist) * Math.min(1, dt * 8);
     const tgt = viewMode === 'pvp'
-      ? new THREE.Vector3(0, 1.0, 0)
+      ? __ktTgtVec.set(0, 1.0, 0)
       : (viewMode === 'room'
-        ? new THREE.Vector3((typeof roomMe !== 'undefined' && roomMe ? roomMe.position.x : 0) * 0.35, 1.4, (typeof roomMe !== 'undefined' && roomMe ? roomMe.position.z : 0) * 0.35 - 1.2)
+        ? __ktTgtVec.set((typeof roomMe !== 'undefined' && roomMe ? roomMe.position.x : 0) * 0.35, 1.4, (typeof roomMe !== 'undefined' && roomMe ? roomMe.position.z : 0) * 0.35 - 1.2)
         : (viewMode === 'visit'
-          ? new THREE.Vector3(visitMe ? visitMe.position.x : 0, 1.8, visitMe ? visitMe.position.z : 0)
+          ? __ktTgtVec.set(visitMe ? visitMe.position.x : 0, 1.8, visitMe ? visitMe.position.z : 0)
           : (viewMode === 'guildcity' && typeof gcMe !== 'undefined' && gcMe
-            ? new THREE.Vector3(gcMe.position.x, 2.2, gcMe.position.z)
+            ? __ktTgtVec.set(gcMe.position.x, 2.2, gcMe.position.z)
             : (viewMode === 'capy' && typeof capyMe !== 'undefined' && capyMe
-              ? new THREE.Vector3(capyMe.position.x, 1.8, capyMe.position.z)
+              ? __ktTgtVec.set(capyMe.position.x, 1.8, capyMe.position.z)
               : (viewMode === 'city'
-                ? new THREE.Vector3(cityMe ? cityMe.position.x : 0, 2.0, cityMe ? cityMe.position.z : 0)
-                : new THREE.Vector3(me.position.x, 1.85, me.position.z))))));
+                ? __ktTgtVec.set(cityMe ? cityMe.position.x : 0, 2.0, cityMe ? cityMe.position.z : 0)
+                : __ktTgtVec.set(me.position.x, 1.85, me.position.z))))));
     lookTarget.lerp(tgt, Math.min(1, dt * 7));
     camera.position.set(
       lookTarget.x + Math.sin(yaw) * Math.cos(pitch) * dist,
