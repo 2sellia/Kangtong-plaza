@@ -633,6 +633,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
 <script>
 (function(){
   if (!window.THREE) { document.getElementById('fallback').style.display = 'flex'; return; }
@@ -5614,6 +5615,48 @@
     const orbTop = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), new THREE.MeshBasicMaterial({ color: 0xFFE599 }));
     orbTop.position.set(bx, 1.52, bz); sceneCasino.add(orbTop);
   });
+  // 8) 실사 PBR CC0 에셋 & HDRI 환경 반사 (Poly Haven wooden_lounge_1k + Mint CC0 샹들리에·촛대!)
+  if (THREE.RGBELoader && THREE.PMREMGenerator && typeof renderer !== 'undefined') {
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('./models/wooden_lounge_1k.hdr', (hdr) => {
+        const envMap = pmrem.fromEquirectangular(hdr).texture;
+        sceneCasino.environment = envMap;
+        hdr.dispose(); pmrem.dispose();
+      }, undefined, () => {});
+    } catch (e) {}
+  }
+  if (THREE.GLTFLoader) {
+    const csGltf = new THREE.GLTFLoader();
+    csGltf.load('./models/vintage-brass-chandelier.glb', (gltf) => {
+      const ch = gltf.scene;
+      const box = new THREE.Box3().setFromObject(ch);
+      const sz = new THREE.Vector3(); box.getSize(sz);
+      const s = 11.2 / Math.max(sz.x, sz.z, 0.01);
+      ch.scale.setScalar(s);
+      const box2 = new THREE.Box3().setFromObject(ch);
+      const ctr = new THREE.Vector3(); box2.getCenter(ctr);
+      ch.position.set(-ctr.x, 18.8 - box2.max.y, -ctr.z);
+      ch.traverse(o => { if (o.isMesh && o.material) { o.material.metalness = Math.max(o.material.metalness || 0, 0.72); o.material.roughness = Math.min(o.material.roughness ?? 0.35, 0.32); } });
+      csChand.visible = false; csChandIn.visible = false; csChandRod.visible = false;
+      sceneCasino.add(ch);
+    }, undefined, () => {});
+    csGltf.load('./models/antique-brass-candelabra.glb', (gltf) => {
+      const makeCand = (x, y, z) => {
+        const cd = gltf.scene.clone(true);
+        const box = new THREE.Box3().setFromObject(cd);
+        const sz = new THREE.Vector3(); box.getSize(sz);
+        const s = 3.2 / Math.max(sz.y, 0.01);
+        cd.scale.setScalar(s);
+        const b2 = new THREE.Box3().setFromObject(cd);
+        cd.position.set(x, y - b2.min.y, z);
+        sceneCasino.add(cd);
+      };
+      makeCand(-33.1, 2.8, -2.0);
+      makeCand(32.5, 2.8, -14.0);
+    }, undefined, () => {});
+  }
   // 뒷벽 전광판 골드 프레임 (야경 창문 위쪽에 깔끔 배치!)
   const csBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(17.8, 5.4, 0.35), csBrass);
   csBoardFrame.position.set(0, 15.8, -32.0); sceneCasino.add(csBoardFrame);
