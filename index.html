@@ -159,6 +159,46 @@
   #fallback h2 { margin: 0 0 8px; font-size: 18px; color: var(--accent); }
   #fallback p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
 </style>
+<style id="ktMinimalHud">
+  /* ===== 미니멀 게임 HUD (상단 2줄 + ⚙️ 더보기 통합 · 하단 순수 조작부 상향!) ===== */
+  #partyOpenBtn, #ktMuteBtn, #evtToggleBtn, #throwBtn { display: none !important; }
+  .tod-row > button:not(#bgmBtn) { display: none !important; }
+  #serverBtn { top: 48px !important; left: 12px !important; bottom: auto !important; right: auto !important; }
+  #authOpenBtn { top: 48px !important; right: 12px !important; left: auto !important; bottom: auto !important; }
+  #ktMoreBtn {
+    position: fixed; top: 82px; right: 12px; z-index: 28;
+    padding: 5px 11px; border-radius: 999px;
+    border: 1.5px solid rgba(250,204,21,0.55);
+    background: rgba(12,16,30,0.9); color: #FEF08A;
+    font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.38);
+  }
+  #ktQuickDrawer {
+    display: none; position: fixed; top: 114px; right: 12px; z-index: 80;
+    width: 224px; padding: 10px; border-radius: 16px;
+    background: rgba(10,14,28,0.96); border: 1.5px solid rgba(250,204,21,0.45);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+    grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  #ktQuickDrawer.open { display: grid; }
+  #ktQuickDrawer button {
+    padding: 8px 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.08); color: #F8FAFC;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  #ktQuickDrawer button.gold { background: rgba(252,163,17,0.22); border-color: #FCA311; color: #FEF08A; }
+  #casinoRoomHud { top: 82px !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; }
+  /* 하단 엄지 조작부 상향 배치 (안드로이드 하단 제스처 바 여유 확보!) */
+  #joyWrap { bottom: 96px !important; }
+  #chatToggleBtn { bottom: 158px !important; right: 14px !important; top: auto !important; left: auto !important; }
+  #menuToggleBtn { bottom: 98px !important; right: 14px !important; top: auto !important; left: auto !important; }
+  #jumpBtn { bottom: 94px !important; right: 108px !important; top: auto !important; left: auto !important; }
+  @media (min-width: 769px) {
+    #chatToggleBtn { bottom: 88px !important; }
+    #menuToggleBtn { bottom: 26px !important; }
+    #jumpBtn { bottom: 26px !important; right: 116px !important; }
+  }
+</style>
 </head>
 <body>
 <div id="fallback">
@@ -6993,6 +7033,51 @@
       eb0.appendChild(box);
     }
   animate();
+})();
+</script>
+<button id="ktMoreBtn">⚙️ 더보기</button>
+<div id="ktQuickDrawer">
+  <button id="kdCity">🏘️ 도시 이동</button>
+  <button id="kdParty" class="gold">🍻 파티/내기</button>
+  <button id="kdEvt">🎉 이벤트</button>
+  <button id="kdDrop" class="gold">💸 50P 뿌리기</button>
+  <button id="kdMute">🔔 알림 토글</button>
+  <button id="kdReset">↺ 시점 초기화</button>
+  <button id="kdDay">☀️ 낮</button>
+  <button id="kdSunset">🌇 노을</button>
+  <button id="kdNight" style="grid-column:span 2">🌃 클럽 (야간)</button>
+</div>
+<script>
+(() => {
+  const more = document.getElementById('ktMoreBtn');
+  const dr = document.getElementById('ktQuickDrawer');
+  const syncMuteLabel = () => {
+    const m = document.getElementById('ktMuteBtn');
+    const km = document.getElementById('kdMute');
+    if (m && km) km.textContent = m.textContent;
+  };
+  more.addEventListener('click', (e) => {
+    e.stopPropagation(); syncMuteLabel();
+    dr.classList.toggle('open');
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!dr.classList.contains('open')) return;
+    if (e.target.closest('#ktQuickDrawer,#ktMoreBtn')) return;
+    dr.classList.remove('open');
+  }, true);
+  const wire = (id, fn) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => { fn(); dr.classList.remove('open'); });
+  };
+  wire('kdCity', () => document.getElementById('cityBtn')?.click());
+  wire('kdParty', () => document.getElementById('partyOpenBtn')?.click());
+  wire('kdEvt', () => document.getElementById('evtToggleBtn')?.click());
+  wire('kdDrop', () => document.getElementById('throwBtn')?.click());
+  wire('kdMute', () => { document.getElementById('ktMuteBtn')?.click(); syncMuteLabel(); });
+  wire('kdReset', () => document.getElementById('camResetBtn')?.click());
+  wire('kdDay', () => document.querySelector('[data-tod="day"]')?.click());
+  wire('kdSunset', () => document.querySelector('[data-tod="sunset"]')?.click());
+  wire('kdNight', () => document.querySelector('[data-tod="night"]')?.click());
 })();
 </script>
 </body>
