@@ -263,7 +263,8 @@
 <div id="evtBox" style="display:none;position:fixed;right:14px;bottom:244px;width:258px;max-height:360px;overflow-y:auto;z-index:22;background:rgba(12,6,26,0.94);border:1.5px solid #C084FC;border-radius:16px;padding:12px;color:#FFF8EC;box-shadow:0 12px 32px rgba(0,0,0,0.72);font-size:12px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#E9D5FF">🎉 페스티벌 이벤트 센터</b><button id="evtCloseBtn" style="background:none;border:none;color:#94A3B8;font-size:15px;cursor:pointer">✕</button></div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.55)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b style="color:#FDE047">📅 7일 출석 체크</b><span id="attDayLbl" style="font-size:10.5px;color:#FEF08A">1일차</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b style="color:#FDE047">📅 한 달(30일) 출석 체크</b><span id="attDayLbl" style="font-size:10.5px;color:#FEF08A">0/30일</span></div>
+    <div id="attGrid30" style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:6px;font-size:9px;text-align:center"></div>
     <button id="attClaimBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#FACC15;color:#FEF08A;font-weight:900">🎁 오늘 출석 보상 받기</button>
     <div id="badgeBox" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-size:10px"></div>
   </div>
@@ -5463,22 +5464,40 @@
       }, 300);
     }
 
-    // #5 7-day attendance + 5 achievement badges
-    const REWARDS = [50, 80, 100, 120, 150, 200, 300];
+    // #5 30-day attendance board + 5 achievement badges
+    const REWARDS = Array.from({ length: 30 }, (_, i) => {
+      const d = i + 1;
+      if (d === 30) return 1500;
+      if (d === 21) return 700;
+      if (d === 14) return 500;
+      if (d === 7) return 300;
+      if (d % 5 === 0) return 200;
+      return 50 + (i % 5) * 15;
+    });
     const lbl = document.getElementById('attDayLbl');
     const btn = document.getElementById('attClaimBtn');
+    const grid = document.getElementById('attGrid30');
     const bBox = document.getElementById('badgeBox');
     const today = new Date().toISOString().slice(0, 10);
     let streak = +(localStorage.getItem('kt_att_days') || 0);
-    const last = localStorage.getItem('kt_att_last') || '';
     function renderAttAndBadges() {
-      if (lbl) lbl.textContent = (streak || 0) + '/7일';
+      if (lbl) lbl.textContent = (streak || 0) + '/30일';
+      if (grid) {
+        grid.innerHTML = REWARDS.map((r, i) => {
+          const d = i + 1;
+          const done = d <= streak;
+          const special = d === 7 || d === 14 || d === 21 || d === 30;
+          const bg = done ? 'rgba(16,185,129,0.45)' : (special ? 'rgba(250,204,21,0.22)' : 'rgba(255,255,255,0.06)');
+          const bd = done ? '#34D399' : (special ? '#FACC15' : 'rgba(255,255,255,0.14)');
+          return '<div style="padding:3px 1px;border-radius:6px;background:' + bg + ';border:1px solid ' + bd + ';line-height:1.15"><b style="color:' + (done ? '#A7F3D0' : '#E2E8F0') + '">' + (done ? '✓' : d) + '</b><div style="font-size:8px;color:' + (special ? '#FDE047' : '#94A3B8') + '">' + r + '</div></div>';
+        }).join('');
+      }
       if (btn) {
-        if (last === today || localStorage.getItem('kt_att_last') === today) {
+        if (localStorage.getItem('kt_att_last') === today) {
           btn.textContent = '✅ 오늘 출석 완료'; btn.disabled = true; btn.style.opacity = '0.6';
         } else {
-          const nextR = REWARDS[streak % 7];
-          btn.textContent = '🎁 ' + ((streak % 7) + 1) + '일차 출석 +' + nextR + 'P';
+          const nextR = REWARDS[streak % 30];
+          btn.textContent = '🎁 ' + ((streak % 30) + 1) + '일차 출석 +' + nextR + 'P';
         }
       }
       if (bBox) {
@@ -5488,16 +5507,16 @@
           { t: '👟 첫걸음', ok: !!localStorage.getItem('kt_tut_done') },
           { t: '💰 큰손', ok: ptsNow >= 3000 },
           { t: '❤️ 인싸', ok: likesNow >= 10 },
-          { t: '📅 3일 개근', ok: streak >= 3 },
-          { t: '👑 7일 전설', ok: streak >= 7 }
+          { t: '📅 7일 개근', ok: streak >= 7 },
+          { t: '👑 30일 전설', ok: streak >= 30 }
         ];
         bBox.innerHTML = badges.map(b => '<span style="padding:2px 6px;border-radius:99px;border:1px solid ' + (b.ok ? '#34D399;background:rgba(16,185,129,0.22);color:#A7F3D0' : 'rgba(148,163,184,0.35);color:#94A3B8') + '">' + b.t + '</span>').join('');
       }
     }
     if (btn) btn.onclick = () => {
       if (localStorage.getItem('kt_att_last') === today) return;
-      const reward = REWARDS[streak % 7];
-      streak = (streak % 7) + 1;
+      const reward = REWARDS[streak % 30];
+      streak = (streak % 30) + 1;
       localStorage.setItem('kt_att_days', String(streak));
       localStorage.setItem('kt_att_last', today);
       if (typeof S !== 'undefined') { S.pts = (S.pts || 0) + reward; if (typeof save === 'function') save(); if (typeof renderTop === 'function') renderTop(); }
@@ -5506,6 +5525,109 @@
     };
     renderAttAndBadges();
     setInterval(renderAttAndBadges, 4000);
+
+    // #6 시작 캐릭터 3종 선택 · 컬러 커스텀 · 닉네임 변경 모달
+    const savedCustomNick = localStorage.getItem('kt_custom_nick') || '';
+    if (savedCustomNick) {
+      window.__ktMyNick = savedCustomNick;
+      const mn = document.getElementById('mpNick'); if (mn) mn.value = savedCustomNick;
+    }
+    // authModal 안에 언제든 닉네임 변경 + 캐릭터 다시 고르기 추가
+    const aModalEl = document.getElementById('authModal');
+    if (aModalEl) {
+      const box = aModalEl.querySelector('div');
+      if (box && !document.getElementById('nickEditBox')) {
+        const ne = document.createElement('div');
+        ne.id = 'nickEditBox';
+        ne.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12)';
+        ne.innerHTML = '<div style="font-size:11px;font-weight:800;color:#7DD3FC;margin-bottom:5px">✏️ 내 닉네임 / 캐릭터 변경</div>'
+          + '<div style="display:flex;gap:6px;margin-bottom:6px"><input id="myNickEditInp" placeholder="새 닉네임" maxlength="10" value="' + (savedCustomNick || '') + '" style="flex:1;padding:7px 9px;border-radius:9px;border:1px solid #38BDF8;background:#0F172A;color:#FFF;font-size:12px">'
+          + '<button id="myNickSaveBtn" style="padding:7px 10px;border-radius:9px;border:none;background:#38BDF8;color:#082F49;font-weight:900;font-size:11.5px;cursor:pointer">저장</button></div>'
+          + '<button id="reopenCharBtn" style="width:100%;padding:7px;border-radius:9px;border:1px solid #A78BFA;background:rgba(167,139,250,0.15);color:#DDD6FE;font-weight:800;font-size:11.5px;cursor:pointer">🎨 시작 캐릭터 3종 · 컬러 다시 고르기</button>';
+        box.appendChild(ne);
+        document.getElementById('myNickSaveBtn').onclick = () => {
+          const nv = (document.getElementById('myNickEditInp').value || '').trim().slice(0, 10);
+          if (!nv) return toast('닉네임을 입력해 주세요!');
+          localStorage.setItem('kt_custom_nick', nv);
+          localStorage.setItem('kt_mp_nick', nv);
+          window.__ktMyNick = nv;
+          const mn = document.getElementById('mpNick'); if (mn) mn.value = nv;
+          const ab = document.getElementById('authOpenBtn'); if (ab && ab.textContent.startsWith('👤')) ab.textContent = '👤 ' + nv.slice(0, 8);
+          if (typeof rebuildMe === 'function') rebuildMe();
+          toast('✅ 닉네임이 "' + nv + '"(으)로 변경됐어요!');
+        };
+        document.getElementById('reopenCharBtn').onclick = () => {
+          aModalEl.style.display = 'none';
+          openCharStartModal();
+        };
+      }
+    }
+    function openCharStartModal() {
+      let cm = document.getElementById('charStartModal');
+      if (cm) { cm.style.display = 'flex'; return; }
+      cm = document.createElement('div');
+      cm.id = 'charStartModal';
+      cm.style.cssText = 'position:fixed;inset:0;z-index:85;background:rgba(6,8,20,0.88);display:flex;align-items:center;justify-content:center;padding:16px';
+      let pickChar = (typeof S !== 'undefined' && S.char) || 'blob';
+      let pickColor = localStorage.getItem('kt_custom_color') || '#F9A8D4';
+      const CHARS = [
+        { k: 'blob', icon: '🥫', name: '파스텔 깡통' },
+        { k: 'duck', icon: '🐥', name: '하찮은 오리' },
+        { k: 'sweetpotato', icon: '🍠', name: '멍한 고구마' }
+      ];
+      const COLORS = ['#F9A8D4', '#7DD3FC', '#FDE047', '#C4B5FD'];
+      cm.innerHTML = '<div style="width:100%;max-width:340px;background:#0F172A;border:2px solid #A78BFA;border-radius:18px;padding:16px;color:#FFF;box-shadow:0 20px 50px rgba(0,0,0,0.8)">'
+        + '<div style="font-size:15px;font-weight:900;color:#DDD6FE;text-align:center;margin-bottom:4px">🎨 내 캐릭터 만들기</div>'
+        + '<div style="font-size:11px;color:#94A3B8;text-align:center;margin-bottom:12px">캐릭터 3종 · 컬러 · 닉네임을 자유롭게 정해 보세요!</div>'
+        + '<div id="csGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">'
+        + CHARS.map(c => '<button data-ck="' + c.k + '" style="padding:10px 4px;border-radius:12px;border:2px solid ' + (pickChar === c.k ? '#FACC15' : 'rgba(255,255,255,0.16)') + ';background:' + (pickChar === c.k ? 'rgba(250,204,21,0.16)' : 'rgba(255,255,255,0.05)') + ';color:#FFF;font-size:11px;font-weight:800;cursor:pointer"><div style="font-size:28px;margin-bottom:4px">' + c.icon + '</div>' + c.name + '</button>').join('')
+        + '</div>'
+        + '<div style="font-size:11px;color:#CBD5E1;margin-bottom:6px;font-weight:800">✨ 기본 컬러 선택</div>'
+        + '<div id="csColors" style="display:flex;gap:10px;margin-bottom:12px">'
+        + COLORS.map(col => '<button data-col="' + col + '" style="width:34px;height:34px;border-radius:50%;background:' + col + ';border:3px solid ' + (pickColor === col ? '#FFF' : 'transparent') + ';cursor:pointer"></button>').join('')
+        + '</div>'
+        + '<div style="font-size:11px;color:#CBD5E1;margin-bottom:5px;font-weight:800">✏️ 닉네임 (최대 10자)</div>'
+        + '<input id="csNickInp" maxlength="10" placeholder="닉네임 입력" value="' + (localStorage.getItem('kt_custom_nick') || '') + '" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1.5px solid #38BDF8;background:#020617;color:#FFF;font-size:13px;margin-bottom:12px">'
+        + '<button id="csDoneBtn" style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#38BDF8,#A78BFA);color:#09090B;font-size:13.5px;font-weight:900;cursor:pointer">🚀 이 캐릭터로 광장 입장!</button>'
+        + '</div>';
+      document.body.appendChild(cm);
+      cm.querySelectorAll('#csGrid [data-ck]').forEach(b => b.onclick = () => {
+        pickChar = b.dataset.ck;
+        cm.querySelectorAll('#csGrid [data-ck]').forEach(x => {
+          const act = x.dataset.ck === pickChar;
+          x.style.borderColor = act ? '#FACC15' : 'rgba(255,255,255,0.16)';
+          x.style.background = act ? 'rgba(250,204,21,0.16)' : 'rgba(255,255,255,0.05)';
+        });
+      });
+      cm.querySelectorAll('#csColors [data-col]').forEach(b => b.onclick = () => {
+        pickColor = b.dataset.col;
+        cm.querySelectorAll('#csColors [data-col]').forEach(x => { x.style.borderColor = x.dataset.col === pickColor ? '#FFF' : 'transparent'; });
+      });
+      document.getElementById('csDoneBtn').onclick = () => {
+        const nv = (document.getElementById('csNickInp').value || '').trim().slice(0, 10) || '뉴비깡통';
+        localStorage.setItem('kt_char_picked', '1');
+        localStorage.setItem('kt_custom_nick', nv);
+        localStorage.setItem('kt_mp_nick', nv);
+        localStorage.setItem('kt_custom_color', pickColor);
+        window.__ktMyNick = nv;
+        if (typeof S !== 'undefined') { S.char = pickChar; if (!S.ownedChars) S.ownedChars = {}; S.ownedChars[pickChar] = true; if (typeof save === 'function') save(); }
+        const mn = document.getElementById('mpNick'); if (mn) mn.value = nv;
+        const mi = document.getElementById('myNickEditInp'); if (mi) mi.value = nv;
+        if (typeof rebuildMe === 'function') rebuildMe();
+        cm.style.display = 'none';
+        toast('🎉 ' + nv + '님 환영해요!');
+      };
+    }
+    if (!localStorage.getItem('kt_char_picked')) {
+      setTimeout(() => {
+        const ob = document.getElementById('onboardModal');
+        if (!ob || ob.style.display === 'none') openCharStartModal();
+        else {
+          const obBtn = ob.querySelector('button');
+          if (obBtn) obBtn.addEventListener('click', () => setTimeout(openCharStartModal, 200), { once: true });
+        }
+      }, 600);
+    }
   })();
   animate();
 })();
