@@ -260,8 +260,14 @@
   </div>
 </div>
 <button id="evtToggleBtn" style="position:fixed;right:14px;bottom:136px;z-index:16;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(147,51,234,0.45)">🎉 이벤트</button>
-<div id="evtBox" style="display:none;position:fixed;right:14px;bottom:244px;width:258px;max-height:360px;overflow-y:auto;z-index:22;background:rgba(12,6,26,0.94);border:1.5px solid #C084FC;border-radius:16px;padding:12px;color:#FFF8EC;box-shadow:0 12px 32px rgba(0,0,0,0.72);font-size:12px">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#E9D5FF">🎉 페스티벌 이벤트 센터</b><button id="evtCloseBtn" style="background:none;border:none;color:#94A3B8;font-size:15px;cursor:pointer">✕</button></div>
+<div id="evtBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;width:min(340px,calc(100vw - 24px));max-height:62vh;overflow-y:auto;z-index:28;background:rgba(12,6,26,0.97);border:1.5px solid #C084FC;border-radius:18px;padding:12px;color:#FFF8EC;box-shadow:0 16px 42px rgba(0,0,0,0.8);font-size:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#E9D5FF;font-size:13.5px">🎉 이벤트 센터</b><button id="evtCloseBtn" style="background:none;border:none;color:#94A3B8;font-size:17px;cursor:pointer">✕</button></div>
+  <div id="evtTabs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px">
+    <button data-et="att" class="chip active" style="min-width:0;padding:6px 2px;font-size:10.5px;font-weight:900">📅 출석</button>
+    <button data-et="map" class="chip" style="min-width:0;padding:6px 2px;font-size:10.5px;font-weight:900">🗺️ 맵/시즌</button>
+    <button data-et="eco" class="chip" style="min-width:0;padding:6px 2px;font-size:10.5px;font-weight:900">📈 경매</button>
+    <button data-et="codex" class="chip" style="min-width:0;padding:6px 2px;font-size:10.5px;font-weight:900">📖 도감</button>
+  </div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.55)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b style="color:#FDE047">📅 한 달(30일) 출석 체크</b><span id="attDayLbl" style="font-size:10.5px;color:#FEF08A">0/30일</span></div>
     <div id="attGrid30" style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:6px;font-size:9px;text-align:center"></div>
@@ -912,17 +918,34 @@
     playZoneTrack(zk);
   }
   setInterval(() => { if (bgmOn && bgmAutoZone) syncZoneBgm(false); }, 1000);
-  // Auto-start EDM 1/9 on very first user touch (bypasses mobile autoplay lock cleanly!)
+  // Pre-buffer EDM 1/9 immediately & auto-start on ANY first interaction with zero lag!
   let __bgmAutoStarted = false;
+  try {
+    if (!bgmAudio) {
+      bgmAudio = new Audio();
+      bgmAudio.preload = 'auto';
+      bgmAudio.volume = 0.55;
+      bgmAudio.src = 'bgm/club-edm.mp3';
+      bgmAudio.addEventListener('ended', () => { if (!bgmOn) return; playNextTrack(); });
+    }
+  } catch (e) {}
   function tryFirstTouchBgm() {
     if (__bgmAutoStarted) return;
-    __bgmAutoStarted = true;
-    if (!bgmOn && bgmTrack === 0 && !localStorage.getItem('kt_bgm_muted')) {
-      bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; edmIdx = 0;
-      syncZoneBgm(true);
+    if (localStorage.getItem('kt_bgm_muted')) return;
+    if (bgmOn) { __bgmAutoStarted = true; return; }
+    bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; edmIdx = 0;
+    const z = currentZoneKey(); lastZoneKey = z;
+    const list = z === 'room' ? HOME_PLAYLIST : (z === 'city' ? CITY_PLAYLIST : EDM_PLAYLIST);
+    const t = list[0];
+    const btn = document.getElementById('bgmBtn');
+    if (btn) { btn.textContent = t.name; btn.classList.add('active'); }
+    if (bgmAudio) {
+      const targetUrl = new URL(t.src, location.href).href;
+      if (bgmAudio.src !== targetUrl) bgmAudio.src = t.src;
+      bgmAudio.play().then(() => { __bgmAutoStarted = true; }).catch(() => { bgmOn = false; });
     }
   }
-  window.addEventListener('pointerdown', tryFirstTouchBgm, { once: true, passive: true });
+  ['pointerdown', 'touchstart', 'mousedown', 'click'].forEach(ev => window.addEventListener(ev, tryFirstTouchBgm, { passive: true }));
   function playRealBgm(idx) {
     if (idx === 0) {
       localStorage.setItem('kt_bgm_muted', '1');
@@ -5782,6 +5805,44 @@
       });
     }
     renderMarket(); setInterval(renderMarket, 8000);
+    // #8 이벤트 센터 4탭 정리 (한 화면에 깔끔하게!)
+    (function setupEvtTabs() {
+      const eb = document.getElementById('evtBox');
+      const tabs = document.querySelectorAll('#evtTabs [data-et]');
+      if (!eb || !tabs.length) return;
+      function applyEvtTab(t) {
+        tabs.forEach(b => b.classList.toggle('active', b.dataset.et === t));
+        Array.from(eb.children).forEach((el, idx) => {
+          if (idx < 2) return; // header + tabs always visible
+          const txt = el.textContent || '';
+          const isAtt = txt.includes('출석') || txt.includes('퀘스트');
+          const isMap = txt.includes('카피바라') || txt.includes('길드 도시') || txt.includes('명예의 전당') || txt.includes('토너먼트');
+          const isEco = txt.includes('경매장') || txt.includes('공동 목표') || txt.includes('은행') || txt.includes('배팅') || txt.includes('복권') || txt.includes('광고');
+          const isCodex = txt.includes('도감') || txt.includes('크루') || txt.includes('초대') || txt.includes('댄스') || txt.includes('포토') || txt.includes('퀴즈') || txt.includes('낚시') || txt.includes('시즌 1');
+          let show = false;
+          if (t === 'att') show = isAtt;
+          else if (t === 'map') show = isMap;
+          else if (t === 'eco') show = isEco;
+          else if (t === 'codex') show = isCodex;
+          // Inside retentionBox, filter its inner cards cleanly too
+          if (el.id === 'retentionBox') {
+            el.style.display = 'flex';
+            Array.from(el.children).forEach(card => {
+              const ct = card.textContent || '';
+              let cs = false;
+              if (t === 'map') cs = ct.includes('명예의 전당') || ct.includes('토너먼트');
+              else if (t === 'eco') cs = ct.includes('경매장') || ct.includes('공동 목표');
+              else if (t === 'codex') cs = ct.includes('도감');
+              card.style.display = cs ? '' : 'none';
+            });
+          } else {
+            el.style.display = show ? '' : 'none';
+          }
+        });
+      }
+      tabs.forEach(b => b.onclick = () => applyEvtTab(b.dataset.et));
+      applyEvtTab('att');
+    })();
     if (!localStorage.getItem('kt_char_picked')) {
       setTimeout(() => {
         const ob = document.getElementById('onboardModal');
