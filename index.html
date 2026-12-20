@@ -5340,6 +5340,22 @@
   csTable.position.y = 0.6; sceneCasino.add(csTable);
   const csTableRim = new THREE.Mesh(new THREE.TorusGeometry(5.3, 0.18, 10, 36), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
   csTableRim.rotation.x = Math.PI / 2; csTableRim.position.y = 1.22; sceneCasino.add(csTableRim);
+  // 포탈 입장 실내 건축 (4면 벽 + 네온 체크 카펫 + 기둥 6개 + 골드 샹들리에 — 내 집·도시처럼 완전히 다른 공간!)
+  const csWallMat = new THREE.MeshStandardMaterial({ color: 0x161028, roughness: 0.75 });
+  [[0, 6.5, -22, 48, 13, 0.8], [0, 6.5, 22, 48, 13, 0.8], [-24, 6.5, 0, 0.8, 13, 44], [24, 6.5, 0, 0.8, 13, 44]].forEach(([wx, wy, wz, ww, wh, wd]) => {
+    const wm = new THREE.Mesh(new THREE.BoxGeometry(ww, wh, wd), csWallMat);
+    wm.position.set(wx, wy, wz); sceneCasino.add(wm);
+  });
+  const csCeiling = new THREE.Mesh(new THREE.BoxGeometry(48, 0.6, 44), new THREE.MeshStandardMaterial({ color: 0x0B0816, roughness: 0.9 }));
+  csCeiling.position.set(0, 13.0, 0); sceneCasino.add(csCeiling);
+  [[-16, -12], [16, -12], [-16, 4], [16, 4], [-10, -18], [10, -18]].forEach(([px, pz]) => {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.0, 12.8, 12), new THREE.MeshStandardMaterial({ color: 0x27203F, metalness: 0.55, roughness: 0.35 }));
+    col.position.set(px, 6.4, pz); sceneCasino.add(col);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.08, 8, 20), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+    ring.rotation.x = Math.PI / 2; ring.position.set(px, 10.6, pz); sceneCasino.add(ring);
+  });
+  const csChand = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.16, 8, 32), new THREE.MeshBasicMaterial({ color: 0xFEF08A }));
+  csChand.rotation.x = Math.PI / 2; csChand.position.set(0, 11.4, 0); sceneCasino.add(csChand);
   const csBoardCv = document.createElement('canvas'); csBoardCv.width = 512; csBoardCv.height = 192;
   const csBoardCtx = csBoardCv.getContext('2d');
   const csBoardTex = new THREE.CanvasTexture(csBoardCv);
@@ -5444,9 +5460,13 @@
     g.add(prop); __ktCasinoProps.push(prop);
     scenePlaza.add(g);
 
-    // 5) 광장 중앙 앞 전용 네온 워프 포탈 (들어가면 해당 VIP 존 순간이동 + 자동 배팅 창!)
+    // 5) 광장 바깥쪽 네온 워프 포탈 + 바로 위 해당 종목 전용 실시간 전광판 직결 배치!
     const pg = new THREE.Group();
     pg.position.set(z.px, 0, z.pz);
+    const pBoard = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 2.9), new THREE.MeshBasicMaterial({ map: z.tex, side: THREE.DoubleSide }));
+    pBoard.position.set(0, 5.45, -0.45); pg.add(pBoard);
+    const pBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(7.15, 3.2, 0.2), new THREE.MeshStandardMaterial({ color: 0x0B1120, metalness: 0.5, roughness: 0.4 }));
+    pBoardFrame.position.set(0, 5.45, -0.62); pg.add(pBoardFrame);
     const pRing = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.11, 10, 28), new THREE.MeshBasicMaterial({ color: z.hex }));
     pRing.position.y = 1.65; pg.add(pRing);
     const pDisc = new THREE.Mesh(new THREE.CircleGeometry(1.24, 24), new THREE.MeshBasicMaterial({ color: z.hex, transparent: true, opacity: 0.34, side: THREE.DoubleSide }));
