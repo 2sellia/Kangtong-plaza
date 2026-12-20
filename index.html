@@ -554,6 +554,9 @@
   body.chat-open #begQuickBtn,
   body.chat-open #throwBtn,
   body.chat-open #evtToggleBtn { display: none !important; }
+  /* PC 전용 초경량 모드: 18개 중첩 backdrop-filter 블러 제거로 WebGL 60fps 확보! */
+  body.is-pc, body.is-pc * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body.is-pc #dock, body.is-pc #chatBox, body.is-pc #sheet, body.is-pc .chip, body.is-pc .mini-btn { background-color: rgba(12,16,30,0.92) !important; }
   #menuToggleBtn { backdrop-filter: blur(12px); letter-spacing: 0.3px; }
   .chip, .mini-btn { backdrop-filter: blur(8px); }
 </style>
@@ -589,7 +592,8 @@
   }
   const __isDesktop = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && window.innerWidth >= 768;
   window.__ktIsDesktop = __isDesktop;
-  renderer.setPixelRatio(__isDesktop ? Math.min(window.devicePixelRatio || 1, 1.15) : Math.min(window.devicePixelRatio || 1, 1.6));
+  if (__isDesktop) document.body.classList.add('is-pc');
+  renderer.setPixelRatio(__isDesktop ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = !__isDesktop;
   renderer.shadowMap.type = THREE.BasicShadowMap;
@@ -3777,7 +3781,16 @@
     }, waitMs);
   };
   document.getElementById('chatSendBtn').onclick = sendChat;
-  chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+  // PC 채팅창: Enter로 열고 -> 입력 -> Enter로 전송하고 자동 닫기! (Escape로도 닫기)
+  chatInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault(); e.stopPropagation();
+      sendChat();
+      if (window.__ktIsDesktop) { chatBox.style.display = 'none'; chatInput.blur(); }
+    } else if (e.key === 'Escape') {
+      chatBox.style.display = 'none'; chatInput.blur();
+    }
+  });
   const npcChats = [
     '방금 룰렛에서 황금깡통 뜰 뻔ㅋㅋ',
     '이번 EDM 빌드업 개지리네',
@@ -4295,7 +4308,16 @@
     if (k === 'enter') {
       const cb = document.getElementById('chatBox');
       const ci = document.getElementById('chatInput');
-      if (cb && ci) { cb.classList.add('open'); ci.focus(); e.preventDefault(); }
+      if (cb && ci) {
+        const isOpen = (cb.style.display === 'flex');
+        if (!isOpen) {
+          cb.style.display = 'flex';
+          setTimeout(() => ci.focus(), 10);
+        } else {
+          ci.focus();
+        }
+        e.preventDefault();
+      }
       return;
     }
     if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','q','e','shift'].includes(k)) {
