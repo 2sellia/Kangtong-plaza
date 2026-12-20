@@ -597,7 +597,7 @@
   // ===== 저장 상태 =====
   const KEY = 'kangtong-3d-v1';
   const DEF = {
-    pts: 10000, kind: 'blob', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, crew: '무소속', guestbook: {}, houseLikes: {},
+    pts: 10000, kind: 'doll', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, crew: '무소속', guestbook: {}, houseLikes: {},
     own: [], eq: '', pets: [], pet: '', home: 0,
     room: { wall: 'navy', floor: 'slate', walls: ['cream', 'navy'], floors: ['wood', 'slate'], furn: [], placed: [] },
     stocks: { hold: {}, avg: {} }
@@ -612,6 +612,7 @@
       S.stocks = Object.assign({}, DEF.stocks, p.stocks || {});
       if (!S.stocks.hold) S.stocks.hold = {};
       if (!p.test10k) { S.pts = Math.max(S.pts || 0, 10000); S.test10k = true; }
+      if (!p.dollPivot) { S.kind = 'doll'; S.dollPivot = true; }
       if (!S.stocks.avg) S.stocks.avg = {};
     }
   } catch (e) {}
@@ -619,8 +620,8 @@
   function today() { return new Date().toISOString().slice(0, 10); }
 
   // ===== 데이터 =====
-  const CH_NAMES = { blob: '말랑이', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
-  const CH_COLS = { blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
+  const CH_NAMES = { doll: '인형 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+  const CH_COLS = { doll: 0x3B82F6, blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
   const SHOP = [
     ['crown', '왕관', 50],
     ['shades', '선글라스', 30],
@@ -639,13 +640,14 @@
     ['bfly', '🦋 나비 날개', 240]
   ];
   const CHAR_SHOP = [
-    ['blob', '말랑이', 0],
-    ['acorn', '도토리', 120],
-    ['cloud', '구름이', 150],
-    ['potato', '감자', 180],
-    ['cat', '냥냥이', 220],
-    ['duck', '🐥 하찮은 오리', 160],
-    ['sweetpotato', '🍠 멍한 고구마', 180]
+    ['doll', '🧍 인형 아바타', 0],
+    ['blob', '🥫 파스텔 깡통 변신', 100],
+    ['acorn', '도토리 깡통', 120],
+    ['cloud', '구름이 깡통', 150],
+    ['potato', '감자 깡통', 180],
+    ['cat', '냥냥이 깡통', 220],
+    ['duck', '🐥 하찮은 오리 변신', 160],
+    ['sweetpotato', '🍠 멍한 고구마 변신', 180]
   ];
   const PETS = [
     ['chick', '병아리', 40, 0xFFD84D],
@@ -1910,7 +1912,113 @@
     const cheekMat = new THREE.MeshBasicMaterial({ color: 0xF9A8D4, transparent: true, opacity: 0.42 });
     const zf = 0.505;
 
-    if (kind === 'duck') {
+    if (kind === 'doll' || !kind) {
+      // 2.5등신 피규어 / 인형 아바타 (시큰둥 반눈 + 단발 앞머리 + 커스텀 츄리닝/후드 컬러 + 삼선 슬리퍼!)
+      const skinMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xFCE4D6, roughness: 0.68, metalness: 0.02 });
+      const hairMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0x8B6B54, roughness: 0.72, metalness: 0.05 });
+      const outfitHex = (typeof localStorage !== 'undefined' && localStorage.getItem('kt_custom_color')) || '#2563EB';
+      const outfitMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: new THREE.Color(beg ? '#64748B' : outfitHex), roughness: 0.62 });
+      const stripeMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+      const slipperMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.85 });
+
+      // 1) 큰 2.5등신 머리 + 볼터치
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 26, 22), skinMat);
+      head.scale.set(1.04, 0.96, 0.98);
+      head.position.y = 0.56;
+      body.add(head);
+
+      // 2) 단발 웨이브 헤어 + 일자 앞머리 + 옆머리
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.49, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
+      hairCap.position.set(0, 0.60, -0.02);
+      body.add(hairCap);
+      const hairBack = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.52, 0.52, 18), hairMat);
+      hairBack.position.set(0, 0.44, -0.14);
+      hairBack.scale.set(1.06, 1.0, 0.78);
+      body.add(hairBack);
+      [-0.36, 0.36].forEach(sx => {
+        const sideLock = new THREE.Mesh(new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.11, 0.32, 6, 10) : new THREE.CylinderGeometry(0.10, 0.13, 0.46, 10), hairMat);
+        sideLock.position.set(sx, 0.43, 0.16);
+        body.add(sideLock);
+      });
+      [-0.22, -0.08, 0.08, 0.22].forEach((bx, bi) => {
+        const bang = new THREE.Mesh(new THREE.SphereGeometry(0.115, 10, 8), hairMat);
+        bang.scale.set(1.05, 1.25, 0.58);
+        bang.position.set(bx, 0.78 - (bi === 1 || bi === 2 ? 0.01 : 0.03), 0.38);
+        body.add(bang);
+      });
+
+      // 3) 시큰둥한 반눈 (큰 동공 + 위 눈꺼풀) + 복숭아 볼터치 + 작은 입
+      [-0.175, 0.175].forEach(ex => {
+        const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.082, 14, 12), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+        sclera.scale.set(1.0, 0.88, 0.42);
+        sclera.position.set(ex, 0.52, 0.415);
+        body.add(sclera);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.058, 14, 12), new THREE.MeshBasicMaterial({ color: 0x1F1612 }));
+        pupil.scale.set(1.0, 0.92, 0.38);
+        pupil.position.set(ex, 0.505, 0.435);
+        body.add(pupil);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+        glint.position.set(ex + 0.018, 0.525, 0.456);
+        body.add(glint);
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.052, 0.05), skinMat);
+        lid.position.set(ex, 0.575, 0.435);
+        lid.rotation.z = ex < 0 ? -0.06 : 0.06;
+        body.add(lid);
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.022, 0.02), hairMat);
+        brow.position.set(ex, 0.65, 0.43);
+        body.add(brow);
+        const cheek = new THREE.Mesh(new THREE.CircleGeometry(0.068, 14), cheekMat);
+        cheek.position.set(ex * 1.48, 0.44, 0.39);
+        cheek.rotation.y = ex < 0 ? -0.25 : 0.25;
+        body.add(cheek);
+      });
+      const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.018, 0.02), new THREE.MeshBasicMaterial({ color: 0xB46B6B }));
+      mouth.position.set(0, 0.39, 0.445);
+      body.add(mouth);
+
+      // 4) 2.5등신 츄리닝/후드 상의 + 흰색 사이드 스트라이프 + 지퍼
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.29, 0.50, 18), outfitMat);
+      torso.position.y = -0.04;
+      body.add(torso);
+      const zipper = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.46, 0.03), stripeMat);
+      zipper.position.set(0, -0.04, 0.265);
+      body.add(zipper);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.042, 8, 18), outfitMat);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.y = 0.20;
+      body.add(collar);
+
+      // 5) 양팔 + 흰 줄무늬 + 귀여운 손
+      [-0.31, 0.31].forEach(ax => {
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.072, 0.38, 12), outfitMat);
+        arm.position.set(ax, -0.03, 0.02);
+        arm.rotation.z = ax < 0 ? 0.24 : -0.24;
+        body.add(arm);
+        const aStripe = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.36, 0.022), stripeMat);
+        aStripe.position.set(ax + (ax < 0 ? -0.068 : 0.068), -0.03, 0.03);
+        aStripe.rotation.z = ax < 0 ? 0.24 : -0.24;
+        body.add(aStripe);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), skinMat);
+        hand.position.set(ax + (ax < 0 ? -0.04 : 0.04), -0.24, 0.04);
+        body.add(hand);
+      });
+
+      // 6) 바지 + 삼선 슬리퍼!
+      [-0.125, 0.125].forEach(lx => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.088, 0.36, 12), outfitMat);
+        leg.position.set(lx, -0.44, 0);
+        body.add(leg);
+        const lStripe = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.34, 0.022), stripeMat);
+        lStripe.position.set(lx + (lx < 0 ? -0.085 : 0.085), -0.44, 0);
+        body.add(lStripe);
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.07, 0.24), slipperMat);
+        foot.position.set(lx, -0.64, 0.04);
+        body.add(foot);
+        const strap = new THREE.Mesh(new THREE.BoxGeometry(0.155, 0.035, 0.09), stripeMat);
+        strap.position.set(lx, -0.60, 0.05);
+        body.add(strap);
+      });
+    } else if (kind === 'duck') {
       // #6 하찮은 대머리 오리 (노란 동그라미 + 세가닥 삐죽 털 + 뚱한 부리 + 점 눈!)
       const dMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: beg ? 0x9CA3AF : 0xFDE047, roughness: 0.62 });
       const bMat2 = new THREE.MeshStandardMaterial({ color: 0xFB923C, roughness: 0.45 });
@@ -5684,14 +5792,14 @@
       cm = document.createElement('div');
       cm.id = 'charStartModal';
       cm.style.cssText = 'position:fixed;inset:0;z-index:85;background:rgba(6,8,20,0.88);display:flex;align-items:center;justify-content:center;padding:16px';
-      let pickChar = (typeof S !== 'undefined' && S.char) || 'blob';
-      let pickColor = localStorage.getItem('kt_custom_color') || '#F9A8D4';
+      let pickChar = (typeof S !== 'undefined' && S.kind) || 'doll';
+      let pickColor = localStorage.getItem('kt_custom_color') || '#2563EB';
       const CHARS = [
-        { k: 'blob', icon: '🥫', name: '파스텔 깡통' },
-        { k: 'duck', icon: '🐥', name: '하찮은 오리' },
-        { k: 'sweetpotato', icon: '🍠', name: '멍한 고구마' }
+        { k: 'doll', icon: '🧍', name: '인형 아바타' },
+        { k: 'blob', icon: '🥫', name: '깡통 변신' },
+        { k: 'duck', icon: '🐥', name: '오리 변신' }
       ];
-      const COLORS = ['#F9A8D4', '#7DD3FC', '#FDE047', '#C4B5FD'];
+      const COLORS = ['#2563EB', '#F9A8D4', '#FEF3C7', '#C4B5FD'];
       cm.innerHTML = '<div style="width:100%;max-width:340px;background:#0F172A;border:2px solid #A78BFA;border-radius:18px;padding:16px;color:#FFF;box-shadow:0 20px 50px rgba(0,0,0,0.8)">'
         + '<div style="font-size:15px;font-weight:900;color:#DDD6FE;text-align:center;margin-bottom:4px">🎨 내 캐릭터 만들기</div>'
         + '<div style="font-size:11px;color:#94A3B8;text-align:center;margin-bottom:12px">캐릭터 3종 · 컬러 · 닉네임을 자유롭게 정해 보세요!</div>'
@@ -5726,7 +5834,7 @@
         localStorage.setItem('kt_mp_nick', nv);
         localStorage.setItem('kt_custom_color', pickColor);
         window.__ktMyNick = nv;
-        if (typeof S !== 'undefined') { S.char = pickChar; if (!S.ownedChars) S.ownedChars = {}; S.ownedChars[pickChar] = true; if (typeof save === 'function') save(); }
+        if (typeof S !== 'undefined') { S.kind = pickChar; S.char = pickChar; if (!S.ownedChars) S.ownedChars = {}; S.ownedChars[pickChar] = true; if (typeof save === 'function') save(); }
         const mn = document.getElementById('mpNick'); if (mn) mn.value = nv;
         const mi = document.getElementById('myNickEditInp'); if (mi) mi.value = nv;
         if (typeof rebuildMe === 'function') rebuildMe();
