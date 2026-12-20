@@ -5409,9 +5409,9 @@
   const sceneCasino = new THREE.Scene();
   sceneCasino.background = new THREE.Color(0x130A06);
   sceneCasino.fog = new THREE.FogExp2(0x130A06, 0.0082);
-  sceneCasino.add(new THREE.HemisphereLight(0xFFDDA1, 0x241009, 1.32));
-  const csSun = new THREE.DirectionalLight(0xFFE0A3, 1.05); csSun.position.set(18, 34, 22); sceneCasino.add(csSun);
-  const csFill = new THREE.DirectionalLight(0x8C3A1E, 0.55); csFill.position.set(-20, 14, -14); sceneCasino.add(csFill);
+  sceneCasino.add(new THREE.HemisphereLight(0xFFD28F, 0x140804, 0.42));
+  const csSun = new THREE.DirectionalLight(0xFFD99A, 0.48); csSun.position.set(18, 34, 22); sceneCasino.add(csSun);
+  const csFill = new THREE.DirectionalLight(0x6E2A14, 0.22); csFill.position.set(-20, 14, -14); sceneCasino.add(csFill);
 
   // ===== 고퀄 개츠비-느와르 VIP 카지노 라운지 텍스처 팩 (0 PointLight · 초경량!) =====
   // 1) 다크 마호가니 파케이 바닥
@@ -5446,15 +5446,15 @@
   csRug.rotation.x = -Math.PI / 2; csRug.position.set(0, 0.04, 0); sceneCasino.add(csRug);
 
   // 3) 중앙 VIP 버건디 펠트 테이블 + 다크 월넛 림 + 칩 스택 + 6개 벨벳 암체어!
-  const csTable = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 7.2, 1.35, 36), new THREE.MeshStandardMaterial({ color: 0x5C0F1C, roughness: 0.82 }));
+  const csTable = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 7.2, 1.35, 36), new THREE.MeshStandardMaterial({ color: 0x3A0911, roughness: 0.88 }));
   csTable.position.y = 0.675; sceneCasino.add(csTable);
-  const csWalnutRim = new THREE.Mesh(new THREE.TorusGeometry(6.85, 0.42, 12, 40), new THREE.MeshStandardMaterial({ color: 0x261208, roughness: 0.28, metalness: 0.35 }));
+  const csWalnutRim = new THREE.Mesh(new THREE.TorusGeometry(6.85, 0.42, 12, 40), new THREE.MeshStandardMaterial({ color: 0x1B0C05, roughness: 0.26, metalness: 0.42 }));
   csWalnutRim.rotation.x = Math.PI / 2; csWalnutRim.position.y = 1.32; sceneCasino.add(csWalnutRim);
   const csTableRim = new THREE.Mesh(new THREE.TorusGeometry(6.5, 0.1, 8, 40), new THREE.MeshBasicMaterial({ color: 0xD4AF37 }));
   csTableRim.rotation.x = Math.PI / 2; csTableRim.position.y = 1.4; sceneCasino.add(csTableRim);
-  const csVelvet = new THREE.MeshStandardMaterial({ color: 0x560E1B, roughness: 0.78 });
-  const csBrass = new THREE.MeshStandardMaterial({ color: 0xD4AF37, metalness: 0.82, roughness: 0.25 });
-  const csWoodDark = new THREE.MeshStandardMaterial({ color: 0x221008, roughness: 0.35, metalness: 0.2 });
+  const csVelvet = new THREE.MeshStandardMaterial({ color: 0x32070E, roughness: 0.9 });
+  const csBrass = new THREE.MeshStandardMaterial({ color: 0xC9A227, metalness: 0.86, roughness: 0.22 });
+  const csWoodDark = new THREE.MeshStandardMaterial({ color: 0x150904, roughness: 0.34, metalness: 0.22 });
   // 테이블 위 포커 칩 스택 3묶음
   [[-4.2, 2.2, 0x991B1B], [4.0, 2.8, 0x111827], [1.2, -4.6, 0xF5EFE6]].forEach(([cx, cz, col]) => {
     for (let s = 0; s < 5; s++) {
@@ -5462,7 +5462,8 @@
       chip.position.set(cx, 1.42 + s * 0.11, cz); sceneCasino.add(chip);
     }
   });
-  // 테이블 둘러싼 버건디 벨벳 암체어 6개
+  // 테이블 둘러싼 버건디 벨벳 암체어 6개 (실사 Chesterfield GLB 로드 시 자동 교체!)
+  const __csBoxChairs = [];
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2 + 0.52;
     const ch = new THREE.Group();
@@ -5475,6 +5476,7 @@
       const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.72, 6), csWoodDark); leg.position.set(lx, 0.36, lz); ch.add(leg);
     });
     sceneCasino.add(ch);
+    __csBoxChairs.push(ch);
   }
 
   // 4) 다크 마호가니 실내 건축 (4면 벽 + 골드 몰딩 + 천장!)
@@ -5576,18 +5578,22 @@
   csVase.position.set(-33.2, 3.45, -5.2); sceneCasino.add(csVase);
   const csRoses = new THREE.Mesh(new THREE.SphereGeometry(0.95, 10, 10), new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.85 }));
   csRoses.position.set(-33.2, 4.55, -5.2); sceneCasino.add(csRoses);
-  // 파노라마 창문 양옆 실내 야자수 화분 2개!
+  // 파노라마 창문 양옆 실내 야자수 화분 2개! (실사 Areca Palm GLB 로드 시 자동 교체!)
+  const __csBoxPalms = [];
   [[-19.5, -28.5], [19.5, -28.5]].forEach(([px, pz]) => {
+    const pg = new THREE.Group();
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.72, 1.8, 10), csBrass);
-    pot.position.set(px, 0.9, pz); sceneCasino.add(pot);
+    pot.position.set(px, 0.9, pz); pg.add(pot);
     const leafMat = new THREE.MeshStandardMaterial({ color: 0x14532D, roughness: 0.75 });
     for (let li = 0; li < 6; li++) {
       const a = (li / 6) * Math.PI * 2;
       const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.75, 4.4, 6), leafMat);
       leaf.position.set(px + Math.cos(a) * 1.1, 4.2, pz + Math.sin(a) * 1.1);
       leaf.rotation.z = -Math.cos(a) * 0.55; leaf.rotation.x = Math.sin(a) * 0.55;
-      sceneCasino.add(leaf);
+      pg.add(leaf);
     }
+    sceneCasino.add(pg);
+    __csBoxPalms.push(pg);
   });
   // 전경 좌측 미니 룰렛 휠 테이블 (레퍼런스 5224 시그니처!)
   const miniR = new THREE.Group(); miniR.position.set(-13.5, 0, 12.5);
@@ -5655,6 +5661,50 @@
       };
       makeCand(-33.1, 2.8, -2.0);
       makeCand(32.5, 2.8, -14.0);
+    }, undefined, () => {});
+    // 실사 체스터필드 가죽 암체어 6개 (중앙 VIP 테이블 둘레!)
+    csGltf.load('./models/leather-armchair.glb', (gltf) => {
+      const baseBox = new THREE.Box3().setFromObject(gltf.scene);
+      const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
+      const s = 3.25 / Math.max(baseSz.x, baseSz.z, 0.01);
+      __csBoxChairs.forEach(bc => { bc.visible = false; });
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + 0.52;
+        const ch = gltf.scene.clone(true);
+        ch.scale.setScalar(s);
+        const b2 = new THREE.Box3().setFromObject(ch);
+        ch.position.set(Math.cos(a) * 9.5, -b2.min.y, Math.sin(a) * 9.5);
+        ch.lookAt(0, 0, 0);
+        sceneCasino.add(ch);
+      }
+    }, undefined, () => {});
+    // 실사 체스터필드 가죽 소파 2개 (좌/우 VIP 라운지 벽!)
+    csGltf.load('./models/tufted-leather-sofa.glb', (gltf) => {
+      const baseBox = new THREE.Box3().setFromObject(gltf.scene);
+      const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
+      const s = 8.4 / Math.max(baseSz.x, 0.01);
+      [[-20.5, -6, Math.PI / 2], [20.5, -6, -Math.PI / 2]].forEach(([sx, sz, ry]) => {
+        const sf = gltf.scene.clone(true);
+        sf.scale.setScalar(s);
+        const b2 = new THREE.Box3().setFromObject(sf);
+        sf.position.set(sx, -b2.min.y, sz);
+        sf.rotation.y = ry;
+        sceneCasino.add(sf);
+      });
+    }, undefined, () => {});
+    // 실사 야자수 화분 2개 (파노라마 야경 창문 양옆!)
+    csGltf.load('./models/areca-palm-in-white-planter.glb', (gltf) => {
+      const baseBox = new THREE.Box3().setFromObject(gltf.scene);
+      const baseSz = new THREE.Vector3(); baseBox.getSize(baseSz);
+      const s = 8.8 / Math.max(baseSz.y, 0.01);
+      __csBoxPalms.forEach(bp => { bp.visible = false; });
+      [[-19.5, -28.0], [19.5, -28.0]].forEach(([px, pz]) => {
+        const pl = gltf.scene.clone(true);
+        pl.scale.setScalar(s);
+        const b2 = new THREE.Box3().setFromObject(pl);
+        pl.position.set(px, -b2.min.y, pz);
+        sceneCasino.add(pl);
+      });
     }, undefined, () => {});
   }
   // 뒷벽 전광판 골드 프레임 (야경 창문 위쪽에 깔끔 배치!)
@@ -5771,14 +5821,14 @@
     // 5) 그림판 배치대로 코너 안쪽엔 네온 포탈, 바깥쪽(z.bx, z.bz)엔 해당 종목 랭킹 전광판 딱 1장(광장 중앙 응시)!
     const bGrp = new THREE.Group();
     bGrp.position.set(z.bx, 0, z.bz);
-    const bPoleL = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 5.2, 8), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.6 }));
-    bPoleL.position.set(-2.6, 2.6, 0); bGrp.add(bPoleL);
-    const bPoleR = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 5.2, 8), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.6 }));
-    bPoleR.position.set(2.6, 2.6, 0); bGrp.add(bPoleR);
+    const bPoleL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 4.0, 8), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.6 }));
+    bPoleL.position.set(-2.6, 2.0, -0.34); bGrp.add(bPoleL);
+    const bPoleR = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 4.0, 8), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.6 }));
+    bPoleR.position.set(2.6, 2.0, -0.34); bGrp.add(bPoleR);
     const pBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(10.0, 5.2, 0.28), new THREE.MeshStandardMaterial({ color: 0x0B1120, metalness: 0.5, roughness: 0.4 }));
-    pBoardFrame.position.set(0, 6.6, -0.18); bGrp.add(pBoardFrame);
+    pBoardFrame.position.set(0, 6.6, 0.04); bGrp.add(pBoardFrame);
     const pBoard = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 4.8), new THREE.MeshBasicMaterial({ map: z.tex, side: THREE.DoubleSide }));
-    pBoard.position.set(0, 6.6, 0.02); bGrp.add(pBoard);
+    pBoard.position.set(0, 6.6, 0.24); bGrp.add(pBoard);
     bGrp.lookAt(0, 0, 0);
     scenePlaza.add(bGrp);
     const pg = new THREE.Group();
