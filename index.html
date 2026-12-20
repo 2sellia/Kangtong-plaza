@@ -5315,22 +5315,23 @@
   megaRim.position.y = 0.08;
   scenePlaza.add(megaRim);
 
-  // ===== 🎰 카지노 전용 3D 배팅 존 3곳 + 종목별 실시간 결과 전광판 (0 PointLights -> 60fps!) =====
+  // ===== 🎰 VIP 카지노 3D 파빌리온 3곳 + 중앙 워프 포탈 3개 (0 PointLights -> 60fps!) =====
   const __ktCasinoZones = [
-    { id: 'roulette', title: '🎰 룰렛 존', sub: '황금깡통 x8', x: -14.5, z: -10.5, col: '#FACC15', hex: 0xFACC15, hist: ['x2', '꽝', 'x8', 'x2'] },
-    { id: 'dice',     title: '🎲 홀짝 존', sub: '주사위 딱 7', x: 0,     z: -19.5, col: '#38BDF8', hex: 0x38BDF8, hist: ['홀', '짝', '7', '홀'] },
-    { id: 'coin',     title: '🪙 동전 존', sub: '앞/뒤 x1.95', x: 14.5,  z: -10.5, col: '#FB7185', hex: 0xFB7185, hist: ['앞', '앞', '뒤', '앞'] }
+    { id: 'roulette', title: '🎰 룰렛 VIP', sub: '황금깡통 x8', x: -18, z: -18, px: -5.2, pz: -5.2, col: '#FACC15', hex: 0xFACC15, hist: ['x2', '꽝', 'x8', 'x2'] },
+    { id: 'dice',     title: '🎲 홀짝 VIP', sub: '주사위 딱 7', x: 0,   z: -24, px: 0,    pz: -6.2, col: '#38BDF8', hex: 0x38BDF8, hist: ['홀', '짝', '7', '홀'] },
+    { id: 'coin',     title: '🪙 동전 VIP', sub: '앞/뒤 x1.95', x: 18,  z: -18, px: 5.2,  pz: -5.2, col: '#FB7185', hex: 0xFB7185, hist: ['앞', '앞', '뒤', '앞'] }
   ];
+  const __ktCasinoProps = [], __ktCasinoPortals = [];
   function __drawZoneBoard(z) {
     const cx = z.ctx;
     cx.clearRect(0, 0, 512, 220);
     cx.fillStyle = '#090D16';
     if (cx.roundRect) { cx.beginPath(); cx.roundRect(6, 6, 500, 208, 24); cx.fill(); } else cx.fillRect(6, 6, 500, 208);
-    cx.strokeStyle = z.col; cx.lineWidth = 7; cx.stroke();
-    cx.fillStyle = z.col; cx.font = 'bold 40px sans-serif'; cx.textAlign = 'center';
-    cx.fillText(z.title, 256, 56);
+    cx.strokeStyle = z.col; cx.lineWidth = 8; cx.stroke();
+    cx.fillStyle = z.col; cx.font = 'bold 42px sans-serif'; cx.textAlign = 'center';
+    cx.fillText(z.title, 256, 58);
     cx.fillStyle = '#CBD5E1'; cx.font = 'bold 22px sans-serif';
-    cx.fillText(z.sub + ' · 최근 결과', 256, 92);
+    cx.fillText(z.sub + ' · 실시간 결과판', 256, 94);
     const items = z.hist.slice(-5);
     const w = 82, gap = 10, startX = 256 - ((items.length * w + (items.length - 1) * gap) / 2);
     items.forEach((it, i) => {
@@ -5342,25 +5343,89 @@
       cx.fillText(String(it).slice(0, 4), rx + w / 2, 151);
     });
     cx.fillStyle = '#94A3B8'; cx.font = 'bold 18px sans-serif';
-    cx.fillText('다가가면 입장 버튼 자동 표시 (PC: F)', 256, 198);
+    cx.fillText('포탈 진입 시 자동 순간이동 + 배팅 오픈', 256, 198);
     z.tex.needsUpdate = true;
   }
   __ktCasinoZones.forEach(z => {
-    const pad = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.3, 32), new THREE.MeshBasicMaterial({ color: z.hex, side: THREE.DoubleSide }));
-    pad.rotation.x = -Math.PI / 2; pad.position.set(z.x, 0.05, z.z); scenePlaza.add(pad);
-    const inner = new THREE.Mesh(new THREE.CircleGeometry(2.6, 32), new THREE.MeshBasicMaterial({ color: z.hex, transparent: true, opacity: 0.16, side: THREE.DoubleSide }));
-    inner.rotation.x = -Math.PI / 2; inner.position.set(z.x, 0.04, z.z); scenePlaza.add(inner);
-    const poleL = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 4.4, 8), new THREE.MeshBasicMaterial({ color: 0x334155 }));
-    poleL.position.set(z.x - 2.3, 2.2, z.z - 2.6); scenePlaza.add(poleL);
-    const poleR = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 4.4, 8), new THREE.MeshBasicMaterial({ color: 0x334155 }));
-    poleR.position.set(z.x + 2.3, 2.2, z.z - 2.6); scenePlaza.add(poleR);
+    const g = new THREE.Group();
+    g.position.set(z.x, 0, z.z);
+    // 1) 2단 대리석 + 벨벳 원형 무대 & 골드 테두리
+    const stage1 = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.0, 0.36, 36), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.45, metalness: 0.4 }));
+    stage1.position.y = 0.18; g.add(stage1);
+    const rim1 = new THREE.Mesh(new THREE.TorusGeometry(5.65, 0.12, 10, 40), new THREE.MeshBasicMaterial({ color: z.hex }));
+    rim1.rotation.x = Math.PI / 2; rim1.position.y = 0.36; g.add(rim1);
+    const carpet = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 0.08, 32), new THREE.MeshStandardMaterial({ color: 0x1E1B4B, roughness: 0.85 }));
+    carpet.position.y = 0.38; g.add(carpet);
+    // 2) 네온 아치 기둥 4개 + 골드 캡
+    [[-3.6, -2.8], [3.6, -2.8], [-3.8, 2.2], [3.8, 2.2]].forEach(([ox, oz], idx) => {
+      const h = idx < 2 ? 6.2 : 1.7;
+      const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, h, 10), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.65, roughness: 0.3 }));
+      pil.position.set(ox, h / 2 + 0.36, oz); g.add(pil);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(idx < 2 ? 0.28 : 0.22, 10, 10), new THREE.MeshBasicMaterial({ color: z.hex }));
+      cap.position.set(ox, h + 0.45, oz); g.add(cap);
+    });
+    const archTop = new THREE.Mesh(new THREE.BoxGeometry(7.8, 0.28, 0.36), new THREE.MeshBasicMaterial({ color: z.hex }));
+    archTop.position.set(0, 6.6, -2.8); g.add(archTop);
+    // 3) 대형 실시간 결과 전광판 (상단)
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 220;
     z.ctx = cv.getContext('2d');
     z.tex = new THREE.CanvasTexture(cv);
-    const bd = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 2.65), new THREE.MeshBasicMaterial({ map: z.tex, side: THREE.DoubleSide }));
-    bd.position.set(z.x, 4.35, z.z - 2.6); scenePlaza.add(bd);
+    const bdFrame = new THREE.Mesh(new THREE.BoxGeometry(7.6, 3.35, 0.24), new THREE.MeshStandardMaterial({ color: 0x0B1120, metalness: 0.5, roughness: 0.4 }));
+    bdFrame.position.set(0, 5.1, -3.0); g.add(bdFrame);
+    const bd = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 3.05), new THREE.MeshBasicMaterial({ map: z.tex, side: THREE.DoubleSide }));
+    bd.position.set(0, 5.1, -2.84); g.add(bd);
     __drawZoneBoard(z);
+    // 4) 구역별 시그니처 대형 3D 회전 조형물!
+    const prop = new THREE.Group(); prop.position.set(0, 2.35, -0.8);
+    if (z.id === 'roulette') {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.55, 0.26, 16), new THREE.MeshStandardMaterial({ color: 0xF59E0B, metalness: 0.75, roughness: 0.25 }));
+      wheel.rotation.x = Math.PI / 2; prop.add(wheel);
+      const inner = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.22, 0.3, 12), new THREE.MeshBasicMaterial({ color: 0x7C2D12 }));
+      inner.rotation.x = Math.PI / 2; prop.add(inner);
+      const wRim = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.11, 8, 24), new THREE.MeshBasicMaterial({ color: 0xFEF08A }));
+      prop.add(wRim);
+    } else if (z.id === 'dice') {
+      const d1 = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.25, 1.25), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.2 }));
+      d1.position.set(-0.75, 0.2, 0); d1.rotation.set(0.5, 0.4, 0.2); prop.add(d1);
+      const d2 = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.15, 1.15), new THREE.MeshStandardMaterial({ color: 0x38BDF8, roughness: 0.2 }));
+      d2.position.set(0.75, -0.15, 0.2); d2.rotation.set(0.2, 0.8, 0.5); prop.add(d2);
+    } else {
+      const coin = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.22, 24), new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.85, roughness: 0.18 }));
+      coin.rotation.x = Math.PI / 2; prop.add(coin);
+      const cRim = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.09, 8, 28), new THREE.MeshBasicMaterial({ color: 0xFB7185 }));
+      prop.add(cRim);
+    }
+    g.add(prop); __ktCasinoProps.push(prop);
+    scenePlaza.add(g);
+
+    // 5) 광장 중앙 앞 전용 네온 워프 포탈 (들어가면 해당 VIP 존 순간이동 + 자동 배팅 창!)
+    const pg = new THREE.Group();
+    pg.position.set(z.px, 0, z.pz);
+    const pRing = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.11, 10, 28), new THREE.MeshBasicMaterial({ color: z.hex }));
+    pRing.position.y = 1.65; pg.add(pRing);
+    const pDisc = new THREE.Mesh(new THREE.CircleGeometry(1.24, 24), new THREE.MeshBasicMaterial({ color: z.hex, transparent: true, opacity: 0.34, side: THREE.DoubleSide }));
+    pDisc.position.y = 1.65; pg.add(pDisc);
+    const pBase = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.6, 0.16, 20), new THREE.MeshBasicMaterial({ color: 0x0F172A }));
+    pBase.position.y = 0.08; pg.add(pBase);
+    const lcv = document.createElement('canvas'); lcv.width = 256; lcv.height = 64;
+    const lcx = lcv.getContext('2d');
+    lcx.fillStyle = 'rgba(9,13,22,0.92)';
+    if (lcx.roundRect) { lcx.beginPath(); lcx.roundRect(8, 8, 240, 48, 18); lcx.fill(); } else lcx.fillRect(8, 8, 240, 48);
+    lcx.strokeStyle = z.col; lcx.lineWidth = 4; lcx.stroke();
+    lcx.fillStyle = z.col; lcx.font = 'bold 26px sans-serif'; lcx.textAlign = 'center';
+    lcx.fillText(z.title.replace(' VIP', '') + ' 포탈', 128, 41);
+    const pLabel = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(lcv), transparent: true, depthTest: false }));
+    pLabel.scale.set(2.9, 0.72, 1); pLabel.position.y = 3.55; pg.add(pLabel);
+    scenePlaza.add(pg);
+    __ktCasinoPortals.push({ z, ring: pRing, disc: pDisc });
   });
+  // 포탈 회전 + 대형 3D 조형물 회전 (초경량)
+  setInterval(() => {
+    if (viewMode !== 'plaza') return;
+    const tt = performance.now() * 0.001;
+    __ktCasinoProps.forEach((p, i) => { p.rotation.y = tt * 1.1 + i; p.position.y = 2.35 + Math.sin(tt * 2.2 + i) * 0.18; });
+    __ktCasinoPortals.forEach((pt, i) => { pt.ring.rotation.z = tt * 1.8 + i; });
+  }, 50);
   window.__ktPushZoneResult = (zoneId, label, won) => {
     const z = __ktCasinoZones.find(it => it.id === zoneId);
     if (!z) return;
@@ -5372,14 +5437,22 @@
   __zoneBar.id = 'casinoZoneBtn';
   __zoneBar.style.cssText = 'display:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:22;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,#F59E0B,#D97706);border:2px solid #FEF08A;color:#0F172A;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(245,158,11,0.45)';
   document.body.appendChild(__zoneBar);
-  let __activeCasinoZone = null;
-  __zoneBar.onclick = () => {
-    if (!__activeCasinoZone) return;
-    betMode = __activeCasinoZone.id;
+  let __activeCasinoZone = null, __portalCd = 0;
+  function __enterCasinoZone(z, warpNow) {
+    if (warpNow && me) {
+      me.position.set(z.x, 0, z.z + 3.8);
+      targetPos.set(z.x, 0, z.z + 3.8);
+      me.rotation.y = Math.PI;
+      tYaw = 0; tDist = 14.5;
+      if (typeof spawnBurst === 'function') spawnBurst(z.x, 1.5, z.z + 3.8, z.hex, 16);
+      if (typeof sfx === 'function') try { sfx('win'); } catch (e) {}
+    }
+    betMode = z.id;
     activeTab = 'act';
     setTab('act');
-    toast(`${__activeCasinoZone.title} 입장!`);
-  };
+    toast(`✨ ${z.title} 구역으로 이동!`);
+  }
+  __zoneBar.onclick = () => { if (__activeCasinoZone) __enterCasinoZone(__activeCasinoZone, false); };
   window.addEventListener('keydown', (e) => {
     const tag = (document.activeElement && document.activeElement.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -5387,19 +5460,29 @@
   });
   setInterval(() => {
     if (viewMode !== 'plaza' || !me) { __activeCasinoZone = null; __zoneBar.style.display = 'none'; return; }
+    // 포탈 자동 워프 체크!
+    if (Date.now() > __portalCd) {
+      for (const z of __ktCasinoZones) {
+        if (Math.hypot(me.position.x - z.px, me.position.z - z.pz) < 1.85) {
+          __portalCd = Date.now() + 2500;
+          __enterCasinoZone(z, true);
+          return;
+        }
+      }
+    }
     let found = null;
     for (const z of __ktCasinoZones) {
-      if (Math.hypot(me.position.x - z.x, me.position.z - z.z) < 4.2) { found = z; break; }
+      if (Math.hypot(me.position.x - z.x, me.position.z - z.z) < 5.8) { found = z; break; }
     }
     if (found) {
       __activeCasinoZone = found;
-      __zoneBar.textContent = `${found.title} 입장 · 바로 배팅하기 ${window.__ktIsDesktop ? '(F)' : ''}`;
+      __zoneBar.textContent = `${found.title} · 바로 배팅하기 ${window.__ktIsDesktop ? '(F)' : ''}`;
       __zoneBar.style.display = 'block';
     } else {
       __activeCasinoZone = null;
       __zoneBar.style.display = 'none';
     }
-  }, 220);
+  }, 180);
 
   // ===== 🏙️ 도시 분양 부동산 부지 4곳 (🏷️ FOR SALE → 구매 즉시 3D 빌딩 건축!) =====
   const cityLots = [
