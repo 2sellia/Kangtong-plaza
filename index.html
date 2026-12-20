@@ -215,6 +215,55 @@
     #jumpBtn { bottom: 28px !important; right: 28px !important; }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style id="ktLuxury">
+  /* ===== 깡통광장 럭셔리 테마: 블랙 · 샴페인 골드 · 아이보리 (클로드 광장 이식!) ===== */
+  :root {
+    --bg: rgba(12, 11, 10, 0.86);
+    --card: rgba(26, 23, 19, 0.92);
+    --line: rgba(217, 179, 106, 0.22);
+    --text: #F5EEDC;
+    --muted: rgba(245, 238, 220, 0.62);
+    --accent: #D9B36A;
+    --onacc: #16120A;
+    --ok: #9FD8B5;
+    --bad: #E58A8A;
+    --gold-grad: linear-gradient(135deg, #F3E3B8 0%, #D9B36A 45%, #B8893A 100%);
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  }
+  html, body { background: #0B0A09; }
+  .pill, .pts-box, .mini-btn, #ktMoreBtn {
+    background: rgba(12,11,10,0.82) !important;
+    border: 1px solid rgba(217,179,106,0.38) !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,227,184,0.12) !important;
+    color: #F5EEDC;
+  }
+  .pts-box, #ktMoreBtn { color: #E8CB8B !important; }
+  .brand h1, h1, h2, h3 { font-family: var(--serif); letter-spacing: 0.02em; color: #E8CB8B; }
+  .dock, .sheet, #ktQuickDrawer, #dock {
+    background: linear-gradient(180deg, rgba(24,21,17,0.94), rgba(10,9,8,0.96)) !important;
+    border: 1px solid rgba(217,179,106,0.34) !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.6), inset 0 1px 0 rgba(243,227,184,0.10);
+  }
+  .row, .bet-opt { background: rgba(255,255,255,0.03); border: 1px solid rgba(217,179,106,0.18); }
+  .chip { background: rgba(217,179,106,0.08); border: 1px solid rgba(217,179,106,0.28); border-radius: 8px; }
+  .chip.acc, .big-btn, .dock button.active, .tabs button.active, .mini-btn.active {
+    background: var(--gold-grad) !important; color: #16120A !important; border-color: #E8CB8B !important;
+    box-shadow: 0 4px 14px rgba(184,137,58,0.35);
+  }
+  .big-btn { border-radius: 10px; letter-spacing: 0.02em; }
+  .amt-row button.active { background: #F5EEDC; color: #16120A; }
+  .close-x { background: rgba(217,179,106,0.12); color: #E8CB8B; }
+  .toast { background: rgba(12,11,10,0.94); border: 1px solid rgba(217,179,106,0.55); color: #F5EEDC; }
+  #ktQuickDrawer button { background: rgba(217,179,106,0.07); border-color: rgba(217,179,106,0.26); color: #F5EEDC; }
+  #ktQuickDrawer button.gold { background: rgba(217,179,106,0.2); border-color: #D9B36A; color: #F3E3B8; }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
 </head>
 <body>
 <div id="fallback">
@@ -1528,14 +1577,25 @@
       bulb.position.set(lx, 4.35, lz); sceneCity.add(bulb);
     });
   });
-  scenePvp.background = new THREE.Color(0x06020E);
-  scenePvp.add(new THREE.HemisphereLight(0xFF3CAC, 0x00F5D4, 0.55));
-  const pvpSpotL = new THREE.SpotLight(0x00F5D4, 3.2, 26, Math.PI / 5, 0.4); pvpSpotL.position.set(-5, 9, 5); scenePvp.add(pvpSpotL);
-  const pvpSpotR = new THREE.SpotLight(0xFF3CAC, 3.2, 26, Math.PI / 5, 0.4); pvpSpotR.position.set(5, 9, 5); scenePvp.add(pvpSpotR);
-  const pvpFloor = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.0, 0.3, 40), new THREE.MeshStandardMaterial({ color: 0x160C26, roughness: 0.25, metalness: 0.72 }));
+  scenePvp.background = new THREE.Color(0x070605);
+  scenePvp.add(new THREE.HemisphereLight(0xF3E3B8, 0x1A1814, 0.6));
+  const pvpSpotL = new THREE.SpotLight(0xF3D9A0, 3.2, 26, Math.PI / 5, 0.4); pvpSpotL.position.set(-5, 9, 5); scenePvp.add(pvpSpotL);
+  const pvpSpotR = new THREE.SpotLight(0xE8B87A, 3.2, 26, Math.PI / 5, 0.4); pvpSpotR.position.set(5, 9, 5); scenePvp.add(pvpSpotR);
+  const pvpFloor = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.0, 0.3, 40), new THREE.MeshStandardMaterial({ color: 0x16120C, roughness: 0.25, metalness: 0.72 }));
   pvpFloor.position.y = -0.15; scenePvp.add(pvpFloor);
-  const pvpRing = new THREE.Mesh(new THREE.RingGeometry(5.1, 5.4, 48), new THREE.MeshBasicMaterial({ color: 0xFCA311, side: THREE.DoubleSide }));
+  const pvpRing = new THREE.Mesh(new THREE.RingGeometry(5.1, 5.4, 48), new THREE.MeshBasicMaterial({ color: 0xD9B36A, side: THREE.DoubleSide }));
   pvpRing.rotation.x = -Math.PI / 2; pvpRing.position.y = 0.02; scenePvp.add(pvpRing);
+  {
+    const pvpRing2 = new THREE.Mesh(new THREE.RingGeometry(3.7, 3.78, 64), new THREE.MeshBasicMaterial({ color: 0xF3E3B8, side: THREE.DoubleSide }));
+    pvpRing2.rotation.x = -Math.PI / 2; pvpRing2.position.y = 0.025; scenePvp.add(pvpRing2);
+    const pvpBrass = new THREE.MeshStandardMaterial({ color: 0xD9B36A, metalness: 0.95, roughness: 0.18 });
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 4.4, 12), pvpBrass);
+      col.position.set(Math.cos(a) * 5.6, 2.2, Math.sin(a) * 5.6);
+      scenePvp.add(col);
+    }
+  }
   let pvpMeMesh = null, pvpOpMesh = null, pvpTimer = 0, pvpWinner = 0; // 0:대기, 1:나승, -1:상대승, 2:무승부
   sceneRoom.background = new THREE.Color(0x1C2836);
   const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 220);
@@ -1545,8 +1605,8 @@
   // ----- 시간대 프리셋 -----
   const TOD = {
     day: { sky: 0x7EB8DA, fog: 0x9CC8DF, fogD: 0.011, hemiSky: 0xDFF2FF, hemiGnd: 0x5E7A56, hemiI: 0.95, sunCol: 0xFFF4D6, sunI: 1.25, sunPos: [22, 34, 18], lampI: 0, fireI: 0.9, stars: 0, orb: 0xFFF5B8, orbY: 36, ground: 0x628A5B, club: 0 },
-    sunset: { sky: 0x2F2046, fog: 0x452A5C, fogD: 0.014, hemiSky: 0xFF7EB6, hemiGnd: 0x1F1836, hemiI: 0.72, sunCol: 0xFFA46B, sunI: 1.0, sunPos: [-28, 12, -16], lampI: 2.0, fireI: 2.4, stars: 0.65, orb: 0xFFB37A, orbY: 10, ground: 0x261B38, club: 0.55 },
-    night: { sky: 0x010004, fog: 0x03010A, fogD: 0.0072, hemiSky: 0xDC2626, hemiGnd: 0x1E1B24, hemiI: 0.28, sunCol: 0xF59E0B, sunI: 0.3, sunPos: [14, 24, -16], lampI: 4.2, fireI: 4.6, stars: 0.65, orb: 0x7C2D12, orbY: 32, ground: 0x020105, club: 1.0 }
+    sunset: { sky: 0x1E1830, fog: 0x2E2240, fogD: 0.014, hemiSky: 0xE8A878, hemiGnd: 0x1A1626, hemiI: 0.72, sunCol: 0xFFA46B, sunI: 1.0, sunPos: [-28, 12, -16], lampI: 2.0, fireI: 2.4, stars: 0.65, orb: 0xFFB37A, orbY: 10, ground: 0x261B38, club: 0.55 },
+    night: { sky: 0x070605, fog: 0x0B0907, fogD: 0.0072, hemiSky: 0xC9A66B, hemiGnd: 0x16141A, hemiI: 0.42, sunCol: 0xF5D08A, sunI: 0.38, sunPos: [14, 24, -16], lampI: 4.2, fireI: 4.6, stars: 0.72, orb: 0xD9B36A, orbY: 32, ground: 0x0D0B09, club: 1.0 }
   };
 
   // ----- 광장 조명 -----
@@ -1587,7 +1647,7 @@
   plazaBase.position.y = 0.04; plazaBase.receiveShadow = true; scenePlaza.add(plazaBase);
 
   const neonRings = [];
-  [[35.2, 0xFF3CAC], [24.0, 0x00F5D4], [12.8, 0xFCA311]].forEach(([rr, col]) => {
+  [[35.2, 0xD9B36A], [24.0, 0xF3E3B8], [12.8, 0xB8893A]].forEach(([rr, col]) => {
     const rMesh = new THREE.Mesh(
       new THREE.RingGeometry(rr - 0.28, rr, 64),
       new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9, side: THREE.DoubleSide })
@@ -1598,7 +1658,7 @@
 
   // 클럽 서치라이트 네온 빔 6개 (초대형 r=36 스타디움!)
   const clubBeams = [];
-  [0xFF3CAC, 0x00F5D4, 0x9B5DE5, 0xFCA311, 0xFF3CAC, 0x00F5D4].forEach((col, i) => {
+  [0xF3D9A0, 0xFFF1D0, 0xE8C27A, 0xD9B36A, 0xF3D9A0, 0xFFF1D0].forEach((col, i) => {
     const a = (i / 6) * Math.PI * 2;
     const beam = new THREE.Mesh(
       new THREE.ConeGeometry(5.6, 44, 20, 1, true),
@@ -1611,7 +1671,7 @@
 
   // 3D 네온 LED 이퀄라이저 기둥 60개
   const eqBars = [];
-  const eqPalette = [0xFF3CAC, 0x00F5D4, 0x9B5DE5, 0xFCA311];
+  const eqPalette = [0xD9B36A, 0xF3E3B8, 0xB8893A, 0xE8C9A0];
   for (let i = 0; i < 60; i++) {
     const a = (i / 60) * Math.PI * 2;
     const bar = new THREE.Mesh(
@@ -1671,7 +1731,7 @@
   const fireGroup = new THREE.Group(); fireGroup.position.set(0, 0.2, 0);
   const djBase = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.65, 0.42, 24), new THREE.MeshStandardMaterial({ color: 0x191229, roughness: 0.3, metalness: 0.7 }));
   djBase.position.y = 0.21; fireGroup.add(djBase);
-  const discoRim = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.08, 10, 32), new THREE.MeshBasicMaterial({ color: 0xFF3CAC }));
+  const discoRim = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.08, 10, 32), new THREE.MeshBasicMaterial({ color: 0xD9B36A }));
   discoRim.rotation.x = Math.PI / 2; discoRim.position.y = 0.43; fireGroup.add(discoRim);
   const discoBall = new THREE.Mesh(new THREE.IcosahedronGeometry(0.95, 1), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, metalness: 0.95, roughness: 0.12, flatShading: true }));
   discoBall.position.y = 2.05; fireGroup.add(discoBall);
@@ -1686,7 +1746,7 @@
   scenePlaza.add(fireGroup);
 
   const embers = [];
-  const neonPts = [0xFF3CAC, 0x00F5D4, 0xFCA311, 0xA855F7];
+  const neonPts = [0xD9B36A, 0xF3E3B8, 0xE8C27A, 0xB8893A];
   for (let i = 0; i < 28; i++) {
     const e = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshBasicMaterial({ color: neonPts[i % neonPts.length] }));
     e.userData = { ph: Math.random(), ang: Math.random() * Math.PI * 2, rad: 0.9 + Math.random() * 6.5 };
@@ -1697,7 +1757,7 @@
 
   // 네온 클럽 가로등 (핫핑크 & 시안 교차)
   const lampLights = [], lampBulbs = [];
-  const lampCols = [0xFF3CAC, 0x00F5D4, 0xFCA311, 0x9B5DE5];
+  const lampCols = [0xFFD9A0, 0xF3E3B8, 0xE8C27A, 0xD9B36A];
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2 + Math.PI / 4, g = new THREE.Group();
     const pm = new THREE.MeshStandardMaterial({ color: 0x1A162B, roughness: 0.4, metalness: 0.65 });
