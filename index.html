@@ -268,6 +268,29 @@
     <button id="attClaimBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#FACC15;color:#FEF08A;font-weight:900">🎁 오늘 출석 보상 받기</button>
     <div id="badgeBox" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-size:10px"></div>
   </div>
+  <div id="retentionBox" style="display:flex;flex-direction:column;gap:7px;margin-bottom:8px">
+    <div style="padding:8px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45)">
+      <div style="display:flex;justify-content:space-between;font-weight:900;color:#FCD34D;margin-bottom:3px"><span>🏛️ 시즌 명예의 전당</span><span id="seasonDday" style="font-size:10px;color:#FEF08A">D-14</span></div>
+      <div style="font-size:10.5px;line-height:1.45;color:#FEF3C7">🥇 말랑킹 · 🥈 도토리부자 · 🥉 구름요정<br><span style="color:#94A3B8">2주 시즌 리셋 시 Top3 3D 황금동상 박제!</span></div>
+    </div>
+    <div style="padding:8px;border-radius:10px;background:rgba(236,72,153,0.14);border:1px solid rgba(236,72,153,0.45)">
+      <div style="display:flex;justify-content:space-between;font-weight:900;color:#F9A8D4;margin-bottom:3px"><span>⚔️ 주간 라이브 토너먼트</span><span id="tourCountdown" style="font-size:10px;color:#FBCFE8">금·토 21:00</span></div>
+      <button id="tourJoinBtn" class="chip" style="width:100%;min-width:0;padding:5px;font-size:11px;border-color:#F472B6;color:#FCE7F3">🔔 다음 '깡통 대격돌' 알림 예약 (+50P)</button>
+    </div>
+    <div style="padding:8px;border-radius:10px;background:rgba(139,92,246,0.14);border:1px solid rgba(167,139,250,0.45)">
+      <div style="display:flex;justify-content:space-between;font-weight:900;color:#DDD6FE;margin-bottom:4px"><span>📖 희귀도 도감</span><span id="codexPct" style="font-size:10px;color:#C4B5FD">3/12</span></div>
+      <div id="codexGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;font-size:9px;text-align:center"></div>
+    </div>
+    <div style="padding:8px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.45)">
+      <div style="display:flex;justify-content:space-between;font-weight:900;color:#6EE7B7;margin-bottom:3px"><span>🤝 단짝 / 길드 공동 목표</span><span id="guildGoalPct" style="font-size:10px;color:#A7F3D0">0/500P</span></div>
+      <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;margin-bottom:5px"><div id="guildGoalBar" style="height:100%;width:12%;background:linear-gradient(90deg,#10B981,#38BDF8)"></div></div>
+      <button id="guildDonateBtn" class="chip" style="width:100%;min-width:0;padding:5px;font-size:11px;border-color:#34D399;color:#D1FAE5">💎 공동 분수대에 50P 기부 (인기도 +3)</button>
+    </div>
+    <div style="padding:8px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.45)">
+      <div style="font-weight:900;color:#7DD3FC;margin-bottom:4px">📈 유저 자유 경매장 (실시간 시세)</div>
+      <div id="marketList" style="display:flex;flex-direction:column;gap:4px;font-size:10.5px"></div>
+    </div>
+  </div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(20,184,166,0.16);border:1px solid #2DD4BF">
     <div style="font-weight:800;color:#99F6E4;margin-bottom:4px">🦫 신규 미니게임 · 카피바라 잡기!</div>
     <button id="capyEnterBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#2DD4BF;color:#CCFBF1;font-weight:900">♨️ 카피바라 온천 맵 입장하기</button>
@@ -447,7 +470,7 @@
     <button id="onboardCloseBtn" style="width:100%;padding:12px;border-radius:14px;border:0;background:linear-gradient(135deg,#38BDF8,#6366F1);color:#FFFFFF;font-size:14px;font-weight:900;cursor:pointer">🚀 바로 시작하기!</button>
   </div>
 </div>
-<button id="authOpenBtn" style="position:fixed;right:14px;top:98px;z-index:26;background:rgba(15,23,42,0.88);border:1.5px solid #A78BFA;color:#DDD6FE;border-radius:99px;padding:4px 10px;font-size:10px;font-weight:900;cursor:pointer">🔑 로그인</button>
+<button id="authOpenBtn" style="position:fixed;right:14px;top:122px;z-index:26;background:rgba(15,23,42,0.88);border:1.5px solid #A78BFA;color:#DDD6FE;border-radius:99px;padding:4px 10px;font-size:10px;font-weight:900;cursor:pointer">🔑 로그인</button>
 <div id="authModal" style="display:none;position:fixed;inset:0;z-index:82;background:rgba(6,8,18,0.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px">
   <div style="width:min(340px,92vw);background:linear-gradient(160deg,#1E1B4B,#0F172A);border:2px solid #A78BFA;border-radius:22px;padding:18px;color:#F8FAFC;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.8)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -889,8 +912,20 @@
     playZoneTrack(zk);
   }
   setInterval(() => { if (bgmOn && bgmAutoZone) syncZoneBgm(false); }, 1000);
+  // Auto-start EDM 1/9 on very first user touch (bypasses mobile autoplay lock cleanly!)
+  let __bgmAutoStarted = false;
+  function tryFirstTouchBgm() {
+    if (__bgmAutoStarted) return;
+    __bgmAutoStarted = true;
+    if (!bgmOn && bgmTrack === 0 && !localStorage.getItem('kt_bgm_muted')) {
+      bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; edmIdx = 0;
+      syncZoneBgm(true);
+    }
+  }
+  window.addEventListener('pointerdown', tryFirstTouchBgm, { once: true, passive: true });
   function playRealBgm(idx) {
     if (idx === 0) {
+      localStorage.setItem('kt_bgm_muted', '1');
       bgmTrack = 0; bgmOn = false; lastZoneKey = '';
       const btn = document.getElementById('bgmBtn');
       if (btn) { btn.textContent = '🔇 BGM'; btn.classList.remove('active'); }
@@ -3740,21 +3775,44 @@
   }
   const RIDE_PRICES = { cart: 0, kick: 25, bike: 40, scoot: 65, board: 90, kart: 130, moto: 170, suv: 220, car: 290, ufo: 400 };
   const RIDE_SPEEDS = { cart: 1.2, kick: 1.45, bike: 1.7, scoot: 1.95, board: 2.25, kart: 2.6, moto: 2.95, suv: 3.35, car: 3.8, ufo: 4.5 };
+  const RIDE_SEAT_Y = { cart: 0.35, kick: 0.25, bike: 0.55, scoot: 0.52, board: 0.28, kart: 0.58, moto: 0.62, suv: 1.05, car: 0.78, ufo: 0.68 };
+  function mountRideOnChar(charGroup, type, col) {
+    const old = charGroup.getObjectByName('__activeRide');
+    if (old) charGroup.remove(old);
+    // reset prior body lift
+    charGroup.children.forEach(ch => {
+      if (ch.userData && ch.userData.__origY !== undefined) ch.position.y = ch.userData.__origY;
+    });
+    if (!type) return null;
+    const rg = makeRideMesh(type, col);
+    rg.name = '__activeRide';
+    const seatY = RIDE_SEAT_Y[type] || 0.55;
+    // Lift character body cleanly ABOVE the vehicle so the tin-can/duck/sweet-potato is ALWAYS visible!
+    charGroup.children.forEach(ch => {
+      if (!ch.userData) ch.userData = {};
+      if (ch.userData.__origY === undefined) ch.userData.__origY = ch.position.y;
+      if (ch.position.y < 2.2 || ch.isSprite) {
+        ch.position.y = ch.userData.__origY + seatY;
+      }
+    });
+    rg.position.y = 0;
+    charGroup.add(rg);
+    return rg;
+  }
   function applyRide(type) {
     if (rideMesh && rideMesh.parent) rideMesh.parent.remove(rideMesh);
     rideMesh = null; speedMul = 1.0;
-    if (!type) return;
-    rideMesh = makeRideMesh(type, S.rideCol || 0xF59E0B);
+    if (!type) { mountRideOnChar(me, null, 0); return; }
+    rideMesh = mountRideOnChar(me, type, S.rideCol || 0xF59E0B);
     speedMul = RIDE_SPEEDS[type] || 1.2;
-    me.add(rideMesh);
   }
-  // NPC 티어별 자동 탈것 지급!
+  // NPC 티어별 자동 탈것 지급 (캐릭터가 탈것 위에 똑바로 탑승하도록!)
   if (typeof npcs !== 'undefined') {
-    if (npcs[0]) npcs[0].add(makeRideMesh('ufo', 0xF59E0B));      // 챌린저 말랑킹: 황금 UFO!
-    if (npcs[1]) npcs[1].add(makeRideMesh('car', 0xDC2626));      // 그마 도토리부자: 레드 슈퍼카!
-    if (npcs[2]) npcs[2].add(makeRideMesh('suv', 0x9333EA));      // 마스터 구름요정: 퍼플 SUV!
-    if (npcs[3]) npcs[3].add(makeRideMesh('moto', 0x38BDF8));     // 다이아: 스카이 바이크!
-    if (npcs[24]) npcs[24].add(makeRideMesh('cart', 0x78350F));   // 전설거지 파산요정: 리어카!
+    if (npcs[0]) mountRideOnChar(npcs[0], 'ufo', 0xF59E0B);      // 챌린저 말랑킹: 황금 UFO!
+    if (npcs[1]) mountRideOnChar(npcs[1], 'car', 0xDC2626);      // 그마 도토리부자: 레드 슈퍼카!
+    if (npcs[2]) mountRideOnChar(npcs[2], 'suv', 0x9333EA);      // 마스터 구름요정: 퍼플 SUV!
+    if (npcs[3]) mountRideOnChar(npcs[3], 'moto', 0x38BDF8);     // 다이아: 스카이 바이크!
+    if (npcs[24]) mountRideOnChar(npcs[24], 'cart', 0x78350F);   // 전설거지 파산요정: 리어카!
   }
   document.querySelectorAll('[data-ride]').forEach(b => b.onclick = () => {
     const r = b.dataset.ride;
@@ -3858,7 +3916,7 @@
       const pk = document.getElementById('bgmPicker');
       if (pk) pk.style.display = 'none';
       const v = btn.dataset.bt;
-      if (v === 'auto') { bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; syncZoneBgm(true); }
+      if (v === 'auto') { localStorage.removeItem('kt_bgm_muted'); bgmOn = true; bgmAutoZone = true; bgmMode = 'auto'; syncZoneBgm(true); }
       else if (v === 'next_track') { playNextTrack(); }
       else { playRealBgm(+v); }
     };
@@ -5632,6 +5690,98 @@
         toast('🎉 ' + nv + '님 환영해요!');
       };
     }
+    // #7 5대 장기 리텐션 루프 (시즌 명예의 전당 · 토너먼트 · 희귀도 도감 · 길드 공동목표 · 자유 경매장)
+    const sd = document.getElementById('seasonDday');
+    if (sd) { const day = new Date().getDate(); sd.textContent = 'D-' + Math.max(1, 14 - (day % 14)); }
+    const tj = document.getElementById('tourJoinBtn');
+    if (tj) {
+      if (localStorage.getItem('kt_tour_rsvp')) { tj.textContent = '✅ 이번 주 금·토 21:00 알림 예약됨'; tj.disabled = true; tj.style.opacity = '0.65'; }
+      tj.onclick = () => {
+        if (localStorage.getItem('kt_tour_rsvp')) return;
+        localStorage.setItem('kt_tour_rsvp', '1');
+        if (typeof S !== 'undefined') { S.pts = (S.pts || 0) + 50; if (typeof save === 'function') save(); if (typeof renderTop === 'function') renderTop(); }
+        tj.textContent = '✅ 이번 주 금·토 21:00 알림 예약됨'; tj.disabled = true; tj.style.opacity = '0.65';
+        toast('🔔 주간 토너먼트 알림 예약 완료! +50P');
+      };
+    }
+    const CODEX = [
+      { k: 'blob', i: '🥫', n: '깡통', r: '일반', c: '#94A3B8' },
+      { k: 'duck', i: '🐥', n: '오리', r: '레어', c: '#38BDF8' },
+      { k: 'sweetpotato', i: '🍠', n: '고구마', r: '레어', c: '#38BDF8' },
+      { k: 'ufo', i: '🛸', n: '황금UFO', r: '전설', c: '#FACC15' },
+      { k: 'car', i: '🚘', n: '슈퍼카', r: '에픽', c: '#C084FC' },
+      { k: 'suv', i: '🚙', n: 'SUV', r: '레어', c: '#38BDF8' },
+      { k: 'moto', i: '🏍️', n: '바이크', r: '레어', c: '#38BDF8' },
+      { k: 'kart', i: '🏎️', n: '카트', r: '일반', c: '#94A3B8' },
+      { k: 'drag', i: '🐉', n: '드래곤', r: '전설', c: '#FACC15' },
+      { k: 'uni', i: '🦄', n: '유니콘', r: '에픽', c: '#C084FC' },
+      { k: 'crown', i: '👑', n: '왕관', r: '에픽', c: '#C084FC' },
+      { k: 'halo', i: '🌈', n: '후광', r: '전설', c: '#FACC15' }
+    ];
+    function renderCodex() {
+      const cg = document.getElementById('codexGrid');
+      const cp = document.getElementById('codexPct');
+      if (!cg) return;
+      const owned = new Set(['blob', ...(typeof S !== 'undefined' && S.ownedChars ? Object.keys(S.ownedChars) : []), ...(typeof S !== 'undefined' && S.rideOwned ? S.rideOwned : [])]);
+      let cnt = 0;
+      cg.innerHTML = CODEX.map(it => {
+        const has = owned.has(it.k); if (has) cnt++;
+        return '<div style="padding:3px 1px;border-radius:6px;border:1px solid ' + (has ? it.c : 'rgba(255,255,255,0.1)') + ';background:' + (has ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.28)') + ';opacity:' + (has ? '1' : '0.45') + '"><div style="font-size:13px">' + it.i + '</div><div style="font-size:7.5px;color:' + it.c + '">' + it.r + '</div></div>';
+      }).join('');
+      if (cp) cp.textContent = cnt + '/' + CODEX.length;
+    }
+    renderCodex(); setInterval(renderCodex, 4000);
+    let gPool = +(localStorage.getItem('kt_guild_pool') || 120);
+    const ggBtn = document.getElementById('guildDonateBtn');
+    function renderGuildPool() {
+      const p = document.getElementById('guildGoalPct');
+      const b = document.getElementById('guildGoalBar');
+      if (p) p.textContent = gPool + '/500P';
+      if (b) b.style.width = Math.min(100, Math.round(gPool / 5)) + '%';
+    }
+    renderGuildPool();
+    if (ggBtn) ggBtn.onclick = () => {
+      if (typeof S === 'undefined' || (S.pts || 0) < 50) return toast('⚠️ 50P가 필요해요!');
+      S.pts -= 50; S.likes = (S.likes || 0) + 3; gPool += 50;
+      localStorage.setItem('kt_guild_pool', String(gPool));
+      if (gPool >= 500) { gPool -= 500; S.pts += 150; toast('🎉 길드 공동 분수대 완성! 보너스 +150P!'); }
+      else toast('💎 공동 분수대 기부 완료! 인기도 +3');
+      if (typeof save === 'function') save(); if (typeof renderTop === 'function') renderTop();
+      renderGuildPool();
+    };
+    const MKT = [
+      { id: 'mk_dragon', name: '🐉 한정 미니드래곤', base: 420 },
+      { id: 'mk_lotA', name: '🏙️ 리버뷰 A 지분', base: 310 },
+      { id: 'mk_halo', name: '🌈 시즌1 후광 스킨', base: 260 }
+    ];
+    let mktInv = JSON.parse(localStorage.getItem('kt_mkt_inv') || '{}');
+    function renderMarket() {
+      const ml = document.getElementById('marketList'); if (!ml) return;
+      ml.innerHTML = MKT.map(it => {
+        const wave = Math.round(Math.sin(Date.now() / 12000 + it.base) * 35);
+        const price = Math.max(80, it.base + wave);
+        const owned = +(mktInv[it.id] || 0);
+        const up = wave >= 0;
+        return '<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.28);padding:4px 6px;border-radius:7px"><span>' + it.name + ' <b style="color:' + (up ? '#34D399' : '#FB7185') + '">' + price + 'P</b></span><span style="display:flex;gap:3px"><button data-mbuy="' + it.id + '" data-mp="' + price + '" style="background:#0284C7;border:none;color:#FFF;border-radius:5px;padding:2px 6px;font-size:9.5px;cursor:pointer">매수</button>' + (owned > 0 ? '<button data-msell="' + it.id + '" data-mp="' + price + '" style="background:#E11D48;border:none;color:#FFF;border-radius:5px;padding:2px 6px;font-size:9.5px;cursor:pointer">매도(' + owned + ')</button>' : '') + '</span></div>';
+      }).join('');
+      ml.querySelectorAll('[data-mbuy]').forEach(b => b.onclick = () => {
+        const pr = +b.dataset.mp, id = b.dataset.mbuy;
+        if (typeof S === 'undefined' || (S.pts || 0) < pr) return toast('⚠️ 포인트가 부족해요!');
+        S.pts -= pr; mktInv[id] = (mktInv[id] || 0) + 1;
+        localStorage.setItem('kt_mkt_inv', JSON.stringify(mktInv));
+        if (typeof save === 'function') save(); if (typeof renderTop === 'function') renderTop();
+        toast('📈 경매 매수 완료! -' + pr + 'P'); renderMarket();
+      });
+      ml.querySelectorAll('[data-msell]').forEach(b => b.onclick = () => {
+        const pr = +b.dataset.mp, id = b.dataset.msell;
+        if (!mktInv[id]) return;
+        S.pts = (S.pts || 0) + pr; mktInv[id] -= 1;
+        localStorage.setItem('kt_mkt_inv', JSON.stringify(mktInv));
+        if (typeof save === 'function') save(); if (typeof renderTop === 'function') renderTop();
+        toast('💰 경매 매도 완료! +' + pr + 'P'); renderMarket();
+      });
+    }
+    renderMarket(); setInterval(renderMarket, 8000);
     if (!localStorage.getItem('kt_char_picked')) {
       setTimeout(() => {
         const ob = document.getElementById('onboardModal');
