@@ -161,7 +161,10 @@
 </style>
 <style id="ktMinimalHud">
   /* ===== 미니멀 게임 HUD (상단 2줄 + ⚙️ 더보기 통합 · 하단 순수 조작부 상향!) ===== */
-  #partyOpenBtn, #ktMuteBtn, #evtToggleBtn, #throwBtn { display: none !important; }
+  #partyOpenBtn, #ktMuteBtn, #evtToggleBtn, #throwBtn, #begQuickBtn { display: none !important; }
+  /* 하단 메뉴(#dock) 열렸을 때 조작부 자동 숨김 → 겹침 0! */
+  body:not(.ui-collapsed) #joyWrap,
+  body:not(.ui-collapsed) #jumpBtn { display: none !important; }
   .tod-row > button:not(#bgmBtn) { display: none !important; }
   #serverBtn { top: 48px !important; left: 12px !important; bottom: auto !important; right: auto !important; }
   #authOpenBtn { top: 48px !important; right: 12px !important; left: auto !important; bottom: auto !important; }
@@ -5541,12 +5544,53 @@
   ac.fillStyle = '#FFE4A3'; ac.beginPath(); ac.arc(128, 72, 26, 0, Math.PI * 2); ac.fill();
   const csArt = new THREE.Mesh(new THREE.PlaneGeometry(11, 8.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(artCv) }));
   csArt.rotation.y = Math.PI / 2; csArt.position.set(-35.1, 9.2, -6); sceneCasino.add(csArt);
-  // 우측 바 캐비닛 (따뜻한 황금 조명 + 위스키 병 실루엣!)
+  // 우측 바 캐비닛 (따뜻한 황금 조명 + 위스키 병 18병!)
   const csBar = new THREE.Mesh(new THREE.BoxGeometry(2.2, 11.5, 18), csWoodDark);
   csBar.position.set(34.2, 6.2, -6); sceneCasino.add(csBar);
-  [3.5, 6.2, 8.9].forEach(by => {
+  const bottleCols = [0xD97706, 0x991B1B, 0x065F46, 0xF59E0B, 0x78350F, 0xEAB308];
+  [3.5, 6.2, 8.9].forEach((by, si) => {
     const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.25, 16.4), new THREE.MeshBasicMaterial({ color: 0xFFD27F }));
     shelf.position.set(33.0, by, -6); sceneCasino.add(shelf);
+    for (let bi = 0; bi < 6; bi++) {
+      const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 1.35 + (bi % 2) * 0.3, 8), new THREE.MeshStandardMaterial({ color: bottleCols[(bi + si * 2) % bottleCols.length], roughness: 0.2, metalness: 0.35 }));
+      bt.position.set(32.8, by + 0.8, -12.2 + bi * 2.45); sceneCasino.add(bt);
+    }
+  });
+  // 좌측 앤틱 사이드보드 + 웜 쉐이드 램프 + 버건디 장미 화병!
+  const csSide = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.8, 12.0), csWoodDark);
+  csSide.position.set(-33.4, 1.4, -6); sceneCasino.add(csSide);
+  const csLampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.42, 2.4, 10), csBrass);
+  csLampStem.position.set(-33.2, 4.0, -9.8); sceneCasino.add(csLampStem);
+  const csLampShade = new THREE.Mesh(new THREE.ConeGeometry(1.15, 1.35, 12), new THREE.MeshBasicMaterial({ color: 0xFFD27F }));
+  csLampShade.position.set(-33.2, 5.4, -9.8); sceneCasino.add(csLampShade);
+  const csVase = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 1.3, 10), csBrass);
+  csVase.position.set(-33.2, 3.45, -5.2); sceneCasino.add(csVase);
+  const csRoses = new THREE.Mesh(new THREE.SphereGeometry(0.95, 10, 10), new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.85 }));
+  csRoses.position.set(-33.2, 4.55, -5.2); sceneCasino.add(csRoses);
+  // 파노라마 창문 양옆 실내 야자수 화분 2개!
+  [[-19.5, -28.5], [19.5, -28.5]].forEach(([px, pz]) => {
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.72, 1.8, 10), csBrass);
+    pot.position.set(px, 0.9, pz); sceneCasino.add(pot);
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x14532D, roughness: 0.75 });
+    for (let li = 0; li < 6; li++) {
+      const a = (li / 6) * Math.PI * 2;
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.75, 4.4, 6), leafMat);
+      leaf.position.set(px + Math.cos(a) * 1.1, 4.2, pz + Math.sin(a) * 1.1);
+      leaf.rotation.z = -Math.cos(a) * 0.55; leaf.rotation.x = Math.sin(a) * 0.55;
+      sceneCasino.add(leaf);
+    }
+  });
+  // 전경 좌측 미니 룰렛 휠 테이블 (레퍼런스 5224 시그니처!)
+  const miniR = new THREE.Group(); miniR.position.set(-13.5, 0, 12.5);
+  const mrBase = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 3.1, 1.4, 24), csWoodDark); mrBase.position.y = 0.7; miniR.add(mrBase);
+  const mrWheel = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.35, 24), csVelvet); mrWheel.position.y = 1.55; miniR.add(mrWheel);
+  const mrRim = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.16, 8, 28), csBrass); mrRim.rotation.x = Math.PI / 2; mrRim.position.y = 1.68; miniR.add(mrRim);
+  const mrSpire = new THREE.Mesh(new THREE.ConeGeometry(0.38, 1.45, 10), csBrass); mrSpire.position.y = 2.4; miniR.add(mrSpire);
+  sceneCasino.add(miniR);
+  // 벽면 앤틱 골드 웨인스코팅 몰딩 바
+  [[-35.3, 4.2, 0, 0.12, 0.14, 62], [35.3, 4.2, 0, 0.12, 0.14, 62], [-35.3, 14.5, 0, 0.12, 0.14, 62], [35.3, 14.5, 0, 0.12, 0.14, 62]].forEach(([mx, my, mz, mw, mh, md]) => {
+    const mb = new THREE.Mesh(new THREE.BoxGeometry(mw, mh, md), csBrass);
+    mb.position.set(mx, my, mz); sceneCasino.add(mb);
   });
   // 벽면 브래킷 웜 램프 4개
   [[-34.8, 7.5, 8], [-34.8, 7.5, -20], [34.8, 7.5, 8], [34.8, 7.5, -20]].forEach(([lx, ly, lz]) => {
@@ -7136,6 +7180,7 @@
   <button id="kdParty" class="gold">🍻 파티/내기</button>
   <button id="kdEvt">🎉 이벤트</button>
   <button id="kdDrop" class="gold">💸 50P 뿌리기</button>
+  <button id="kdBeg" class="gold">🙏 구걸하기</button>
   <button id="kdMute">🔔 알림 토글</button>
   <button id="kdReset">↺ 시점 초기화</button>
   <button id="kdDay">☀️ 낮</button>
@@ -7168,6 +7213,7 @@
   wire('kdParty', () => document.getElementById('partyOpenBtn')?.click());
   wire('kdEvt', () => document.getElementById('evtToggleBtn')?.click());
   wire('kdDrop', () => document.getElementById('throwBtn')?.click());
+  wire('kdBeg', () => document.getElementById('begQuickBtn')?.click());
   wire('kdMute', () => { document.getElementById('ktMuteBtn')?.click(); syncMuteLabel(); });
   wire('kdReset', () => document.getElementById('camResetBtn')?.click());
   wire('kdDay', () => document.querySelector('[data-tod="day"]')?.click());
