@@ -162,17 +162,23 @@
 <style id="ktMinimalHud">
   /* ===== 미니멀 게임 HUD (상단 2줄 + ⚙️ 더보기 통합 · 하단 순수 조작부 상향!) ===== */
   #partyOpenBtn, #ktMuteBtn, #evtToggleBtn, #throwBtn, #begQuickBtn { display: none !important; }
-  /* 메뉴(#dock) 열어도 조이스틱·JUMP는 그대로 유지! 메뉴 바 자체를 상단(top:118px)으로 이동! */
+  /* 메뉴(#dock) 열어도 조이스틱·JUMP는 그대로 유지! 메뉴 바 자체를 상단(top:118px) 고정 높이로 이동! */
   #dock {
     top: 118px !important;
     bottom: auto !important;
+    height: auto !important;
+    max-height: 66px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
+    width: auto !important;
     max-width: calc(100vw - 16px) !important;
     overflow-x: auto !important;
+    overflow-y: hidden !important;
     padding: 6px 8px !important;
     border-radius: 16px !important;
+    align-items: center !important;
   }
+  #dock button, #dock .tab { height: auto !important; align-self: center !important; white-space: nowrap !important; }
   .tod-row > button:not(#bgmBtn) { display: none !important; }
   #serverBtn { top: 48px !important; left: 12px !important; bottom: auto !important; right: auto !important; }
   #authOpenBtn { top: 48px !important; right: 12px !important; left: auto !important; bottom: auto !important; }
@@ -594,7 +600,7 @@
   body.ui-collapsed #dock,
   body.ui-collapsed #begQuickBtn,
   body.ui-collapsed #camResetBtn { display: none !important; }
-  body:not(.ui-collapsed) #dock { bottom: 68px !important; backdrop-filter: blur(14px); }
+  body:not(.ui-collapsed) #dock { backdrop-filter: blur(14px); }
   body:not(.ui-collapsed) .sheet { bottom: 140px !important; max-height: 44vh !important; }
   body.ui-collapsed .sheet { bottom: 72px !important; max-height: 48vh !important; }
   #chatToggleBtn { backdrop-filter: blur(10px); }
