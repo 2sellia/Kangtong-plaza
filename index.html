@@ -2560,32 +2560,32 @@
   ripple.rotation.x = -Math.PI / 2; ripple.position.y = 0.22; scenePlaza.add(ripple);
   let rippleT = 0;
 
-  // ===== 3D 철창 감옥 ("🔒 깡통 교도소") =====
+  // ===== 3D 초대형 철창 감옥 ("🚨 깡통 교도소") =====
   const jailGroup = new THREE.Group();
-  const jailPos = new THREE.Vector3(-11.5, 0, 8.2);
+  const jailPos = new THREE.Vector3(-15.5, 0, 12.5);
   jailGroup.position.copy(jailPos);
-  const jailBase = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.2, 5.6), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.9 }));
-  jailBase.position.y = 0.1; jailGroup.add(jailBase);
+  const jailBase = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.28, 9.6), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.9 }));
+  jailBase.position.y = 0.14; jailGroup.add(jailBase);
   const barMat = new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.85, roughness: 0.3 });
-  for (let b = -2.4; b <= 2.41; b += 0.8) {
-    [[-2.5, b], [2.5, b], [b, -2.5], [b, 2.5]].forEach(([bx, bz]) => {
-      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.6, 6), barMat);
-      bar.position.set(bx, 1.9, bz); jailGroup.add(bar);
+  for (let b = -4.2; b <= 4.21; b += 1.05) {
+    [[-4.3, b], [4.3, b], [b, -4.3], [b, 4.3]].forEach(([bx, bz]) => {
+      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 5.2, 6), barMat);
+      bar.position.set(bx, 2.7, bz); jailGroup.add(bar);
     });
   }
-  const jailRoof = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.22, 5.6), new THREE.MeshStandardMaterial({ color: 0x0F172A }));
-  jailRoof.position.y = 3.75; jailGroup.add(jailRoof);
-  const jailBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 12), new THREE.MeshBasicMaterial({ color: 0xEF4444 }));
-  jailBeacon.position.y = 4.15; jailGroup.add(jailBeacon);
-  const jcv = document.createElement('canvas'); jcv.width = 256; jcv.height = 72;
+  const jailRoof = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.3, 9.6), new THREE.MeshStandardMaterial({ color: 0x0F172A }));
+  jailRoof.position.y = 5.4; jailGroup.add(jailRoof);
+  const jailBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 12), new THREE.MeshBasicMaterial({ color: 0xEF4444 }));
+  jailBeacon.position.y = 6.0; jailGroup.add(jailBeacon);
+  const jcv = document.createElement('canvas'); jcv.width = 512; jcv.height = 128;
   const jcx = jcv.getContext('2d');
-  jcx.fillStyle = '#7F1D1D'; jcx.fillRect(0, 0, 256, 72);
-  jcx.strokeStyle = '#FCA5A5'; jcx.lineWidth = 6; jcx.strokeRect(4, 4, 248, 64);
-  jcx.fillStyle = '#FEF2F2'; jcx.font = 'bold 28px sans-serif'; jcx.textAlign = 'center'; jcx.textBaseline = 'middle';
-  jcx.fillText('🔒 깡통 교도소', 128, 38);
+  jcx.fillStyle = '#7F1D1D'; jcx.fillRect(0, 0, 512, 128);
+  jcx.strokeStyle = '#FCA5A5'; jcx.lineWidth = 10; jcx.strokeRect(6, 6, 500, 116);
+  jcx.fillStyle = '#FEF2F2'; jcx.font = 'bold 50px sans-serif'; jcx.textAlign = 'center'; jcx.textBaseline = 'middle';
+  jcx.fillText('🚨 깡통 교도소', 256, 66);
   const jtx = new THREE.CanvasTexture(jcv); jtx.encoding = THREE.sRGBEncoding;
-  const jSign = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.15), new THREE.MeshBasicMaterial({ map: jtx, side: THREE.DoubleSide }));
-  jSign.position.set(0, 4.95, 2.55); jailGroup.add(jSign);
+  const jSign = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 1.85), new THREE.MeshBasicMaterial({ map: jtx, side: THREE.DoubleSide }));
+  jSign.position.set(0, 7.25, 4.45); jailGroup.add(jSign);
   scenePlaza.add(jailGroup);
 
   const badWords = ['시발','씨발','ㅅㅂ','병신','ㅂㅅ','개새','꺼져','죽어','fuck','shit','좆','지랄'];
@@ -4608,8 +4608,8 @@
       const nd = Math.hypot(nx, nz);
       if (nd > 122.0) { nx = nx / nd * 122.0; nz = nz / nd * 122.0; }
       if (Date.now() < myJailedUntil) {
-        nx = Math.max(jailPos.x - 1.7, Math.min(jailPos.x + 1.7, nx));
-        nz = Math.max(jailPos.z - 1.7, Math.min(jailPos.z + 1.7, nz));
+        nx = Math.max(jailPos.x - 3.6, Math.min(jailPos.x + 3.6, nx));
+        nz = Math.max(jailPos.z - 3.6, Math.min(jailPos.z + 3.6, nz));
       }
       me.position.x = nx; me.position.z = nz;
       targetPos.set(nx, 0, nz);
@@ -6223,6 +6223,25 @@
         const p = getOrCreatePeer(payload.id, payload.nick, 0x38BDF8);
         attachSpeechBubble(p.g, payload.msg, false);
       });
+      // 조건부 감옥 신고 투표 실시간 수신 (3명 이상 동의 + 사유 필수 시에만 수감!)
+      window.__ktJailVotes = window.__ktJailVotes || {};
+      mpChannel.on('broadcast', { event: 'jail_vote' }, ({ payload }) => {
+        if (!payload || !payload.targetId || !payload.voterId) return;
+        window.__ktJailVotes[payload.targetId] = window.__ktJailVotes[payload.targetId] || new Set();
+        window.__ktJailVotes[payload.targetId].add(payload.voterId);
+        const cnt = window.__ktJailVotes[payload.targetId].size;
+        toast(`🚨 [${payload.targetNick || '유저'}] 신고 투표 ${cnt}/3 (${payload.reason || '비매너'})`);
+        if (cnt >= 3 && payload.targetId === mpId) {
+          if (typeof jailMe === 'function') jailMe();
+          else {
+            myJailedUntil = Date.now() + 25000;
+            me.position.set(jailPos.x, 0, jailPos.z);
+            targetPos.set(jailPos.x, 0, jailPos.z);
+            toast('🔒 신고 3표 누적으로 25초간 깡통 교도소에 수감되었습니다!');
+          }
+          window.__ktJailVotes[payload.targetId].clear();
+        }
+      });
       mpChannel.on('broadcast', { event: 'party_sync' }, ({ payload }) => {
         if (!payload || !payload.id) return;
         window.__ktPartyMap = window.__ktPartyMap || {};
@@ -6245,6 +6264,81 @@
   document.getElementById('mpConnectBtn').onclick = () => {
     connectMultiplayer(mpUrlEl.value.trim(), mpKeyEl.value.trim(), mpNickEl.value.trim() || '유저');
   };
+  // ===== 플레이어 클릭 정보창 (#peerInfoModal) + 조건부 감옥 신고(50P + 10분 쿨다운 + 3표 투표!) =====
+  (function initPeerInfoModal() {
+    const pm = document.createElement('div');
+    pm.id = 'peerInfoModal';
+    pm.style.cssText = 'display:none;position:fixed;inset:0;z-index:84;background:rgba(6,8,18,0.68);align-items:center;justify-content:center;padding:18px';
+    pm.innerHTML = `<div style="width:100%;max-width:320px;background:#0F172A;border:1.5px solid #38BDF8;border-radius:18px;padding:16px;color:#F8FAFC;box-shadow:0 16px 40px rgba(0,0,0,0.6)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b id="piNick" style="font-size:16px;color:#38BDF8">👤 플레이어</b>
+        <button id="piClose" style="background:rgba(255,255,255,0.12);border:0;color:#FFF;border-radius:8px;padding:4px 9px;cursor:pointer;font-weight:800">✕</button>
+      </div>
+      <div id="piMeta" style="font-size:12px;color:#CBD5E1;line-height:1.55;margin-bottom:12px"></div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <button id="piPvpBtn" style="width:100%;padding:9px;border-radius:11px;border:0;background:#FCA311;color:#0F172A;font-weight:900;cursor:pointer">⚔️ 1:1 포인트 대결 신청</button>
+        <select id="piJailReason" style="width:100%;padding:7px;border-radius:9px;background:#1E293B;color:#F8FAFC;border:1px solid rgba(255,255,255,0.2);font-size:12px">
+          <option value="도배">신고 사유: 채팅 도배</option>
+          <option value="욕설">신고 사유: 욕설 · 비하</option>
+          <option value="비매너">신고 사유: 게임 방해 · 비매너</option>
+        </select>
+        <button id="piJailVoteBtn" style="width:100%;padding:9px;border-radius:11px;border:1px solid #FB7185;background:#7F1D1D;color:#FEF2F2;font-weight:900;cursor:pointer">🚨 감옥 신고 투표 (50P · 3표 시 수감)</button>
+        <div style="font-size:10.5px;color:#94A3B8;text-align:center">악용 방지: 50P 비용 · 10분 쿨다운 · 3명 동의 필수</div>
+      </div>
+    </div>`;
+    document.body.appendChild(pm);
+    let selPeer = null;
+    pm.addEventListener('click', (e) => { if (e.target === pm) pm.style.display = 'none'; });
+    document.getElementById('piClose').onclick = () => { pm.style.display = 'none'; };
+    document.getElementById('piPvpBtn').onclick = () => {
+      if (!selPeer) return;
+      pm.style.display = 'none';
+      if (typeof openBetAnim === 'function') toast(`⚔️ ${selPeer.nick}님에게 대결 신청!`);
+      betMode = 'pvp'; setTab('act');
+    };
+    document.getElementById('piJailVoteBtn').onclick = () => {
+      if (!selPeer) return;
+      const lastVote = +(localStorage.getItem('kt_jail_vote_cd') || 0);
+      if (Date.now() < lastVote) {
+        const leftM = Math.ceil((lastVote - Date.now()) / 60000);
+        return toast(`⏳ 감옥 신고는 10분 쿨다운! (${leftM}분 후 가능)`);
+      }
+      if ((S.pts || 0) < 50) return toast('💸 신고 투표 비용 50P가 부족해요!');
+      const reason = document.getElementById('piJailReason').value;
+      S.pts -= 50; save(); updatePts();
+      localStorage.setItem('kt_jail_vote_cd', String(Date.now() + 10 * 60 * 1000));
+      window.__ktJailVotes = window.__ktJailVotes || {};
+      window.__ktJailVotes[selPeer.id] = window.__ktJailVotes[selPeer.id] || new Set();
+      window.__ktJailVotes[selPeer.id].add(mpId);
+      const cnt = window.__ktJailVotes[selPeer.id].size;
+      if (mpChannel) mpChannel.send({ type: 'broadcast', event: 'jail_vote', payload: { targetId: selPeer.id, targetNick: selPeer.nick, voterId: mpId, reason } });
+      toast(`🚨 ${selPeer.nick} 신고 접수 (${cnt}/3표 · 사유: ${reason}) · -50P`);
+      pm.style.display = 'none';
+    };
+    const __pRay = new THREE.Raycaster(), __pMouse = new THREE.Vector2();
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (viewMode === 'pvp' || typeof mpPeers === 'undefined') return;
+      const list = Object.entries(mpPeers).filter(([, p]) => p && p.g && p.g.parent && !(p.g.userData && p.g.userData.isCapyDisguise));
+      if (!list.length) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      __pMouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      __pMouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      __pRay.setFromCamera(__pMouse, camera);
+      const hits = list.map(([id, p]) => ({ id, p, d: __pRay.intersectObject(p.g, true) })).filter(x => x.d && x.d.length);
+      if (!hits.length) return;
+      hits.sort((a, b) => a.d[0].distance - b.d[0].distance);
+      const { id, p } = hits[0];
+      selPeer = { id, nick: p.nick || id };
+      const kindMap = { starter: '기본 인형', doll: '24본 고퀄 여캐', blob: '파스텔 깡통', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+      const actMap = { beg: '🙏 구걸 중', dance: '💃 댄스 중', jump: '🦘 점프 중', bow: '🙇 인사 중', fire: '🔥 불타오름' };
+      document.getElementById('piNick').textContent = `👤 ${selPeer.nick}`;
+      document.getElementById('piMeta').innerHTML =
+        `아바타: <b>${kindMap[p.kind] || p.kind || '기본 인형'}</b><br/>` +
+        `상태: <b>${actMap[p.act] || (p.moving ? '🚶 이동 중' : '🧍 대기 중')}</b><br/>` +
+        `현재 맵: <b>${p.scene || 'plaza'}</b>`;
+      pm.style.display = 'flex';
+    });
+  })();
   setInterval(() => {
     if (!mpChannel) return;
     const tgt = viewMode === 'city' ? cityMe : (viewMode === 'capy' && typeof capyMe !== 'undefined' ? capyMe : (viewMode === 'guildcity' && typeof gcMe !== 'undefined' ? gcMe : me));
