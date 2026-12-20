@@ -1214,7 +1214,7 @@
     const a = (i / 6) * Math.PI * 2;
     const beam = new THREE.Mesh(
       new THREE.ConeGeometry(5.6, 44, 20, 1, true),
-      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
+      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
     );
     beam.position.set(Math.cos(a) * 32.5, 20.0, Math.sin(a) * 32.5);
     beam.userData = { baseAngle: a, phase: i * 1.05 };
@@ -1256,7 +1256,7 @@
   // 산맥
   const mtnCols = [0x2D4554, 0x355060, 0x283E4C];
   for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2, dist = 46 + (i % 3) * 8, h = 14 + (i * 7 % 15), r = 10 + (i % 4) * 3;
+    const a = (i / 16) * Math.PI * 2, dist = 148 + (i % 3) * 18, h = 18 + (i * 7 % 18), r = 12 + (i % 4) * 4;
     const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 6), new THREE.MeshStandardMaterial({ color: mtnCols[i % mtnCols.length], roughness: 0.95, flatShading: true }));
     m.position.set(Math.cos(a) * dist, h / 2 - 1, Math.sin(a) * dist); m.rotation.y = Math.random(); scenePlaza.add(m);
     if (h > 19) {
@@ -3425,7 +3425,7 @@
       let nx = me.position.x + vx * spd;
       let nz = me.position.z + vz * spd;
       const nd = Math.hypot(nx, nz);
-      if (nd > 54.0) { nx = nx / nd * 54.0; nz = nz / nd * 54.0; }
+      if (nd > 88.0) { nx = nx / nd * 88.0; nz = nz / nd * 88.0; }
       if (Date.now() < myJailedUntil) {
         nx = Math.max(jailPos.x - 1.7, Math.min(jailPos.x + 1.7, nx));
         nz = Math.max(jailPos.z - 1.7, Math.min(jailPos.z + 1.7, nz));
@@ -3672,14 +3672,14 @@
   document.getElementById('photoClose').onclick = () => { document.getElementById('photoModal').style.display = 'none'; };
   // 광장 대확장 (58m 페스티벌 메가 플로어 바닥 추가)
   const megaPlazaApron = new THREE.Mesh(
-    new THREE.CircleGeometry(66, 64),
+    new THREE.CircleGeometry(100, 64),
     new THREE.MeshStandardMaterial({ color: 0x0B1120, roughness: 0.72, metalness: 0.25 })
   );
   megaPlazaApron.rotation.x = -Math.PI / 2;
   megaPlazaApron.position.y = -0.06;
   scenePlaza.add(megaPlazaApron);
   const megaRim = new THREE.Mesh(
-    new THREE.TorusGeometry(62.0, 0.28, 10, 64),
+    new THREE.TorusGeometry(94.0, 0.35, 10, 64),
     new THREE.MeshBasicMaterial({ color: 0x38BDF8 })
   );
   megaRim.rotation.x = Math.PI / 2;
