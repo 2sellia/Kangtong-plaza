@@ -255,10 +255,11 @@
     <div style="font-weight:800;color:#99F6E4;margin-bottom:4px">🦫 신규 미니게임 · 카피바라 잡기!</div>
     <button id="capyEnterBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#2DD4BF;color:#CCFBF1;font-weight:900">♨️ 카피바라 온천 맵 입장하기</button>
   </div>
-  <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(250,204,21,0.14);border:1px solid #FACC15">
-    <div style="font-weight:800;color:#FEF08A;margin-bottom:4px">🔨 광장 협동 레이드 · 황금 피냐타</div>
-    <button id="pinataBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#FACC15;color:#FEF08A;font-weight:800">🥫 거대 황금 깡통 피냐타 소환!</button>
+  <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(59,130,246,0.16);border:1px solid #60A5FA">
+    <div style="font-weight:800;color:#BFDBFE;margin-bottom:4px">🛡️ 길드 도시 · 포인트 건설!</div>
+    <button id="gcEnterBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#60A5FA;color:#DBEAFE;font-weight:900">🏰 길드 도시 입장하기 (증축·동상)</button>
   </div>
+  <div style="display:none"><button id="pinataBtn"></button></div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.06)">
     <div style="font-weight:800;color:#93C5FD;margin-bottom:4px">📋 일일 퀘스트 3종</div>
     <div id="questBox" style="display:flex;flex-direction:column;gap:4px;font-size:11px"></div>
@@ -391,6 +392,13 @@
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b id="gbTitle">📝 집들이 방명록</b><button id="gbLikeBtn" class="chip" style="min-width:0;padding:3px 8px;font-size:11px;color:#FB7185;border-color:#FB7185">❤️ 집 추천</button></div>
   <div id="gbList" style="max-height:54px;overflow-y:auto;color:#CBD5E1;margin-bottom:5px;line-height:1.35"></div>
   <div style="display:flex;gap:4px"><input id="gbInput" placeholder="방명록 한마디..." maxlength="30" style="flex:1;min-width:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:4px 7px;color:#FFF8EC;font-size:11px"><button id="gbSendBtn" class="chip acc" style="min-width:0;padding:4px 9px;font-size:11px">등록</button></div>
+</div>
+<div id="guildCityHud" style="display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(15,23,42,0.94);border:1.5px solid #60A5FA;border-radius:16px;padding:8px 12px;color:#E0F2FE;box-shadow:0 8px 24px rgba(0,0,0,0.58);align-items:center;gap:6px;font-size:11px;max-width:95vw;flex-wrap:wrap;justify-content:center">
+  <b id="gcStatTxt" style="color:#FACC15">🏰 길드 Lv.1</b>
+  <button id="gcUpCastleBtn" class="chip acc" style="min-width:0;padding:4px 8px;font-size:10.5px">⚔️ 본성 증축 200P</button>
+  <button id="gcAddFlagBtn" class="chip" style="min-width:0;padding:4px 8px;font-size:10.5px">🚩 깃발 100P</button>
+  <button id="gcStatueBtn" class="chip" style="min-width:0;padding:4px 8px;font-size:10.5px">🏛️ 동상 300P</button>
+  <button id="gcExitBtn" class="chip" style="min-width:0;padding:4px 8px;font-size:10.5px">🎪 광장</button>
 </div>
 <div id="capyHud" style="display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(13,28,26,0.92);border:1.5px solid #2DD4BF;border-radius:16px;padding:8px 12px;color:#CCFBF1;box-shadow:0 8px 24px rgba(0,0,0,0.55);align-items:center;gap:8px;font-size:11.5px;max-width:94vw;flex-wrap:wrap;justify-content:center">
   <b id="capyRoleTxt" style="color:#5EEAD4">🔍 잡기 모드</b>
@@ -1584,10 +1592,12 @@
   }
 
   // ===== 3D 캐릭터 + 꾸미기 6종 =====
-  function buildChar(kind, beg, eq = '') {
+  function buildChar(kind, beg, eq = '', isGold = false) {
     const g = new THREE.Group();
     const col = beg ? 0x7D8A97 : (CH_COLS[kind] || 0xFF8FA3);
-    const bodyMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.55 });
+    const bodyMat = isGold
+      ? new THREE.MeshStandardMaterial({ color: 0xFFD700, emissive: 0xB45309, emissiveIntensity: 0.35, metalness: 0.92, roughness: 0.14 })
+      : new THREE.MeshStandardMaterial({ color: col, roughness: 0.55 });
     const body = new THREE.Group(); body.position.y = 0.72; g.add(body);
 
     if (kind === 'acorn') {
@@ -1910,7 +1920,8 @@
     const oldPos = me.position.clone(), oldRot = me.rotation.y;
     scenePlaza.remove(me);
     const isBeg = S.pts < 10;
-    me = buildChar(S.kind, isBeg, S.eq);
+    const isChamp = !isBeg && myCurRank() === 1;
+    me = buildChar(S.kind, isBeg, S.eq, isChamp);
     if (isBeg) decorateBeggar(me, S.pts);
     me.add(makeNameTag(myTagText(), true, isBeg ? 25 : myCurRank()));
     me.position.copy(oldPos); me.rotation.y = oldRot; scenePlaza.add(me);
@@ -2019,7 +2030,7 @@
     const nPts = npcPtsList[i];
     const isBeg = nPts < 10;
     const nm = npcNames[i % npcNames.length];
-    const ch = buildChar(kinds[i % kinds.length], isBeg, isBeg ? '' : (rank === 1 ? 'crown' : (i % 5 === 4 ? 'mushhat' : (i % 5 === 1 ? 'wings' : ''))));
+    const ch = buildChar(kinds[i % kinds.length], isBeg, isBeg ? '' : (rank === 1 ? 'crown' : (i % 5 === 4 ? 'mushhat' : (i % 5 === 1 ? 'wings' : ''))), !isBeg && rank === 1);
     if (isBeg) decorateBeggar(ch, nPts);
     if (rank <= 12) {
       // === AAA 고급 그라데이션 코스믹 오라 (눈부심 0% · 실크 페이드 광선 + 회전 마법진 시질!) ===
@@ -3613,7 +3624,7 @@
 
     // 카메라
     // 조이스틱으로 내 캐릭터 직접 이동 (현재 카메라 방향 기준!)
-    if (joyActive && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'visit' || viewMode === 'room' || viewMode === 'capy') && (Math.abs(joyX) > 0.06 || Math.abs(joyY) > 0.06)) {
+    if (joyActive && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'visit' || viewMode === 'room' || viewMode === 'capy' || viewMode === 'guildcity') && (Math.abs(joyX) > 0.06 || Math.abs(joyY) > 0.06)) {
       const fwdX = -Math.sin(yaw), fwdZ = -Math.cos(yaw);
       const rgtX = Math.cos(yaw), rgtZ = -Math.sin(yaw);
       const vx = fwdX * (-joyY) + rgtX * joyX;
@@ -3628,6 +3639,11 @@
         visitMe.position.z = Math.max(-8.6, Math.min(8.6, visitMe.position.z + vz * 10.5 * dt));
         visitMe.rotation.y = Math.atan2(vx, vz);
         visitMe.position.y = Math.abs(Math.sin(t * 14)) * 0.18;
+      } else if (viewMode === 'guildcity' && typeof gcMe !== 'undefined' && gcMe) {
+        gcMe.position.x = Math.max(-44, Math.min(44, gcMe.position.x + vx * 9.5 * dt));
+        gcMe.position.z = Math.max(-44, Math.min(44, gcMe.position.z + vz * 9.5 * dt));
+        gcMe.rotation.y = Math.atan2(vx, vz);
+        gcMe.position.y = Math.abs(Math.sin(t * 12)) * 0.14;
       } else if (viewMode === 'capy' && typeof capyMe !== 'undefined' && capyMe) {
         capyMe.position.x = Math.max(-32, Math.min(32, capyMe.position.x + vx * 8.5 * dt));
         capyMe.position.z = Math.max(-32, Math.min(32, capyMe.position.z + vz * 8.5 * dt));
@@ -3676,11 +3692,13 @@
         ? new THREE.Vector3((typeof roomMe !== 'undefined' && roomMe ? roomMe.position.x : 0) * 0.35, 1.4, (typeof roomMe !== 'undefined' && roomMe ? roomMe.position.z : 0) * 0.35 - 1.2)
         : (viewMode === 'visit'
           ? new THREE.Vector3(visitMe ? visitMe.position.x : 0, 1.8, visitMe ? visitMe.position.z : 0)
-          : (viewMode === 'capy' && typeof capyMe !== 'undefined' && capyMe
-            ? new THREE.Vector3(capyMe.position.x, 1.8, capyMe.position.z)
-            : (viewMode === 'city'
-              ? new THREE.Vector3(cityMe ? cityMe.position.x : 0, 2.0, cityMe ? cityMe.position.z : 0)
-              : new THREE.Vector3(me.position.x, 1.85, me.position.z)))));
+          : (viewMode === 'guildcity' && typeof gcMe !== 'undefined' && gcMe
+            ? new THREE.Vector3(gcMe.position.x, 2.2, gcMe.position.z)
+            : (viewMode === 'capy' && typeof capyMe !== 'undefined' && capyMe
+              ? new THREE.Vector3(capyMe.position.x, 1.8, capyMe.position.z)
+              : (viewMode === 'city'
+                ? new THREE.Vector3(cityMe ? cityMe.position.x : 0, 2.0, cityMe ? cityMe.position.z : 0)
+                : new THREE.Vector3(me.position.x, 1.85, me.position.z))))));
     lookTarget.lerp(tgt, Math.min(1, dt * 7));
     camera.position.set(
       lookTarget.x + Math.sin(yaw) * Math.cos(pitch) * dist,
@@ -3723,10 +3741,117 @@
     if (gbEl && viewMode !== 'visit' && gbEl.style.display !== 'none') gbEl.style.display = 'none';
     const cHud = document.getElementById('capyHud');
     if (cHud) cHud.style.display = viewMode === 'capy' ? 'flex' : 'none';
+    const gcHud = document.getElementById('guildCityHud');
+    if (gcHud) gcHud.style.display = viewMode === 'guildcity' ? 'flex' : 'none';
     if (typeof updateCapyScene === 'function') updateCapyScene(t, dt);
     if (typeof updateExtras === 'function') updateExtras(dt);
-    renderer.render(viewMode === 'pvp' ? scenePvp : (viewMode === 'room' ? sceneRoom : (viewMode === 'visit' ? sceneVisit : (viewMode === 'capy' ? sceneCapy : (viewMode === 'city' ? sceneCity : scenePlaza)))), camera);
+    renderer.render(viewMode === 'pvp' ? scenePvp : (viewMode === 'room' ? sceneRoom : (viewMode === 'visit' ? sceneVisit : (viewMode === 'guildcity' ? sceneGuildCity : (viewMode === 'capy' ? sceneCapy : (viewMode === 'city' ? sceneCity : scenePlaza))))), camera);
   }
+
+  // ===== 🛡️ 신규 전용 3D 맵: 길드 도시 (포인트 소비 · 증축 · 깃발 · 황금 동상!) =====
+  const sceneGuildCity = new THREE.Scene();
+  sceneGuildCity.background = new THREE.Color(0x0F172A);
+  sceneGuildCity.fog = new THREE.FogExp2(0x0F172A, 0.0085);
+  sceneGuildCity.add(new THREE.HemisphereLight(0xDBEAFE, 0x1E293B, 1.2));
+  const gcSun = new THREE.DirectionalLight(0xFEF08A, 1.3); gcSun.position.set(22, 32, 18); sceneGuildCity.add(gcSun);
+  const gcGround = new THREE.Mesh(new THREE.PlaneGeometry(110, 110), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.9 }));
+  gcGround.rotation.x = -Math.PI / 2; sceneGuildCity.add(gcGround);
+  const gcPlaza = new THREE.Mesh(new THREE.CircleGeometry(14, 32), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 }));
+  gcPlaza.rotation.x = -Math.PI / 2; gcPlaza.position.y = 0.05; sceneGuildCity.add(gcPlaza);
+  // 4대 길드 구역 성채 (내 길드: 황금깡통단)
+  const gcDistricts = [
+    { n: '황금깡통단', col: 0xFACC15, x: -24, z: -24 },
+    { n: '네온폭주족', col: 0x38BDF8, x: 24, z: -24 },
+    { n: '종이박스파', col: 0xA78BFA, x: -24, z: 24 },
+    { n: '주사위교단', col: 0xFB7185, x: 24, z: 24 }
+  ];
+  let gcMyTower = null;
+  const gcFlagGroup = new THREE.Group(); sceneGuildCity.add(gcFlagGroup);
+  const gcStatueGroup = new THREE.Group(); sceneGuildCity.add(gcStatueGroup);
+  gcDistricts.forEach((d, idx) => {
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(20, 0.4, 20), new THREE.MeshStandardMaterial({ color: 0x0F172A }));
+    pad.position.set(d.x, 0.2, d.z); sceneGuildCity.add(pad);
+    const bMat = new THREE.MeshStandardMaterial({ color: d.col, metalness: 0.45, roughness: 0.3 });
+    const tw = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), bMat);
+    tw.position.set(d.x, 5.4, d.z); sceneGuildCity.add(tw);
+    if (idx === 0) gcMyTower = tw;
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64;
+    const cx = cv.getContext('2d');
+    cx.fillStyle = '#0F172A'; cx.fillRect(0, 0, 256, 64);
+    cx.fillStyle = '#' + d.col.toString(16).padStart(6, '0');
+    cx.font = 'bold 28px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillText(d.n, 128, 32);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false }));
+    sp.scale.set(10, 2.5, 1); sp.position.set(d.x, 14, d.z); sceneGuildCity.add(sp);
+  });
+  let gcMe = buildChar(S.kind, S.pts < 10, S.eq, S.pts >= 10 && myCurRank() === 1);
+  gcMe.position.set(0, 0, 10); sceneGuildCity.add(gcMe);
+  function syncGuildCity() {
+    const lv = S.gcLv || 1;
+    const flags = S.gcFlags || 0;
+    const hasStatue = !!S.gcStatue;
+    if (gcMyTower) {
+      const h = 8 + lv * 5;
+      gcMyTower.scale.y = h / 10;
+      gcMyTower.position.y = h / 2 + 0.4;
+    }
+    while (gcFlagGroup.children.length) gcFlagGroup.remove(gcFlagGroup.children[0]);
+    for (let i = 0; i < Math.min(flags, 8); i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 11, 8), new THREE.MeshStandardMaterial({ color: 0xCBD5E1 }));
+      pole.position.set(-24 + Math.cos(a) * 12, 5.5, -24 + Math.sin(a) * 12); gcFlagGroup.add(pole);
+      const fl = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.1, 0.16), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+      fl.position.set(-22.2 + Math.cos(a) * 12, 9.6, -24 + Math.sin(a) * 12); gcFlagGroup.add(fl);
+    }
+    while (gcStatueGroup.children.length) gcStatueGroup.remove(gcStatueGroup.children[0]);
+    if (hasStatue) {
+      const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.2, 2.2, 16), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+      ped.position.y = 1.1; gcStatueGroup.add(ped);
+      const st = buildChar(S.kind, false, 'crown', true);
+      st.scale.setScalar(2.4); st.position.y = 2.2; gcStatueGroup.add(st);
+    }
+    const stEl = document.getElementById('gcStatTxt');
+    if (stEl) stEl.textContent = `🏰 내 길드 Lv.${lv} · 🚩${flags} · ${hasStatue ? '🏛️동상 완공!' : '동상 미건설'}`;
+  }
+  syncGuildCity();
+  document.getElementById('gcEnterBtn').onclick = () => {
+    document.getElementById('evtBox').style.display = 'none';
+    viewMode = 'guildcity';
+    sceneGuildCity.remove(gcMe);
+    gcMe = buildChar(S.kind, S.pts < 10, S.eq, S.pts >= 10 && myCurRank() === 1);
+    gcMe.position.set(0, 0, 10); sceneGuildCity.add(gcMe);
+    syncGuildCity();
+    document.getElementById('modeBadge').textContent = '길드 도시';
+    yaw = tYaw = 0.0; pitch = tPitch = 0.42; dist = tDist = 28.0;
+    sfx('win'); toast('🛡️ 길드 도시 입장! 포인트로 본성·깃발·동상을 세워 보세요!');
+  };
+  document.getElementById('gcUpCastleBtn').onclick = () => {
+    if (S.pts < 200) { toast('본성 증축에 200P가 필요해요!'); return; }
+    S.pts -= 200; S.gcLv = (S.gcLv || 1) + 1;
+    save(); updatePts(); rebuildMe(); syncGuildCity(); sfx('win');
+    pushChat('🛡️ 길드도시', `★ 나님이 200P를 써서 [황금깡통단] 본성을 Lv.${S.gcLv}로 증축했습니다!!`, '#FACC15', 'all');
+    toast(`⚔️ 길드 본성 Lv.${S.gcLv} 증축 완료!!`);
+  };
+  document.getElementById('gcAddFlagBtn').onclick = () => {
+    if (S.pts < 100) { toast('황금 깃발 건설에 100P가 필요해요!'); return; }
+    S.pts -= 100; S.gcFlags = (S.gcFlags || 0) + 1;
+    save(); updatePts(); rebuildMe(); syncGuildCity(); sfx('win');
+    toast(`🚩 황금 깃발 #${S.gcFlags} 게양 완료! (-100P)`);
+  };
+  document.getElementById('gcStatueBtn').onclick = () => {
+    if (S.gcStatue) { toast('이미 중앙 광장에 황금 동상이 완공되어 있어요! 🏛️'); return; }
+    if (S.pts < 300) { toast('황금 동상 건립에 300P가 필요해요!'); return; }
+    S.pts -= 300; S.gcStatue = true;
+    save(); updatePts(); rebuildMe(); syncGuildCity(); sfx('win');
+    pushChat('🏛️ 대업!', '★ 나님이 300P를 투자해 길드 도시 중앙에 거대 24K 황금 동상을 세웠습니다!!', '#FACC15', 'all');
+    toast('🏛️ 24K 거대 황금 동상 완공!!');
+  };
+  document.getElementById('gcExitBtn').onclick = () => {
+    viewMode = 'plaza';
+    document.getElementById('modeBadge').textContent = '광장';
+    yaw = tYaw = 0.0; pitch = tPitch = 0.28; dist = tDist = 15.5;
+    sfx('tap');
+  };
 
   // ===== 🦫 신규 전용 맵: 카피바라 잡기 노천온천 (sceneCapy) =====
   const sceneCapy = new THREE.Scene();
