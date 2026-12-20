@@ -5019,14 +5019,28 @@
     const aUser = document.getElementById('authUserBox');
     const aOut = document.getElementById('authLogoutBtn');
     function getSB() {
-      if (sbClient) return sbClient;
+      if (window.__ktSB) { sbClient = window.__ktSB; return sbClient; }
+      if (sbClient) { window.__ktSB = sbClient; return sbClient; }
       if (window.supabase && typeof SUPABASE_URL_DEFAULT !== 'undefined') {
-        sbClient = window.supabase.createClient(SUPABASE_URL_DEFAULT, SUPABASE_ANON_DEFAULT);
+        sbClient = window.supabase.createClient(SUPABASE_URL_DEFAULT, SUPABASE_ANON_DEFAULT, {
+          auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+        });
+        window.__ktSB = sbClient;
       }
       return sbClient;
     }
     async function refreshAuthUI() {
       const cli = getSB(); if (!cli || !cli.auth) return;
+      try {
+        const sp = new URLSearchParams(location.search);
+        const errDesc = sp.get('error_description') || new URLSearchParams(location.hash.replace(/^#/, '')).get('error_description');
+        if (errDesc && aMsg) aMsg.textContent = '⚠️ 카카오 오류: ' + errDesc;
+        const code = sp.get('code');
+        if (code && cli.auth.exchangeCodeForSession) {
+          await cli.auth.exchangeCodeForSession(code).catch(() => {});
+          try { history.replaceState({}, '', location.pathname); } catch (e) {}
+        }
+      } catch (e) {}
       const { data: sessData } = await cli.auth.getSession();
       const u = (sessData && sessData.session && sessData.session.user) || null;
       if (u && !u.is_anonymous) {
@@ -5252,7 +5266,8 @@
     if (!window.supabase) { mpStatus.textContent = 'Supabase SDK 로딩 실패 (인터넷 확인 필요)'; return; }
     if (!url || !key) { mpStatus.textContent = 'Project URL과 anon key를 모두 입력해 주세요.'; return; }
     try {
-      const client = window.supabase.createClient(url, key);
+      const client = window.__ktSB || window.supabase.createClient(url, key, { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
+      window.__ktSB = client;
       if (mpChannel) mpChannel.unsubscribe();
       const srvNames = { '1': 'kangtong-plaza-main', '2': 'kangtong-plaza-ch2', '3': 'kangtong-plaza-ch3' };
       const srvLabels = { '1': '🌐 1섭 ▾', '2': '🏡 2섭 ▾', '3': '🔒 3섭 ▾' };
