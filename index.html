@@ -2920,11 +2920,14 @@
     const w = WALLS.find(x => x[0] === S.room.wall) || WALLS[0];
     const f = FLOORS.find(x => x[0] === S.room.floor) || FLOORS[0];
     roomWallMat.color.setHex(w[2]);
+    roomWallMat.emissive.setHex(w[2]); roomWallMat.emissiveIntensity = 0.28;
     roomFloorMat.color.setHex(f[2]);
+    roomFloorMat.emissive.setHex(f[2]); roomFloorMat.emissiveIntensity = 0.22;
+    roomWallMat.needsUpdate = true; roomFloorMat.needsUpdate = true;
     rWin.material.color.setHex(S.tod === 'night' ? 0x1E3342 : (S.tod === 'day' ? 0x93C5FD : 0xF6B28A));
     FURN.forEach(item => {
       const m = furnMeshes[item[0]];
-      if (m) m.visible = S.room.placed.indexOf(item[0]) >= 0;
+      if (m) { m.visible = S.room.placed.indexOf(item[0]) >= 0; m.scale.setScalar(1.42); }
     });
   }
   syncRoomDecor();
@@ -3126,8 +3129,22 @@
       };
     });
   }
+  window.__ktMuteAlerts = localStorage.getItem('kt_mute_alerts') === '1';
+  const __muteBtn = document.createElement('button');
+  __muteBtn.id = 'ktMuteBtn';
+  __muteBtn.textContent = window.__ktMuteAlerts ? '🔕 알림 OFF' : '🔔 알림 ON';
+  __muteBtn.style.cssText = 'position:fixed;bottom:14px;left:192px;z-index:26;padding:4px 9px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(15,23,42,0.88);color:' + (window.__ktMuteAlerts ? '#FB7185' : '#A7F3D0') + ';font-size:11px;font-weight:800;cursor:pointer;';
+  __muteBtn.onclick = () => {
+    window.__ktMuteAlerts = !window.__ktMuteAlerts;
+    localStorage.setItem('kt_mute_alerts', window.__ktMuteAlerts ? '1' : '0');
+    __muteBtn.textContent = window.__ktMuteAlerts ? '🔕 알림 OFF' : '🔔 알림 ON';
+    __muteBtn.style.color = window.__ktMuteAlerts ? '#FB7185' : '#A7F3D0';
+    if (window.__ktMuteAlerts) { pvpIncoming = null; document.getElementById('pvpBanner').style.display = 'none'; }
+    toast(window.__ktMuteAlerts ? '🔕 대결 신청·알림을 껐어요.' : '🔔 대결 신청·알림을 켰어요.');
+  };
+  document.body.appendChild(__muteBtn);
   function showPvpChallenge(name, stake) {
-    if (pvpIncoming || S.pts < 10) return;
+    if (window.__ktMuteAlerts || pvpIncoming || S.pts < 10) return;
     const realStake = Math.min(stake, S.pts);
     pvpIncoming = { name, stake: realStake };
     document.getElementById('pvpBannerTxt').textContent = `⚔️ ${name}의 ${realStake}P 대결 신청!`;
@@ -3513,8 +3530,8 @@
         const canBuy = !S.own.includes(pe) && S.pts >= it[2];
         startShopPreview(
           it[1],
-          () => { S.eq = pe; rebuildMe(); },
-          () => { S.eq = orig; rebuildMe(); },
+          () => { S.eq = pe; rebuildMe(); if (typeof syncRoomChar === 'function') syncRoomChar(); },
+          () => { S.eq = orig; rebuildMe(); if (typeof syncRoomChar === 'function') syncRoomChar(); },
           canBuy ? () => { S.pts -= it[2]; S.own.push(pe); S.eq = pe; S.likes = (S.likes || 0) + 3; save(); updatePts(); rebuildMe(); toast(`🎉 [${it[1]}] 구매 & 장착! ❤️+3`); sfx('win'); } : null
         );
       });
@@ -4610,7 +4627,7 @@
       let nx = me.position.x + vx * spd;
       let nz = me.position.z + vz * spd;
       const nd = Math.hypot(nx, nz);
-      if (nd > 122.0) { nx = nx / nd * 122.0; nz = nz / nd * 122.0; }
+      if (nd > 40.5) { nx = nx / nd * 40.5; nz = nz / nd * 40.5; }
       if (Date.now() < myJailedUntil) {
         nx = Math.max(jailPos.x - 3.6, Math.min(jailPos.x + 3.6, nx));
         nz = Math.max(jailPos.z - 3.6, Math.min(jailPos.z + 3.6, nz));
@@ -5305,16 +5322,16 @@
     } catch (e) { toast('캡처를 불러오지 못했어요.'); }
   };
   document.getElementById('photoClose').onclick = () => { document.getElementById('photoModal').style.display = 'none'; };
-  // 광장 초초대형 확장 (140m 페스티벌 메가 플로어 바닥!)
+  // 광장 크기 최적화 (빈 허허벌판 140m 제거 → 유저·카지노 포탈이 알차게 보이는 46m 페스티벌 광장!)
   const megaPlazaApron = new THREE.Mesh(
-    new THREE.CircleGeometry(140, 72),
-    new THREE.MeshStandardMaterial({ color: 0x0B1120, roughness: 0.72, metalness: 0.25 })
+    new THREE.CircleGeometry(46, 48),
+    new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.65, metalness: 0.22 })
   );
   megaPlazaApron.rotation.x = -Math.PI / 2;
   megaPlazaApron.position.y = -0.06;
   scenePlaza.add(megaPlazaApron);
   const megaRim = new THREE.Mesh(
-    new THREE.TorusGeometry(132.0, 0.45, 10, 72),
+    new THREE.TorusGeometry(43.5, 0.45, 10, 48),
     new THREE.MeshBasicMaterial({ color: 0x38BDF8 })
   );
   megaRim.rotation.x = Math.PI / 2;
