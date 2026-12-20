@@ -4566,7 +4566,7 @@
     const inX = joyActive ? joyX : kbX;
     const inY = joyActive ? joyY : kbY;
     const moveActive = (joyActive || kbActive);
-    if (moveActive && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'visit' || viewMode === 'room' || viewMode === 'capy' || viewMode === 'guildcity') && (Math.abs(inX) > 0.06 || Math.abs(inY) > 0.06)) {
+    if (moveActive && (viewMode === 'plaza' || viewMode === 'city' || viewMode === 'visit' || viewMode === 'room' || viewMode === 'capy' || viewMode === 'guildcity' || viewMode === 'casino') && (Math.abs(inX) > 0.06 || Math.abs(inY) > 0.06)) {
       const fwdX = -Math.sin(yaw), fwdZ = -Math.cos(yaw);
       const rgtX = Math.cos(yaw), rgtZ = -Math.sin(yaw);
       let vx = fwdX * (-inY) + rgtX * inX;
@@ -4590,6 +4590,10 @@
         gcMe.position.z = Math.max(-44, Math.min(44, gcMe.position.z + vz * 9.5 * dt));
         gcMe.rotation.y = Math.atan2(vx, vz);
         gcMe.position.y = Math.abs(Math.sin(t * 12)) * 0.14;
+      } else if (viewMode === 'casino' && typeof casinoMe !== 'undefined' && casinoMe) {
+        casinoMe.position.x = Math.max(-24, Math.min(24, casinoMe.position.x + vx * 9.5 * dt));
+        casinoMe.position.z = Math.max(-14, Math.min(22, casinoMe.position.z + vz * 9.5 * dt));
+        casinoMe.rotation.y = Math.atan2(vx, vz);
       } else if (viewMode === 'capy' && typeof capyMe !== 'undefined' && capyMe) {
         capyMe.position.x = Math.max(-32, Math.min(32, capyMe.position.x + vx * 8.5 * dt));
         capyMe.position.z = Math.max(-32, Math.min(32, capyMe.position.z + vz * 8.5 * dt));
@@ -4683,7 +4687,9 @@
             ? __ktTgtVec.set(gcMe.position.x, 2.2, gcMe.position.z)
             : (viewMode === 'capy' && typeof capyMe !== 'undefined' && capyMe
               ? __ktTgtVec.set(capyMe.position.x, 1.8, capyMe.position.z)
-              : (viewMode === 'city'
+              : (viewMode === 'casino' && typeof casinoMe !== 'undefined' && casinoMe
+                ? __ktTgtVec.set(casinoMe.position.x, 1.9, casinoMe.position.z)
+                : (viewMode === 'city'
                 ? __ktTgtVec.set(cityMe ? cityMe.position.x : 0, 2.0, cityMe ? cityMe.position.z : 0)
                 : __ktTgtVec.set(me.position.x, 1.85, me.position.z))))));
     lookTarget.lerp(tgt, Math.min(1, dt * 7));
@@ -4811,7 +4817,7 @@
         }
       }
     }
-    renderer.render(viewMode === 'pvp' ? scenePvp : (viewMode === 'room' ? sceneRoom : (viewMode === 'visit' ? sceneVisit : (viewMode === 'guildcity' ? sceneGuildCity : (viewMode === 'capy' ? sceneCapy : (viewMode === 'city' ? sceneCity : scenePlaza))))), camera);
+    renderer.render(viewMode === 'pvp' ? scenePvp : (viewMode === 'room' ? sceneRoom : (viewMode === 'visit' ? sceneVisit : (viewMode === 'casino' ? sceneCasino : (viewMode === 'guildcity' ? sceneGuildCity : (viewMode === 'capy' ? sceneCapy : (viewMode === 'city' ? sceneCity : scenePlaza)))))), camera);
   }
 
   // ===== 🛡️ 신규 전용 3D 맵: 길드 도시 (포인트 소비 · 증축 · 깃발 · 황금 동상!) =====
@@ -5315,12 +5321,51 @@
   megaRim.position.y = 0.08;
   scenePlaza.add(megaRim);
 
-  // ===== 🎰 VIP 카지노 3D 파빌리온 3곳 + 중앙 워프 포탈 3개 (0 PointLights -> 60fps!) =====
+  // ===== 🎰 VIP 카지노 3D 파빌리온 + 바깥쪽 워프 포탈 3개 + 독립 3D 카지노 룸(sceneCasino)! =====
   const __ktCasinoZones = [
-    { id: 'roulette', title: '🎰 룰렛 VIP', sub: '황금깡통 x8', x: -18, z: -18, px: -5.2, pz: -5.2, col: '#FACC15', hex: 0xFACC15, hist: ['x2', '꽝', 'x8', 'x2'] },
-    { id: 'dice',     title: '🎲 홀짝 VIP', sub: '주사위 딱 7', x: 0,   z: -24, px: 0,    pz: -6.2, col: '#38BDF8', hex: 0x38BDF8, hist: ['홀', '짝', '7', '홀'] },
-    { id: 'coin',     title: '🪙 동전 VIP', sub: '앞/뒤 x1.95', x: 18,  z: -18, px: 5.2,  pz: -5.2, col: '#FB7185', hex: 0xFB7185, hist: ['앞', '앞', '뒤', '앞'] }
+    { id: 'roulette', title: '🎰 룰렛 VIP', sub: '황금깡통 x8', x: -18, z: -18, px: -22, pz: -20, col: '#FACC15', hex: 0xFACC15, hist: ['x2', '꽝', 'x8', 'x2'] },
+    { id: 'dice',     title: '🎲 홀짝 VIP', sub: '주사위 딱 7', x: 0,   z: -24, px: 0,   pz: -28, col: '#38BDF8', hex: 0x38BDF8, hist: ['홀', '짝', '7', '홀'] },
+    { id: 'coin',     title: '🪙 동전 VIP', sub: '앞/뒤 x1.95', x: 18,  z: -18, px: 22,  pz: -20, col: '#FB7185', hex: 0xFB7185, hist: ['앞', '앞', '뒤', '앞'] }
   ];
+  const sceneCasino = new THREE.Scene();
+  sceneCasino.background = new THREE.Color(0x090D18);
+  sceneCasino.fog = new THREE.FogExp2(0x090D18, 0.011);
+  sceneCasino.add(new THREE.HemisphereLight(0xFEF3C7, 0x1E1B4B, 1.35));
+  const cSun = new THREE.DirectionalLight(0xFDE68A, 1.15); cSun.position.set(16, 26, 14); sceneCasino.add(cSun);
+  const cFloor = new THREE.Mesh(new THREE.CircleGeometry(30, 48), new THREE.MeshStandardMaterial({ color: 0x17112B, roughness: 0.55, metalness: 0.25 }));
+  cFloor.rotation.x = -Math.PI / 2; sceneCasino.add(cFloor);
+  const cGoldRim = new THREE.Mesh(new THREE.TorusGeometry(28.5, 0.25, 10, 48), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+  cGoldRim.rotation.x = Math.PI / 2; cGoldRim.position.y = 0.08; sceneCasino.add(cGoldRim);
+  const cTable = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.6, 1.2, 32), new THREE.MeshStandardMaterial({ color: 0x065F46, roughness: 0.7 }));
+  cTable.position.y = 0.6; sceneCasino.add(cTable);
+  const cTableRim = new THREE.Mesh(new THREE.TorusGeometry(5.3, 0.18, 10, 36), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+  cTableRim.rotation.x = Math.PI / 2; cTableRim.position.y = 1.22; sceneCasino.add(cTableRim);
+  const cBoardCv = document.createElement('canvas'); cBoardCv.width = 512; cBoardCv.height = 192;
+  const cBoardCtx = cBoardCv.getContext('2d');
+  const cBoardTex = new THREE.CanvasTexture(cBoardCv);
+  const cWallBoard = new THREE.Mesh(new THREE.PlaneGeometry(14, 5.2), new THREE.MeshBasicMaterial({ map: cBoardTex, side: THREE.DoubleSide }));
+  cWallBoard.position.set(0, 6.2, -16); sceneCasino.add(cWallBoard);
+  function __drawCasinoRoomBoard(title, recent) {
+    cBoardCtx.fillStyle = '#090D16'; cBoardCtx.fillRect(0, 0, 512, 192);
+    cBoardCtx.strokeStyle = '#FACC15'; cBoardCtx.lineWidth = 8; cBoardCtx.strokeRect(4, 4, 504, 184);
+    cBoardCtx.fillStyle = '#FACC15'; cBoardCtx.font = 'bold 40px sans-serif'; cBoardCtx.textAlign = 'center';
+    cBoardCtx.fillText(title || '🎰 VIP 카지노 라운지', 256, 56);
+    cBoardCtx.fillStyle = '#E2E8F0'; cBoardCtx.font = 'bold 26px sans-serif';
+    cBoardCtx.fillText((recent || ['방 안 유저 전원 실시간 공유']).slice(-4).join('  ·  '), 256, 122);
+    cBoardCtx.fillStyle = '#6EE7B7'; cBoardCtx.font = 'bold 20px sans-serif';
+    cBoardCtx.fillText('배팅 버튼(F)으로 바로 참여하세요!', 256, 166);
+    cBoardTex.needsUpdate = true;
+  }
+  __drawCasinoRoomBoard('🎰 VIP 카지노 라운지', ['x2', '7', '앞', 'x8']);
+  const casinoMe = buildChar(S.kind || 'starter', false, S.eq || {}, false);
+  casinoMe.position.set(0, 0, 9); sceneCasino.add(casinoMe);
+  const __casinoHud = document.createElement('div');
+  __casinoHud.id = 'casinoRoomHud';
+  __casinoHud.style.cssText = 'display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:26;gap:8px;align-items:center;background:rgba(9,13,24,0.92);border:1.5px solid #FACC15;border-radius:999px;padding:6px 12px;color:#FEF08A;font-size:12px;font-weight:900';
+  __casinoHud.innerHTML = `<span id="casinoHudTitle">🎰 VIP 카지노</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:5px 11px;font-weight:900;cursor:pointer">배팅하기 (F)</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.16);color:#FFF;border:0;border-radius:999px;padding:5px 11px;font-weight:800;cursor:pointer">🏛️ 광장으로</button>`;
+  document.body.appendChild(__casinoHud);
+  document.getElementById('casinoHudBet').onclick = () => { betMode = window.__curCasinoZoneId || 'roulette'; activeTab = 'act'; setTab('act'); };
+  document.getElementById('casinoHudExit').onclick = () => { viewMode = 'plaza'; __casinoHud.style.display = 'none'; toast('🏛️ 광장으로 돌아왔어요!'); };
   const __ktCasinoProps = [], __ktCasinoPortals = [];
   function __drawZoneBoard(z) {
     const cx = z.ctx;
@@ -5437,35 +5482,60 @@
   __zoneBar.id = 'casinoZoneBtn';
   __zoneBar.style.cssText = 'display:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:22;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,#F59E0B,#D97706);border:2px solid #FEF08A;color:#0F172A;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(245,158,11,0.45)';
   document.body.appendChild(__zoneBar);
-  let __activeCasinoZone = null, __portalCd = 0;
+  // 포탈 입장 수락 확인 창 (#portalConfirmModal)
+  const __pcModal = document.createElement('div');
+  __pcModal.id = 'portalConfirmModal';
+  __pcModal.style.cssText = 'display:none;position:fixed;inset:0;z-index:86;background:rgba(6,8,18,0.68);align-items:center;justify-content:center;padding:18px';
+  __pcModal.innerHTML = `<div style="width:100%;max-width:300px;background:#0F172A;border:2px solid #FACC15;border-radius:18px;padding:18px;text-align:center;color:#F8FAFC">
+    <div id="pcTitle" style="font-size:17px;font-weight:900;color:#FACC15;margin-bottom:6px">🎰 VIP 카지노 입장</div>
+    <div style="font-size:12.5px;color:#CBD5E1;margin-bottom:14px">전용 배팅 룸으로 이동할까요?<br/>(방 안 유저와 결과 전광판 실시간 공유!)</div>
+    <div style="display:flex;gap:8px">
+      <button id="pcCancel" style="flex:1;padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#F8FAFC;font-weight:800;cursor:pointer">취소</button>
+      <button id="pcEnter" style="flex:1;padding:10px;border-radius:11px;border:0;background:#FCA311;color:#0F172A;font-weight:900;cursor:pointer">들어가기</button>
+    </div>
+  </div>`;
+  document.body.appendChild(__pcModal);
+  let __activeCasinoZone = null, __pendingPortalZone = null, __portalCd = 0;
   function __enterCasinoZone(z, warpNow) {
-    if (warpNow && me) {
-      me.position.set(z.x, 0, z.z + 3.8);
-      targetPos.set(z.x, 0, z.z + 3.8);
-      me.rotation.y = Math.PI;
-      tYaw = 0; tDist = 14.5;
-      if (typeof spawnBurst === 'function') spawnBurst(z.x, 1.5, z.z + 3.8, z.hex, 16);
-      if (typeof sfx === 'function') try { sfx('win'); } catch (e) {}
-    }
+    window.__curCasinoZoneId = z.id;
+    viewMode = 'casino';
+    casinoMe.position.set(0, 0, 9);
+    casinoMe.rotation.y = Math.PI;
+    tYaw = 0; tDist = 17;
+    __drawCasinoRoomBoard(z.title + ' · 전용 룸', z.hist);
+    document.getElementById('casinoHudTitle').textContent = z.title + ' 룸';
+    __casinoHud.style.display = 'flex';
     betMode = z.id;
     activeTab = 'act';
     setTab('act');
-    toast(`✨ ${z.title} 구역으로 이동!`);
+    if (typeof sfx === 'function') try { sfx('win'); } catch (e) {}
+    toast(`✨ ${z.title} 전용 룸 입장!`);
   }
+  document.getElementById('pcCancel').onclick = () => { __pcModal.style.display = 'none'; __portalCd = Date.now() + 4500; __pendingPortalZone = null; };
+  document.getElementById('pcEnter').onclick = () => {
+    const z = __pendingPortalZone; __pcModal.style.display = 'none'; __pendingPortalZone = null; __portalCd = Date.now() + 3000;
+    if (z) __enterCasinoZone(z, true);
+  };
   __zoneBar.onclick = () => { if (__activeCasinoZone) __enterCasinoZone(__activeCasinoZone, false); };
   window.addEventListener('keydown', (e) => {
     const tag = (document.activeElement && document.activeElement.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (e.key.toLowerCase() === 'f' && __activeCasinoZone) __zoneBar.click();
+    if (e.key.toLowerCase() === 'f') {
+      if (viewMode === 'casino') document.getElementById('casinoHudBet').click();
+      else if (__activeCasinoZone) __zoneBar.click();
+    }
   });
   setInterval(() => {
+    if (viewMode === 'casino') { __zoneBar.style.display = 'none'; return; }
+    __casinoHud.style.display = 'none';
     if (viewMode !== 'plaza' || !me) { __activeCasinoZone = null; __zoneBar.style.display = 'none'; return; }
-    // 포탈 자동 워프 체크!
-    if (Date.now() > __portalCd) {
+    // 포탈 근처 진입 시 즉시 워프하지 않고 수락 여부 확인 창 팝업!
+    if (Date.now() > __portalCd && !__pendingPortalZone) {
       for (const z of __ktCasinoZones) {
-        if (Math.hypot(me.position.x - z.px, me.position.z - z.pz) < 1.85) {
-          __portalCd = Date.now() + 2500;
-          __enterCasinoZone(z, true);
+        if (Math.hypot(me.position.x - z.px, me.position.z - z.pz) < 2.6) {
+          __pendingPortalZone = z;
+          document.getElementById('pcTitle').textContent = `${z.title} 입장할까요?`;
+          __pcModal.style.display = 'flex';
           return;
         }
       }
@@ -5476,7 +5546,7 @@
     }
     if (found) {
       __activeCasinoZone = found;
-      __zoneBar.textContent = `${found.title} · 바로 배팅하기 ${window.__ktIsDesktop ? '(F)' : ''}`;
+      __zoneBar.textContent = `${found.title} · 전용 룸 입장 ${window.__ktIsDesktop ? '(F)' : ''}`;
       __zoneBar.style.display = 'block';
     } else {
       __activeCasinoZone = null;
@@ -6203,7 +6273,7 @@
         p.x = payload.x || 0; p.z = payload.z || 0; p.scene = payload.scene || 'plaza';
         p.tx = p.x; p.tz = p.z; p.ty = payload.y || 0; p.try = (typeof payload.ry === 'number' ? payload.ry : 0);
         p.moving = !!payload.moving; p.act = isCapyHide ? '' : (payload.act || '');
-        const targetScene = p.scene === 'city' ? sceneCity : (p.scene === 'capy' ? sceneCapy : (p.scene === 'guildcity' || p.scene === 'guild' ? sceneGuildCity : scenePlaza));
+        const targetScene = p.scene === 'city' ? sceneCity : (p.scene === 'casino' ? sceneCasino : (p.scene === 'capy' ? sceneCapy : (p.scene === 'guildcity' || p.scene === 'guild' ? sceneGuildCity : scenePlaza)));
         if (p.g.parent !== targetScene) { targetScene.add(p.g); p.g.position.set(p.tx, p.ty, p.tz); }
       });
       mpChannel.on('broadcast', { event: 'capy_sync' }, ({ payload }) => {
@@ -6341,7 +6411,7 @@
   })();
   setInterval(() => {
     if (!mpChannel) return;
-    const tgt = viewMode === 'city' ? cityMe : (viewMode === 'capy' && typeof capyMe !== 'undefined' ? capyMe : (viewMode === 'guildcity' && typeof gcMe !== 'undefined' ? gcMe : me));
+    const tgt = viewMode === 'city' ? cityMe : (viewMode === 'casino' && typeof casinoMe !== 'undefined' ? casinoMe : (viewMode === 'capy' && typeof capyMe !== 'undefined' ? capyMe : (viewMode === 'guildcity' && typeof gcMe !== 'undefined' ? gcMe : me)));
     if (!tgt) return;
     let myAct = '';
     if (Date.now() < meBegUntil) myAct = 'beg';
