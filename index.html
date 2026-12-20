@@ -1960,26 +1960,30 @@
         window.__dollFaceTexA = fTex;
       }
 
-      const skinMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xFBE0CF, roughness: 0.56, metalness: 0.02 });
-      const hairMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0x4A3529, roughness: 0.54, metalness: 0.04 });
-      const beanieMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xD6C7B2, roughness: 0.88 });
-      const creamMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xF5EFE4, roughness: 0.68 });
-      const beigeMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xD7C8B3, roughness: 0.72 });
-      const cargoMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xA89B84, roughness: 0.78 });
-      const bagMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xC2B299, roughness: 0.74 });
-      const hpMat = isGold ? bodyMat : new THREE.MeshStandardMaterial({ color: 0xEDE7DC, roughness: 0.38, metalness: 0.1 });
+      // 인형 아바타는 1등(isGold)이어도 풀컬러 옷·피부·얼굴 100% 유지! (1등 효과는 왕관·발밑 황금 아우라로 표현!)
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xFBE0CF, roughness: 0.56, metalness: 0.02 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x4A3529, roughness: 0.54, metalness: 0.04 });
+      const beanieMat = new THREE.MeshStandardMaterial({ color: 0xD6C7B2, roughness: 0.88 });
+      const creamMat = new THREE.MeshStandardMaterial({ color: 0xF5EFE4, roughness: 0.68 });
+      const beigeMat = new THREE.MeshStandardMaterial({ color: 0xD7C8B3, roughness: 0.72 });
+      const cargoMat = new THREE.MeshStandardMaterial({ color: 0xA89B84, roughness: 0.78 });
+      const bagMat = new THREE.MeshStandardMaterial({ color: 0xC2B299, roughness: 0.74 });
+      const hpMat = new THREE.MeshStandardMaterial({ color: 0xEDE7DC, roughness: 0.38, metalness: 0.1 });
       const soleMat = new THREE.MeshStandardMaterial({ color: 0xE7DFD3, roughness: 0.62 });
       body.position.y = 0.74;
 
-      // 1) 두상 + 귀 + 512px 일러스트 얼굴
+      // 1) 두상 + 귀 + 512px 일러스트 얼굴 (1등이어도 항상 표시!)
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.45, 36, 30), skinMat);
       head.scale.set(1.04, 0.94, 0.98); head.position.set(0, 0.58, 0); body.add(head);
-      if (!isGold) {
-        const facePatch = new THREE.Mesh(
-          new THREE.SphereGeometry(0.457, 32, 24, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.30, Math.PI * 0.44),
-          new THREE.MeshBasicMaterial({ map: window.__dollFaceTexA, transparent: true, depthWrite: false })
-        );
-        facePatch.scale.set(1.04, 0.94, 0.98); facePatch.position.set(0, 0.58, 0.004); body.add(facePatch);
+      const facePatch = new THREE.Mesh(
+        new THREE.SphereGeometry(0.457, 32, 24, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.30, Math.PI * 0.44),
+        new THREE.MeshBasicMaterial({ map: window.__dollFaceTexA, transparent: true, depthWrite: false })
+      );
+      facePatch.scale.set(1.04, 0.94, 0.98); facePatch.position.set(0, 0.58, 0.004); body.add(facePatch);
+      if (isGold) {
+        // 1등 챌린저 전용 은은한 발밑 황금 링 (캐릭터 색/얼굴 안 가림!)
+        const gHalo = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.032, 10, 32), new THREE.MeshBasicMaterial({ color: 0xFDE047 }));
+        gHalo.rotation.x = Math.PI / 2; gHalo.position.y = 0.06; g.add(gHalo);
       }
       [-0.45, 0.45].forEach(ex => {
         const ear = new THREE.Mesh(new THREE.SphereGeometry(0.078, 12, 10), skinMat);
