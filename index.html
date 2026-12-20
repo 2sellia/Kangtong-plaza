@@ -2339,8 +2339,8 @@
     ['CONTACT', '📩 광고 제휴·배너 문의']
   ];
   AD_SLOTS.forEach(([tag, msg], idx) => {
-    const ang = (idx / AD_SLOTS.length) * Math.PI * 2;
-    const r = 46.8;
+    const ang = (idx / AD_SLOTS.length) * Math.PI * 2 + Math.PI / 8;
+    const r = 55.5;
     const acv = document.createElement('canvas'); acv.width = 512; acv.height = 112;
     const acx = acv.getContext('2d');
     const bg = acx.createLinearGradient(0, 0, 512, 112);
@@ -5408,7 +5408,7 @@
   __casinoHud.innerHTML = `<span id="casinoHudTitle">🎰 VIP 카지노</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:5px 11px;font-weight:900;cursor:pointer">배팅하기 (F)</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.16);color:#FFF;border:0;border-radius:999px;padding:5px 11px;font-weight:800;cursor:pointer">🏛️ 광장으로</button>`;
   document.body.appendChild(__casinoHud);
   document.getElementById('casinoHudBet').onclick = () => { betMode = window.__curCasinoZoneId || 'roulette'; activeTab = 'act'; setTab('act'); };
-  document.getElementById('casinoHudExit').onclick = () => { viewMode = 'plaza'; __casinoHud.style.display = 'none'; toast('🏛️ 광장으로 돌아왔어요!'); };
+  document.getElementById('casinoHudExit').onclick = () => { viewMode = 'plaza'; __casinoHud.style.display = 'none'; if (document.getElementById('modeTag')) document.getElementById('modeTag').textContent = '광장'; toast('🏛️ 광장으로 돌아왔어요!'); };
   const __ktCasinoProps = [], __ktCasinoPortals = [];
   function __drawZoneBoard(z) {
     const cx = z.ctx;
@@ -5573,11 +5573,15 @@
     __drawCasinoRoomBoard(`${z.title} · 전용 독립 룸`, [rankLine, (z.hist || []).slice(-4).join('  ·  ')]);
     document.getElementById('casinoHudTitle').textContent = `${z.title} 독립 룸`;
     __casinoHud.style.display = 'flex';
+    __zoneBar.style.display = 'none';
+    const __mp = document.querySelector('#topBar span, .mode-tag, #modeTag');
+    if (document.getElementById('modeTag')) document.getElementById('modeTag').textContent = z.title.replace(/^[^\s]+\s/, '');
     betMode = z.id;
     activeTab = 'act';
-    setTab('act');
+    // 입장 시 시트가 화면을 가리지 않도록 닫아 둬서 완전히 다른 실내 3D 카지노 공간을 시원하게 먼저 감상!
+    sheet.classList.remove('open');
     if (typeof sfx === 'function') try { sfx('win'); } catch (e) {}
-    toast(`✨ ${z.title} 독립 룸으로 이동했어요!`);
+    toast(`✨ ${z.title} 독립 룸 도착! 하단 [배팅하기]를 눌러 게임을 시작하세요.`);
   }
   document.getElementById('pcCancel').onclick = () => { __pcModal.style.display = 'none'; __portalCd = Date.now() + 4500; __pendingPortalZone = null; };
   document.getElementById('pcEnter').onclick = () => {
