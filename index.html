@@ -234,7 +234,8 @@
 </div>
 <button id="chatToggleBtn" style="position:fixed;right:14px;bottom:84px;z-index:16;background:rgba(15,10,28,0.82);border:1.5px solid rgba(252,163,17,0.65);color:#FFF8EC;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">💬 채팅</button>
 <button id="begQuickBtn" style="position:fixed;right:14px;bottom:128px;z-index:16;background:rgba(120,53,15,0.9);border:1.5px solid #FACC15;color:#FEF08A;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">🙏 구걸하기</button>
-<div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:262px;max-height:248px;z-index:16;background:rgba(10,6,20,0.9);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
+<button id="throwBtn" style="position:fixed;right:14px;bottom:196px;z-index:16;background:linear-gradient(135deg,#F59E0B,#D97706);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:900;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(245,158,11,0.45)">💸 50P 뿌리기</button>
+<div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:262px;max-height:248px;z-index:24;background:rgba(10,6,20,0.94);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
   <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#FCA311;padding:0 2px"><span>💬 채팅</span><button id="chatCloseBtn" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:14px">✕</button></div>
   <div id="chatTabs" style="display:flex;gap:4px">
     <button class="chip acc" data-ch="all" style="flex:1;min-width:0;padding:4px 0;font-size:10.5px">🌐 전체</button>
@@ -381,8 +382,12 @@
   body:not(.ui-collapsed) .sheet { bottom: 140px !important; max-height: 44vh !important; }
   body.ui-collapsed .sheet { bottom: 72px !important; max-height: 48vh !important; }
   #chatToggleBtn { bottom: 72px !important; right: 14px !important; backdrop-filter: blur(10px); }
-  #begQuickBtn { bottom: 136px !important; right: 14px !important; backdrop-filter: blur(10px); }
-  #evtToggleBtn { bottom: 196px !important; right: 14px !important; backdrop-filter: blur(10px); }
+  #begQuickBtn { bottom: 130px !important; right: 14px !important; backdrop-filter: blur(10px); }
+  #throwBtn { bottom: 176px !important; right: 14px !important; backdrop-filter: blur(10px); }
+  #evtToggleBtn { bottom: 222px !important; right: 14px !important; backdrop-filter: blur(10px); }
+  body.chat-open #begQuickBtn,
+  body.chat-open #throwBtn,
+  body.chat-open #evtToggleBtn { display: none !important; }
   #menuToggleBtn { backdrop-filter: blur(12px); letter-spacing: 0.3px; }
   .chip, .mini-btn { backdrop-filter: blur(8px); }
 </style>
@@ -2842,10 +2847,16 @@
     };
   });
   document.getElementById('chatToggleBtn').onclick = () => {
-    chatBox.style.display = chatBox.style.display === 'none' ? 'flex' : 'none';
+    const open = chatBox.style.display === 'none';
+    chatBox.style.display = open ? 'flex' : 'none';
+    document.body.classList.toggle('chat-open', open);
+    if (open) { const eb = document.getElementById('evtBox'); if (eb) eb.style.display = 'none'; }
     renderChatLog(); sfx('tap');
   };
-  document.getElementById('chatCloseBtn').onclick = () => { chatBox.style.display = 'none'; };
+  document.getElementById('chatCloseBtn').onclick = () => {
+    chatBox.style.display = 'none';
+    document.body.classList.remove('chat-open');
+  };
   const sendChat = () => {
     const v = chatInput.value.trim();
     if (!v) return;
@@ -3025,9 +3036,44 @@
   const jpPoolEl = document.getElementById('jpPool');
   const syncJp = () => { if (jpPoolEl) jpPoolEl.textContent = (S.jackpot || 500).toLocaleString(); };
   syncJp();
+  let throwCd = 0;
+  function throwCoins50() {
+    if (viewMode !== 'plaza') { toast('🎪 광장으로 돌아가서 포인트를 뿌려 보세요!'); return; }
+    if (Date.now() < throwCd) { toast('잠깐만요! 동전 줍고 다시 뿌려요'); return; }
+    if (S.pts < 50) { toast('포인트가 50P 이상 필요해요!'); return; }
+    throwCd = Date.now() + 5000;
+    S.pts -= 50;
+    S.likes = (S.likes || 0) + 5;
+    save(); updatePts(); rebuildMe(); sfx('win');
+    for (let i = 0; i < 10; i++) {
+      const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+      const a = (i / 10) * Math.PI * 2 + Math.random() * 0.35;
+      const r = 2.8 + Math.random() * 5.2;
+      c.position.set(me.position.x + Math.cos(a) * r, 4.5 + Math.random() * 3.0, me.position.z + Math.sin(a) * r);
+      c.userData = { val: 5, vy: 0.08 + Math.random() * 0.05 };
+      scenePlaza.add(c); airdropCoins.push(c);
+    }
+    pushChat('💸 ★ 나', '광장에 50P 뿌립니다!! 거지들 달려라!! (5P × 10개)', '#FACC15', 'all');
+    if (typeof showSpeechBubble === 'function') showSpeechBubble('💸 50P 뿌린다!! 거지들 달려!!');
+    toast('💸 황금 동전 10개를 뿌렸어요! (인기도 ❤️+5)');
+    const beggars = [
+      { n: '파산요정', m: '으아악!! 5P 주웠다 감사해요 큰손 형님!! 😭' },
+      { n: '거지대장', m: '오늘 컵라면에 계란 추가할 수 있겠다!! 🙇' },
+      { n: '눈물깡통', m: '살다 보니 이런 날도 오네.. 충성충성!!' }
+    ];
+    beggars.forEach((b, idx) => {
+      setTimeout(() => {
+        pushChat(b.n, b.m, '#6EE7B7', 'all');
+      }, 1400 + idx * 1200);
+    });
+  }
+  const throwBtnEl = document.getElementById('throwBtn');
+  if (throwBtnEl) throwBtnEl.onclick = throwCoins50;
   document.getElementById('evtToggleBtn').onclick = () => {
     const eb = document.getElementById('evtBox');
-    eb.style.display = eb.style.display === 'none' ? 'block' : 'none';
+    const open = eb.style.display === 'none';
+    eb.style.display = open ? 'block' : 'none';
+    if (open) { chatBox.style.display = 'none'; document.body.classList.remove('chat-open'); }
     syncJp(); sfx('tap');
   };
   document.getElementById('evtCloseBtn').onclick = () => { document.getElementById('evtBox').style.display = 'none'; };
