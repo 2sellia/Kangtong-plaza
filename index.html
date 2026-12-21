@@ -4676,7 +4676,7 @@
       else if (viewMode === 'city') __mbEl.textContent = '깡통 주거 도시';
       else if (viewMode === 'guildcity') __mbEl.textContent = '길드 도시';
       else if (viewMode === 'capy') __mbEl.textContent = '카피바라 온천';
-      else if (viewMode === 'casino') { if (!__cur || __cur === '광장') __mbEl.textContent = 'VIP 카지노'; }
+      else if (viewMode === 'casino') { if (!__cur || __cur === '광장') __mbEl.textContent = 'VIP 게임 라운지'; }
       else if (viewMode === 'pvp') __mbEl.textContent = '1:1 PvP 아레나';
       else __mbEl.textContent = '광장';
     }
@@ -7379,14 +7379,14 @@
     csBoardCtx.fillStyle = '#090D16'; csBoardCtx.fillRect(0, 0, 512, 192);
     csBoardCtx.strokeStyle = '#FACC15'; csBoardCtx.lineWidth = 8; csBoardCtx.strokeRect(4, 4, 504, 184);
     csBoardCtx.fillStyle = '#FACC15'; csBoardCtx.font = 'bold 40px sans-serif'; csBoardCtx.textAlign = 'center';
-    csBoardCtx.fillText(title || '🎰 VIP 카지노 라운지', 256, 56);
+    csBoardCtx.fillText(title || '🎮 VIP 게임 라운지', 256, 56);
     csBoardCtx.fillStyle = '#E2E8F0'; csBoardCtx.font = 'bold 26px sans-serif';
     csBoardCtx.fillText((recent || ['방 안 유저 전원 실시간 공유']).slice(-4).join('  ·  '), 256, 122);
     csBoardCtx.fillStyle = '#6EE7B7'; csBoardCtx.font = 'bold 20px sans-serif';
     csBoardCtx.fillText('대결 버튼(F)으로 바로 참여하세요!', 256, 166);
     csBoardTex.needsUpdate = true;
   }
-  __drawCasinoRoomBoard('🎰 VIP 카지노 라운지', ['x2', '7', '앞', 'x8']);
+  __drawCasinoRoomBoard('🎮 VIP 게임 라운지', ['홀', '짝', '앞', '뒤']);
   const casinoMe = buildChar(S.kind || 'starter', false, S.eq || {}, false);
   casinoMe.position.set(0, 0, 9); sceneCasino.add(casinoMe);
   const __casinoHud = document.createElement('div');
@@ -7539,7 +7539,7 @@
   __pcModal.id = 'portalConfirmModal';
   __pcModal.style.cssText = 'display:none;position:fixed;inset:0;z-index:86;background:rgba(6,8,18,0.68);align-items:center;justify-content:center;padding:18px';
   __pcModal.innerHTML = `<div style="width:100%;max-width:300px;background:#0F172A;border:2px solid #FACC15;border-radius:18px;padding:18px;text-align:center;color:#F8FAFC">
-    <div id="pcTitle" style="font-size:17px;font-weight:900;color:#FACC15;margin-bottom:6px">🎰 VIP 카지노 입장</div>
+    <div id="pcTitle" style="font-size:17px;font-weight:900;color:#FACC15;margin-bottom:6px">🎟️ VIP 게임 라운지 입장</div>
     <div style="font-size:12.5px;color:#CBD5E1;margin-bottom:14px">전용 대결 룸으로 이동할까요?<br/>(방 안 유저와 결과 전광판 실시간 공유!)</div>
     <div style="display:flex;gap:8px">
       <button id="pcCancel" style="flex:1;padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#F8FAFC;font-weight:800;cursor:pointer">취소</button>
