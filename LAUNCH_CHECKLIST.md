@@ -1,25 +1,19 @@
-# 🚀 깡통광장 3D — 출시 준비 체크리스트 (1·2·3·4·6번 완료)
+# 깡통광장 3D · 출시 체크리스트
 
-라이브 주소: https://2sellia.github.io/Kangtong-plaza/
+> **중요:** 예전 `supabase-schema.sql`의 `adjust_points` 함수는 로그인한 사용자가 포인트를 임의로 올릴 수 있는 취약점이 있어 **폐기(실행 금지)** 되었습니다. 아래 **새 SQL 4개**를 순서대로 실행해 주세요.
 
-## 1. 서버 저장 & 부정행위 방지 (`supabase-schema.sql`)
-- [x] `profiles` · `owned_lots` · `guild_city` · `house_votes` 테이블 + RLS 정책 SQL 완성
-- [x] 서버 검증 포인트 증감 RPC (`adjust_points`) 작성
-- [ ] **사용자 1회 작업**: Supabase Dashboard → SQL Editor에 `supabase-schema.sql` 붙여넣고 **Run** 클릭
+## 1. 서버 저장 & 부정행위 방지 (Supabase Dashboard → SQL Editor)
 
-## 2. 실시간 멀티플레이 확장
-- [x] 광장 실시간 위치·채팅 브로드캐스트
-- [x] 도시 부지 매입 / 길드도시 증축 / 카피바라 온천 실시간 알림 브로드캐스트 연동 (`mpCh`)
+1. [ ] `Authentication → Providers → Anonymous Sign-Ins` ON (또는 카카오/이메일 로그인 사용)
+2. [ ] `supabase-realtime-rls.sql` 실행 — 실시간 채널 인증·`profiles` RLS
+3. [ ] `supabase-points-schema.sql` 실행 — 옛 `adjust_points` 삭제 + 서버 권위 재화(`claim_reward`, `spend_points`, `buy_item`, `bet_play`)·원장(`points_ledger`)·명성 컬럼
+4. [ ] `supabase-social-schema.sql` 실행 — 이웃 방문·방명록·하트 RPC
+5. [ ] `supabase-ads-schema.sql` 실행 — 보상형 광고 일일 상한 검증 (② 재실행 시 ④도 재실행)
+6. [ ] 적용 확인: `SELECT proname FROM pg_proc WHERE proname = 'adjust_points';` → **0건**이어야 정상
 
-## 3. 첫 30초 온보딩 & 밸런스
-- [x] 신규 유저 1회용 3단계 웰컴 온보딩 팝업 (`#onboardModal`)
-- [ ] 출시 직전 테스트 지급(`test10k` 10,000P)을 `300P` 스타터 지원금으로 전환 권장
+## 2. 수익화 · 도메인 · 법무
 
-## 4. 모바일 최적화 & 모듈 분리 준비
-- [x] `⚡ 저사양 모드` 토글 추가 (`setPixelRatio(1)` 고정으로 구형 안드로이드 프레임 방어)
-- [ ] 향후 대규모 확장 시 Vite 구조로 분리 권장: `src/scenes/{plaza,city,guildCity,capy,room}.js`, `src/char/buildChar.js`, `src/net/supabase.js`
-
-## 6. 카톡 공유 OG 카드 & PWA
-- [x] `og-thumb.png` 공식 3D 키아트 썸네일 생성
-- [x] `og:title`, `og:description`, `og:image`, `twitter:card` 메타태그 삽입
-- [x] `manifest.json` 추가 ("홈 화면에 추가" PWA 설치 지원)
+- [ ] 출시 전 `DEF.pts: 200000` 테스트 지갑을 `300`으로 원복
+- [ ] 커스텀 도메인 연결 및 AdSense 승인 후 `KT-ADS-HEAD`·`ads.txt` 추가
+- [ ] 유료화/광고 수익화 전 게임물관리위원회(GRAC) 등급분류 확인
+- [ ] `privacy.html`·`terms.html`·`licenses.html`·`CREDITS.md` 최종 검수

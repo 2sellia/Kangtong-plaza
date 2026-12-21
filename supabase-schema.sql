@@ -1,7 +1,16 @@
+-- =====================================================================
+-- ⚠️ DEPRECATED / 실행 금지 (보안 취약점 포함)
+-- 이 파일의 adjust_points(integer)는 로그인한 누구나 포인트를 임의로
+-- 올릴 수 있어 폐기되었습니다.
+-- 대신 아래 4개 SQL을 순서대로 실행하세요:
+--   1) supabase-realtime-rls.sql
+--   2) supabase-points-schema.sql  (기존 adjust_points 삭제 포함)
+--   3) supabase-social-schema.sql
+--   4) supabase-ads-schema.sql
+-- =====================================================================
+
 -- ============================================================
--- 깡통광장 3D (Kangtong Plaza) — Supabase Production DB Schema
--- Supabase Dashboard > SQL Editor에 그대로 붙여넣고 Run 하세요!
--- ============================================================
+-- 깡통광장 3D (Kangtong Plaza) — 구버전 초기 스키마 (참고용)
 
 -- 1. 유저 프로필 (포인트 · 닉네임 · 캐릭터 · 티어 · 길드)
 create table if not exists public.profiles (

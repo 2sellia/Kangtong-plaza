@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>깡통광장 3D · Kangtong Plaza</title>
 <meta name="description" content="거지에서 챌린저까지 — 한 칸씩 올라가 재벌이 되는 3D 소셜 재테크 판타지 광장 · 도시 부동산 · 주식 거래소 · 실시간 티켓 대결" />
 <meta name="theme-color" content="#0F172A" />
@@ -589,7 +589,7 @@
   </div>
   <div style="margin-top:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.06)">
     <div style="font-weight:800;color:#34D399;margin-bottom:4px">🤝 친구 초대 · 룸메이트</div>
-    <div style="font-size:10px;color:#94A3B8;margin-bottom:4px">내 코드: <b style="color:#FEF08A">JUNO-2026</b></div>
+    <div style="font-size:10px;color:#94A3B8;margin-bottom:4px">내 코드: <b id="myRefCodeTxt" style="color:#FEF08A">—</b></div>
     <div style="display:flex;gap:4px;margin-bottom:5px"><input id="refInput" placeholder="코드 입력(+100P)" maxlength="12" style="flex:1;min-width:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:3px 6px;color:#FFF;font-size:10px"><button id="refBtn" class="chip ok" style="min-width:0;padding:3px 7px;font-size:10px">적용</button></div>
     <button id="mateBtn" class="chip" style="width:100%;min-width:0;padding:4px;font-size:10px">🏠 룸메이트 지정: <span id="mateTxt">없음</span></button>
   </div>
@@ -6914,6 +6914,19 @@
   document.getElementById('oxXBtn').onclick = () => answerOx(false);
   const mates = ['말랑킹', '도토리부자', '구름요정', '냥냥타워'];
   let mateIdx = -1;
+  (function initMyRefCode() {
+    let myCode = '';
+    try { myCode = localStorage.getItem('kt_my_ref_code') || ''; } catch (e) {}
+    if (!myCode || myCode === 'JUNO-2026') {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let rand = '';
+      for (let i = 0; i < 6; i++) rand += chars[Math.floor(Math.random() * chars.length)];
+      myCode = 'KT-' + rand;
+      try { localStorage.setItem('kt_my_ref_code', myCode); } catch (e) {}
+    }
+    const el = document.getElementById('myRefCodeTxt');
+    if (el) el.textContent = myCode;
+  })();
   document.getElementById('refBtn').onclick = async () => {
     const code = document.getElementById('refInput').value.trim().toUpperCase();
     if (!code || localStorage.getItem('kt_ref_used')) return toast('이미 사용했거나 코드가 비어 있어요.');
@@ -7195,6 +7208,7 @@
       const lxPm = new THREE.PMREMGenerator(renderer); lxPm.compileEquirectangularShader();
       new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('./models/wooden_lounge_1k.hdr', (hdr) => {
         const lxEnv = lxPm.fromEquirectangular(hdr).texture;
+        window.__ktSharedEnvMap = lxEnv;
         [scenePlaza, sceneCity, sceneGuildCity, sceneCapy, scenePvp].forEach((sc) => {
           sc.environment = lxEnv;
           sc.traverse((o) => { if (o.material && o.material.isMeshStandardMaterial && o.material.metalness > 0.2) o.material.envMapIntensity = 0.42; });
@@ -7207,12 +7221,16 @@
   window.__ktLoadCasinoPBR = () => {
     if (__ktPbrLoaded) return;
     __ktPbrLoaded = true;
-    if (THREE.RGBELoader && THREE.PMREMGenerator && typeof renderer !== 'undefined') {
+    if (window.__ktSharedEnvMap) {
+      sceneCasino.environment = window.__ktSharedEnvMap;
+      sceneRoom.environment = window.__ktSharedEnvMap;
+    } else if (THREE.RGBELoader && THREE.PMREMGenerator && typeof renderer !== 'undefined') {
       try {
         const pmrem = new THREE.PMREMGenerator(renderer);
         pmrem.compileEquirectangularShader();
         new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('./models/wooden_lounge_1k.hdr', (hdr) => {
           const envMap = pmrem.fromEquirectangular(hdr).texture;
+          window.__ktSharedEnvMap = envMap;
           sceneCasino.environment = envMap;
           sceneRoom.environment = envMap;
           hdr.dispose(); pmrem.dispose();
