@@ -4509,21 +4509,21 @@
       h += `<div style="background:rgba(30,41,59,0.92);border:1px solid rgba(250,204,21,0.45);border-radius:12px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px">`
         + `<div style="font-size:11px;color:#F8FAFC"><b>현재:</b> ${CH_ICON[S.kind]?CH_ICON[S.kind][0]:'🧍'} ${CH_NAMES[S.kind]||S.kind} ${S.eq ? '· ' + (ACC_ICON[S.eq]||'') + ' 장착' : ''}</div>`
         + `<span style="font-size:10px;color:#FDE047;font-weight:800">미리보기 탭 → 10초 광장!</span></div>`;
-      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 스킨 <span style="color:#94A3B8;font-weight:600">무료 3종 · 티어 해금 5종 · P 상점</span></div><div style="font-size:10px;color:#94A3B8;margin:-2px 0 6px">내 최고 티어 ${getTierMeta(S.bestRank || 99).label} · 티어를 올리면 캐릭터가 한 종씩 해금!</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
+      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 스킨 <span style="color:#94A3B8;font-weight:600">무료 3종 · 티어 해금 5종 · P 상점</span></div><div style="font-size:10px;color:#94A3B8;margin:-2px 0 6px">내 최고 티어 ${getTierMeta(S.bestRank || 99).label} · 티어를 올리면 캐릭터가 한 종씩 해금!</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">`;
       CHAR_SHOP.forEach(([k, n, p, tierReq]) => {
         const own = S.chOwned.includes(k), on = S.kind === k;
         const treq = tierReq || 0, locked = !own && treq > 0;
         const [ic, bg] = CH_ICON[k] || ['✨', '#1E293B,#475569'];
         const hf = (k === 'midnight' || k === 'burgundy' || k === 'ivory');
         const sub = own ? (on ? '착용 중' : '보유 중') : (locked ? `🔒 ${getTierMeta(treq).label} 달성 시 해금` : p.toLocaleString() + 'P');
-        h += `<div style="background:${hf ? 'linear-gradient(160deg,rgba(28,24,19,0.96),rgba(12,11,10,0.94))' : 'rgba(15,23,42,0.85)'};border:${on ? '2px solid #FACC15' : (hf ? '1px solid rgba(217,179,106,0.6)' : '1px solid rgba(255,255,255,0.14)')};border-radius:14px;padding:8px;text-align:center;${locked ? 'opacity:0.78' : ''}">`
+        h += `<div style="background:${hf ? 'linear-gradient(160deg,rgba(28,24,19,0.96),rgba(12,11,10,0.94))' : 'rgba(15,23,42,0.85)'};border:${on ? '2px solid #FACC15' : (hf ? '1px solid rgba(217,179,106,0.6)' : '1px solid rgba(255,255,255,0.14)')};border-radius:14px;padding:6px;text-align:center;min-width:0;${locked ? 'opacity:0.78' : ''}">`
           + `<div style="height:54px;border-radius:10px;background:linear-gradient(135deg,${bg});display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:6px;${hf ? 'border:1px solid rgba(217,179,106,0.35)' : ''}">${ic}</div>`
-          + `<div style="font-size:11.5px;font-weight:800;color:${hf ? '#F3E3B8' : '#F8FAFC'};margin-bottom:2px;${hf ? 'font-family:var(--serif);letter-spacing:0.01em' : ''}">${n}</div>`
+          + `<div style="font-size:11px;font-weight:800;color:${hf ? '#F3E3B8' : '#F8FAFC'};margin-bottom:2px;line-height:1.25;word-break:keep-all;${hf ? 'font-family:var(--serif);letter-spacing:0.01em' : ''}">${n}</div>`
           + `<div style="font-size:10px;color:${locked ? '#FBBF24' : '#94A3B8'};margin-bottom:6px">${sub}</div>`
-          + `<div style="display:flex;gap:4px"><button class="chip" style="flex:1;padding:5px 0;font-size:10px" data-prev-ch="${k}">👁️ 미리보기</button>`
-          + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="eq">${on ? '착용 중' : '착용'}</button>`
-                 : locked ? `<button class="chip" style="flex:1;padding:5px 0;font-size:10px" disabled>🔒 티어</button>`
-                 : `<button class="chip acc" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="buy" ${S.pts < p ? 'disabled' : ''}>구매</button>`)
+          + `<div style="display:flex;gap:4px"><button class="chip" style="flex:1;min-width:0;padding:4px 0;font-size:9.5px;white-space:nowrap" data-prev-ch="${k}">👁️ 미리보기</button>`
+          + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;min-width:0;padding:4px 0;font-size:9.5px;white-space:nowrap" data-cs="${k}" data-cm="eq">${on ? '착용 중' : '착용'}</button>`
+                 : locked ? `<button class="chip" style="flex:1;min-width:0;padding:4px 0;font-size:9.5px;white-space:nowrap" disabled>🔒 티어</button>`
+                 : `<button class="chip acc" style="flex:1;min-width:0;padding:4px 0;font-size:9.5px;white-space:nowrap" data-cs="${k}" data-cm="buy" ${S.pts < p ? 'disabled' : ''}>구매</button>`)
           + `</div></div>`;
       });
       h += `</div><div style="font-size:11px;font-weight:800;color:#93C5FD;margin:8px 0 6px">🎀 액세서리 (입어보기 가능!)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`;
