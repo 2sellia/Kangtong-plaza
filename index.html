@@ -605,7 +605,8 @@
     </div>
     <div id="authUserBox" style="display:none;background:rgba(52,211,153,0.14);border:1px solid #34D399;border-radius:12px;padding:10px;margin-bottom:10px;font-size:12px;color:#A7F3D0"></div>
     <div id="authFormBox">
-      <div style="font-size:10.5px;color:#FCA5A5;background:rgba(127,29,29,0.35);border:1px solid rgba(248,113,113,0.45);border-radius:8px;padding:6px 8px;margin-bottom:8px;text-align:left;line-height:1.45">🔞 <b>만 14세 미만 아동은 가입할 수 없습니다.</b> 만 16세 미만은 법정대리인의 동의가 필요합니다. 가입 시 <button id="authTermsLink" style="background:none;border:0;color:#7DD3FC;text-decoration:underline;cursor:pointer;padding:0;font-size:10.5px">이용약관</button>·<button id="authPrivacyLink" style="background:none;border:0;color:#7DD3FC;text-decoration:underline;cursor:pointer;padding:0;font-size:10.5px">개인정보처리방침</button>에 동의한 것으로 봅니다.</div>
+      <div style="font-size:10.5px;color:#FCA5A5;background:rgba(127,29,29,0.35);border:1px solid rgba(248,113,113,0.45);border-radius:8px;padding:6px 8px;margin-bottom:8px;text-align:left;line-height:1.45">🔞 <b>만 14세 미만 아동은 가입할 수 없습니다.</b> 만 16세 미만은 법정대리인의 동의가 필요합니다. 가입 시 <button id="authTermsLink" style="background:none;border:0;color:#7DD3FC;text-decoration:underline;cursor:pointer;padding:0;font-size:10.5px">이용약관</button>·<button id="authPrivacyLink" style="background:none;border:0;color:#7DD3FC;text-decoration:underline;cursor:pointer;padding:0;font-size:10.5px">개인정보처리방침</button>에 동의합니다 (필수).</div>
+      <label style="display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#E2E8F0;background:rgba(255,255,255,0.06);border-radius:8px;padding:6px 8px;margin-bottom:8px;text-align:left;cursor:pointer"><input type="checkbox" id="authAgreeChk" style="margin-top:2px;accent-color:#D9B36A;flex-shrink:0"><span>이용약관 · 개인정보처리방침에 동의합니다 <b style="color:#FDE68A">(필수)</b></span></label>
       <input id="authEmail" type="email" placeholder="이메일 주소" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:13px;margin-bottom:7px" />
       <input id="authPw" type="password" placeholder="비밀번호 (6자 이상)" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:13px;margin-bottom:9px" />
       <div style="display:flex;gap:6px;margin-bottom:10px">
@@ -7222,6 +7223,7 @@
       aClose.onclick = () => { aModal.style.display = 'none'; };
       document.getElementById('authSignInBtn').onclick = async () => {
         const cli = getSB(); if (!cli) return;
+        if (!(document.getElementById('authAgreeChk') || {}).checked) { aMsg.textContent = '⚠️ 이용약관·개인정보처리방침에 먼저 동의해 주세요.'; return; }
         const email = document.getElementById('authEmail').value.trim();
         const password = document.getElementById('authPw').value;
         if (!email || !password) { aMsg.textContent = '이메일과 비밀번호를 입력해 주세요!'; return; }
@@ -7239,6 +7241,7 @@
       };
       document.getElementById('authSignUpBtn').onclick = async () => {
         const cli = getSB(); if (!cli) return;
+        if (!(document.getElementById('authAgreeChk') || {}).checked) { aMsg.textContent = '⚠️ 이용약관·개인정보처리방침에 먼저 동의해 주세요.'; return; }
         const email = document.getElementById('authEmail').value.trim();
         const password = document.getElementById('authPw').value;
         if (!email || password.length < 6) { aMsg.textContent = '이메일과 비밀번호 6자 이상 입력해 주세요!'; return; }
@@ -7252,6 +7255,7 @@
       };
       async function socialLogin(provider) {
         const cli = getSB(); if (!cli) return;
+        if (!(document.getElementById('authAgreeChk') || {}).checked) { aMsg.textContent = '⚠️ 이용약관·개인정보처리방침에 먼저 동의해 주세요.'; return; }
         aMsg.textContent = provider + ' 로그인 연결 중...';
         const { error } = await cli.auth.signInWithOAuth({
           provider,
