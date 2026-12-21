@@ -737,8 +737,8 @@
   function today() { return new Date().toISOString().slice(0, 10); }
 
   // ===== 데이터 =====
-  const CH_NAMES = { starter: '기본 인형', gothic: '고딕 걸', doll: '고퀄 여캐 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
-  const CH_COLS = { starter: 0x60A5FA, gothic: 0x1E1B24, doll: 0x3B82F6, blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
+  const CH_NAMES = { starter: '기본 인형', gothic: '고딕 걸', vrmtest: 'VRM 테스트', doll: '고퀄 여캐 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+  const CH_COLS = { starter: 0x60A5FA, gothic: 0x1E1B24, vrmtest: 0xA78BFA, doll: 0x3B82F6, blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
   const SHOP = [
     ['crown', '왕관', 50],
     ['shades', '선글라스', 30],
@@ -761,6 +761,7 @@
   const CHAR_SHOP = [
     ['gothic', '🖤 고딕 걸 (무료)', 0],
     ['starter', '🧍 기본 인형 (무료)', 0],
+    ['vrmtest', '🧪 VRM 테스트 (VRoid 무료)', 0],
     ['blob', '🥫 파스텔 깡통', 80],
     ['duck', '🐥 하찮은 오리', 100],
     ['acorn', '도토리 깡통 변신', 0, 12],
@@ -770,7 +771,7 @@
     ['sweetpotato', '🍠 멍한 고구마 변신', 0, 2],
     ['doll', '✨ 고퀄 여캐 아바타 (24본)', 500]
   ];
-  const FREE_CHARS = ['gothic', 'starter'];
+  const FREE_CHARS = ['gothic', 'starter', 'vrmtest'];
   const chTierReq = (k) => { const it = CHAR_SHOP.find(x => x[0] === k); return (it && it[3]) || 0; };
   const PETS = [
     ['chick', '병아리', 40, 0xFFD84D],
@@ -2065,6 +2066,122 @@
   __canGr.addColorStop(1.0, '#CDE8F0'); // 은은한 아이스 블루/민트
   __canCx.fillStyle = __canGr; __canCx.fillRect(0, 0, 64, 128);
   const __pastelCanTex = new THREE.CanvasTexture(__canCv);
+
+  // ===== VRM (VRoid Studio) 아바타 지원 =====
+  // VRM 0.x/1.0은 glTF 2.0 기반이라 three r128 GLTFLoader가 그대로 읽는다.
+  // 확장(VRMC_vrm / VRM)의 humanoid 본 목록을 읽어 IDLE/WALK/JUMP/DANCE를 절차적으로 구동한다.
+  function __ktVrmReadHumanoid(json) {
+    const ext = (json && json.extensions) || {};
+    const out = { version: null, nodes: {}, nodeNames: (json && json.nodes ? json.nodes.map(n => n.name || '') : []) };
+    const v1 = ext.VRMC_vrm;
+    if (v1 && v1.humanoid && v1.humanoid.humanBones) {
+      out.version = v1.specVersion || '1.0';
+      const hb = v1.humanoid.humanBones;
+      Object.keys(hb).forEach((k) => { const v = hb[k]; const idx = (v && typeof v === 'object') ? v.node : v; if (typeof idx === 'number') out.nodes[k] = idx; });
+      return out;
+    }
+    const v0 = ext.VRM;
+    if (v0 && v0.humanoid && Array.isArray(v0.humanoid.humanBones)) {
+      out.version = v0.specVersion || '0.0';
+      v0.humanoid.humanBones.forEach((it) => { if (it && it.bone && typeof it.node === 'number') out.nodes[it.bone] = it.node; });
+      return out;
+    }
+    return out;
+  }
+  const __ktVrmJbip = { Hips: 'hips', Spine: 'spine', Chest: 'chest', UpperChest: 'upperChest', Neck: 'neck', Head: 'head',
+    L_Shoulder: 'leftShoulder', L_UpperArm: 'leftUpperArm', L_LowerArm: 'leftLowerArm', L_Hand: 'leftHand',
+    R_Shoulder: 'rightShoulder', R_UpperArm: 'rightUpperArm', R_LowerArm: 'rightLowerArm', R_Hand: 'rightHand',
+    L_UpperLeg: 'leftUpperLeg', L_LowerLeg: 'leftLowerLeg', L_Foot: 'leftFoot', L_ToeBase: 'leftToes',
+    R_UpperLeg: 'rightUpperLeg', R_LowerLeg: 'rightLowerLeg', R_Foot: 'rightFoot', R_ToeBase: 'rightToes' };
+  const __vrmQ = new THREE.Quaternion();
+  // 모델 공간 회전(Rx·Rz·Ry)을 부모 rest 기준 로컬 축으로 옮겨 본 rest 포즈 위에 합성
+  function __ktVrmPose(b, rx, ry, rz) {
+    if (!b) return;
+    b.bone.quaternion.copy(b.rest);
+    if (ry) { __vrmQ.setFromAxisAngle(b.ay, ry); b.bone.quaternion.premultiply(__vrmQ); }
+    if (rz) { __vrmQ.setFromAxisAngle(b.az, rz); b.bone.quaternion.premultiply(__vrmQ); }
+    if (rx) { __vrmQ.setFromAxisAngle(b.ax, rx); b.bone.quaternion.premultiply(__vrmQ); }
+  }
+  function __ktBuildVrmRig(proto, clone, body) {
+    if (!proto || !proto.boneNames) return null;
+    body.updateWorldMatrix(true, true);
+    const byName = {};
+    clone.traverse((o) => { if (o.name && !byName[o.name]) byName[o.name] = o; });
+    const bodyI = new THREE.Quaternion(); body.getWorldQuaternion(bodyI).invert();
+    const pq = new THREE.Quaternion();
+    const bones = {};
+    const want = ['hips', 'spine', 'chest', 'upperChest', 'neck', 'head', 'leftShoulder', 'rightShoulder', 'leftUpperArm', 'rightUpperArm', 'leftLowerArm', 'rightLowerArm', 'leftUpperLeg', 'rightUpperLeg', 'leftLowerLeg', 'rightLowerLeg', 'leftFoot', 'rightFoot'];
+    want.forEach((k) => {
+      const nm = proto.boneNames[k];
+      const obj = nm ? byName[nm] : null;
+      if (!obj) return;
+      const rest = obj.quaternion.clone();
+      if (obj.parent) obj.parent.getWorldQuaternion(pq); else pq.identity();
+      const invP = bodyI.clone().multiply(pq).invert();
+      bones[k] = {
+        bone: obj, rest,
+        ax: new THREE.Vector3(1, 0, 0).applyQuaternion(invP).normalize(),
+        ay: new THREE.Vector3(0, 1, 0).applyQuaternion(invP).normalize(),
+        az: new THREE.Vector3(0, 0, 1).applyQuaternion(invP).normalize()
+      };
+    });
+    proto.rigBones = Object.keys(bones);
+    if (!bones.hips && !bones.leftUpperLeg && !bones.spine) return null;
+    return {
+      bones, clone, baseY: clone.position.y, state: 'Idle',
+      cur: { legL: 0, legR: 0, kneeL: 0.04, kneeR: 0.04, armSwingL: 0, armSwingR: 0, armDownL: -1.18, armDownR: 1.18, elbowL: -0.18, elbowR: 0.18, spineX: 0.02, spineZ: 0, chestX: 0, headY: 0, headX: 0, bob: 0 }
+    };
+  }
+  function __ktUpdateVrmRig(rig, t, dt) {
+    const tg = { legL: 0, legR: 0, kneeL: 0, kneeR: 0, armSwingL: 0, armSwingR: 0, armDownL: -1.18, armDownR: 1.18, elbowL: -0.18, elbowR: 0.18, spineX: 0.02, spineZ: 0, chestX: 0, headY: 0, headX: 0, bob: 0 };
+    const st = rig.state || 'Idle';
+    if (st === 'Walk' || st === 'Run') {
+      const ph = t * 9.5, s = Math.sin(ph);
+      tg.legL = s * 0.5; tg.legR = -s * 0.5;
+      tg.kneeL = Math.max(0, -s) * 0.85; tg.kneeR = Math.max(0, s) * 0.85;
+      tg.armSwingL = -s * 0.42; tg.armSwingR = s * 0.42;
+      tg.elbowL = -0.42; tg.elbowR = 0.42;
+      tg.spineX = 0.07; tg.spineZ = s * 0.035; tg.headY = -s * 0.05;
+      tg.bob = Math.abs(s) * 0.05;
+    } else if (st === 'Jump') {
+      tg.legL = -0.32; tg.legR = -0.32; tg.kneeL = 0.72; tg.kneeR = 0.72;
+      tg.armSwingL = -0.35; tg.armSwingR = -0.35; tg.armDownL = -0.95; tg.armDownR = 0.95;
+      tg.elbowL = -0.55; tg.elbowR = 0.55; tg.spineX = 0.1;
+    } else if (st === 'Dance') {
+      const ph = t * 6.4, s = Math.sin(ph), c = Math.cos(ph);
+      tg.armDownL = 0.45 + s * 0.95; tg.armDownR = -0.45 + s * 0.95;
+      tg.armSwingL = 0.12; tg.armSwingR = 0.12;
+      tg.elbowL = -0.55; tg.elbowR = 0.55;
+      tg.spineZ = c * 0.16; tg.spineX = 0.03 + Math.abs(s) * 0.06;
+      tg.headY = s * 0.22; tg.headX = 0.05;
+      tg.kneeL = Math.abs(s) * 0.22; tg.kneeR = Math.abs(c) * 0.22;
+      tg.bob = Math.abs(s) * 0.055;
+    } else {
+      const br = Math.sin(t * 1.9);
+      tg.spineX = 0.02 + br * 0.018; tg.chestX = Math.sin(t * 1.9 + 0.4) * 0.016;
+      tg.headY = Math.sin(t * 0.65) * 0.12; tg.headX = Math.sin(t * 0.9 + 0.6) * 0.025;
+      tg.armSwingL = Math.sin(t * 1.9) * 0.03; tg.armSwingR = -Math.sin(t * 1.9) * 0.03;
+      tg.armDownL = -1.18 + Math.sin(t * 0.7) * 0.025; tg.armDownR = 1.18 - Math.sin(t * 0.7) * 0.025;
+      tg.kneeL = 0.04; tg.kneeR = 0.04;
+      tg.bob = br * 0.012;
+    }
+    const k = Math.min(1, dt * 10);
+    const cur = rig.cur;
+    for (const key in tg) cur[key] += (tg[key] - cur[key]) * k;
+    const b = rig.bones;
+    __ktVrmPose(b.leftUpperLeg, cur.legL, 0, 0);
+    __ktVrmPose(b.rightUpperLeg, cur.legR, 0, 0);
+    __ktVrmPose(b.leftLowerLeg, cur.kneeL, 0, 0);
+    __ktVrmPose(b.rightLowerLeg, cur.kneeR, 0, 0);
+    __ktVrmPose(b.leftUpperArm, cur.armSwingL, 0, cur.armDownL);
+    __ktVrmPose(b.rightUpperArm, cur.armSwingR, 0, cur.armDownR);
+    __ktVrmPose(b.leftLowerArm, 0, cur.elbowL, 0);
+    __ktVrmPose(b.rightLowerArm, 0, cur.elbowR, 0);
+    __ktVrmPose(b.spine, cur.spineX, 0, cur.spineZ);
+    __ktVrmPose(b.chest, cur.chestX, 0, 0);
+    __ktVrmPose(b.head, cur.headX, cur.headY, 0);
+    rig.clone.position.y = rig.baseY + cur.bob;
+  }
   function buildChar(kind, beg, eq = '', isGold = false, rank = 1) {
     const wear = beg ? 2 : (rank >= 23 ? 2 : (rank >= 13 ? 1 : 0)); // 0=멀쩡, 1=살짝망가짐, 2=심하게망가짐!
     const g = new THREE.Group();
@@ -2220,6 +2337,93 @@
             window[__waitKey] = [];
           }, undefined, (err) => {
             console.warn('Rigged GLB load failed:', err);
+          });
+        }
+      }
+    } else if (kind === 'vrmtest') {
+      // 🧪 VRoid Studio 무료 VRM(0.x/1.0) 테스트 스킨 — glTF 기반이라 GLTFLoader(r128)가 그대로 읽는다.
+      g.userData.baseBodyY = 0;
+      window.__ktVrmRigs = window.__ktVrmRigs || [];
+      const mountVrm = (proto) => {
+        const clone = (THREE.SkeletonUtils && THREE.SkeletonUtils.clone) ? THREE.SkeletonUtils.clone(proto.root) : proto.root.clone(true);
+        body.add(clone);
+        let rig = null;
+        try { rig = __ktBuildVrmRig(proto, clone, body); } catch (e) { console.warn('VRM rig build failed:', e); }
+        if (rig) {
+          const playAnim = (name) => { rig.state = name || 'Idle'; g.userData.glbActive = rig.state; };
+          g.userData.playAnim = playAnim;
+          g.userData.glbActions = { Idle: 1, Walk: 1, Run: 1, Jump: 1, Dance: 1 };
+          g.userData.vrmRig = rig;
+          playAnim('Idle');
+          __ktUpdateVrmRig(rig, 0, 1);
+          window.__ktVrmRigs.push({ g, update: (t, dt) => __ktUpdateVrmRig(rig, t, dt) });
+          if (window.__ktVrmRigs.length > 60) window.__ktVrmRigs = window.__ktVrmRigs.filter((it) => it && it.g && it.g.parent);
+        }
+      };
+      body.position.y = 0;
+      if (isGold) {
+        const gHalo = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.036, 10, 32), new THREE.MeshBasicMaterial({ color: 0xFDE047 }));
+        gHalo.rotation.x = Math.PI / 2; gHalo.position.y = 0.05; g.add(gHalo);
+      }
+      if (window.__vrmTestProto) {
+        mountVrm(window.__vrmTestProto);
+      } else {
+        window.__vrmTestWaiters = window.__vrmTestWaiters || [];
+        window.__vrmTestWaiters.push(mountVrm);
+        if (!window.__vrmTestLoading && THREE.GLTFLoader) {
+          window.__vrmTestLoading = true;
+          const vrmLoader = new THREE.GLTFLoader();
+          vrmLoader.load('models/vrmtest.vrm', (gltf) => {
+            const root = gltf.scene || gltf.scenes[0];
+            const json = (gltf.parser && gltf.parser.json) || {};
+            const hum = __ktVrmReadHumanoid(json);
+            const wrap = new THREE.Group();
+            wrap.add(root);
+            // VRM 0.x는 -Z가 정면이라 180° 돌려 게임 캐릭터(+Z 정면)와 맞춘다
+            if (hum.version && String(hum.version).charAt(0) === '0') root.rotation.y = Math.PI;
+            wrap.updateMatrixWorld(true);
+            const box = new THREE.Box3().setFromObject(wrap);
+            const size = new THREE.Vector3(); box.getSize(size);
+            const center = new THREE.Vector3(); box.getCenter(center);
+            const s = 2.55 / Math.max(size.y, 0.001); // gothic GLB와 같은 키(2.55)로 정규화
+            wrap.scale.setScalar(s);
+            wrap.position.set(-center.x * s, -box.min.y * s, -center.z * s);
+            const matsSeen = {};
+            let meshCount = 0, skinnedCount = 0, texCount = 0, matCount = 0;
+            wrap.traverse((obj) => {
+              if (!obj.isMesh) return;
+              meshCount++; if (obj.isSkinnedMesh) skinnedCount++;
+              obj.castShadow = false; obj.receiveShadow = false; obj.frustumCulled = false;
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              mats.forEach((m) => {
+                if (!m || matsSeen[m.uuid]) return; matsSeen[m.uuid] = 1; matCount++;
+                if (m.map) { m.map.encoding = THREE.sRGBEncoding; texCount++; } // MToon/베이스컬러 텍스처 색 보정
+                if (m.isMeshStandardMaterial) {
+                  if (m.map) { m.emissiveMap = m.map; m.emissive = new THREE.Color(0xFFFFFF); m.emissiveIntensity = 0.45; }
+                  m.metalness = 0.0; m.roughness = 0.72;
+                }
+                m.needsUpdate = true;
+              });
+            });
+            // humanoid 본 이름 매핑: VRMC_vrm(1.0)/VRM(0.x) 확장 → node 인덱스 → 노드 이름
+            const boneNames = {};
+            Object.keys(hum.nodes).forEach((k) => { const nm = hum.nodeNames[hum.nodes[k]]; if (nm) boneNames[k] = nm; });
+            if (!Object.keys(boneNames).length) {
+              wrap.traverse((o) => {
+                const m = /^J_Bip_(C|L|R)_([A-Za-z]+)$/.exec(String(o.name || ''));
+                if (!m) return;
+                const key = m[1] === 'C' ? m[2] : (m[1] + '_' + m[2]);
+                if (__ktVrmJbip[key] && !boneNames[__ktVrmJbip[key]]) boneNames[__ktVrmJbip[key]] = o.name;
+              });
+            }
+            const proto = { root: wrap, boneNames, version: hum.version || 'unknown', rigBones: [] };
+            window.__vrmTestProto = proto;
+            window.__ktVrmTestInfo = { version: proto.version, humanoidMapped: Object.keys(boneNames).length, humanoidTotal: Object.keys(hum.nodes).length, heightScale: +s.toFixed(4), srcHeight: +size.y.toFixed(3), meshes: meshCount, skinned: skinnedCount, materials: matCount, textured: texCount };
+            (window.__vrmTestWaiters || []).forEach((fn) => { try { fn(proto); } catch (e) {} });
+            window.__vrmTestWaiters = [];
+          }, undefined, (err) => {
+            console.warn('VRM load failed:', err);
+            window.__vrmTestWaiters = []; window.__vrmTestLoading = false;
           });
         }
       }
@@ -3605,7 +3809,7 @@
         renderSheet();
       });
     } else if (activeTab === 'shop') {
-      const CH_ICON = { doll: ['🧍', '#1E3A8A,#3B82F6'], blob: ['🥫', '#831843,#F472B6'], acorn: ['📦', '#78350F,#F59E0B'], cloud: ['☁️', '#0C4A6E,#38BDF8'], potato: ['🥔', '#713F12,#EAB308'], cat: ['🐤', '#9A3412,#FB923C'], duck: ['🐥', '#713F12,#FDE047'], sweetpotato: ['🍠', '#4C1D95,#A78BFA'], starter: ['🧍', '#1E3A8A,#60A5FA'], gothic: ['🖤', '#1E1B24,#7C3AED'] };
+      const CH_ICON = { doll: ['🧍', '#1E3A8A,#3B82F6'], blob: ['🥫', '#831843,#F472B6'], acorn: ['📦', '#78350F,#F59E0B'], cloud: ['☁️', '#0C4A6E,#38BDF8'], potato: ['🥔', '#713F12,#EAB308'], cat: ['🐤', '#9A3412,#FB923C'], duck: ['🐥', '#713F12,#FDE047'], sweetpotato: ['🍠', '#4C1D95,#A78BFA'], starter: ['🧍', '#1E3A8A,#60A5FA'], gothic: ['🖤', '#1E1B24,#7C3AED'], vrmtest: ['🧪', '#1E1B4B,#A78BFA'] };
       const ACC_ICON = { crown: '👑', shades: '🕶️', mushhat: '🍄', halo: '😇', headphones: '🎧', bunny: '🐰', cap: '🧢', wings: '🪽', devil: '😈', catEars: '🐱', sword: '⚔️', cape: '🦸', wizard: '🧙', flower: '🌸', bfly: '🦋' };
       h = hdr('👑 꾸미기 & 캐릭터 상점');
       checkTierUnlocks(true);
@@ -3613,7 +3817,7 @@
       h += `<div style="background:rgba(30,41,59,0.92);border:1px solid rgba(250,204,21,0.45);border-radius:12px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px">`
         + `<div style="font-size:11px;color:#F8FAFC"><b>현재:</b> ${CH_ICON[S.kind]?CH_ICON[S.kind][0]:'🧍'} ${CH_NAMES[S.kind]||S.kind} ${S.eq ? '· ' + (ACC_ICON[S.eq]||'') + ' 장착' : ''}</div>`
         + `<span style="font-size:10px;color:#FDE047;font-weight:800">미리보기 탭 → 10초 광장!</span></div>`;
-      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 스킨 <span style="color:#94A3B8;font-weight:600">무료 2종 · 티어 해금 5종 · P 상점</span></div><div style="font-size:10px;color:#94A3B8;margin:-2px 0 6px">내 최고 티어 ${getTierMeta(S.bestRank || 99).label} · 티어를 올리면 캐릭터가 한 종씩 해금!</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
+      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 스킨 <span style="color:#94A3B8;font-weight:600">무료 3종 · 티어 해금 5종 · P 상점</span></div><div style="font-size:10px;color:#94A3B8;margin:-2px 0 6px">내 최고 티어 ${getTierMeta(S.bestRank || 99).label} · 티어를 올리면 캐릭터가 한 종씩 해금!</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
       CHAR_SHOP.forEach(([k, n, p, tierReq]) => {
         const own = S.chOwned.includes(k), on = S.kind === k;
         const treq = tierReq || 0, locked = !own && treq > 0;
@@ -4640,6 +4844,14 @@
       for (let i = 0; i < window.__ktGlbMixers.length; i++) {
         const it = window.__ktGlbMixers[i];
         if (it && it.mixer) it.mixer.update(dt);
+      }
+    }
+    // VRM 스킨 절차적 모션(IDLE/WALK/JUMP/DANCE) 구동 + 제거된 캐릭터 정리
+    if (window.__ktVrmRigs && window.__ktVrmRigs.length) {
+      for (let i = window.__ktVrmRigs.length - 1; i >= 0; i--) {
+        const vr = window.__ktVrmRigs[i];
+        if (!vr || !vr.g || !vr.g.parent) { window.__ktVrmRigs.splice(i, 1); continue; }
+        try { vr.update(t, dt); } catch (e) {}
       }
     }
 
@@ -6963,7 +7175,7 @@
       hits.sort((a, b) => a.d[0].distance - b.d[0].distance);
       const { id, p } = hits[0];
       selPeer = { id, nick: p.nick || id };
-      const kindMap = { starter: '기본 인형', gothic: '고딕 걸 VIP (24본)', doll: '24본 고퀄 여캐', blob: '파스텔 깡통', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+      const kindMap = { starter: '기본 인형', gothic: '고딕 걸 VIP (24본)', vrmtest: 'VRM 테스트 (VRoid 무료)', doll: '24본 고퀄 여캐', blob: '파스텔 깡통', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
       const actMap = { beg: '🙏 구걸 중', dance: '💃 댄스 중', jump: '🦘 점프 중', bow: '🙇 인사 중', fire: '🔥 불타오름' };
       document.getElementById('piNick').textContent = `👤 ${selPeer.nick}`;
       document.getElementById('piMeta').innerHTML =
