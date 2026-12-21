@@ -16,6 +16,10 @@
 <meta name="twitter:title" content="깡통광장 3D · Kangtong Plaza" />
 <meta name="twitter:image" content="https://2sellia.github.io/Kangtong-plaza/og-thumb.png" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- KT-ADS-HEAD: 📺 AdSense 승인 후 이 자리에 AdSense 코드 2줄을 붙여넣으세요.
+     · 정확한 코드 2줄과 ca-pub-XXXXXXXXXXXXXXXX(게시자 ID) 교체 위치는 ads-setup-guide.md 4-(1) 참고.
+     · 붙이면 게임이 window.adBreak 를 자동 감지해 AdSense H5 Games Ads 모드로 켜집니다(게임 코드 수정 0).
+     · 승인 전에는 이 주석만 있고 아무 광고 스크립트도 로드하지 않아 버튼이 "광고 준비 중"으로 폴백합니다. -->
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root {
@@ -324,6 +328,10 @@
     <button class="chip" data-rps="1" style="flex:1;min-width:0;padding:8px 4px;font-size:13px;font-weight:900;border-color:#FACC15;color:#FEF08A">✊ 바위</button>
     <button class="chip" data-rps="2" style="flex:1;min-width:0;padding:8px 4px;font-size:13px;font-weight:900;border-color:#34D399;color:#6EE7B7">🖐️ 보</button>
   </div>
+  <div id="pvpAdBox" style="display:none;gap:8px;justify-content:center;margin-top:10px">
+    <button id="pvpAdRetry" class="chip" style="flex:1;min-width:0;padding:8px 6px;font-size:12px;font-weight:900;border-color:#FDE047;color:#FEF08A;background:rgba(253,224,71,0.10)">📺 광고 보고 한 번 더</button>
+    <button id="pvpAdClose" class="chip" style="flex:0 0 auto;min-width:0;padding:8px 10px;font-size:12px">닫기</button>
+  </div>
 </div>
 <div id="userPop" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:28;background:rgba(12,6,22,0.96);border:2px solid #FCA311;border-radius:18px;padding:24px 18px 16px;min-width:265px;color:#FFF8EC;box-shadow:0 16px 42px rgba(0,0,0,0.75);overflow:visible">
   <div id="upWings" style="position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:240px;height:68px;pointer-events:none;display:flex;align-items:center;justify-content:center"></div>
@@ -582,6 +590,10 @@
     <div id="baTitle" style="font-size:15px;font-weight:900;color:#FEF08A;margin-bottom:14px">🪙 동전 던지는 중...</div>
     <div id="baStage" style="height:132px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px"></div>
     <div id="baResult" style="font-size:14px;font-weight:800;min-height:24px;color:#E2E8F0">결과 확인 중...</div>
+    <div id="baAdBox" style="display:none;flex-direction:column;gap:8px;margin-top:12px">
+      <button id="baAdRetry" class="chip" style="width:100%;padding:9px 6px;font-size:12.5px;font-weight:900;border-color:#FDE047;color:#FEF08A;background:rgba(253,224,71,0.10)">📺 광고 보고 한 번 더</button>
+      <button id="baAdClose" class="chip" style="width:100%;padding:7px 6px;font-size:12px">닫기</button>
+    </div>
   </div>
 </div>
 <div id="onboardModal" style="display:none;position:fixed;inset:0;z-index:80;background:rgba(6,8,18,0.84);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px">
@@ -1264,6 +1276,7 @@
     clearTimeout(toastTm);
     toastTm = setTimeout(() => el.classList.remove('show'), 2200);
   }
+  window.__ktToast = toast;   // 다른 스크립트 블록(광고 모듈)에서도 안내 문구를 띄우기 위해 노출
 
   // ===== Three.js 씬 3개 (광장 / 실내 3D 룸 / PvP 1:1 대결 아레나) =====
   const scenePlaza = new THREE.Scene();
@@ -3438,7 +3451,7 @@
   const sheet = document.getElementById('sheet');
 
   function runPvpMatch(oppName) {
-    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 내일 5장이 다시 채워져요'); return; }
+    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
     sfx('tap');
 
     // 전용 1:1 PvP 듀얼 아레나 진입! (P는 오가지 않고 티켓 1장 + 승패 전적만 쌓인다)
@@ -3459,6 +3472,37 @@
     sheet.classList.remove('open'); activeTab = '';
     const hud = document.getElementById('pvpHud');
     const choicesEl = document.getElementById('pvpChoices');
+    const pvpAdBox = document.getElementById('pvpAdBox');
+    pvpAdBox.style.display = 'none';
+    let pvpCloseTimer = 0, pvpAdBusy = false;
+    function closePvpDuel() {
+      clearTimeout(pvpCloseTimer);
+      pvpAdBox.style.display = 'none';
+      hud.style.display = 'none';
+      viewMode = 'plaza';
+      tYaw = 0.0; tPitch = 0.28; tDist = 15.5;
+      updatePts();
+    }
+    function showPvpAdRetry(opp) {
+      // 📺 [보상형 자리 ①] 대결 패배 후 "광고 보고 한 번 더"
+      //    광고를 끝까지 본 뒤에만 onRewarded → 서버 보상표 claim_reward('ad_retry')로 티켓 +1 → 같은 상대와 재대결.
+      pvpAdBusy = false;
+      const st = (window.__ktAds && window.__ktAds.quota) ? window.__ktAds.quota('ad_retry') : { left: 1 };
+      const btn = document.getElementById('pvpAdRetry');
+      btn.disabled = st.left <= 0;
+      btn.textContent = st.left > 0 ? `📺 광고 보고 한 번 더 (오늘 ${st.left}회 남음)` : '📺 오늘 광고 다시하기 3회 모두 사용';
+      pvpAdBox.style.display = 'flex';
+      clearTimeout(pvpCloseTimer);
+      pvpCloseTimer = setTimeout(closePvpDuel, 20000);
+      document.getElementById('pvpAdClose').onclick = closePvpDuel;
+      btn.onclick = () => {
+        if (pvpAdBusy || btn.disabled) return;
+        pvpAdBusy = true; btn.disabled = true; btn.textContent = '📺 광고 보는 중...';
+        window.__ktAds.showRewarded('ad_retry', function (res) {
+          if (res && res.ok) { clearTimeout(pvpCloseTimer); pvpAdBox.style.display = 'none'; hud.style.display = 'none'; runPvpMatch(opp); }
+        }, { onEnd: function (ok) { if (!ok) { pvpAdBusy = false; btn.disabled = false; btn.textContent = '📺 광고 보고 한 번 더'; } } });
+      };
+    }
     const rpsEmoji = ['✌️', '✊', '🖐️'];
     const rpsName = ['가위', '바위', '보'];
     document.getElementById('pvpHudTitle').textContent = `⚔️ 1:1 대결 · 🎟️ 티켓 1장 (P 없음)`;
@@ -3481,7 +3525,7 @@
         window.__ktBetPlay('pvp', String(myPick)).then(res => {
           if (!res || !res.ok) {
             locked = false;
-            toast((res && String(res.error || '').includes('no_tickets')) ? '🎟️ 오늘 티켓을 다 썼어요!' : '⚠️ 지금은 대결을 진행할 수 없어요');
+            toast((res && String(res.error || '').includes('no_tickets')) ? '🎟️ 오늘 티켓 다 씀! 대결 탭에서 📺 광고로 +1' : '⚠️ 지금은 대결을 진행할 수 없어요');
             return;
           }
           const opPick = (res.detail && res.detail.op != null) ? +res.detail.op : 0;
@@ -3500,13 +3544,9 @@
             document.getElementById('pvpHudRes').textContent = `💥 패배... (${rpsName[myPick]} vs ${rpsName[opPick]}) · 전적 ${wl} (P는 그대로)`;
             sfx('lose');
             save(); updatePts(); rebuildMe();
+            showPvpAdRetry(oppName);
           }
-          setTimeout(() => {
-            hud.style.display = 'none';
-            viewMode = 'plaza';
-            tYaw = 0.0; tPitch = 0.28; tDist = 15.5;
-            updatePts();
-          }, 2100);
+          if (res.win) setTimeout(closePvpDuel, 2100);
         });
       };
     });
@@ -3623,6 +3663,19 @@
     if (activeTab) renderSheet();
   }
 
+  // 📺 광고 "한 번 더": 패배한 티켓 대결(같은 종목·같은 선택)을 즉시 다시 시작한다.
+  window.__ktReplayLastBet = function () {
+    const last = window.__ktLastBet || null;
+    if (!last) return false;
+    if (activeTab !== 'bet') { try { setTab('bet'); } catch (e) {} }
+    betMode = last.mode;
+    try { renderSheet(); } catch (e) {}
+    const btn = sheet.querySelector('.bet-opt[data-play="' + last.pick + '"]');
+    if (btn) { btn.click(); return true; }
+    toast('🎟️ 대결 탭에서 다시 도전해 주세요!');
+    return false;
+  };
+
   function renderSheet() {
     const hdr = (t) => `<div class="sheet-hdr"><h2>${t}</h2><button class="close-x" id="closeSh">✕</button></div>`;
     let h = '';
@@ -3650,8 +3703,16 @@
       const tk = (typeof window.__ktTickets === 'function') ? window.__ktTickets() : 5;
       const earnedToday = (S.betDate === today()) ? Math.max(0, Math.floor(S.betEarned || 0)) : 0;
       const capLeft = Math.max(0, 150 - earnedToday);
+      // 📺 [보상형 자리 ②] 오늘 티켓을 다 쓴 뒤 "광고로 티켓 +1" (하루 상한 3회 · 서버 claim_reward('ad_ticket'))
+      const adQ = (window.__ktAds && window.__ktAds.quota) ? window.__ktAds.quota('ad_ticket') : { left: 3, limit: 3, used: 0 };
+      const adTicketRow = tk > 0
+        ? `<div style="font-size:10.5px;color:#FDE68A;margin:-2px 0 8px 2px">📺 티켓을 다 쓰면 광고로 +1 (오늘 ${adQ.left}/${adQ.limit}회 남음)</div>`
+        : (adQ.left > 0
+          ? `<button class="chip" id="adTicketBtn" style="width:100%;padding:10px;margin-bottom:8px;font-weight:900;font-size:12.5px;border-color:#FDE047;color:#FEF08A;background:rgba(253,224,71,0.10)">📺 광고 보고 티켓 +1 (오늘 ${adQ.left}회 남음 · 하루 ${adQ.limit}회)</button>`
+          : `<div style="font-size:11px;color:#FCA5A5;background:rgba(127,29,29,0.30);border:1px solid rgba(248,113,113,0.4);border-radius:10px;padding:7px 10px;margin-bottom:8px;text-align:center">📺 오늘 광고 티켓 보상(${adQ.limit}회)을 모두 받았어요. 내일 다시 충전돼요!</div>`);
       h = hdr('🎟️ 티켓 대결 & PvP')
         + `<div style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.5);border-radius:12px;padding:7px 10px;margin-bottom:8px;font-size:11px;color:#A7F3D0;text-align:left;line-height:1.55">🎟️ <b>오늘 남은 티켓 ${tk}장</b> (매일 5장 무료 지급)<br>P는 걸지 않아요! 이기면 <b>고정 소량 보상</b>만 받아요 · 오늘 남은 보상 <b>${capLeft}P</b> / 150P</div>`
+        + adTicketRow
         + `<div class="tabs">`
         + [['crowd','군중'],['coin','동전'],['dice','홀짝'],['roulette','룰렛'],['pvp','⚔️PvP']].map(([k,n])=>`<button data-bm="${k}" class="${betMode===k?'active':''}">${n}</button>`).join('')
         + `</div>`;
@@ -3669,12 +3730,18 @@
         h += `<div style="font-size:12px;color:var(--muted)">3색 룰렛 한 판! (🎟️ 1장)</div><div class="bet-grid tri"><button class="bet-opt" data-play="yellow">노랑<small>+10P</small></button><button class="bet-opt" data-play="blue">파랑<small>+10P</small></button><button class="bet-opt" data-play="gold">황금 깡통<small>+40P</small></button></div>`;
       }
       sheet.innerHTML = h;
+      const adTb = sheet.querySelector('#adTicketBtn');
+      if (adTb) adTb.onclick = () => {
+        if (adTb.disabled) return;
+        adTb.disabled = true; adTb.textContent = '📺 광고 불러오는 중...';
+        window.__ktAds.showRewarded('ad_ticket', function () { try { sfx('win'); } catch (e) {} }, { onEnd: function () { try { renderSheet(); } catch (e) {} } });
+      };
       sheet.querySelectorAll('[data-bm]').forEach(b=>b.onclick=()=>{betMode=b.dataset.bm;sfx('tap');renderSheet();});
       sheet.querySelectorAll('[data-opp]').forEach(b=>b.onclick=()=>{pvpSel=b.dataset.opp;sfx('tap');renderSheet();});
       const psb = sheet.querySelector('#pvpSendBtn');
       if (psb) psb.onclick = () => {
         const opp = pvpSel;
-        if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 내일 5장이 다시 채워져요'); return; }
+        if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
         sfx('tap');
         toast(`📨 ${opp}에게 티켓 대결 신청을 보냈어요...`);
         setTimeout(() => {
@@ -3685,11 +3752,13 @@
       sheet.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{
         const pick = b.dataset.play;
         const modeNow = betMode;
-        if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 내일 5장이 다시 채워져요'); return; }
+        window.__ktLastBet = { mode: modeNow, pick: pick };   // 📺 패배 후 "광고 보고 한 번 더"가 같은 종목·같은 선택으로 재도전
+        clearTimeout(window.__ktBetAdCloseT); const __baB = document.getElementById('baAdBox'); if (__baB) __baB.style.display = 'none';
+        if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
         sfx('tap');
         window.__ktBetPlay(modeNow, pick).then(res => {
           if (!res || !res.ok) {
-            if (res && String(res.error || '').includes('no_tickets')) toast('🎟️ 오늘 티켓을 다 썼어요!');
+            if (res && String(res.error || '').includes('no_tickets')) toast('🎟️ 오늘 티켓 다 씀! 대결 탭에서 📺 광고로 +1');
             else toast('⚠️ 지금은 대결을 진행할 수 없어요. 잠시 후 다시 시도해 주세요.');
             renderSheet(); return;
           }
@@ -3774,7 +3843,24 @@
             }
             updatePts(); rebuildMe();
             if (activeTab === 'bet') renderSheet();
-            setTimeout(() => { modal.style.display = 'none'; }, 1050);
+            if (won) {
+              setTimeout(() => { modal.style.display = 'none'; }, 1050);
+            } else {
+              // 📺 [보상형 자리 ①-a] 티켓 대결 패배: 모달을 유지하고 "광고 보고 한 번 더" 버튼을 띄운다.
+              //    광고를 끝까지 본 뒤에만 onRewarded → claim_reward('ad_retry')로 티켓 +1 → __ktReplayLastBet()이 같은 선택으로 자동 재도전.
+              const __box = document.getElementById('baAdBox');
+              const __btn = document.getElementById('baAdRetry');
+              if (__box && window.__ktAds && window.__ktAds.quota) {
+                const q = window.__ktAds.quota('ad_retry');
+                __btn.disabled = q.left <= 0;
+                __btn.textContent = q.left > 0 ? `📺 광고 보고 한 번 더 (오늘 ${q.left}회 남음)` : '📺 오늘 광고 다시하기 3회 모두 사용';
+                __box.style.display = 'flex';
+                clearTimeout(window.__ktBetAdCloseT);
+                window.__ktBetAdCloseT = setTimeout(() => { modal.style.display = 'none'; __box.style.display = 'none'; }, 30000);
+              } else {
+                setTimeout(() => { modal.style.display = 'none'; }, 3000);
+              }
+            }
           }, waitMs);
         });
       });
@@ -4409,7 +4495,7 @@
   });
   document.getElementById('upPvpBtn').onclick = () => {
     if (!popUser) return;
-    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 내일 다시 채워져요'); return; }
+    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
     const targetName = popUser.name;
     userPop.style.display = 'none';
     toast(`📨 ${targetName}에게 티켓 대결 신청을 보냈어요...`);
@@ -4482,9 +4568,9 @@
   document.getElementById('evtCloseBtn').onclick = () => { document.getElementById('evtBox').style.display = 'none'; };
   document.getElementById('airdropBtn').onclick = () => { triggerAirdrop(); document.getElementById('evtBox').style.display = 'none'; };
   document.getElementById('jpBuyBtn').onclick = () => {
-    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 내일 5장이 다시 채워져요'); return; }
+    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
     window.__ktBetPlay('lottery', 'draw').then(res => {
-      if (!res || !res.ok) { toast((res && String(res.error || '').includes('no_tickets')) ? '🎟️ 오늘 티켓을 다 썼어요!' : '⚠️ 지금은 응모할 수 없어요'); return; }
+      if (!res || !res.ok) { toast((res && String(res.error || '').includes('no_tickets')) ? '🎟️ 오늘 티켓 다 씀! 대결 탭에서 📺 광고로 +1' : '⚠️ 지금은 응모할 수 없어요'); return; }
       if (res.win) {
         S.jackpot = 500; sfx('win');
         pushChat('시스템', `🚨🎰 [JACKPOT] ★ 나님이 잭팟 ${(res.reward || 0).toLocaleString()}P 터뜨렸습니다!!`, '#FEF08A');
@@ -5305,6 +5391,7 @@
       }
     }
     renderer.render(viewMode === 'pvp' ? scenePvp : (viewMode === 'room' ? sceneRoom : (viewMode === 'visit' ? sceneVisit : (viewMode === 'casino' ? sceneCasino : (viewMode === 'guildcity' ? sceneGuildCity : (viewMode === 'capy' ? sceneCapy : (viewMode === 'city' ? sceneCity : scenePlaza)))))), camera);
+    if (window.__ktAdsTrackView) window.__ktAdsTrackView(viewMode);   // 📺 [전면 자리 1곳] 맵 전환 감지(내부에서 세션 60초·3분 간격·대결화면 제외 가드)
   }
 
   // ===== 🛡️ 신규 전용 3D 맵: 길드 도시 (포인트 소비 · 증축 · 깃발 · 황금 동상!) =====
@@ -6774,6 +6861,7 @@
         delete d.pts; delete d.test10k; delete d.test200k;
         delete d.tickets; delete d.ticketDate; delete d.pvpWins; delete d.pvpLosses;
         delete d.dailyEarned; delete d.dailyEarnedDate; delete d.betEarned; delete d.betDate;
+        delete d.adClaims;
         return d;
       } catch (e) { return {}; }
     }
@@ -6782,7 +6870,7 @@
       const keys = Object.keys(data);
       if (!keys.length) return false;
       keys.forEach(k => {
-        if (k === 'pts' || k === 'tickets' || k === 'ticketDate' || k === 'pvpWins' || k === 'pvpLosses' || k === 'dailyEarned' || k === 'dailyEarnedDate' || k === 'betEarned' || k === 'betDate') return;
+        if (k === 'pts' || k === 'tickets' || k === 'ticketDate' || k === 'pvpWins' || k === 'pvpLosses' || k === 'dailyEarned' || k === 'dailyEarnedDate' || k === 'betEarned' || k === 'betDate' || k === 'adClaims') return;
         S[k] = data[k];
       });
       if (S.room) S.room = Object.assign({}, DEF.room, S.room);
@@ -7115,6 +7203,56 @@
             tickets: S.tickets, wins: S.pvpWins, losses: S.pvpLosses,
             dailyEarned: S.betEarned, dailyCap: num(data.bet_cap) || BET_DAILY_CAP, detail: data.detail || {}, local: false
           };
+        } catch (e) { setOffline(); return { ok: false, error: 'network' }; }
+      });
+    };
+
+    // ---- 📺 광고 보상: 티켓 +1 (서버 보상표 claim_reward, reason='ad_ticket' | 'ad_retry') ----
+    // · 클라이언트는 reason 문자열만 보낸다(금액·"시청함" 플래그 없음). 상한(하루 3회)·티켓 상한(8장)·지급은 전부 서버가 정한다.
+    //   서버: supabase-ads-schema.sql 의 reward_rules(ad_ticket/ad_retry, reward_kind='ticket', daily_limit=3) + 확장 claim_reward.
+    // · 서버가 아직 안 켜진 환경(로그인 전·오프라인·SQL 미적용)에서는 로컬 1일 상한 3회로 폴백한다.
+    const AD_TICKET_LIMIT = 3, AD_TICKET_CAP = 8;
+    function adLocalClaims() {
+      const d = today();
+      if (!S.adClaims || S.adClaims.date !== d) S.adClaims = { date: d, ad_ticket: 0, ad_retry: 0 };
+      if (typeof S.adClaims.ad_ticket !== 'number') S.adClaims.ad_ticket = 0;
+      if (typeof S.adClaims.ad_retry !== 'number') S.adClaims.ad_retry = 0;
+      return S.adClaims;
+    }
+    window.__ktAdState = function () {
+      const c = adLocalClaims();
+      return {
+        cloud: isCloud(), limit: AD_TICKET_LIMIT, ticketCap: AD_TICKET_CAP, tickets: window.__ktTickets(),
+        ad_ticket: { used: c.ad_ticket || 0, limit: AD_TICKET_LIMIT },
+        ad_retry: { used: c.ad_retry || 0, limit: AD_TICKET_LIMIT }
+      };
+    };
+    window.__ktAdTicket = function (kind) {
+      if (kind !== 'ad_ticket' && kind !== 'ad_retry') return Promise.resolve({ ok: false, error: 'unknown_kind' });
+      const claims = adLocalClaims();
+      if (!isCloud()) {
+        const t = localTickets();
+        if ((claims[kind] || 0) >= AD_TICKET_LIMIT) return Promise.resolve({ ok: false, error: 'daily_limit' });
+        if (t >= AD_TICKET_CAP) return Promise.resolve({ ok: false, error: 'ticket_cap' });
+        claims[kind] = (claims[kind] || 0) + 1;
+        S.tickets = Math.min(AD_TICKET_CAP, t + 1); S.ticketDate = today();
+        commitLocalAndUi();
+        return Promise.resolve({ ok: true, tickets: S.tickets, count_today: claims[kind], daily_limit: AD_TICKET_LIMIT, local: true });
+      }
+      return enqueue(async () => {
+        if (!(await flushPending())) return { ok: false, error: 'offline' };
+        try {
+          const { data, error } = await sbClient.rpc('claim_reward', { p_reason: kind });
+          if (error) {
+            const m = errText(error);
+            if (m.includes('daily_limit')) { claims[kind] = AD_TICKET_LIMIT; try { rawSave(); } catch (e) {} }
+            return { ok: false, error: m };
+          }
+          serverPts = Math.max(0, Math.floor(num(data.pts))); pendingDelta = 0; S.pts = serverPts;
+          if (data.tickets != null) { S.tickets = Math.max(0, Math.floor(num(data.tickets))); S.ticketDate = today(); }
+          claims[kind] = Math.max(0, Math.floor(num(data.count_today) || (claims[kind] || 0) + 1));
+          persistSyncState(); commitLocalAndUi(); setOnline();
+          return { ok: true, tickets: S.tickets, count_today: claims[kind], daily_limit: AD_TICKET_LIMIT, local: false };
         } catch (e) { setOffline(); return { ok: false, error: 'network' }; }
       });
     };
@@ -8416,6 +8554,7 @@
         <li>다른 이용자의 개인정보를 요구·수집·유포하는 행위.</li>
         <li>도배·광고·스팸, 해킹·매크로·버그 악용, 게임 정상 운영 방해.</li>
         <li>운영자가 승인하지 않은 방법으로 점수·P를 획득하는 행위.</li>
+        <li>광고 보상을 받기 위해 시청하지 않거나 자동 재생·매크로 등으로 광고 시청을 위조하는 행위.</li>
       </ul>
       <h3>제6조 (UGC 관리 · 신고 · 차단)</h3>
       <ul>
@@ -8431,6 +8570,12 @@
       </ul>
       <h3>제8조 (유료 서비스 · 청약철회)</h3>
       <p>현재 유료 결제 서비스는 없습니다. 향후 유료 아이템·재화를 도입하는 경우 결제 전 가격·환불 조건·청약철회 제한 사항을 별도로 고지하고, 관련 법령(전자상거래법 등)에 따라 처리합니다.</p>
+      <h3>제8조의2 (광고 · 광고 보상)</h3>
+      <ul>
+        <li>서비스는 운영을 위해 화면에 광고(제3자 광고 사업자 포함)를 표시할 수 있습니다.</li>
+        <li>보상형 광고는 이용자가 선택해 끝까지 시청한 경우에만 게임 내 아이템(예: 티켓)을 지급하며, 이는 무료 게임 혜택으로 <b>현금 또는 재산적 가치로 환급·양도·교환할 수 없습니다.</b></li>
+        <li>광고를 실제로 보지 않았거나 자동·반복 재생, 매크로 등으로 보상 지급 조건을 우회하는 행위는 금지되며, 적립은 취소될 수 있습니다.</li>
+      </ul>
       <h3>제9조 (서비스 변경 · 중단 · 책임)</h3>
       <p>운영자는 서비스 일부를 변경·중단할 수 있으며, 가능한 범위에서 사전 공지합니다. 천재지변·통신 장애·외부 서비스(Supabase, GitHub Pages 등) 장애 등 운영자의 통제를 벗어난 사유로 인한 손해에 대해 책임을 지지 않습니다.</p>
       <h3>제10조 (준거법 · 분쟁)</h3>
@@ -8460,7 +8605,7 @@
         <li>서비스는 모바일 브라우저(카카오톡 인앱 브라우저, Chrome, Safari 등)에서 동작하며, 게임 설정·진행 데이터 일부·차단 목록·신고 기록·약관 동의 시각을 <b>이용자 기기의 localStorage(브라우저 저장소)</b>에 저장합니다.</li>
         <li>이 로컬 데이터는 기기 밖으로 전송되지 않는 항목과, 로그인 시 서버(Supabase)에 저장되는 항목이 있습니다.</li>
         <li>이용자가 브라우저의 저장 공간·캐시를 삭제하면 로컬 데이터는 즉시 파기되며, 계정에 저장된 서버 데이터는 유지됩니다.</li>
-        <li>서비스는 쿠키 기반 광고 추적을 하지 않으며, 광고·분석 SDK를 사용하지 않습니다. 폰트(Google Fonts) 로딩 시 Google에 접속 IP 등 기본 요청 정보가 전달될 수 있습니다.</li>
+        <li>서비스는 현재(2026-12-21 기준) 광고를 게재하지 않으며, 쿠키 기반 광고 추적이나 광고·분석 SDK를 사용하지 않습니다. 폰트(Google Fonts) 로딩 시 Google에 접속 IP 등 기본 요청 정보가 전달될 수 있습니다. 광고 게재를 시작하는 경우에는 아래 제9항(광고 및 쿠키)이 함께 적용됩니다.</li>
       </ul>
       <h3>4. 보관 기간 · 파기</h3>
       <ul>
@@ -8473,6 +8618,7 @@
         <li><b>Supabase Inc.</b> — 데이터베이스·인증·실시간 채널 처리 위탁(해외 서버에서 저장·처리될 수 있음).</li>
         <li><b>GitHub Pages</b> — 정적 웹사이트 호스팅(접속 로그는 GitHub 정책에 따름).</li>
         <li><b>Google Fonts</b> — 웹폰트 제공.</li>
+        <li><b>Google LLC (AdSense)</b> — 광고 게재·측정 위탁. 광고 게재를 시작한 때부터 적용되며, 쿠키·기기/접속 정보가 국외에서 처리될 수 있습니다.</li>
         <li>Google/카카오 로그인 선택 시 해당 사업자가 인증을 처리합니다.</li>
         <li>운영자는 개인정보를 판매하지 않으며, 법령상 요구 또는 이용자 동의 없이는 제3자에게 제공하지 않습니다.</li>
       </ul>
@@ -8486,6 +8632,16 @@
       </ul>
       <h3>8. 안전성 확보 조치</h3>
       <p>비밀번호는 Supabase Auth에서 암호화 저장, 통신은 HTTPS, 데이터베이스는 행 수준 보안(RLS)으로 본인 데이터만 접근하도록 설정합니다.</p>
+      <h3>9. 광고 및 쿠키 (광고 게재 시 적용)</h3>
+      <ul>
+        <li>서비스는 운영 비용 충당을 위해 제3자 광고 사업자 <b>Google AdSense(Google LLC)</b>를 통해 광고를 게재할 수 있습니다.</li>
+        <li>광고 게재 시 Google 및 그 파트너는 <b>쿠키, 웹 비콘, 기기·브라우저 정보, 접속 IP, 대략적 위치, 광고 상호작용 정보</b>를 수집·이용하여 광고를 표시하고 빈도·성과를 측정할 수 있습니다.</li>
+        <li>서비스가 직접 광고를 위해 별도의 개인정보를 추가로 수집하는 것은 없으며, 게임의 P(포인트)·티켓·계정 정보는 광고 사업자에게 제공하지 않습니다.</li>
+        <li><b>광고 보상</b>: 보상형 광고를 끝까지 시청한 경우에 한해 게임 티켓 등 게임 내 아이템(현금 환전 불가)을 지급합니다. 보상 지급 상한(1일 횟수)은 서버에서 관리합니다.</li>
+        <li><b>맞춤 광고 거부·쿠키 차단</b>: Google 광고 설정(adssettings.google.com) 또는 브라우저의 쿠키 차단 설정으로 맞춤 광고를 끌 수 있습니다.</li>
+        <li><b>아동·청소년</b>: 서비스는 만 14세 미만 아동의 가입을 받지 않으며, 청소년이 이용하는 화면에는 도박·주류·담배·성인 등 유해 광고 카테고리가 노출되지 않도록 광고 사업자의 민감 카테고리 차단 설정을 적용합니다.</li>
+        <li><b>국외 처리</b>: Google의 광고 처리는 국외 서버에서 이루어질 수 있으며, 자세한 내용은 Google 개인정보처리방침(policies.google.com/privacy)을 참고하세요.</li>
+      </ul>
       <div class="ktl-note">본 방침은 게임 내 [🔐 개인정보처리방침]과 공개 페이지 privacy.html에서 동일하게 확인할 수 있습니다.</div>
     `;
 
@@ -9391,6 +9547,170 @@
   wire('kdDay', () => document.querySelector('[data-tod="day"]')?.click());
   wire('kdSunset', () => document.querySelector('[data-tod="sunset"]')?.click());
   wire('kdNight', () => document.querySelector('[data-tod="night"]')?.click());
+})();
+</script>
+<script>
+/* ===== 📺 광고 모듈 (2026-12-21) — AdSense H5 Games Ads 자동 감지 · 광고가 없으면 "준비 중" 폴백 =====
+   · window.adBreak(AdSense H5 Games Ads Ad Placement API)가 있으면 provider='adsense', 없으면 'none'.
+     이후 조준오가 <head>의 KT-ADS-HEAD 자리에 AdSense 코드 2줄을 붙이면 자동으로 켜진다(게임 코드 수정 0).
+   · 보상형 흐름은 onRewarded 훅 하나로 통일: adViewed(끝까지 시청) 뒤에만 → __ktAdTicket(kind) → onRewarded(결과).
+     adDismissed(중도 이탈)·광고 없음·시간초과 → 보상 없음.
+   · 클라이언트는 "봤다/금액"을 서버에 보내지 않는다. __ktAdTicket(kind)는 reason 문자열만 claim_reward 로 보내고
+     하루 상한 3회·티켓 상한 8장·지급은 서버(supabase-ads-schema.sql)가 정한다.
+     (웹 AdSense 는 시청 완료 서버 서명 콜백이 없어 시청 사실은 클라이언트 콜백 기반 → 서버 검증 강화 경로는 SQL 부록 A)
+   · 전면 광고 자리 1곳: 맵 전환(map_change). 접속 직후 60초 이내 금지 · 3분 간격 · 대결 화면 제외 · 로딩 중 금지.
+   · ?dev=1 테스트 모드에서는 광고 없이 흐름 확인용 'mock' provider(0.7초 뒤 시청 완료) 사용. 실서비스(dev=1 없음)에서는 비활성. */
+(function () {
+  'use strict';
+  const qs = (typeof location !== 'undefined' && location.search) || '';
+  const DEV = /(?:[?&])dev=1(?:&|$)/.test(qs);
+  const loadedAt = Date.now();
+  const MIN_SESSION_MS = 60 * 1000;       // 접속 직후 전면광고 금지
+  const INTERSTITIAL_GAP_MS = 180 * 1000; // 맵 전환 전면광고 최소 간격 3분
+  let busy = false, lastInterstitialAt = 0, lastView = null;
+
+  function provider() {
+    if (typeof window.adBreak === 'function') return 'adsense';
+    if (DEV) return 'mock';
+    return 'none';
+  }
+  function toastSafe(msg) { try { if (typeof window.__ktToast === 'function') window.__ktToast(msg); } catch (e) {} }
+  function quota(kind) {
+    const st = (typeof window.__ktAdState === 'function') ? window.__ktAdState() : null;
+    const k = st && st[kind];
+    const limit = (k && k.limit) || 3, used = (k && k.used) || 0;
+    return { used: used, limit: limit, left: Math.max(0, limit - used) };
+  }
+  function ticketsNow() { try { return (typeof window.__ktTickets === 'function') ? window.__ktTickets() : 99; } catch (e) { return 99; } }
+  function grantMsg(kind, res) {
+    if (res && res.ok) { toastSafe('📺 광고 시청 완료! 🎟️ 티켓 +1 (오늘 ' + (res.count_today || 1) + '/3회)'); return; }
+    const e = String((res && res.error) || '');
+    if (e.indexOf('daily_limit') >= 0) toastSafe('📺 오늘 광고 보상(3회)을 모두 받았어요. 내일 다시 돼요!');
+    else if (e.indexOf('ticket_cap') >= 0) toastSafe('🎟️ 티켓이 이미 가득 찼어요 (최대 8장)');
+    else if (e.indexOf('unknown_reward') >= 0) toastSafe('📺 광고 보상 설정이 서버에 아직 없어요 (SQL 적용 후 사용)');
+    else if (e.indexOf('offline') >= 0 || e.indexOf('network') >= 0) toastSafe('📴 오프라인 — 연결되면 다시 시도해 주세요');
+    else toastSafe('⚠️ 광고 보상을 받지 못했어요. 잠시 후 다시 시도해 주세요');
+  }
+
+  // 보상형 광고 1곳을 통과하는 유일한 관문 — 모든 보상형 자리가 이 함수의 onRewarded 훅을 쓴다.
+  function showRewarded(kind, onRewarded, opts) {
+    opts = opts || {};
+    const finish = (ok, res) => { busy = false; try { if (opts.onEnd) opts.onEnd(ok, res); } catch (e) {} };
+    if (busy) return Promise.resolve({ ok: false, error: 'busy' });
+    const prov = provider();
+    if (prov === 'none') {
+      toastSafe('📺 광고 준비 중이에요 — AdSense 승인 후 열려요!');
+      const r = { ok: false, error: 'no_provider' };
+      finish(false, r);
+      return Promise.resolve(r);
+    }
+    const q = quota(kind);
+    if (q.left <= 0) {
+      toastSafe('📺 오늘 광고 보상(3회)을 모두 받았어요. 내일 다시 돼요!');
+      const r = { ok: false, error: 'daily_limit' };
+      finish(false, r);
+      return Promise.resolve(r);
+    }
+    if (ticketsNow() >= 8) {
+      toastSafe('🎟️ 티켓이 이미 가득 찼어요 (최대 8장)');
+      const r = { ok: false, error: 'ticket_cap' };
+      finish(false, r);
+      return Promise.resolve(r);
+    }
+    busy = true;
+    return new Promise(function (resolve) {
+      let viewed = false, settled = false;
+      const settle = (ok, res) => { if (settled) return; settled = true; resolve(res); finish(ok, res); };
+      const doGrant = function () {
+        let p;
+        try { p = (typeof window.__ktAdTicket === 'function') ? window.__ktAdTicket(kind) : Promise.resolve({ ok: false, error: 'not_ready' }); }
+        catch (e) { p = Promise.resolve({ ok: false, error: 'grant_failed' }); }
+        Promise.resolve(p).then(function (res) {
+          grantMsg(kind, res);
+          if (res && res.ok) { try { if (typeof onRewarded === 'function') onRewarded(res); } catch (e) {} settle(true, res); }
+          else settle(false, res);
+        }).catch(function () { settle(false, { ok: false, error: 'grant_failed' }); });
+      };
+      if (prov === 'mock') { setTimeout(function () { viewed = true; doGrant(); }, 700); return; }
+      try {
+        window.adBreak({
+          type: 'reward',
+          name: kind,
+          beforeAd: function () { try { window.__ktAdPaused = true; } catch (e) {} },
+          afterAd: function () { try { window.__ktAdPaused = false; } catch (e) {} },
+          beforeReward: function (showAdFn) { try { showAdFn(); } catch (e) {} },
+          adViewed: function () { if (viewed) return; viewed = true; doGrant(); },
+          adDismissed: function () { viewed = true; toastSafe('광고를 끝까지 봐야 보상을 받아요'); settle(false, { ok: false, error: 'dismissed' }); },
+          adBreakDone: function (info) {
+            setTimeout(function () {
+              if (viewed || settled) return;
+              toastSafe('지금은 볼 수 있는 광고가 없어요. 잠시 후 다시 시도해 주세요');
+              settle(false, { ok: false, error: String((info && info.breakStatus) || 'not_shown') });
+            }, 250);
+          }
+        });
+      } catch (e) {
+        toastSafe('광고를 불러오지 못했어요. 잠시 후 다시 시도해 주세요');
+        settle(false, { ok: false, error: 'adbreak_error' });
+      }
+    });
+  }
+
+  // 전면 광고 1곳 — 맵 전환 시에만. (접속 직후·이동 중·대결 중 금지)
+  function showInterstitial(placement) {
+    if (provider() !== 'adsense') return false;
+    const now = Date.now();
+    if (now - loadedAt < MIN_SESSION_MS) return false;
+    if (now - lastInterstitialAt < INTERSTITIAL_GAP_MS) return false;
+    if (busy || window.__ktAdPaused) return false;
+    try {
+      window.adBreak({
+        type: 'next',
+        name: placement || 'map_change',
+        beforeAd: function () { try { window.__ktAdPaused = true; } catch (e) {} },
+        afterAd: function () { try { window.__ktAdPaused = false; } catch (e) {} },
+        adBreakDone: function () {}
+      });
+      lastInterstitialAt = now;
+      return true;
+    } catch (e) { return false; }
+  }
+  function trackView(v) {
+    if (v === lastView) return;
+    lastView = v;
+    if (v === 'pvp') return;   // 대결 화면 전환에는 광고 금지
+    showInterstitial('map_change');
+  }
+
+  window.__ktAds = {
+    provider: provider,
+    quota: quota,
+    canReward: function (kind) { return quota(kind).left > 0; },
+    showRewarded: showRewarded,
+    showInterstitial: showInterstitial,
+    trackView: trackView,
+    _state: function () { return { provider: provider(), busy: busy, lastInterstitialAt: lastInterstitialAt, loadedAt: loadedAt, dev: DEV }; }
+  };
+  window.__ktAdsTrackView = trackView;
+
+  // AdSense H5 Games Ads 설정 알림(가능하면 미리 불러오기)
+  try { if (provider() === 'adsense' && typeof window.adConfig === 'function') window.adConfig({ preloadAdBreaks: 'on', sound: 'on' }); } catch (e) {}
+
+  // 티켓 대결 패배 결과 모달의 "[광고 보고 한 번 더] / [닫기]" 버튼 (전역 위임 1곳)
+  document.addEventListener('click', function (ev) {
+    const t = ev.target && ev.target.closest ? ev.target.closest('#baAdRetry, #baAdClose') : null;
+    if (!t) return;
+    const modal = document.getElementById('betAnimModal');
+    const box = document.getElementById('baAdBox');
+    if (t.id === 'baAdClose') { if (modal) modal.style.display = 'none'; if (box) box.style.display = 'none'; return; }
+    if (t.disabled) return;
+    t.disabled = true; t.textContent = '📺 광고 보는 중...';
+    showRewarded('ad_retry', function () {
+      if (modal) modal.style.display = 'none';
+      if (box) box.style.display = 'none';
+      try { if (typeof window.__ktReplayLastBet === 'function') window.__ktReplayLastBet(); } catch (e) {}
+    }, { onEnd: function (ok) { if (!ok) { t.disabled = false; t.textContent = '📺 광고 보고 한 번 더'; } } });
+  });
 })();
 </script>
 </body>
