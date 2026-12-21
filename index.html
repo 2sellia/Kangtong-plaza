@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>깡통광장 3D · Kangtong Plaza</title>
-<meta name="description" content="파스텔 펄 깡통 마스코트들과 함께 노는 3D 소셜 파티 광장 · 도시 부동산 · 길드 도시 · 카피바라 온천 · 실시간 티켓 대결!" />
+<meta name="description" content="거지에서 챌린저까지 — 한 칸씩 올라가 재벌이 되는 3D 소셜 재테크 판타지 광장 · 도시 부동산 · 주식 거래소 · 실시간 티켓 대결" />
 <meta name="theme-color" content="#0F172A" />
 <link rel="manifest" href="manifest.json" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="깡통광장 3D · Kangtong Plaza" />
-<meta property="og:description" content="하찮은 깡통·오리·고구마들과 노는 실시간 3D 페스티벌 광장! 도시 분양·길드도시·카피바라 온천 입장!" />
+<meta property="og:description" content="거지에서 챌린저까지 — 번 만큼 오른다. 부동산·주식·한탕까지, 한 칸씩 올라가는 3D 소셜 재테크 판타지 광장." />
 <meta property="og:url" content="https://2sellia.github.io/Kangtong-plaza/" />
 <meta property="og:image" content="https://2sellia.github.io/Kangtong-plaza/og-thumb.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -267,6 +267,70 @@
     background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%);
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* ===== KT-CORELOOP: 명성(누적 획득 P) 승급 사다리 · HUD 게이지 · 승급 연출 ===== */
+  #ktFameHud { display:none; position:fixed; left:12px; top:118px; z-index:24; width:min(238px, calc(100vw - 140px)); box-sizing:border-box; padding:7px 11px 8px; border-radius:13px; cursor:pointer; text-align:left; color:#F5EEDC; background:linear-gradient(150deg, rgba(22,19,15,0.94), rgba(9,8,7,0.95)); border:1px solid rgba(217,179,106,0.52); box-shadow:0 10px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(243,227,184,0.16); font-family:var(--serif); -webkit-tap-highlight-color:transparent; }
+  #ktFameHud.kf-on { display:block; }
+  #ktFameHud .kf-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; white-space:nowrap; }
+  #ktFameHud .kf-tier { font-size:12.5px; font-weight:700; color:#F3E3B8; letter-spacing:0.02em; overflow:hidden; text-overflow:ellipsis; }
+  #ktFameHud .kf-tier .kf-ico { font-family:-apple-system,sans-serif; margin-right:3px; }
+  #ktFameHud .kf-gap { font-size:10.5px; color:rgba(245,238,220,0.72); font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #ktFameHud .kf-gap b { color:#E8CB8B; font-size:11.5px; font-weight:800; }
+  #ktFameHud .kf-bar { height:5px; border-radius:99px; background:rgba(217,179,106,0.16); margin-top:6px; overflow:hidden; box-shadow:inset 0 1px 2px rgba(0,0,0,0.5); }
+  #ktFameHud .kf-fill { height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#8E6A2E 0%,#D9B36A 45%,#F3E3B8 100%); box-shadow:0 0 10px rgba(217,179,106,0.45); transition:width .45s ease; }
+  #ktFameHud .kf-sub { margin-top:4px; font-size:9.5px; letter-spacing:0.03em; color:rgba(245,238,220,0.52); font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; display:flex; justify-content:space-between; }
+  #ktFameHud .kf-sub b { color:#D9B36A; font-weight:700; }
+  #ktFameModal { display:none; position:fixed; inset:0; z-index:86; background:rgba(4,4,3,0.8); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); align-items:center; justify-content:center; padding:16px; }
+  #ktFameModal .kfm-card { width:min(360px, 94vw); max-height:88vh; overflow-y:auto; background:linear-gradient(165deg, #1C1914 0%, #0B0A08 64%); border:1px solid rgba(217,179,106,0.58); border-radius:20px; padding:16px 15px 14px; color:#F5EEDC; box-shadow:0 20px 60px rgba(0,0,0,0.78), inset 0 1px 0 rgba(243,227,184,0.14); font-family:var(--serif); }
+  #ktFameModal .kfm-h { display:flex; justify-content:space-between; align-items:center; margin-bottom:2px; }
+  #ktFameModal .kfm-h b { font-size:16px; color:#E8CB8B; letter-spacing:0.05em; }
+  #ktFameModal .kfm-x { background:rgba(217,179,106,0.12); border:0; color:#E8CB8B; width:28px; height:28px; border-radius:50%; font-size:13px; cursor:pointer; }
+  #ktFameModal .kfm-tag { font-size:10.5px; color:rgba(245,238,220,0.6); margin-bottom:11px; letter-spacing:0.01em; line-height:1.5; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #ktFameModal .kfm-now { display:flex; gap:8px; margin-bottom:10px; }
+  #ktFameModal .kfm-stat { flex:1; background:rgba(217,179,106,0.07); border:1px solid rgba(217,179,106,0.22); border-radius:12px; padding:8px 9px; min-width:0; }
+  #ktFameModal .kfm-stat small { display:block; font-size:9.5px; color:rgba(245,238,220,0.55); letter-spacing:0.04em; margin-bottom:2px; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #ktFameModal .kfm-stat b { font-size:14.5px; color:#F3E3B8; white-space:nowrap; }
+  #ktFameModal .kfm-next { font-size:11.5px; color:rgba(245,238,220,0.78); margin-bottom:9px; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #ktFameModal .kfm-next b { color:#E8CB8B; }
+  #ktFameModal .kfm-ladder { display:flex; flex-direction:column; gap:4px; margin-bottom:9px; }
+  #ktFameModal .kfm-step { display:flex; align-items:center; gap:8px; padding:5px 9px; border-radius:9px; border:1px solid rgba(217,179,106,0.12); background:rgba(255,255,255,0.02); font-size:11.5px; color:rgba(245,238,220,0.6); }
+  #ktFameModal .kfm-step .kfm-s-ico { width:18px; text-align:center; font-family:-apple-system,sans-serif; }
+  #ktFameModal .kfm-step .kfm-s-name { flex:1; letter-spacing:0.02em; }
+  #ktFameModal .kfm-step .kfm-s-min { font-size:10.5px; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #ktFameModal .kfm-step.done { color:rgba(245,238,220,0.86); border-color:rgba(217,179,106,0.28); }
+  #ktFameModal .kfm-step.cur { color:#16120A; background:linear-gradient(135deg,#F3E3B8,#D9B36A 55%,#B8893A); border-color:#F3E3B8; font-weight:700; box-shadow:0 4px 16px rgba(217,179,106,0.32); }
+  #ktFameModal .kfm-step.cur .kfm-s-min { color:rgba(22,18,10,0.72); font-weight:700; }
+  #ktFameModal .kfm-note { font-size:10px; line-height:1.6; color:rgba(245,238,220,0.52); font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #ktTierUp { display:none; position:fixed; left:50%; top:24%; transform:translate(-50%,-50%); z-index:72; pointer-events:none; text-align:center; padding:15px 28px 14px; border-radius:18px; background:linear-gradient(160deg, rgba(28,22,13,0.93), rgba(8,7,5,0.95)); border:1px solid #E8CB8B; box-shadow:0 0 0 1px rgba(217,179,106,0.25), 0 18px 60px rgba(0,0,0,0.72), 0 0 44px rgba(217,179,106,0.35); font-family:var(--serif); max-width:calc(100vw - 24px); box-sizing:border-box; }
+  #ktTierUp.on { display:block; animation:ktTierUpIn 0.5s cubic-bezier(.2,1.3,.4,1) both; }
+  #ktTierUp .ktu-k { font-size:11px; letter-spacing:0.5em; color:#D9B36A; margin-bottom:5px; }
+  #ktTierUp .ktu-line { display:flex; align-items:center; justify-content:center; gap:9px; font-size:19px; color:#F5EEDC; white-space:nowrap; }
+  #ktTierUp .ktu-line b { color:#F3E3B8; font-weight:700; }
+  #ktTierUp .ktu-arrow { color:#D9B36A; font-size:14px; }
+  #ktTierUp .ktu-sub { margin-top:6px; font-size:11px; color:rgba(245,238,220,0.7); font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; letter-spacing:0.01em; }
+  @keyframes ktTierUpIn { 0% { opacity:0; transform:translate(-50%,-50%) scale(0.82); } 100% { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+  .kt-axis { font-size:10.5px; line-height:1.4; color:#D9B36A; background:rgba(217,179,106,0.08); border:1px solid rgba(217,179,106,0.24); border-radius:9px; padding:5px 9px; margin:-4px 0 9px; letter-spacing:0.01em; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  .kt-axis b { color:#F3E3B8; font-weight:800; }
+  #onboardModal { background:rgba(4,4,3,0.84) !important; }
+  #onboardModal .ob-card { width:min(344px, 92vw); background:linear-gradient(165deg, #1C1914 0%, #0A0908 64%); border:1px solid rgba(217,179,106,0.6); border-radius:22px; padding:22px 20px 18px; color:#F5EEDC; text-align:center; box-shadow:0 22px 64px rgba(0,0,0,0.8), inset 0 1px 0 rgba(243,227,184,0.14); font-family:var(--serif); }
+  #onboardModal .ob-kicker { font-size:10px; letter-spacing:0.4em; color:#D9B36A; margin-bottom:6px; }
+  #onboardModal .ob-title { font-size:21px; font-weight:700; color:#F3E3B8; letter-spacing:0.03em; margin-bottom:14px; line-height:1.3; }
+  #onboardModal .ob-tier { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; border-radius:13px; background:rgba(217,179,106,0.08); border:1px solid rgba(217,179,106,0.32); margin-bottom:10px; text-align:left; }
+  #onboardModal .ob-tier small { display:block; font-size:9.5px; color:rgba(245,238,220,0.55); letter-spacing:0.08em; margin-bottom:2px; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #onboardModal .ob-tier b { font-size:16px; color:#F3E3B8; letter-spacing:0.02em; }
+  #onboardModal .ob-gap { text-align:right; }
+  #onboardModal .ob-gap b { font-size:19px; color:#E8CB8B; font-family:-apple-system,sans-serif; }
+  #onboardModal .ob-bar { height:7px; border-radius:99px; background:rgba(217,179,106,0.16); overflow:hidden; margin-bottom:13px; box-shadow:inset 0 1px 3px rgba(0,0,0,0.55); }
+  #onboardModal .ob-bar i { display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#8E6A2E,#D9B36A 45%,#F3E3B8); box-shadow:0 0 10px rgba(217,179,106,0.5); }
+  #onboardModal .ob-how { font-size:11.5px; line-height:1.65; color:#F5EEDC; background:rgba(255,255,255,0.04); border:1px solid rgba(217,179,106,0.18); border-radius:13px; padding:10px 12px; margin-bottom:14px; text-align:left; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #onboardModal .ob-how b { color:#F3E3B8; }
+  #onboardModal .ob-how .ob-num { color:#E8CB8B; font-weight:800; }
+  #onboardModal .ob-go { width:100%; padding:13px; border-radius:13px; border:0; background:linear-gradient(135deg,#F3E3B8 0%,#D9B36A 48%,#B8893A 100%); color:#16120A; font-size:14px; font-weight:900; letter-spacing:0.06em; cursor:pointer; box-shadow:0 8px 22px rgba(184,137,58,0.35); font-family:var(--serif); }
+  #onboardModal .ob-foot { margin-top:9px; font-size:9.5px; color:rgba(245,238,220,0.48); letter-spacing:0.01em; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
+  #tutStrip { background:linear-gradient(160deg, rgba(22,19,14,0.95), rgba(9,8,6,0.96)) !important; border:1px solid rgba(217,179,106,0.55) !important; color:#F5EEDC !important; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif !important; box-shadow:0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(243,227,184,0.12) !important; white-space:normal !important; max-width:calc(100vw - 24px); }
+  #tutStrip .tut-k { color:#D9B36A; font-family:var(--serif); letter-spacing:0.06em; font-weight:700; }
+  #tutStrip .tut-gap b { color:#E8CB8B; }
+  #tutStrip .tut-btn { background:linear-gradient(135deg,#F3E3B8,#D9B36A 55%,#B8893A); border:0; color:#16120A; border-radius:99px; padding:4px 11px; font-weight:900; font-size:10.5px; cursor:pointer; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -374,6 +438,7 @@
 <button id="evtToggleBtn" style="position:fixed;left:12px;top:158px;right:auto;bottom:auto;width:auto;height:auto;z-index:26;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(147,51,234,0.4);white-space:nowrap">🎉 이벤트</button>
 <div id="evtBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;width:min(340px,calc(100vw - 24px));max-height:62vh;overflow-y:auto;z-index:28;background:rgba(12,6,26,0.97);border:1.5px solid #C084FC;border-radius:18px;padding:12px;color:#FFF8EC;box-shadow:0 16px 42px rgba(0,0,0,0.8);font-size:12px">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#E9D5FF;font-size:13.5px">🎉 이벤트 센터</b><button id="evtCloseBtn" style="background:none;border:none;color:#94A3B8;font-size:17px;cursor:pointer">✕</button></div>
+  <div class="kt-axis" style="margin-top:-2px">이벤트 보상 <b>전액 누적 명성</b> → 티어 승급 · 보유 잔고는 줄지 않습니다</div>
   <div id="evtTabs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px">
     <button data-et="att" class="chip active" style="min-width:0;padding:6px 2px;font-size:10.5px;font-weight:900">📅 출석</button>
     <button data-et="map" class="chip" style="min-width:0;padding:6px 2px;font-size:10.5px;font-weight:900">🗺️ 맵/시즌</button>
@@ -557,6 +622,7 @@
       <button class="chip" data-st="inbox" style="flex:1;min-width:0;padding:6px 2px;font-size:11px">📬 내 집 기록</button>
       <button class="chip" data-st="rank" style="flex:1;min-width:0;padding:6px 2px;font-size:11px">🏆 주간 순위</button>
     </div>
+    <div class="kt-axis" style="margin:0 0 8px">이웃 방문·방명록·하트 보상도 <b>누적 명성</b> → 승급 (하루 최대 30P)</div>
     <div id="socialBody" style="flex:1;overflow-y:auto;font-size:11.5px;line-height:1.45;padding-right:2px"></div>
     <div style="font-size:10px;color:#8B93A7;margin-top:8px;text-align:center">같은 이웃 집은 하루 1번만 방문 보상(최대 30P/일) · 하트는 집당 1번</div>
   </div>
@@ -596,16 +662,15 @@
     </div>
   </div>
 </div>
-<div id="onboardModal" style="display:none;position:fixed;inset:0;z-index:80;background:rgba(6,8,18,0.84);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px">
-  <div style="width:min(340px,92vw);background:linear-gradient(155deg,#1E1B4B,#0F172A);border:2px solid #38BDF8;border-radius:24px;padding:22px 20px;color:#F8FAFC;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.75)">
-    <img src="og-thumb.png" alt="깡통광장 3D" style="width:100%;border-radius:14px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.18)" />
-    <div style="font-size:19px;font-weight:900;color:#FEF08A;margin-bottom:6px">🥫 깡통광장 3D에 오신 걸 환영해요!</div>
-    <div style="font-size:12.5px;color:#CBD5E1;line-height:1.65;text-align:left;background:rgba(255,255,255,0.06);padding:12px;border-radius:14px;margin-bottom:14px">
-      <b>1. 조이스틱으로 광장 걷기</b> · 하찮은 깡통·오리·고구마!<br/>
-      <b>2. 🎟️ 티켓 대결</b> · 동전·주사위·룰렛 라이브 연출(하루 5장 무료, P 안 걸어요!)<br/>
-      <b>3. 🏙️ 도시·🛡️ 길드도시·♨️ 카피바라 온천</b> 탐험!
-    </div>
-    <button id="onboardCloseBtn" style="width:100%;padding:12px;border-radius:14px;border:0;background:linear-gradient(135deg,#38BDF8,#6366F1);color:#FFFFFF;font-size:14px;font-weight:900;cursor:pointer">🚀 바로 시작하기!</button>
+<div id="onboardModal" style="display:none;position:fixed;inset:0;z-index:80;backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px">
+  <div class="ob-card">
+    <div class="ob-kicker">KANGTONG PLAZA</div>
+    <div class="ob-title">거지에서 챌린저까지</div>
+    <div class="ob-tier"><div><small>내 티어</small><b id="obTierName">전설거지</b></div><div class="ob-gap"><small>다음 승급까지</small><b id="obGap">10P</b></div></div>
+    <div class="ob-bar"><i id="obBarFill"></i></div>
+    <div class="ob-how"><b>오늘 오르는 길</b><br/><span class="ob-num">+30P</span> 출석 체크 · <span class="ob-num">+30P</span> 이웃 집 방문 6회 · <span class="ob-num">+100P</span> 튜토리얼<br/><span style="color:rgba(245,238,220,0.55)">보유 잔고가 아니라 <b style="color:#D9B36A">번 만큼(누적 명성)</b> 오릅니다 · 결제 없음</span></div>
+    <button id="onboardCloseBtn" class="ob-go">바로 시작하기</button>
+    <div class="ob-foot">오늘의 승급 게이지는 광장 화면 왼쪽 위에 항상 떠 있습니다</div>
   </div>
 </div>
 <button id="authOpenBtn" style="position:fixed;right:14px;top:122px;z-index:26;background:rgba(15,23,42,0.88);border:1.5px solid #A78BFA;color:#DDD6FE;border-radius:99px;padding:4px 10px;font-size:10px;font-weight:900;cursor:pointer">🔑 로그인</button>
@@ -744,7 +809,7 @@
   const KEY = 'kangtong-3d-v1';
   const DEF = {
     pts: 200000, kind: 'gothic', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, test200k: true, crew: '무소속', guestbook: {}, houseLikes: {},
-    own: [], eq: '', pets: [], pet: '', home: 0, chOwned: [], ownedChars: {}, bestRank: 99,
+    own: [], eq: '', pets: [], pet: '', home: 0, chOwned: [], ownedChars: {}, bestRank: 99, fame: 0, tierRank: 25, fameDate: '', fameToday: 0, // KT-CORELOOP: 누적 명성(티어 기준)
     room: { wall: 'navy', floor: 'slate', walls: ['cream', 'navy'], floors: ['wood', 'slate'], furn: [], placed: [] },
     stocks: { hold: {}, avg: {} }
   };
@@ -1421,7 +1486,7 @@
     const hSign = new THREE.Mesh(new THREE.PlaneGeometry(11.0, 2.35), new THREE.MeshBasicMaterial({ map: htx, side: THREE.DoubleSide }));
     hSign.position.set(0, 4.1, -9.72); sceneVisit.add(hSign);
     // 실내 자유이동 내 캐릭터
-    visitMe = buildChar(S.kind, S.pts < 10, S.eq);
+    visitMe = buildChar(S.kind, myIsBeg(), S.eq, !myIsBeg() && myCurRank() === 1, myCurRank());
     visitMe.position.set(0, 0, 6.5);
     sceneVisit.add(visitMe);
   }
@@ -2226,15 +2291,16 @@
   // 기존 buildChar · walkLimbs · 상점 미리보기 · 멀티플레이 파이프라인을 그대로 재사용한다.
   const __ktHFMatCache = {};
   const __ktHFGeoCache = {};
+  const __ktHFToLin = (h) => { const c = new THREE.Color(h); if (c.convertSRGBToLinear) c.convertSRGBToLinear(); return c; };
   const __ktHF = {
     mat: function (hex, o) {
       o = o || {};
       const key = hex + '|' + (o.r != null ? o.r : 0.6) + '|' + (o.m || 0) + '|' + (o.sl || 0) + '|' + (o.t ? 1 : 0) + '|' + (o.o != null ? o.o : 1) + '|' + (o.e != null ? o.e : '') + '|' + (o.ei != null ? o.ei : 0.5) + '|' + (o.dw === false ? 0 : 1);
       if (__ktHFMatCache[key]) return __ktHFMatCache[key];
-      const p = { color: hex, roughness: o.r != null ? o.r : 0.6, metalness: o.m != null ? o.m : 0.04, side: THREE.DoubleSide, transparent: !!o.t, opacity: o.o != null ? o.o : 1 };
+      const p = { color: __ktHFToLin(hex), roughness: o.r != null ? o.r : 0.6, metalness: o.m != null ? o.m : 0.04, side: THREE.DoubleSide, transparent: !!o.t, opacity: o.o != null ? o.o : 1 };
       if (o.dw === false) p.depthWrite = false;
-      if (o.e != null) { p.emissive = o.e; p.emissiveIntensity = o.ei != null ? o.ei : 0.5; }
-      else if (o.sl) { p.emissive = hex; p.emissiveIntensity = o.sl; }
+      if (o.e != null) { p.emissive = __ktHFToLin(o.e); p.emissiveIntensity = o.ei != null ? o.ei : 0.5; }
+      else if (o.sl) { p.emissive = __ktHFToLin(hex); p.emissiveIntensity = o.sl; }
       const m = new THREE.MeshStandardMaterial(p);
       __ktHFMatCache[key] = m;
       return m;
@@ -2383,7 +2449,7 @@
       return g0;
     });
     const m = new THREE.Mesh(geo, mat);
-    m.position.y = 0.02;
+    m.position.set(0, 0.02, -0.032);
     m.scale.z = zScale == null ? 0.85 : zScale;
     parent.add(m);
     return m;
@@ -2392,10 +2458,10 @@
     const capGeo = __ktHF.geo('hfCap', () => new THREE.SphereGeometry(0.166, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.56));
     const cap = new THREE.Mesh(capGeo, mat);
     cap.position.set(0, 0.012, -0.006);
-    cap.scale.set(0.94, 1.04, 0.98);
+    cap.scale.set(0.99, 1.07, 1.01);
     cap.rotation.x = -0.42;
     head.add(cap);
-    __ktHFAdd(head, __ktHFSph(), mat, 0, 0.045, -0.018, 0, 0, 0, 0.142, 0.135, 0.142);
+    __ktHFAdd(head, __ktHFSph(), mat, 0, 0.04, -0.018, 0, 0, 0, 0.148, 0.142, 0.148);
     return cap;
   }
   function __ktHFFace(head, pal) {
@@ -2445,20 +2511,21 @@
     const M = __ktHFM, A = __ktHFAdd;
     const isM = kind === 'midnight', isB = kind === 'burgundy', isI = kind === 'ivory';
     const pal = isM
-      ? { skin: 0xF4E2DA, eye: 0x8E6FE0, eyeDark: 0x2E1D55, lip: 0xB8627F, brow: 0x857C9E, hair: 0xCFC7E3, hairHi: 0xE9E3F8, lash: 0x1A1422 }
+      ? { skin: 0xF6E4DC, eye: 0x8E6FE0, eyeDark: 0x2E1D55, lip: 0xC06A86, brow: 0x7C7396, hair: 0xB9B0D8, hairHi: 0xE2DCF5, hairDk: 0xA39AC6, lash: 0x1A1422 }
       : (isB
-        ? { skin: 0xF6E6DC, eye: 0xC23048, eyeDark: 0x4A0C16, lip: 0xB05868, brow: 0x262530, hair: 0x191922, hairHi: 0x3B4470, lash: 0x0E0D14 }
-        : { skin: 0xF5E4D8, eye: 0x69A8DD, eyeDark: 0x1E3F6B, lip: 0xD08A90, brow: 0xC2A46A, hair: 0xEBD5A4, hairHi: 0xF8ECCF, lash: 0x3A2E22 });
+        ? { skin: 0xF8E8DE, eye: 0xC23048, eyeDark: 0x4A0C16, lip: 0xBA5E70, brow: 0x262530, hair: 0x15151E, hairHi: 0x272E4E, hairDk: 0x0F0F16, lash: 0x0E0D14 }
+        : { skin: 0xF7E6DA, eye: 0x5EA0DA, eyeDark: 0x1E3F6B, lip: 0xD48E94, brow: 0xB8965A, hair: 0xE4C98A, hairHi: 0xF5E4B8, hairDk: 0xD2B374, lash: 0x3A2E22 });
     body.position.y = 0;
-    const skin = M(pal.skin, { r: 0.62, sl: 0.18 });
-    const gold = M(0xD9B36A, { r: 0.22, m: 0.9, sl: 0.32 });
-    const hairMat = M(pal.hair, { r: 0.36, m: 0.1, sl: 0.2 });
-    const hairHiMat = M(pal.hairHi, { r: 0.32, m: 0.14, sl: 0.24 });
+    const skin = M(pal.skin, { r: 0.62, sl: 0.14 });
+    const gold = M(0xD9B36A, { r: 0.22, m: 0.9, sl: 0.24 });
+    const hairMat = M(pal.hair, { r: 0.38, m: 0.08, sl: 0.13 });
+    const hairHiMat = M(pal.hairHi, { r: 0.32, m: 0.12, sl: 0.15 });
+    const hairDkMat = M(pal.hairDk || pal.hair, { r: 0.42, m: 0.06, sl: 0.1 });
 
     // ---------- 골격: 몸통/목/어깨 ----------
     A(body, __ktHFSph(), M(0x1A1622, { r: 0.7, sl: 0.08 }), 0, 1.285, 0, 0, 0, 0, 0.133, 0.13, 0.096); // 골반(속옷 톤)
     body.add(__ktHFLathe([[0.085, 1.37], [0.097, 1.43], [0.094, 1.49], [0.108, 1.55], [0.132, 1.61], [0.142, 1.67], [0.14, 1.73], [0.122, 1.79], [0.09, 1.84], [0.05, 1.87], [0.04, 1.91]], 0.72, skin, 22));
-    A(body, __ktHFSph(), skin, 0, 1.835, 0, 0, 0, 0, 0.205, 0.055, 0.082);  // 어깨 연결 라인
+    A(body, __ktHFSph(), skin, 0, 1.828, 0, 0, 0, 0, 0.172, 0.05, 0.075);  // 어깨 연결 라인
     A(body, __ktHFCyl(0.036, 0.043, 0.14, 12), skin, 0, 1.9, 0);            // 목
 
     // ---------- 머리 ----------
@@ -2472,11 +2539,11 @@
     const shoulderMat = isB ? M(0xF3EEE4, { r: 0.68, sl: 0.16 }) : skin;
     [armL, armR].forEach((arm, idx) => {
       const sd = idx === 0 ? -1 : 1;
-      arm.position.set(sd * 0.222, 1.835, 0);
-      arm.rotation.z = sd * 0.07;
+      arm.position.set(sd * 0.198, 1.828, 0);
+      arm.rotation.z = sd * 0.095;
       body.add(arm);
-      A(arm, __ktHFSph(), shoulderMat, 0, 0, 0, 0, 0, 0, 0.052, 0.052, 0.052);
-      A(arm, __ktHFCyl(0.042, 0.036, 0.33, 10), skin, 0, -0.17, 0);
+      A(arm, __ktHFSph(), shoulderMat, 0, -0.004, 0, 0, 0, 0, 0.045, 0.047, 0.045);
+      A(arm, __ktHFCyl(0.04, 0.034, 0.33, 10), skin, 0, -0.17, 0);
       const elbow = new THREE.Group();
       elbow.position.set(0, -0.34, 0);
       arm.add(elbow);
@@ -2515,20 +2582,20 @@
     // ============================================================
     if (isM) {
       // ================= 🖤 MIDNIGHT GOTHIC =================
-      const velvet = M(0x14111B, { r: 0.56, sl: 0.12 });
-      const velvet2 = M(0x1D1828, { r: 0.52, sl: 0.14 });
-      const laceLav = M(0xBDB0DC, { r: 0.6, t: true, o: 0.62, sl: 0.22 });
-      const silver = M(0xD6D0E6, { r: 0.25, m: 0.85, sl: 0.28 });
-      const sheer = M(0x17141F, { r: 0.42, t: true, o: 0.62, sl: 0.06 });
-      const opaqueStock = M(0x18141F, { r: 0.6, sl: 0.08 });
-      const leather = M(0x0D0B12, { r: 0.26, m: 0.28, sl: 0.1 });
-      const soleMat = M(0x08070B, { r: 0.5, m: 0.1, sl: 0.06 });
+      const velvet = M(0x15121D, { r: 0.56, sl: 0.06 });
+      const velvet2 = M(0x221C30, { r: 0.5, sl: 0.07 });
+      const laceLav = M(0x9C8FC6, { r: 0.6, t: true, o: 0.52, sl: 0.14 });
+      const silver = M(0xD6D0E6, { r: 0.25, m: 0.85, sl: 0.2 });
+      const sheer = M(0x15121C, { r: 0.42, t: true, o: 0.68, sl: 0.03 });
+      const opaqueStock = M(0x15121B, { r: 0.6, sl: 0.04 });
+      const leather = M(0x100E16, { r: 0.24, m: 0.3, sl: 0.05 });
+      const soleMat = M(0x0B0A0F, { r: 0.5, m: 0.1, sl: 0.03 });
 
       // 코르셋 보디스
       body.add(__ktHFLathe([[0.092, 1.385], [0.103, 1.44], [0.097, 1.50], [0.112, 1.56], [0.136, 1.62], [0.148, 1.68], [0.147, 1.73], [0.141, 1.748]], 0.74, velvet, 24));
-      [-1, 1].forEach(sd => A(body, __ktHFSph(), velvet2, sd * 0.062, 1.655, 0.078, 0, 0, 0, 0.068, 0.064, 0.058));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), velvet2, sd * 0.05, 1.647, 0.06, 0, 0, 0, 0.052, 0.044, 0.03));
       // 오프숄더 러플 네크라인 + 라벤더 레이스
-      body.add(__ktHFSkirt({ topY: 1.768, hemY: 1.696, topR: 0.132, hemR: 0.18, mat: velvet2, pleats: 14, amp: 0.06, wave: 0.012, seg: 44, zScale: 0.74 }));
+      body.add(__ktHFSkirt({ topY: 1.768, hemY: 1.696, topR: 0.132, hemR: 0.172, mat: velvet2, pleats: 14, amp: 0.06, wave: 0.012, seg: 44, zScale: 0.74 }));
       const nkLace = __ktHFRing(0.179, 0.008, 0.74, laceLav); nkLace.position.y = 1.698; body.add(nkLace);
       const nkGold = __ktHFRing(0.134, 0.007, 0.74, gold); nkGold.position.y = 1.766; body.add(nkGold);
       // 코르셋 실버 크로스 레이싱
@@ -2543,8 +2610,8 @@
       A(body, __ktHFBox(0.026, 0.016, 0.016), velvet, 0, 1.445, 0.088);
       // 스커트(플레어) + 라벤더 레이스 안감 + 골드 트림
       body.add(__ktHFSkirt({ topY: 1.445, hemY: 1.005, topR: 0.105, hemR: 0.25, mat: velvet, pleats: 9, amp: 0.05, wave: 0.02, seg: 56, zScale: 0.88 }));
-      body.add(__ktHFSkirt({ topY: 1.2, hemY: 0.978, topR: 0.16, hemR: 0.247, mat: laceLav, pleats: 18, amp: 0.04, wave: 0.014, seg: 56, zScale: 0.88 }));
-      const hemRing = __ktHFRing(0.247, 0.007, 0.88, gold); hemRing.position.y = 1.008; body.add(hemRing);
+      body.add(__ktHFSkirt({ topY: 1.2, hemY: 0.99, topR: 0.16, hemR: 0.244, mat: laceLav, pleats: 18, amp: 0.035, wave: 0.01, seg: 56, zScale: 0.88 }));
+      const hemRing = __ktHFRing(0.247, 0.006, 0.88, gold); hemRing.position.y = 1.008; body.add(hemRing);
       // 초커 + 초승달 펜던트
       const choker = __ktHFRing(0.046, 0.012, 0.92, velvet); choker.position.y = 1.948; body.add(choker);
       const moon = A(body, __ktHF.geo('moonArc', () => new THREE.TorusGeometry(0.017, 0.0045, 6, 12, Math.PI * 1.4)), gold, 0, 1.925, 0.054, 0, 0, 0.5, 1, 1, 1);
@@ -2552,12 +2619,12 @@
 
       // 팔: 오프숄더 러플 + 블랙 소매 + 나팔 커프스
       [[armL, elbowL, -1], [armR, elbowR, 1]].forEach(([arm, elbow, sd]) => {
-        arm.add(__ktHFSkirt({ topY: -0.018, hemY: -0.085, topR: 0.044, hemR: 0.076, mat: velvet2, pleats: 8, amp: 0.1, wave: 0.01, seg: 28, zScale: 1 }));
-        const al = __ktHFRing(0.074, 0.007, 1, laceLav); al.position.y = -0.086; arm.add(al);
+        arm.add(__ktHFSkirt({ topY: 0.012, hemY: -0.052, topR: 0.042, hemR: 0.072, mat: velvet2, pleats: 8, amp: 0.1, wave: 0.01, seg: 28, zScale: 1 }));
+        const al = __ktHFRing(0.07, 0.006, 1, laceLav); al.position.y = -0.053; arm.add(al);
         A(arm, __ktHFCyl(0.05, 0.043, 0.265, 12), velvet, 0, -0.2075, 0);
         A(elbow, __ktHFCyl(0.043, 0.036, 0.24, 12), velvet, 0, -0.115, 0);
-        A(elbow, __ktHFCyl(0.037, 0.098, 0.15, 16, true), velvet2, 0, -0.285, 0);
-        const cl = __ktHFRing(0.098, 0.009, 1, laceLav); cl.position.y = -0.36; elbow.add(cl);
+        A(elbow, __ktHFCyl(0.037, 0.08, 0.125, 16, true), velvet2, 0, -0.275, 0);
+        const cl = __ktHFRing(0.08, 0.008, 1, laceLav); cl.position.y = -0.336; elbow.add(cl);
         const cg = __ktHFRing(0.04, 0.006, 1, silver); cg.position.y = -0.225; elbow.add(cg);
       });
 
@@ -2567,50 +2634,53 @@
         A(leg, __ktHFCyl(0.075, 0.074, 0.034, 12), opaqueStock, 0, -0.228, 0);
         A(leg, __ktHFBox(0.022, 0.06, 0.007), opaqueStock, 0, -0.193, 0.072);
         A(leg, __ktHFBox(0.02, 0.02, 0.01), silver, 0, -0.228, 0.077);
+        A(knee, __ktHFSphLo(), sheer, 0, 0, 0, 0, 0, 0, 0.057, 0.059, 0.057);
         A(knee, __ktHFCyl(0.054, 0.037, 0.56, 12), sheer, 0, -0.28, 0);
         // 플랫폼 메리제인
-        A(foot, __ktHFBox(0.105, 0.065, 0.245), soleMat, 0, -0.1275, 0.045);
-        A(foot, __ktHFBox(0.098, 0.03, 0.095), soleMat, 0, -0.145, -0.06);
-        A(foot, __ktHFSph(), leather, 0, -0.055, 0.03, 0.18, 0, 0, 0.05, 0.07, 0.095);
-        A(foot, __ktHFSphLo(), leather, 0, -0.03, 0.105, 0, 0, 0, 0.045, 0.045, 0.055);
-        A(foot, __ktHFCyl(0.043, 0.04, 0.06, 10), leather, 0, -0.055, -0.035);
-        A(foot, __ktHFBox(0.112, 0.018, 0.03), leather, 0, -0.045, 0.065, 0.35, 0, 0);
-        A(foot, __ktHFBox(0.112, 0.018, 0.03), leather, 0, -0.075, 0.015, -0.15, 0, 0);
-        A(foot, __ktHFBox(0.02, 0.024, 0.012), silver, 0.045, -0.043, 0.07);
+        A(foot, __ktHFBox(0.118, 0.072, 0.265), soleMat, 0, -0.124, 0.05);
+        A(foot, __ktHFBox(0.108, 0.036, 0.1), soleMat, 0, -0.142, -0.06);
+        A(foot, __ktHFSph(), leather, 0, -0.055, 0.03, 0.18, 0, 0, 0.056, 0.078, 0.105);
+        A(foot, __ktHFSphLo(), leather, 0, -0.03, 0.115, 0, 0, 0, 0.05, 0.05, 0.06);
+        A(foot, __ktHFCyl(0.048, 0.044, 0.07, 10), leather, 0, -0.052, -0.035);
+        A(foot, __ktHFBox(0.126, 0.02, 0.034), leather, 0, -0.045, 0.072, 0.35, 0, 0);
+        A(foot, __ktHFBox(0.126, 0.02, 0.034), leather, 0, -0.078, 0.018, -0.15, 0, 0);
+        A(foot, __ktHFBox(0.024, 0.028, 0.014), silver, 0.05, -0.043, 0.078);
       });
 
       // 머리카락: 실버 라벤더 롱 + 커튼 앞머리 + 레이어드
       __ktHFHairCap(head, hairMat);
-      __ktHFBackHair(head, hairMat, 0.95, 0.15, 0.215, Math.PI * 0.45, Math.PI * 1.1, 0.85);
+      __ktHFBackHair(head, hairDkMat, 0.82, 0.13, 0.162, Math.PI * 0.46, Math.PI * 1.08, 0.58);
       [-1, 1].forEach(sd => {
         // 앞쪽 가슴까지 흐르는 사이드 롱 락
-        __ktHFStrand(head, hairMat, sd * 0.132, 0.06, 0.036, 0.74, 0.036, 0.55, 0.02, 0, sd * -0.06, sd * 0.05);
-        __ktHFStrand(head, hairHiMat, sd * 0.118, 0.04, 0.062, 0.52, 0.018, 0.5, 0.02, 0, sd * -0.04, sd * 0.03);
-        // 커튼 앞머리 (중앙에서 옆으로 갈라지는 실루엣)
-        __ktHFStrand(head, hairMat, sd * 0.012, 0.15, 0.108, 0.19, 0.04, 0.45, -0.06, 0, sd * 0.34, sd * 0.045);
-        __ktHFStrand(head, hairMat, sd * 0.058, 0.148, 0.102, 0.145, 0.034, 0.45, -0.05, sd * 0.25, sd * 0.52, sd * 0.035);
-        __ktHFStrand(head, hairHiMat, sd * 0.032, 0.152, 0.112, 0.115, 0.018, 0.45, -0.08, 0, sd * 0.26, sd * 0.02);
+        __ktHFStrand(head, hairMat, sd * 0.134, 0.06, 0.036, 0.76, 0.034, 0.55, 0.02, 0, sd * -0.06, sd * 0.05);
+        __ktHFStrand(head, hairHiMat, sd * 0.12, 0.04, 0.062, 0.54, 0.016, 0.5, 0.02, 0, sd * -0.04, sd * 0.03);
+        // 커튼 앞머리 (이마를 덮고 옆으로 흐르는 실루엣)
+        __ktHFStrand(head, hairMat, sd * 0.02, 0.113, 0.106, 0.205, 0.048, 0.42, -0.13, 0, sd * 0.24, sd * 0.04);
+        __ktHFStrand(head, hairMat, sd * 0.076, 0.11, 0.098, 0.16, 0.036, 0.42, -0.12, sd * 0.3, sd * 0.5, sd * 0.03);
+        __ktHFStrand(head, hairHiMat, sd * 0.042, 0.114, 0.108, 0.145, 0.015, 0.42, -0.14, 0, sd * 0.3, sd * 0.02);
+        __ktHFStrand(head, hairMat, sd * 0.006, 0.112, 0.112, 0.125, 0.022, 0.42, -0.16, 0, sd * 0.06, 0);
         // 옆/뒤 레이어드 팁
-        __ktHFStrand(head, hairMat, sd * 0.17, -0.02, -0.07, 0.62, 0.05, 0.6, 0.04, 0, sd * 0.05, sd * 0.06);
-        __ktHFStrand(head, hairHiMat, sd * 0.09, -0.05, -0.16, 0.58, 0.045, 0.5, -0.03, 0, sd * 0.02, sd * 0.03);
+        __ktHFStrand(head, hairMat, sd * 0.15, -0.02, -0.075, 0.7, 0.05, 0.55, 0.03, 0, sd * 0.05, sd * 0.06);
+        __ktHFStrand(head, hairHiMat, sd * 0.09, -0.05, -0.15, 0.72, 0.045, 0.45, -0.02, 0, sd * 0.02, sd * 0.03);
+        __ktHFStrand(head, hairDkMat, sd * 0.04, -0.05, -0.16, 0.76, 0.05, 0.45, -0.03, 0, sd * 0.015, sd * 0.02);
       });
-      __ktHFStrand(head, hairMat, 0, -0.05, -0.185, 0.6, 0.055, 0.5, -0.04, 0, 0, 0);
+      __ktHFStrand(head, hairDkMat, 0, -0.05, -0.17, 0.78, 0.055, 0.45, -0.03, 0, 0, 0);
       // 반묶음 트위스트 + 리본
-      for (let i = -2; i <= 2; i++) A(head, __ktHFSphLo(), hairHiMat, i * 0.045, 0.045, -0.14 + Math.abs(i) * 0.012, 0, 0, 0, 0.026, 0.026, 0.03);
-      __ktHFBow(head, silver, 0, 0.02, -0.162, 0.04, 0, 0);
+      for (let i = -2; i <= 2; i++) A(head, __ktHFSphLo(), hairHiMat, i * 0.045, 0.045, -0.145 + Math.abs(i) * 0.014, 0, 0, 0, 0.026, 0.026, 0.03);
+      __ktHFBow(head, silver, 0, 0.02, -0.172, 0.04, 0, 0);
 
     } else if (isB) {
       // ================= 🍷 BURGUNDY HIME =================
-      const shirt = M(0xF3EEE4, { r: 0.68, sl: 0.16 });
-      const shirtShade = M(0xE2DBCE, { r: 0.7, sl: 0.12 });
-      const vest = M(0x6E1E2C, { r: 0.78, sl: 0.12 });
-      const vestRib = M(0x521521, { r: 0.8, sl: 0.1 });
-      const navy = M(0x1B1C28, { r: 0.68, sl: 0.1 });
-      const navyHi = M(0x2A2D42, { r: 0.62, sl: 0.1 });
-      const blackCloth = M(0x131218, { r: 0.6, sl: 0.08 });
-      const ribbonBlk = M(0x111017, { r: 0.45, sl: 0.06 });
-      const leather = M(0x0E0D12, { r: 0.28, m: 0.22, sl: 0.08 });
-      const soleMat = M(0x08070B, { r: 0.5, m: 0.1, sl: 0.06 });
+      const shirt = M(0xF4EFE6, { r: 0.68, sl: 0.11 });
+      const shirtShade = M(0xDDD5C6, { r: 0.7, sl: 0.08 });
+      const vest = M(0x6E1E2C, { r: 0.78, sl: 0.07 });
+      const vestRib = M(0x4E1420, { r: 0.8, sl: 0.05 });
+      const navy = M(0x1B1D2B, { r: 0.68, sl: 0.05 });
+      const navyHi = M(0x2C3048, { r: 0.62, sl: 0.06 });
+      const blackCloth = M(0x232230, { r: 0.6, sl: 0.05 });
+      const ribbonBlk = M(0x13121A, { r: 0.45, sl: 0.04 });
+      const leather = M(0x14121A, { r: 0.2, m: 0.38, sl: 0.1 });
+      const soleMat = M(0x0A090E, { r: 0.5, m: 0.1, sl: 0.03 });
 
       // 셔츠 깃/카라
       body.add(__ktHFLathe([[0.092, 1.375], [0.103, 1.44], [0.1, 1.5], [0.113, 1.56], [0.137, 1.62], [0.147, 1.68], [0.145, 1.74], [0.136, 1.8], [0.102, 1.842], [0.056, 1.878], [0.046, 1.895]], 0.74, shirt, 24));
@@ -2620,12 +2690,12 @@
       A(body, __ktHFBox(0.06, 0.012, 0.045), shirt, 0.034, 1.888, 0.05, 0.35, -0.35, 0.5);
       // 버건디 니트 베스트
       body.add(__ktHFLathe([[0.099, 1.4], [0.107, 1.45], [0.104, 1.51], [0.119, 1.57], [0.142, 1.63], [0.153, 1.69], [0.151, 1.74], [0.144, 1.778]], 0.76, vest, 24));
-      [-1, 1].forEach(sd => A(body, __ktHFSph(), vest, sd * 0.064, 1.66, 0.082, 0, 0, 0, 0.066, 0.06, 0.056));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), vest, sd * 0.05, 1.647, 0.06, 0, 0, 0, 0.052, 0.044, 0.03));
       const vHem = __ktHFRing(0.108, 0.015, 0.77, vestRib); vHem.position.y = 1.406; body.add(vHem);
       const vNeck = __ktHFRing(0.146, 0.011, 0.76, vestRib); vNeck.position.y = 1.772; body.add(vNeck);
       // 흰 셔츠 V 네크 인서트 + 리본 타이
-      const vShape = new THREE.Mesh(__ktHF.geo('hfV', () => new THREE.ConeGeometry(0.062, 0.17, 3)), shirt);
-      vShape.position.set(0, 1.745, 0.109); vShape.rotation.set(Math.PI, 0, 0); vShape.scale.set(1, 1, 0.12);
+      const vShape = new THREE.Mesh(__ktHF.geo('hfV', () => new THREE.ConeGeometry(0.06, 0.16, 3)), shirt);
+      vShape.position.set(0, 1.725, 0.112); vShape.rotation.set(Math.PI, 0, 0); vShape.scale.set(1, 1, 0.045);
       body.add(vShape);
       __ktHFBow(body, ribbonBlk, 0, 1.852, 0.066, 0.05);
       // 셔츠 칼라 세로 주름(버튼 플래킷)
@@ -2638,8 +2708,8 @@
 
       // 팔: 흰 긴소매 + 커프스
       [[armL, elbowL, -1], [armR, elbowR, 1]].forEach(([arm, elbow, sd]) => {
-        A(arm, __ktHFSph(), shirt, 0, -0.03, 0, 0, 0, 0, 0.058, 0.07, 0.058);
-        A(arm, __ktHFCyl(0.048, 0.042, 0.28, 12), shirt, 0, -0.2, 0);
+        A(arm, __ktHFSph(), shirt, 0, -0.045, 0, 0, 0, 0, 0.048, 0.058, 0.048);
+        A(arm, __ktHFCyl(0.046, 0.04, 0.28, 12), shirt, 0, -0.2, 0);
         A(elbow, __ktHFCyl(0.042, 0.036, 0.25, 12), shirt, 0, -0.12, 0);
         A(elbow, __ktHFCyl(0.043, 0.046, 0.06, 12), shirtShade, 0, -0.295, 0);
         A(elbow, __ktHFBox(0.012, 0.014, 0.008), ribbonBlk, 0, -0.295, 0.045);
@@ -2650,33 +2720,33 @@
         A(knee, __ktHFSphLo(), blackCloth, 0, 0, 0, 0, 0, 0, 0.057, 0.058, 0.057);
         A(knee, __ktHFCyl(0.057, 0.039, 0.57, 12), blackCloth, 0, -0.285, 0);
         __ktHFAddRing(knee, 0.056, 0.011, 1, blackCloth, -0.01);
-        A(foot, __ktHFBox(0.105, 0.05, 0.25), soleMat, 0, -0.135, 0.045);
-        A(foot, __ktHFBox(0.1, 0.035, 0.095), soleMat, 0, -0.1425, -0.065);
-        A(foot, __ktHFSph(), leather, 0, -0.075, 0.035, 0.1, 0, 0, 0.052, 0.058, 0.115);
-        A(foot, __ktHFSphLo(), leather, 0, -0.055, 0.115, 0, 0, 0, 0.05, 0.045, 0.05);
-        A(foot, __ktHFCyl(0.045, 0.043, 0.075, 10), leather, 0, -0.062, -0.025);
-        A(foot, __ktHFBox(0.108, 0.022, 0.035), leather, 0, -0.05, 0.075, 0.2, 0, 0);
-        A(foot, __ktHFBox(0.032, 0.018, 0.01), gold, 0, -0.05, 0.096);
+        A(foot, __ktHFBox(0.115, 0.058, 0.27), soleMat, 0, -0.131, 0.05);
+        A(foot, __ktHFBox(0.108, 0.04, 0.1), soleMat, 0, -0.14, -0.065);
+        A(foot, __ktHFSph(), leather, 0, -0.07, 0.04, 0.1, 0, 0, 0.058, 0.066, 0.126);
+        A(foot, __ktHFSphLo(), leather, 0, -0.05, 0.128, 0, 0, 0, 0.056, 0.05, 0.055);
+        A(foot, __ktHFCyl(0.05, 0.047, 0.08, 10), leather, 0, -0.058, -0.025);
+        A(foot, __ktHFBox(0.12, 0.024, 0.038), leather, 0, -0.048, 0.082, 0.2, 0, 0);
+        A(foot, __ktHFBox(0.04, 0.02, 0.012), gold, 0, -0.048, 0.106);
       });
 
       // 머리카락: 흑발 히메컷 + 블루 하이라이트 + 금 장식
       __ktHFHairCap(head, hairMat);
-      __ktHFBackHair(head, hairMat, 0.88, 0.148, 0.2, Math.PI * 0.46, Math.PI * 1.08, 0.85);
-      // 일자 앞머리 (7가닥)
+      __ktHFBackHair(head, hairDkMat, 0.8, 0.128, 0.152, Math.PI * 0.46, Math.PI * 1.08, 0.56);
+      // 일자 앞머리 (7가닥 — 겹치도록 폭을 넓혀 빈틈 없는 히메컷)
       for (let i = -3; i <= 3; i++) {
-        const bx = i * 0.031;
-        const bz = Math.sqrt(Math.max(0.0001, 0.135 * 0.135 - bx * bx)) * 0.94 + 0.004;
-        __ktHFStrand(head, (i === -1 || i === 2) ? hairHiMat : hairMat, bx, 0.14, bz, 0.118 + (i % 2 === 0 ? 0 : 0.008), 0.026, 0.42, -0.1, bx * 2.4, 0, 0, 0.55);
+        const bx = i * 0.03;
+        const bz = Math.sqrt(Math.max(0.0001, 0.1426 * 0.1426 * 0.9 - bx * bx)) * 0.95 + 0.004;
+        __ktHFStrand(head, hairMat, bx, 0.116, bz, 0.102 + (i % 2 === 0 ? 0 : 0.005), 0.035, 0.42, -0.12, bx * 2.4, 0, 0, 0.62);
       }
       [-1, 1].forEach(sd => {
         // 히메 사이드 컷 (일자로 떨어지는 옆머리)
-        A(head, __ktHFCyl(0.03, 0.027, 0.32, 8), hairMat, sd * 0.134, -0.08, 0.042, 0.04, 0, sd * -0.02);
-        A(head, __ktHFCyl(0.022, 0.02, 0.30, 8), hairHiMat, sd * 0.154, -0.07, 0.012, 0.02, 0, sd * -0.04);
+        A(head, __ktHFCyl(0.03, 0.027, 0.34, 8), hairMat, sd * 0.134, -0.09, 0.04, 0.04, 0, sd * -0.02);
+        A(head, __ktHFCyl(0.022, 0.02, 0.32, 8), hairMat, sd * 0.156, -0.08, 0.006, 0.02, 0, sd * -0.04);
         // 뒤 레이어드 + 블루 광택 스트랜드
-        __ktHFStrand(head, hairMat, sd * 0.16, -0.02, -0.085, 0.7, 0.05, 0.6, 0.03, 0, sd * 0.04, sd * 0.04, 0.35);
-        __ktHFStrand(head, hairHiMat, sd * 0.1, -0.04, -0.17, 0.7, 0.02, 0.4, -0.02, 0, sd * 0.02, sd * 0.02, 0.3);
+        __ktHFStrand(head, hairMat, sd * 0.146, -0.02, -0.08, 0.72, 0.05, 0.5, 0.03, 0, sd * 0.04, sd * 0.04, 0.35);
+        __ktHFStrand(head, hairHiMat, sd * 0.098, -0.04, -0.145, 0.68, 0.012, 0.4, -0.02, 0, sd * 0.02, sd * 0.02, 0.3);
       });
-      __ktHFStrand(head, hairMat, 0, -0.04, -0.19, 0.74, 0.06, 0.5, -0.03, 0, 0, 0, 0.4);
+      __ktHFStrand(head, hairDkMat, 0, -0.04, -0.162, 0.76, 0.06, 0.42, -0.03, 0, 0, 0, 0.4);
       // 캔자시(금 머리핀 + 버건디 젬)
       A(head, __ktHFBox(0.012, 0.1, 0.012), gold, -0.142, 0.045, 0.066, 0, 0, 0.55);
       A(head, __ktHFBox(0.012, 0.07, 0.012), gold, -0.162, 0.03, 0.052, 0, 0, 0.2);
@@ -2686,20 +2756,20 @@
 
     } else {
       // ================= 🤍 IVORY BALLETCORE =================
-      const ivory = M(0xF4EBD7, { r: 0.72, sl: 0.2 });
-      const ivory2 = M(0xE9DDC4, { r: 0.75, sl: 0.16 });
-      const chiffon = M(0xFCF5E8, { r: 0.85, sl: 0.24, t: true, o: 0.78 });
-      const blackCloth = M(0x15131A, { r: 0.62, sl: 0.08 });
-      const blackTier = M(0x1B1822, { r: 0.58, sl: 0.1 });
-      const ribbonBlk = M(0x121016, { r: 0.45, sl: 0.06 });
-      const leather = M(0x0F0D13, { r: 0.28, m: 0.2, sl: 0.08 });
-      const soleMat = M(0x09080C, { r: 0.5, m: 0.1, sl: 0.06 });
+      const ivory = M(0xF5EBD6, { r: 0.72, sl: 0.12 });
+      const ivory2 = M(0xE7D9BC, { r: 0.75, sl: 0.1 });
+      const chiffon = M(0xFBF3E3, { r: 0.85, sl: 0.14, t: true, o: 0.88 });
+      const blackCloth = M(0x17151D, { r: 0.62, sl: 0.04 });
+      const blackTier = M(0x211D29, { r: 0.58, sl: 0.05 });
+      const ribbonBlk = M(0x141219, { r: 0.45, sl: 0.03 });
+      const leather = M(0x121017, { r: 0.25, m: 0.28, sl: 0.06 });
+      const soleMat = M(0x0A090E, { r: 0.5, m: 0.1, sl: 0.03 });
 
       // 아이보리 코르셋 보디스
       body.add(__ktHFLathe([[0.093, 1.385], [0.104, 1.44], [0.099, 1.5], [0.114, 1.56], [0.138, 1.62], [0.149, 1.68], [0.148, 1.735], [0.146, 1.758]], 0.75, ivory, 24));
-      [-1, 1].forEach(sd => A(body, __ktHFSph(), ivory2, sd * 0.062, 1.66, 0.08, 0, 0, 0, 0.068, 0.062, 0.058));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), ivory2, sd * 0.05, 1.647, 0.06, 0, 0, 0, 0.052, 0.044, 0.03));
       // 상단 러플 + 골드 파이핑
-      body.add(__ktHFSkirt({ topY: 1.775, hemY: 1.72, topR: 0.136, hemR: 0.168, mat: ivory, pleats: 16, amp: 0.05, wave: 0.01, seg: 44, zScale: 0.75 }));
+      body.add(__ktHFSkirt({ topY: 1.775, hemY: 1.72, topR: 0.135, hemR: 0.158, mat: ivory2, pleats: 16, amp: 0.05, wave: 0.01, seg: 44, zScale: 0.75 }));
       const topGold = __ktHFRing(0.137, 0.008, 0.75, gold); topGold.position.y = 1.773; body.add(topGold);
       // 코르셋 골드 크로스 레이싱 (6단)
       for (let i = 0; i < 6; i++) {
@@ -2723,14 +2793,14 @@
 
       // 팔: 오프숄더 러플 + 시폰 퍼프 소매 + 나팔 커프스 + 블랙 리본
       [[armL, elbowL, -1], [armR, elbowR, 1]].forEach(([arm, elbow, sd]) => {
-        arm.add(__ktHFSkirt({ topY: -0.005, hemY: -0.062, topR: 0.044, hemR: 0.08, mat: ivory, pleats: 8, amp: 0.09, wave: 0.01, seg: 28, zScale: 1 }));
-        A(arm, __ktHFSph(), chiffon, 0, -0.13, 0, 0, 0, 0, 0.076, 0.115, 0.076);
-        __ktHFAddRing(arm, 0.04, 0.009, 1, ribbonBlk, -0.235);
-        __ktHFBow(arm, ribbonBlk, sd * 0.045, -0.235, 0.01, 0.024, 0, sd * -0.4);
-        A(elbow, __ktHFCyl(0.048, 0.064, 0.2, 12), chiffon, 0, -0.13, 0);
-        A(elbow, __ktHFCyl(0.06, 0.1, 0.1, 16, true), chiffon, 0, -0.29, 0);
-        __ktHFAddRing(elbow, 0.1, 0.008, 1, ribbonBlk, -0.338);
-        __ktHFBow(elbow, ribbonBlk, sd * 0.098, -0.335, 0.02, 0.03, 0, sd * -0.3);
+        arm.add(__ktHFSkirt({ topY: 0.004, hemY: -0.052, topR: 0.042, hemR: 0.065, mat: ivory, pleats: 8, amp: 0.09, wave: 0.01, seg: 28, zScale: 1 }));
+        A(arm, __ktHFSph(), chiffon, 0, -0.16, 0, 0, 0, 0, 0.054, 0.095, 0.054);
+        __ktHFAddRing(arm, 0.036, 0.008, 1, ribbonBlk, -0.245);
+        __ktHFBow(arm, ribbonBlk, sd * 0.044, -0.24, 0.01, 0.022, 0, sd * -0.4);
+        A(elbow, __ktHFCyl(0.046, 0.06, 0.2, 12), chiffon, 0, -0.13, 0);
+        A(elbow, __ktHFCyl(0.05, 0.09, 0.105, 16, false), ivory, 0, -0.288, 0);
+        __ktHFAddRing(elbow, 0.09, 0.007, 1, ribbonBlk, -0.339);
+        __ktHFBow(elbow, ribbonBlk, sd * 0.086, -0.335, 0.02, 0.028, 0, sd * -0.3);
       });
 
       // 다리: 발레코어 레그워머 + 블랙 컴뱃부츠
@@ -2760,23 +2830,24 @@
 
       // 머리카락: 금발 + 센터파트 앞머리 + 양갈래 땋은머리 + 블랙 리본
       __ktHFHairCap(head, hairMat);
-      __ktHFBackHair(head, hairMat, 0.6, 0.146, 0.18, Math.PI * 0.46, Math.PI * 1.08, 0.85);
+      __ktHFBackHair(head, hairDkMat, 0.5, 0.128, 0.15, Math.PI * 0.46, Math.PI * 1.08, 0.56);
       [-1, 1].forEach(sd => {
         // 센터파트 앞머리 (옆으로 흐르는 커튼 뱅)
-        __ktHFStrand(head, hairMat, sd * 0.016, 0.152, 0.108, 0.17, 0.038, 0.45, -0.06, 0, sd * 0.42, sd * 0.05);
-        __ktHFStrand(head, hairHiMat, sd * 0.07, 0.148, 0.1, 0.145, 0.034, 0.45, -0.05, sd * 0.3, sd * 0.62, sd * 0.04);
-        __ktHFStrand(head, hairMat, sd * 0.118, 0.09, 0.07, 0.28, 0.026, 0.5, -0.02, 0, sd * 0.1, sd * 0.025);
+        __ktHFStrand(head, hairMat, sd * 0.022, 0.113, 0.106, 0.2, 0.048, 0.42, -0.13, 0, sd * 0.3, sd * 0.045);
+        __ktHFStrand(head, hairHiMat, sd * 0.082, 0.11, 0.096, 0.16, 0.038, 0.42, -0.12, sd * 0.3, sd * 0.54, sd * 0.035);
+        __ktHFStrand(head, hairMat, sd * 0.006, 0.112, 0.112, 0.12, 0.022, 0.42, -0.16, 0, sd * 0.07, 0);
+        __ktHFStrand(head, hairMat, sd * 0.118, 0.08, 0.08, 0.3, 0.026, 0.5, -0.08, 0, sd * 0.12, sd * 0.03);
         // 뒤 풍성한 레이어드
-        __ktHFStrand(head, hairMat, sd * 0.158, -0.01, -0.08, 0.56, 0.05, 0.6, 0.03, 0, sd * 0.04, sd * 0.05);
-        __ktHFStrand(head, hairHiMat, sd * 0.08, -0.05, -0.16, 0.5, 0.045, 0.5, -0.03, 0, sd * 0.02, sd * 0.03);
+        __ktHFStrand(head, hairMat, sd * 0.152, -0.01, -0.08, 0.56, 0.05, 0.55, 0.03, 0, sd * 0.04, sd * 0.05);
+        __ktHFStrand(head, hairDkMat, sd * 0.08, -0.05, -0.15, 0.5, 0.045, 0.45, -0.03, 0, sd * 0.02, sd * 0.03);
         // 양갈래 땋은머리 (머리 옆 → 어깨 앞 → 허리)
-        const pts = __ktHFPath([sd * 0.134, 0.02, 0.05], [sd * 0.175, -0.3, 0.125], [sd * 0.15, -0.78, 0.105], 11);
-        __ktHFBraid(head, hairMat, hairHiMat, pts, 0.031);
+        const pts = __ktHFPath([sd * 0.136, 0.012, 0.035], [sd * 0.168, -0.3, 0.105], [sd * 0.148, -0.74, 0.09], 13);
+        __ktHFBraid(head, hairMat, hairHiMat, pts, 0.025);
         // 땋은머리 위쪽/끝 블랙 리본
-        __ktHFBow(head, ribbonBlk, sd * 0.142, 0.03, 0.062, 0.036, sd * 0.3, sd * 0.25);
-        __ktHFBow(head, ribbonBlk, sd * 0.15, -0.8, 0.108, 0.032, sd * 0.2, sd * 0.2);
+        __ktHFBow(head, ribbonBlk, sd * 0.142, 0.025, 0.05, 0.034, sd * 0.3, sd * 0.25);
+        __ktHFBow(head, ribbonBlk, sd * 0.148, -0.765, 0.093, 0.03, sd * 0.2, sd * 0.2);
       });
-      __ktHFStrand(head, hairMat, 0, -0.05, -0.175, 0.5, 0.055, 0.5, -0.04, 0, 0, 0);
+      __ktHFStrand(head, hairMat, 0, -0.05, -0.165, 0.5, 0.055, 0.45, -0.03, 0, 0, 0);
     }
 
     // ---------- 공통: 발밑 골드 링(1등) + 그림자 + walkLimbs ----------
@@ -3331,311 +3402,49 @@
     scenePlaza.add(board);
   });
 
-  // 내 캐릭터 + 펫
-  let me = buildChar(S.kind, S.pts === 0, S.eq);
-  me.position.set(0, 0, 3.2); scenePlaza.add(me);
-  function getTierMeta(rank) {
-    if (rank === 1) return { label: '챌린저', short: 'C', bg1: '#0EA5E9', bg2: '#F59E0B', stroke: '#FEF08A', wing: '#38BDF8', txt: '#FFFFFF', w: 4.3, h: 1.24, popBg: 'linear-gradient(145deg,rgba(14,165,233,0.92),rgba(180,83,9,0.96))', popGlow: '0 0 42px rgba(254,240,138,0.65)' };
-    if (rank === 2) return { label: '그랜드마스터', short: 'GM', bg1: '#DC2626', bg2: '#450A0A', stroke: '#FCA5A5', wing: '#F59E0B', txt: '#FFF1F2', w: 3.85, h: 1.1, popBg: 'linear-gradient(145deg,rgba(220,38,38,0.94),rgba(69,10,10,0.98))', popGlow: '0 0 38px rgba(245,158,11,0.55)' };
-    if (rank === 3) return { label: '마스터', short: 'M', bg1: '#9333EA', bg2: '#3B0764', stroke: '#E9D5FF', wing: '#C084FC', txt: '#FAF5FF', w: 3.45, h: 0.98, popBg: 'linear-gradient(145deg,rgba(147,51,234,0.94),rgba(59,7,100,0.98))', popGlow: '0 0 34px rgba(192,132,252,0.5)' };
-    if (rank <= 5) return { label: '다이아몬드', short: 'D', bg1: '#2563EB', bg2: '#0E7490', stroke: '#7DD3FC', wing: '#38BDF8', txt: '#F0F9FF', w: 2.9, h: 0.82, popBg: 'linear-gradient(145deg,rgba(37,99,235,0.92),rgba(14,116,144,0.96))', popGlow: '0 0 28px rgba(125,211,252,0.45)' };
-    if (rank <= 8) return { label: '에메랄드', short: 'E', bg1: '#059669', bg2: '#064E3B', stroke: '#6EE7B7', wing: '#34D399', txt: '#ECFDF5', w: 2.6, h: 0.72, popBg: 'linear-gradient(145deg,rgba(5,150,105,0.92),rgba(6,78,59,0.96))', popGlow: '0 0 22px rgba(110,231,183,0.4)' };
-    if (rank <= 12) return { label: '플래티넘', short: 'P', bg1: '#0D9488', bg2: '#134E4A', stroke: '#99F6E4', wing: '#5EEAD4', txt: '#F0FDFA', w: 2.35, h: 0.64, popBg: 'linear-gradient(145deg,rgba(13,148,136,0.92),rgba(19,78,74,0.96))', popGlow: '0 0 18px rgba(94,234,212,0.35)' };
-    if (rank <= 17) return { label: '골드', short: 'G', bg1: '#CA8A04', bg2: '#422006', stroke: '#FDE047', wing: '#FACC15', txt: '#FEFCE8', w: 2.15, h: 0.58, popBg: 'linear-gradient(145deg,rgba(202,138,4,0.92),rgba(66,32,6,0.96))', popGlow: '0 0 16px rgba(253,224,71,0.35)' };
-    if (rank <= 21) return { label: '실버', short: 'S', bg1: '#64748B', bg2: '#1E293B', stroke: '#E2E8F0', wing: '#CBD5E1', txt: '#F8FAFC', w: 1.95, h: 0.54, popBg: 'linear-gradient(145deg,rgba(100,116,139,0.92),rgba(30,41,59,0.96))', popGlow: '0 0 14px rgba(226,232,240,0.28)' };
-    if (rank <= 23) return { label: '브론즈', short: 'B', bg1: '#9A3412', bg2: '#431407', stroke: '#FDBA74', wing: '#EA580C', txt: '#FFF7ED', w: 1.8, h: 0.5, popBg: 'linear-gradient(145deg,rgba(154,52,18,0.92),rgba(67,20,7,0.96))', popGlow: '0 0 12px rgba(253,186,116,0.25)' };
-    return { label: '아이언', short: 'I', bg1: '#334155', bg2: '#0F172A', stroke: '#64748B', wing: '#475569', txt: '#CBD5E1', w: 1.68, h: 0.48, popBg: 'linear-gradient(145deg,rgba(51,65,85,0.95),rgba(15,23,42,0.98))', popGlow: '0 12px 30px rgba(0,0,0,0.75)' };
-  }
-
-  function decorateBeggar(group, pts = 5) {
-    const lv = pts <= 2 ? 3 : (pts <= 5 ? 2 : 1); // 1:초보(6~9P), 2:숙련(3~5P), 3:전설(0~2P)
-    // 1단계 공통: 먹구름 & 기본 깡통
-    const cm = new THREE.MeshBasicMaterial({ color: lv === 3 ? 0x1E293B : (lv === 2 ? 0x334155 : 0x64748B) });
-    const puffs = lv === 3
-      ? [[0,2.52,0,0.58],[-0.48,2.38,0.08,0.42],[0.5,2.4,-0.06,0.44],[0,2.36,-0.32,0.4]]
-      : (lv === 2 ? [[0,2.38,0,0.48],[-0.38,2.26,0.06,0.34],[0.4,2.28,-0.05,0.36]] : [[0,2.26,0,0.38]]);
-    puffs.forEach(([x, y, z, r]) => {
-      const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), cm);
-      puff.position.set(x, y, z); group.add(puff);
-    });
-    const canS = lv === 3 ? 1.18 : (lv === 2 ? 1.0 : 0.78);
-    const can = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * canS, 0.3 * canS, 0.44 * canS, 10), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.75, roughness: 0.4 }));
-    can.position.set(0.55, 0.24 * canS, 0.92); can.rotation.z = 0.22; group.add(can);
-    const canIn = new THREE.Mesh(new THREE.CylinderGeometry(0.26 * canS, 0.26 * canS, 0.05, 10), new THREE.MeshBasicMaterial({ color: 0x1E293B }));
-    canIn.position.set(0.55, 0.44 * canS, 0.92); canIn.rotation.z = 0.22; group.add(canIn);
-
-    // 팻말 문구 (단계별!)
-    const signTxt = lv === 3 ? '전 재산 탕진' : (lv === 2 ? '한푼만..' : '살려주세요');
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.1, 6), new THREE.MeshBasicMaterial({ color: 0x78350F }));
-    pole.position.set(-0.72, 0.55, 0.75); group.add(pole);
-    const scv = document.createElement('canvas'); scv.width = 180; scv.height = 84;
-    const scx = scv.getContext('2d');
-    scx.fillStyle = lv === 3 ? '#7C2D12' : '#B45309'; scx.fillRect(0, 0, 180, 84);
-    scx.strokeStyle = lv === 3 ? '#FCA311' : '#78350F'; scx.lineWidth = 8; scx.strokeRect(4, 4, 172, 76);
-    scx.fillStyle = '#FFFBEB'; scx.font = 'bold 28px sans-serif'; scx.textAlign = 'center'; scx.textBaseline = 'middle';
-    scx.fillText(signTxt, 90, 44);
-    const stx = new THREE.CanvasTexture(scv); stx.encoding = THREE.sRGBEncoding;
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.5), new THREE.MeshBasicMaterial({ map: stx, side: THREE.DoubleSide }));
-    sign.position.set(-0.72, 1.15, 0.76); sign.rotation.y = 0.25; group.add(sign);
-
-    // 2단계 이상: 빗방울 + 빈 컵라면 & 나무젓가락
-    if (lv >= 2) {
-      const rm = new THREE.MeshBasicMaterial({ color: lv === 3 ? 0x0EA5E9 : 0x38BDF8 });
-      const drops = lv === 3 ? [-0.45,-0.25,-0.05,0.15,0.35,0.48] : [-0.32,-0.1,0.14,0.34];
-      drops.forEach((rx, i) => {
-        const drop = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, lv === 3 ? 0.34 : 0.22, 5), rm);
-        drop.position.set(rx, 1.85 - (i % 2) * 0.24, 0.12); group.add(drop);
-      });
-      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.14, 0.34, 10), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.7 }));
-      cup.position.set(-0.48, 0.21, 0.92); cup.rotation.z = -0.18; group.add(cup);
-      const cupBand = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.16, 0.11, 10), new THREE.MeshBasicMaterial({ color: 0xEF4444 }));
-      cupBand.position.set(-0.48, 0.25, 0.92); cupBand.rotation.z = -0.18; group.add(cupBand);
-      const chop = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.46, 0.03), new THREE.MeshBasicMaterial({ color: 0xFDE68A }));
-      chop.position.set(-0.46, 0.4, 0.92); chop.rotation.z = 0.42; group.add(chop);
-    }
-    // 3단계 전설 거지: 초대형 폭풍 종이박스 돗자리 + 밝은 노란 번개 볼트!
-    if (lv === 3) {
-      const matBox = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.08, 2.3), new THREE.MeshStandardMaterial({ color: 0xA16207, roughness: 0.96 }));
-      matBox.position.set(0, 0.04, 0.15); group.add(matBox);
-      const bolt = new THREE.Mesh(new THREE.ConeGeometry(0.24, 1.15, 4), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
-      bolt.position.set(0.42, 2.15, 0.08); bolt.rotation.z = Math.PI + 0.35; group.add(bolt);
-      const auraBeg = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.68, 24), new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
-      auraBeg.rotation.x = -Math.PI / 2; auraBeg.position.y = 0.06; group.add(auraBeg);
-    }
-  }
-
-  function makeNameTag(text, isMe = false, rank = 12) {
-    const t = getTierMeta(rank);
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 148;
-    const cx = cv.getContext('2d');
-    const ex = 96, ey = 76;
-
-    // HD 다중 깃털 날개 드로잉!
-    const drawRichWings = (feathers, colTop, colBot, lenBase, sweep) => {
-      for (const side of [-1, 1]) {
-        for (let i = 0; i < feathers; i++) {
-          const ang = -0.58 + i * 0.32;
-          const len = lenBase - i * 8;
-          const tx = ex + side * Math.cos(ang) * len;
-          const ty = ey + Math.sin(ang) * len - sweep;
-          const g = cx.createLinearGradient(ex, ey, tx, ty);
-          g.addColorStop(0, colTop); g.addColorStop(1, colBot);
-          cx.fillStyle = g;
-          cx.shadowColor = colTop; cx.shadowBlur = rank <= 3 ? 12 : 4;
-          cx.beginPath();
-          cx.moveTo(ex + side * 14, ey - 8 + i * 7);
-          cx.quadraticCurveTo(ex + side * (len * 0.56), ty - 14, tx, ty);
-          cx.quadraticCurveTo(ex + side * (len * 0.52), ty + 18, ex + side * 16, ey + 14 + i * 6);
-          cx.closePath(); cx.fill();
-          cx.shadowBlur = 0;
-          cx.strokeStyle = t.stroke; cx.lineWidth = 2; cx.stroke();
-        }
-      }
+  /* ===== KT-CORELOOP: 명성(누적 획득 P) 승급 사다리 — 거지 → 챌린저 ===== */
+  // 축 하나: 모든 활동 보상 P는 '누적 명성'으로 쌓이고, 누적 명성만이 티어를 올린다.
+  // 보유 잔고(P)는 지갑 — 꾸미기·부동산·펫 구매로 써도 명성과 티어는 내려가지 않는다.
+  // 서버 모드의 진실은 profiles.lifetime_earned(원장 트리거로만 적립). 서버가 안 주면 로컬 S.fame을 이어서 센다.
+  const FAME_LADDER = [
+    { rank: 25, name: '깡통거지', icon: '🥫', min: 0 },
+    { rank: 24, name: '아이언', icon: '⛓️', min: 10 },
+    { rank: 23, name: '브론즈', icon: '🥉', min: 40 },
+    { rank: 21, name: '실버', icon: '🥈', min: 100 },
+    { rank: 17, name: '골드', icon: '🥇', min: 200 },
+    { rank: 12, name: '플래티넘', icon: '💠', min: 350 },
+    { rank: 8, name: '에메랄드', icon: '🟢', min: 550 },
+    { rank: 5, name: '다이아몬드', icon: '💎', min: 800 },
+    { rank: 3, name: '마스터', icon: '👑', min: 1100 },
+    { rank: 2, name: '그랜드마스터', icon: '🔱', min: 1500 },
+    { rank: 1, name: '챌린저', icon: '🏆', min: 2000 }
+  ];
+  function fameValue() { return Math.max(0, Math.floor(Number(S && S.fame) || 0)); }
+  function fameBegName(f) { return f <= 2 ? '전설거지' : (f <= 5 ? '숙련거지' : '초보거지'); }
+  function fameBegLabel(f) { return f <= 2 ? '3단계 전설거지' : (f <= 5 ? '2단계 숙련거지' : '1단계 초보거지'); }
+  function fameTier(fame) {
+    if (fame == null) fame = fameValue();
+    fame = Math.max(0, Math.floor(Number(fame) || 0));
+    let idx = 0;
+    for (let i = 0; i < FAME_LADDER.length; i++) if (fame >= FAME_LADDER[i].min) idx = i;
+    const cur = FAME_LADDER[idx], next = FAME_LADDER[idx + 1] || null;
+    const isBeg = idx === 0;
+    return {
+      idx: idx, rank: cur.rank, isBeg: isBeg, icon: cur.icon,
+      name: isBeg ? fameBegName(fame) : cur.name,
+      label: isBeg ? fameBegLabel(fame) : cur.name,
+      next: next ? { name: next.name, icon: next.icon, min: next.min, rank: next.rank } : null,
+      gap: next ? Math.max(0, next.min - fame) : 0,
+      pct: next ? Math.min(100, Math.max(0, Math.round(((fame - cur.min) / Math.max(1, next.min - cur.min)) * 100))) : 100
     };
-
-    if (rank === 1) {
-      const glow = cx.createRadialGradient(ex, ey, 12, ex, ey, 78);
-      glow.addColorStop(0, 'rgba(254,240,138,0.92)'); glow.addColorStop(0.55, 'rgba(56,189,248,0.35)'); glow.addColorStop(1, 'rgba(56,189,248,0)');
-      cx.fillStyle = glow; cx.beginPath(); cx.arc(ex, ey, 78, 0, Math.PI * 2); cx.fill();
-      drawRichWings(4, '#FEF08A', '#0284C7', 86, 12);
-    } else if (rank === 2) {
-      const glow = cx.createRadialGradient(ex, ey, 10, ex, ey, 68);
-      glow.addColorStop(0, 'rgba(251,146,60,0.65)'); glow.addColorStop(1, 'rgba(220,38,38,0)');
-      cx.fillStyle = glow; cx.beginPath(); cx.arc(ex, ey, 68, 0, Math.PI * 2); cx.fill();
-      drawRichWings(3, '#FDE047', '#DC2626', 78, 10);
-    } else if (rank === 3) {
-      drawRichWings(3, '#F3E8FF', '#7E22CE', 74, 9);
-    } else if (rank <= 5) {
-      drawRichWings(2, '#E0F2FE', '#0369A1', 66, 8);
-    } else if (rank <= 8) {
-      drawRichWings(2, '#D1FAE5', '#047857', 58, 6);
-    } else if (rank <= 12) {
-      drawRichWings(1, '#E2E8F0', '#0F766E', 48, 4);
-    }
-
-    // 입체 이중 베벨 메탈릭 방패 엠블럼
-    cx.shadowColor = 'rgba(0,0,0,0.75)'; cx.shadowBlur = 10;
-    const outer = cx.createLinearGradient(ex, 22, ex, 126);
-    outer.addColorStop(0, '#FFFFFF'); outer.addColorStop(0.35, t.stroke); outer.addColorStop(1, t.bg2);
-    cx.fillStyle = outer;
-    cx.beginPath(); cx.moveTo(ex, 22); cx.lineTo(ex + 38, 46); cx.lineTo(ex + 28, 102); cx.lineTo(ex, 124); cx.lineTo(ex - 28, 102); cx.lineTo(ex - 38, 46); cx.closePath(); cx.fill();
-    cx.shadowBlur = 0;
-    const inner = cx.createLinearGradient(ex, 30, ex, 114);
-    inner.addColorStop(0, t.wing); inner.addColorStop(0.55, t.bg1); inner.addColorStop(1, t.bg2);
-    cx.fillStyle = inner;
-    cx.beginPath(); cx.moveTo(ex, 31); cx.lineTo(ex + 29, 50); cx.lineTo(ex + 21, 96); cx.lineTo(ex, 114); cx.lineTo(ex - 21, 96); cx.lineTo(ex - 29, 50); cx.closePath(); cx.fill();
-    // 유리 광택 하이라이트
-    cx.fillStyle = 'rgba(255,255,255,0.28)';
-    cx.beginPath(); cx.moveTo(ex, 31); cx.lineTo(ex + 28, 50); cx.lineTo(ex + 6, 70); cx.lineTo(ex - 16, 46); cx.closePath(); cx.fill();
-    cx.fillStyle = '#FFFFFF'; cx.font = '900 28px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    cx.shadowColor = 'rgba(0,0,0,0.8)'; cx.shadowBlur = 4;
-    cx.fillText(t.short, ex, ey);
-    cx.shadowBlur = 0;
-    // 상위 1~3위 상단 왕관 젬 & 반짝이
-    if (rank <= 3) {
-      cx.fillStyle = rank === 1 ? '#FEF08A' : (rank === 2 ? '#FCA5A5' : '#E9D5FF');
-      cx.beginPath(); cx.moveTo(ex, 4); cx.lineTo(ex + 12, 20); cx.lineTo(ex, 31); cx.lineTo(ex - 12, 20); cx.closePath(); cx.fill();
-      cx.strokeStyle = '#FFFFFF'; cx.lineWidth = 2; cx.stroke();
-    }
-
-    // 오른쪽 HD 닉네임 플레이트
-    const grad = cx.createLinearGradient(162, 0, 498, 148);
-    grad.addColorStop(0, isMe ? '#F59E0B' : t.bg1);
-    grad.addColorStop(1, isMe ? '#92400E' : t.bg2);
-    cx.fillStyle = grad;
-    cx.beginPath(); cx.roundRect(162, 34, 336, 84, 20); cx.fill();
-    cx.strokeStyle = isMe ? '#FEF08A' : t.stroke; cx.lineWidth = rank <= 3 ? 6 : 3.5; cx.stroke();
-    cx.fillStyle = isMe ? '#FFFBEB' : t.stroke;
-    cx.font = 'bold 19px sans-serif'; cx.textAlign = 'left';
-    cx.fillText(t.label, 184, 58);
-    cx.fillStyle = isMe ? '#1A0B02' : t.txt;
-    cx.font = 'bold 31px sans-serif';
-    cx.fillText(text, 184, 92);
-
-    const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true }));
-    // 닉네임 플레이트를 선명하게 키우되(최대 3.30×0.96), 머리 위(y=3.48)로 여유 있게 배치해 얼굴/헤드폰을 가리지 않음!
-    const nw = Math.min(t.w * 0.56, 3.30);
-    const nh = Math.min(t.h * 0.56, 0.96);
-    sp.scale.set(nw, nh, 1); sp.position.set(0, 3.48, 0);
-    return sp;
   }
-  const myCurRank = () => (typeof getRankList === 'function') ? (getRankList().findIndex(x => x.me) + 1) : 5;
-  const myTagText = () => {
-    const nick = (typeof window !== 'undefined' && window.__ktMyNick) || '★ 나';
-    const base = S.pts < 10 ? (S.pts <= 2 ? '⛈️ 전설거지' : (S.pts <= 5 ? '🌧️ 숙련거지' : '🥫 초보거지')) : nick;
-    const parts = [];
-    if (S.title) parts.push(`[${S.title}]`);
-    else if (S.crew && S.crew !== '무소속') parts.push(`[${S.crew}]`);
-    parts.push(base);
-    if (S.partner) parts.push((S.married ? '💍' : '💕') + S.partner);
-    return parts.join(' ');
-  };
-  if (S.pts < 10) decorateBeggar(me, S.pts);
-  me.add(makeNameTag(myTagText(), true, S.pts < 10 ? 25 : myCurRank()));
+  function myIsBeg() { return fameTier().isBeg; }
+  function myBegLvPts() { return Math.min(9, fameValue()); }
+  function rankLabelOf(r) { const row = FAME_LADDER.find(function (x) { return x.rank === r; }); return row ? (r >= 25 ? '깡통거지' : row.name) : '거지'; }
+  function rankIconOf(r) { const row = FAME_LADDER.find(function (x) { return x.rank === r; }); return row ? row.icon : '◆'; }
 
-  let myPet = buildPet(S.pet);
-  if (myPet) { myPet.position.set(-1.1, 0, 3.4); scenePlaza.add(myPet); }
-  const targetPos = new THREE.Vector3(0, 0, 3.2);
-
-  function rebuildMe() {
-    const oldPos = me.position.clone(), oldRot = me.rotation.y;
-    scenePlaza.remove(me);
-    const isBeg = S.pts < 10;
-    const myR = isBeg ? 25 : myCurRank();
-    const isChamp = !isBeg && myR === 1;
-    me = buildChar(S.kind, isBeg, S.eq, isChamp, myR);
-    if (isBeg) decorateBeggar(me, S.pts);
-    me.add(makeNameTag(myTagText(), true, isBeg ? 25 : myCurRank()));
-    me.position.copy(oldPos); me.rotation.y = oldRot; scenePlaza.add(me);
-    if (myPet) { scenePlaza.remove(myPet); myPet = null; }
-    if (S.pet) { myPet = buildPet(S.pet); myPet.position.set(me.position.x - 1.1, 0, me.position.z + 0.3); scenePlaza.add(myPet); }
-    syncRoomChar();
-  }
-
-  // 탭 리플
-  const ripple = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.36, 24), new THREE.MeshBasicMaterial({ color: 0xFCA311, transparent: true, opacity: 0, side: THREE.DoubleSide }));
-  ripple.rotation.x = -Math.PI / 2; ripple.position.y = 0.22; scenePlaza.add(ripple);
-  let rippleT = 0;
-
-  // ===== 3D 초대형 철창 감옥 ("🚨 깡통 교도소") =====
-  const jailGroup = new THREE.Group();
-  const jailPos = new THREE.Vector3(-15.5, 0, 12.5);
-  jailGroup.position.copy(jailPos);
-  const jailBase = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.28, 9.6), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.9 }));
-  jailBase.position.y = 0.14; jailGroup.add(jailBase);
-  const barMat = new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.85, roughness: 0.3 });
-  for (let b = -4.2; b <= 4.21; b += 1.05) {
-    [[-4.3, b], [4.3, b], [b, -4.3], [b, 4.3]].forEach(([bx, bz]) => {
-      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 5.2, 6), barMat);
-      bar.position.set(bx, 2.7, bz); jailGroup.add(bar);
-    });
-  }
-  const jailRoof = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.3, 9.6), new THREE.MeshStandardMaterial({ color: 0x0F172A }));
-  jailRoof.position.y = 5.4; jailGroup.add(jailRoof);
-  const jailBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 12), new THREE.MeshBasicMaterial({ color: 0xEF4444 }));
-  jailBeacon.position.y = 6.0; jailGroup.add(jailBeacon);
-  const jcv = document.createElement('canvas'); jcv.width = 512; jcv.height = 128;
-  const jcx = jcv.getContext('2d');
-  jcx.fillStyle = '#7F1D1D'; jcx.fillRect(0, 0, 512, 128);
-  jcx.strokeStyle = '#FCA5A5'; jcx.lineWidth = 10; jcx.strokeRect(6, 6, 500, 116);
-  jcx.fillStyle = '#FEF2F2'; jcx.font = 'bold 50px sans-serif'; jcx.textAlign = 'center'; jcx.textBaseline = 'middle';
-  jcx.fillText('🚨 깡통 교도소', 256, 66);
-  const jtx = new THREE.CanvasTexture(jcv); jtx.encoding = THREE.sRGBEncoding;
-  const jSign = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 1.85), new THREE.MeshBasicMaterial({ map: jtx, side: THREE.DoubleSide }));
-  jSign.position.set(0, 7.25, 4.45); jailGroup.add(jSign);
-  scenePlaza.add(jailGroup);
-
-  const badWords = ['시발','씨발','ㅅㅂ','병신','ㅂㅅ','개새','꺼져','죽어','fuck','shit','좆','지랄'];
-  let myJailedUntil = 0;
-  function dressPrisoner(group) {
-    if (group.userData.prisonerGear) return;
-    const pg = new THREE.Group();
-    // 1. 흑백 줄무늬 죄수복 띠 3줄 (몸통 둘레!)
-    const whiteStripe = new THREE.MeshBasicMaterial({ color: 0xF8FAFC });
-    const blackStripe = new THREE.MeshBasicMaterial({ color: 0x0F172A });
-    [0.52, 0.72, 0.92].forEach((yy, idx) => {
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.14, 16, 1, true), idx % 2 === 0 ? whiteStripe : blackStripe);
-      band.position.y = yy; pg.add(band);
-    });
-    // 2. 줄무늬 죄수 모자
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.24, 12), whiteStripe);
-    cap.position.y = 1.66; pg.add(cap);
-    const capBand = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.08, 12), blackStripe);
-    capBand.position.y = 1.56; pg.add(capBand);
-    // 3. 무거운 철구 족쇄 (발옆에 쇠사슬 + 검은 공!)
-    const chain = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.06, 0.06), new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.8 }));
-    chain.position.set(0.62, 0.14, 0.2); pg.add(chain);
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 12), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.7, roughness: 0.3 }));
-    ball.position.set(0.95, 0.28, 0.2); pg.add(ball);
-    group.add(pg);
-    group.userData.prisonerGear = pg;
-  }
-
-  function sendNpcToJail(npcHit, reason = '악성 행동') {
-    const ch = npcHit.parent;
-    npcHit.userData.toxic = true;
-    npcHit.userData.jailedUntil = Date.now() + 30000;
-    ch.userData.fixed = true;
-    ch.position.set(jailPos.x + (Math.random() - 0.5) * 2.2, 0, jailPos.z + (Math.random() - 0.5) * 2.2);
-    dressPrisoner(ch);
-    if (!ch.userData.toxicTag) {
-      const tx = makeNameTag(`🚨 죄수 ${npcHit.userData.name}`, false, 25);
-      tx.position.set(0, 3.65, 0); tx.scale.set(2.8, 0.72, 1);
-      ch.add(tx); ch.userData.toxicTag = tx;
-    }
-    pushChat('시스템', `🚨 [${npcHit.userData.name}]님이 ${reason}(으)로 죄수복 입고 깡통 교도소에 30초 수감됐어요!`, '#EF4444');
-    toast(`🔒 ${npcHit.userData.name} 죄수복 입고 감옥 수감 완료!`);
-  }
-  function sendMeToJail(reason = '욕설 감지') {
-    myJailedUntil = Date.now() + 20000;
-    me.position.set(jailPos.x, 0, jailPos.z);
-    targetPos.set(jailPos.x, 0, jailPos.z);
-    dressPrisoner(me);
-    pushChat('시스템', `🚨 ★ 나님이 ${reason}(으)로 죄수복 입고 깡통 교도소에 20초 수감됐어요!`, '#EF4444');
-    toast('🔒 욕설 감지! 죄수복 입고 20초 동안 감옥에 수감됩니다!');
-  }
-
-  // NPC 26명 (순위별 등급 뱃지 + 클릭 가능한 히트박스!)
-  const npcs = [];
-  const npcHitMeshes = [];
-  const kinds = ['blob', 'acorn', 'cloud', 'cat', 'potato', 'duck', 'sweetpotato'];
-  const npcNames = ['말랑킹','도토리부자','구름요정','냥냥타워','감자대장','깡통헌터','별똥러버','졸린슬라임','네온토끼','힙합고양이','골드피그','룰렛장인','달빛여우','불꽃오리','미러볼킹','주사위신','밤하늘','캔디팝','로켓개구리','치즈냥','버섯돌이','디제이곰','새벽감성','눈물깡통','파산요정','거지대장'];
-  const npcPtsList = [640,420,260,175,120,75,45,38,35,32,28,25,24,22,20,19,18,16,15,14,13,12,11,7,2,5];
-  const npcFavs = ['황금깡통 룰렛','홀짝 주사위','깡스닥 급등주','동전 올인','1:1 PvP'];
-  const beggarQuotes = {
-    '눈물깡통': '한 푼만 줍쇼... EDM 들으면서 우는 중 😭',
-    '파산요정': '룰렛 황금깡통에 전 재산 탕진했어요...',
-    '거지대장': '엄마 미안해... 주식 풀매수했어 🥫'
-  };
-  for (let i = 0; i < 26; i++) {
-    const rank = i + 1;
-    const nPts = npcPtsList[i];
-    const isBeg = nPts < 10;
-    const nm = npcNames[i % npcNames.length];
-    const ch = buildChar(kinds[i % kinds.length], isBeg, isBeg ? '' : (rank === 1 ? 'crown' : (i % 5 === 4 ? 'mushhat' : (i % 5 === 1 ? 'wings' : ''))), !isBeg && rank === 1, rank);
-    if (isBeg) decorateBeggar(ch, nPts);
-    if (rank <= 12) {
+  function addTierAura(ch, rank) {
+    if (!ch || rank > 12) return;
       // === AAA 고급 그라데이션 코스믹 오라 (눈부심 0% · 실크 페이드 광선 + 회전 마법진 시질!) ===
       const auraCol = rank === 1 ? 0x00E5FF : (rank === 2 ? 0xF43F5E : (rank === 3 ? 0xC084FC : (rank <= 5 ? 0x38BDF8 : (rank <= 8 ? 0x34D399 : 0x5EEAD4))));
       const auraSec = rank === 1 ? 0xBAE6FD : (rank === 2 ? 0xFECDD3 : (rank === 3 ? 0xE9D5FF : 0xE2E8F0));
@@ -3806,7 +3615,511 @@
           ch.add(bg); ch.userData.bolts.push(bg);
         }
       }
+  }
+  function animateTierFxLocal(n, t) {
+      if (n.userData.halo) { n.userData.halo.rotation.z = t * 1.4; n.userData.halo.rotation.y = t * 0.9; }
+      if (n.userData.auraOrbs) {
+        n.userData.auraOrbs.forEach((orb, idx) => {
+          const p = (t * 0.85 + idx * 0.35) % 1;
+          const ang = t * 2.4 + orb.userData.ph;
+          orb.position.set(Math.cos(ang) * orb.userData.rad, 0.3 + p * (orb.userData.maxH || 3.1), Math.sin(ang) * orb.userData.rad);
+          orb.rotation.y = t * 3.2;
+          orb.scale.setScalar(0.55 + Math.sin(p * Math.PI) * 0.78);
+        });
+      }
+      if (n.userData.flames) {
+        n.userData.flames.forEach((fl, idx) => {
+          const p = (t * 1.9 + idx * 0.27) % 1;
+          const ang = t * 3.1 + fl.userData.ph;
+          fl.position.set(Math.cos(ang) * fl.userData.rad, 0.25 + p * 1.95, Math.sin(ang) * fl.userData.rad);
+          fl.scale.set(1 - p * 0.5, 0.6 + (1 - p) * 0.9, 1 - p * 0.5);
+          fl.material.opacity = (1 - p) * 0.95;
+        });
+      }
+      if (n.userData.leaves) {
+        n.userData.leaves.forEach((lf, idx) => {
+          const ang = t * 1.7 + lf.userData.ph;
+          lf.position.set(
+            Math.cos(ang) * (lf.userData.rad + Math.sin(t * 2 + idx) * 0.25),
+            0.9 + ((t * 0.7 + idx * 0.33) % 1) * 3.2,
+            Math.sin(ang) * (lf.userData.rad + Math.cos(t * 2 + idx) * 0.25)
+          );
+          lf.rotation.set(t * 3.5 + idx, t * 2.8, t * 4.2);
+        });
+      }
+      if (n.userData.bolts) {
+        n.userData.bolts.forEach(bg => {
+          const flash = Math.sin(t * 18 + bg.userData.ph) > 0.72;
+          bg.visible = flash;
+          if (flash) bg.rotation.y = t * 6 + bg.userData.ph;
+        });
+      }
+  }
+
+  function ensureFameHud() {
+    let hud = document.getElementById('ktFameHud');
+    if (hud) return hud;
+    hud = document.createElement('div');
+    hud.id = 'ktFameHud';
+    hud.title = '명성 랭크 — 눌러서 전체 승급 사다리 보기';
+    hud.innerHTML = '<div class="kf-row"><span class="kf-tier">🥫 전설거지</span><span class="kf-gap">다음 승급까지 <b>10P</b></span></div><div class="kf-bar"><div class="kf-fill"></div></div><div class="kf-sub"><span>누적 명성 <b>0P</b></span><span>오늘 <b>+0P</b></span></div>';
+    hud.addEventListener('click', function (e) { e.stopPropagation(); openFameModal(); });
+    document.body.appendChild(hud);
+    return hud;
+  }
+  function syncFameHudVisibility() {
+    try {
+      const hud = document.getElementById('ktFameHud');
+      if (!hud) return;
+      const plaza = (typeof viewMode !== 'undefined' && viewMode === 'plaza');
+      const menuOpen = document.body.classList.contains('ui-collapsed') === false;
+      const dr = document.getElementById('ktQuickDrawer');
+      const drawerOpen = !!(dr && dr.classList.contains('open'));
+      const onb = document.getElementById('onboardModal');
+      const onbOpen = !!(onb && onb.style.display === 'flex');
+      hud.classList.toggle('kf-on', plaza && !menuOpen && !drawerOpen && !onbOpen);
+    } catch (e) {}
+  }
+  window.__ktSyncFameHud = syncFameHudVisibility;
+  function renderFameHud() {
+    try {
+      const hud = ensureFameHud();
+      const ft = fameTier();
+      const tEl = hud.querySelector('.kf-tier'), gEl = hud.querySelector('.kf-gap'), fEl = hud.querySelector('.kf-fill'), sEl = hud.querySelector('.kf-sub');
+      tEl.innerHTML = '<span class="kf-ico">' + ft.icon + '</span>' + ft.label;
+      if (ft.next) { gEl.innerHTML = '다음 승급까지 <b>' + ft.gap + 'P</b>'; fEl.style.width = ft.pct + '%'; }
+      else { gEl.innerHTML = '<b>최고 등급 달성</b>'; fEl.style.width = '100%'; }
+      const tf = (S.fameDate === today()) ? Math.max(0, Math.floor(S.fameToday || 0)) : 0;
+      sEl.innerHTML = '<span>누적 명성 <b>' + fameValue().toLocaleString() + 'P</b></span><span>오늘 <b>+' + tf + 'P</b></span>';
+      syncFameHudVisibility();
+    } catch (e) {}
+  }
+  function ensureFameModal() {
+    let m = document.getElementById('ktFameModal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'ktFameModal';
+    m.innerHTML = '<div class="kfm-card">'
+      + '<div class="kfm-h"><b>명성 랭크</b><button class="kfm-x" id="kfmClose">✕</button></div>'
+      + '<div class="kfm-tag">보유 잔고(P)가 아니라 <b>번 만큼(누적 명성)</b> 오릅니다 — 소비해도 등급은 내려가지 않습니다.</div>'
+      + '<div class="kfm-now"><div class="kfm-stat"><small>내 티어</small><b id="kfmTier">—</b></div><div class="kfm-stat"><small>누적 명성</small><b id="kfmFame">0P</b></div><div class="kfm-stat"><small>오늘 획득</small><b id="kfmToday">+0P</b></div></div>'
+      + '<div class="kfm-next" id="kfmNext"></div>'
+      + '<div class="kfm-ladder" id="kfmLadder"></div>'
+      + '<div class="kfm-note">· 명성은 출석·구걸·퀴즈·낚시·티켓 대결·배당·이웃 방문 등 모든 활동 보상으로 쌓입니다.<br>· 꾸미기·부동산·펫 구매는 보유 잔고만 줄이고, 명성·티어는 그대로입니다. (무료 P로만 오릅니다)</div>'
+      + '</div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function (e) { if (e.target === m) m.style.display = 'none'; });
+    m.querySelector('#kfmClose').onclick = function () { m.style.display = 'none'; };
+    return m;
+  }
+  function openFameModal() {
+    const m = ensureFameModal();
+    const ft = fameTier();
+    m.querySelector('#kfmTier').textContent = ft.label;
+    m.querySelector('#kfmFame').textContent = fameValue().toLocaleString() + 'P';
+    m.querySelector('#kfmToday').textContent = '+' + ((S.fameDate === today()) ? Math.max(0, Math.floor(S.fameToday || 0)) : 0) + 'P';
+    m.querySelector('#kfmNext').innerHTML = ft.next
+      ? '다음 <b>' + ft.next.name + '</b>까지 <b>' + ft.gap + 'P</b> 남음 · 승급 기준 누적 명성 <b>' + ft.next.min.toLocaleString() + 'P</b>'
+      : '최고 등급 달성 · 누적 명성 <b>' + fameValue().toLocaleString() + 'P</b>';
+    let rows = '';
+    for (let i = FAME_LADDER.length - 1; i >= 0; i--) {
+      const t = FAME_LADDER[i];
+      const cls = i < ft.idx ? 'done' : (i === ft.idx ? 'cur' : '');
+      const nm = i === 0 ? '깡통거지 (3단계)' : t.name;
+      rows += '<div class="kfm-step ' + cls + '"><span class="kfm-s-ico">' + t.icon + '</span><span class="kfm-s-name">' + nm + '</span><span class="kfm-s-min">' + t.min.toLocaleString() + (i === 0 ? 'P~' : 'P+') + '</span></div>';
     }
+    m.querySelector('#kfmLadder').innerHTML = rows;
+    m.style.display = 'flex';
+  }
+  window.__ktFameModal = openFameModal;
+
+  function ensureTierUpBanner() {
+    let el = document.getElementById('ktTierUp');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'ktTierUp';
+    el.innerHTML = '<div class="ktu-k">승 급</div><div class="ktu-line"></div><div class="ktu-sub"></div>';
+    document.body.appendChild(el);
+    return el;
+  }
+  function celebrateTierUp(oldRank, newRank) {
+    const ft = fameTier();
+    const oldName = rankLabelOf(oldRank), newName = ft.label;
+    try { pushChat('📢 [승급]', (window.__ktMyNick || '★ 나') + ' — ' + oldName + ' → ' + newName + ' 승급! (누적 명성 ' + fameValue().toLocaleString() + 'P)', '#F3E3B8', 'all'); } catch (e) {}
+    try {
+      const bx = me.position.x, bz = me.position.z;
+      const cols = newRank <= 3 ? [0xFEF08A, 0xF3E3B8, 0x38BDF8] : (newRank <= 12 ? [0xF3E3B8, 0xD9B36A, 0xFFF8EC] : [0xD9B36A, 0xF5EEDC, 0xF3E3B8]);
+      spawnBurst(bx, 1.5, bz, cols[0], 20);
+      setTimeout(function () { try { spawnBurst(bx, 2.3, bz, cols[1], 16); } catch (e) {} }, 220);
+      setTimeout(function () { try { spawnBurst(bx, 2.9, bz, cols[2], 16); } catch (e) {} }, 460);
+    } catch (e) {}
+    try {
+      const el = ensureTierUpBanner();
+      el.querySelector('.ktu-line').innerHTML = '<span>' + rankIconOf(oldRank) + '</span><span style="opacity:.62">' + oldName + '</span><span class="ktu-arrow">→</span><b>' + ft.icon + ' ' + newName + '</b>';
+      el.querySelector('.ktu-sub').textContent = ft.next
+        ? '누적 명성 ' + fameValue().toLocaleString() + 'P · 다음 ' + ft.next.name + '까지 ' + ft.gap + 'P'
+        : '최고 등급 달성 · 누적 명성 ' + fameValue().toLocaleString() + 'P';
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+      clearTimeout(celebrateTierUp._tm);
+      celebrateTierUp._tm = setTimeout(function () { el.classList.remove('on'); }, 4800);
+    } catch (e) {}
+    try { sfx('win'); } catch (e) {}
+    try { if (typeof window.__ktPlayJuice === 'function') window.__ktPlayJuice(true); } catch (e) {}
+  }
+
+  // 누적 명성 갱신 입구 — 서버 값이 있으면 그걸 진실로 채택, 없으면 awarded 를 이어서 합산.
+  window.__ktFameTier = function (f) { const t = fameTier(f); return { rank: t.rank, label: t.label, name: t.name, gap: t.gap, next: t.next, pct: t.pct, isBeg: t.isBeg, idx: t.idx }; };
+  window.__ktFameGet = function () { return fameValue(); };
+  window.__ktFameSet = function (val, opts) {
+    if (typeof val === 'number' && isFinite(val) && val >= 0) S.fame = Math.floor(val);
+    const ft = fameTier();
+    const prev = (typeof S.tierRank === 'number') ? S.tierRank : ft.rank;
+    const changed = ft.rank !== prev;
+    const up = ft.rank < prev;
+    S.tierRank = ft.rank;
+    try { save(); } catch (e) {}
+    try { renderFameHud(); } catch (e) {}
+    if (changed) { try { rebuildMe(); } catch (e) {} }
+    if (up && !(opts && opts.silent)) { try { celebrateTierUp(prev, ft.rank); } catch (e) {} }
+    return ft;
+  };
+  window.__ktFameAdd = function (delta) {
+    delta = Math.floor(Number(delta) || 0);
+    if (delta > 0) {
+      S.fame = fameValue() + delta;
+      if (S.fameDate !== today()) { S.fameDate = today(); S.fameToday = 0; }
+      S.fameToday = Math.max(0, Math.floor(S.fameToday || 0)) + delta;
+    }
+    return window.__ktFameSet(S.fame);
+  };
+  window.__ktFameSync = function (serverVal, awarded) {
+    if (typeof serverVal === 'number' && isFinite(serverVal) && serverVal >= 0) {
+      awarded = Math.max(0, Math.floor(Number(awarded) || 0));
+      if (awarded > 0) {
+        if (S.fameDate !== today()) { S.fameDate = today(); S.fameToday = 0; }
+        S.fameToday = Math.max(0, Math.floor(S.fameToday || 0)) + awarded;
+      }
+      return window.__ktFameSet(serverVal);
+    }
+    return window.__ktFameAdd(Number(awarded) || 0);
+  };
+  window.__ktCoreState = function () {
+    const ft = fameTier();
+    const hud = document.getElementById('ktFameHud');
+    return { fame: fameValue(), tierRank: ft.rank, tierLabel: ft.label, nextGap: ft.gap, pct: ft.pct, isBeg: ft.isBeg, wallet: S.pts,
+      hudShown: !!(hud && hud.classList.contains('kf-on')), hudRect: hud ? (function () { const r = hud.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; })() : null };
+  };
+  function applyMyTierLook(ch) {
+    if (myIsBeg()) decorateBeggar(ch, myBegLvPts());
+    ch.add(makeNameTag(myTagText(), true, myIsBeg() ? 25 : myCurRank()));
+    if (!myIsBeg()) addTierAura(ch, myCurRank());
+  }
+  setInterval(function () { try { syncFameHudVisibility(); } catch (e) {} }, 250);
+
+  // 내 캐릭터 + 펫
+  let me = buildChar(S.kind, myIsBeg(), S.eq, !myIsBeg() && myCurRank() === 1, myCurRank());
+  me.position.set(0, 0, 3.2); scenePlaza.add(me);
+  function getTierMeta(rank) {
+    if (rank === 1) return { label: '챌린저', short: 'C', bg1: '#0EA5E9', bg2: '#F59E0B', stroke: '#FEF08A', wing: '#38BDF8', txt: '#FFFFFF', w: 4.3, h: 1.24, popBg: 'linear-gradient(145deg,rgba(14,165,233,0.92),rgba(180,83,9,0.96))', popGlow: '0 0 42px rgba(254,240,138,0.65)' };
+    if (rank === 2) return { label: '그랜드마스터', short: 'GM', bg1: '#DC2626', bg2: '#450A0A', stroke: '#FCA5A5', wing: '#F59E0B', txt: '#FFF1F2', w: 3.85, h: 1.1, popBg: 'linear-gradient(145deg,rgba(220,38,38,0.94),rgba(69,10,10,0.98))', popGlow: '0 0 38px rgba(245,158,11,0.55)' };
+    if (rank === 3) return { label: '마스터', short: 'M', bg1: '#9333EA', bg2: '#3B0764', stroke: '#E9D5FF', wing: '#C084FC', txt: '#FAF5FF', w: 3.45, h: 0.98, popBg: 'linear-gradient(145deg,rgba(147,51,234,0.94),rgba(59,7,100,0.98))', popGlow: '0 0 34px rgba(192,132,252,0.5)' };
+    if (rank <= 5) return { label: '다이아몬드', short: 'D', bg1: '#2563EB', bg2: '#0E7490', stroke: '#7DD3FC', wing: '#38BDF8', txt: '#F0F9FF', w: 2.9, h: 0.82, popBg: 'linear-gradient(145deg,rgba(37,99,235,0.92),rgba(14,116,144,0.96))', popGlow: '0 0 28px rgba(125,211,252,0.45)' };
+    if (rank <= 8) return { label: '에메랄드', short: 'E', bg1: '#059669', bg2: '#064E3B', stroke: '#6EE7B7', wing: '#34D399', txt: '#ECFDF5', w: 2.6, h: 0.72, popBg: 'linear-gradient(145deg,rgba(5,150,105,0.92),rgba(6,78,59,0.96))', popGlow: '0 0 22px rgba(110,231,183,0.4)' };
+    if (rank <= 12) return { label: '플래티넘', short: 'P', bg1: '#0D9488', bg2: '#134E4A', stroke: '#99F6E4', wing: '#5EEAD4', txt: '#F0FDFA', w: 2.35, h: 0.64, popBg: 'linear-gradient(145deg,rgba(13,148,136,0.92),rgba(19,78,74,0.96))', popGlow: '0 0 18px rgba(94,234,212,0.35)' };
+    if (rank <= 17) return { label: '골드', short: 'G', bg1: '#CA8A04', bg2: '#422006', stroke: '#FDE047', wing: '#FACC15', txt: '#FEFCE8', w: 2.15, h: 0.58, popBg: 'linear-gradient(145deg,rgba(202,138,4,0.92),rgba(66,32,6,0.96))', popGlow: '0 0 16px rgba(253,224,71,0.35)' };
+    if (rank <= 21) return { label: '실버', short: 'S', bg1: '#64748B', bg2: '#1E293B', stroke: '#E2E8F0', wing: '#CBD5E1', txt: '#F8FAFC', w: 1.95, h: 0.54, popBg: 'linear-gradient(145deg,rgba(100,116,139,0.92),rgba(30,41,59,0.96))', popGlow: '0 0 14px rgba(226,232,240,0.28)' };
+    if (rank <= 23) return { label: '브론즈', short: 'B', bg1: '#9A3412', bg2: '#431407', stroke: '#FDBA74', wing: '#EA580C', txt: '#FFF7ED', w: 1.8, h: 0.5, popBg: 'linear-gradient(145deg,rgba(154,52,18,0.92),rgba(67,20,7,0.96))', popGlow: '0 0 12px rgba(253,186,116,0.25)' };
+    if (rank >= 25) return { label: '깡통거지', short: '거', bg1: '#78350F', bg2: '#451A03', stroke: '#F5EEDC', wing: '#D9B36A', txt: '#F5EEDC', w: 1.62, h: 0.46, popBg: 'linear-gradient(145deg,rgba(120,53,15,0.95),rgba(69,26,3,0.98))', popGlow: '0 12px 30px rgba(0,0,0,0.75)' };
+    return { label: '아이언', short: 'I', bg1: '#334155', bg2: '#0F172A', stroke: '#64748B', wing: '#475569', txt: '#CBD5E1', w: 1.68, h: 0.48, popBg: 'linear-gradient(145deg,rgba(51,65,85,0.95),rgba(15,23,42,0.98))', popGlow: '0 12px 30px rgba(0,0,0,0.75)' };
+  }
+
+  function decorateBeggar(group, pts = 5) {
+    const lv = pts <= 2 ? 3 : (pts <= 5 ? 2 : 1); // 1:초보(6~9P), 2:숙련(3~5P), 3:전설(0~2P)
+    // 1단계 공통: 먹구름 & 기본 깡통
+    const cm = new THREE.MeshBasicMaterial({ color: lv === 3 ? 0x1E293B : (lv === 2 ? 0x334155 : 0x64748B) });
+    const puffs = lv === 3
+      ? [[0,2.52,0,0.58],[-0.48,2.38,0.08,0.42],[0.5,2.4,-0.06,0.44],[0,2.36,-0.32,0.4]]
+      : (lv === 2 ? [[0,2.38,0,0.48],[-0.38,2.26,0.06,0.34],[0.4,2.28,-0.05,0.36]] : [[0,2.26,0,0.38]]);
+    puffs.forEach(([x, y, z, r]) => {
+      const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), cm);
+      puff.position.set(x, y, z); group.add(puff);
+    });
+    const canS = lv === 3 ? 1.18 : (lv === 2 ? 1.0 : 0.78);
+    const can = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * canS, 0.3 * canS, 0.44 * canS, 10), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.75, roughness: 0.4 }));
+    can.position.set(0.55, 0.24 * canS, 0.92); can.rotation.z = 0.22; group.add(can);
+    const canIn = new THREE.Mesh(new THREE.CylinderGeometry(0.26 * canS, 0.26 * canS, 0.05, 10), new THREE.MeshBasicMaterial({ color: 0x1E293B }));
+    canIn.position.set(0.55, 0.44 * canS, 0.92); canIn.rotation.z = 0.22; group.add(canIn);
+
+    // 팻말 문구 (단계별!)
+    const signTxt = lv === 3 ? '전 재산 탕진' : (lv === 2 ? '한푼만..' : '살려주세요');
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.1, 6), new THREE.MeshBasicMaterial({ color: 0x78350F }));
+    pole.position.set(-0.72, 0.55, 0.75); group.add(pole);
+    const scv = document.createElement('canvas'); scv.width = 180; scv.height = 84;
+    const scx = scv.getContext('2d');
+    scx.fillStyle = lv === 3 ? '#7C2D12' : '#B45309'; scx.fillRect(0, 0, 180, 84);
+    scx.strokeStyle = lv === 3 ? '#FCA311' : '#78350F'; scx.lineWidth = 8; scx.strokeRect(4, 4, 172, 76);
+    scx.fillStyle = '#FFFBEB'; scx.font = 'bold 28px sans-serif'; scx.textAlign = 'center'; scx.textBaseline = 'middle';
+    scx.fillText(signTxt, 90, 44);
+    const stx = new THREE.CanvasTexture(scv); stx.encoding = THREE.sRGBEncoding;
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.5), new THREE.MeshBasicMaterial({ map: stx, side: THREE.DoubleSide }));
+    sign.position.set(-0.72, 1.15, 0.76); sign.rotation.y = 0.25; group.add(sign);
+
+    // 2단계 이상: 빗방울 + 빈 컵라면 & 나무젓가락
+    if (lv >= 2) {
+      const rm = new THREE.MeshBasicMaterial({ color: lv === 3 ? 0x0EA5E9 : 0x38BDF8 });
+      const drops = lv === 3 ? [-0.45,-0.25,-0.05,0.15,0.35,0.48] : [-0.32,-0.1,0.14,0.34];
+      drops.forEach((rx, i) => {
+        const drop = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, lv === 3 ? 0.34 : 0.22, 5), rm);
+        drop.position.set(rx, 1.85 - (i % 2) * 0.24, 0.12); group.add(drop);
+      });
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.14, 0.34, 10), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.7 }));
+      cup.position.set(-0.48, 0.21, 0.92); cup.rotation.z = -0.18; group.add(cup);
+      const cupBand = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.16, 0.11, 10), new THREE.MeshBasicMaterial({ color: 0xEF4444 }));
+      cupBand.position.set(-0.48, 0.25, 0.92); cupBand.rotation.z = -0.18; group.add(cupBand);
+      const chop = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.46, 0.03), new THREE.MeshBasicMaterial({ color: 0xFDE68A }));
+      chop.position.set(-0.46, 0.4, 0.92); chop.rotation.z = 0.42; group.add(chop);
+    }
+    // 3단계 전설 거지: 초대형 폭풍 종이박스 돗자리 + 밝은 노란 번개 볼트!
+    if (lv === 3) {
+      const matBox = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.08, 2.3), new THREE.MeshStandardMaterial({ color: 0xA16207, roughness: 0.96 }));
+      matBox.position.set(0, 0.04, 0.15); group.add(matBox);
+      const bolt = new THREE.Mesh(new THREE.ConeGeometry(0.24, 1.15, 4), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+      bolt.position.set(0.42, 2.15, 0.08); bolt.rotation.z = Math.PI + 0.35; group.add(bolt);
+      const auraBeg = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.68, 24), new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+      auraBeg.rotation.x = -Math.PI / 2; auraBeg.position.y = 0.06; group.add(auraBeg);
+    }
+  }
+
+  function makeNameTag(text, isMe = false, rank = 12) {
+    const t = getTierMeta(rank);
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 148;
+    const cx = cv.getContext('2d');
+    const ex = 96, ey = 76;
+
+    // HD 다중 깃털 날개 드로잉!
+    const drawRichWings = (feathers, colTop, colBot, lenBase, sweep) => {
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < feathers; i++) {
+          const ang = -0.58 + i * 0.32;
+          const len = lenBase - i * 8;
+          const tx = ex + side * Math.cos(ang) * len;
+          const ty = ey + Math.sin(ang) * len - sweep;
+          const g = cx.createLinearGradient(ex, ey, tx, ty);
+          g.addColorStop(0, colTop); g.addColorStop(1, colBot);
+          cx.fillStyle = g;
+          cx.shadowColor = colTop; cx.shadowBlur = rank <= 3 ? 12 : 4;
+          cx.beginPath();
+          cx.moveTo(ex + side * 14, ey - 8 + i * 7);
+          cx.quadraticCurveTo(ex + side * (len * 0.56), ty - 14, tx, ty);
+          cx.quadraticCurveTo(ex + side * (len * 0.52), ty + 18, ex + side * 16, ey + 14 + i * 6);
+          cx.closePath(); cx.fill();
+          cx.shadowBlur = 0;
+          cx.strokeStyle = t.stroke; cx.lineWidth = 2; cx.stroke();
+        }
+      }
+    };
+
+    if (rank === 1) {
+      const glow = cx.createRadialGradient(ex, ey, 12, ex, ey, 78);
+      glow.addColorStop(0, 'rgba(254,240,138,0.92)'); glow.addColorStop(0.55, 'rgba(56,189,248,0.35)'); glow.addColorStop(1, 'rgba(56,189,248,0)');
+      cx.fillStyle = glow; cx.beginPath(); cx.arc(ex, ey, 78, 0, Math.PI * 2); cx.fill();
+      drawRichWings(4, '#FEF08A', '#0284C7', 86, 12);
+    } else if (rank === 2) {
+      const glow = cx.createRadialGradient(ex, ey, 10, ex, ey, 68);
+      glow.addColorStop(0, 'rgba(251,146,60,0.65)'); glow.addColorStop(1, 'rgba(220,38,38,0)');
+      cx.fillStyle = glow; cx.beginPath(); cx.arc(ex, ey, 68, 0, Math.PI * 2); cx.fill();
+      drawRichWings(3, '#FDE047', '#DC2626', 78, 10);
+    } else if (rank === 3) {
+      drawRichWings(3, '#F3E8FF', '#7E22CE', 74, 9);
+    } else if (rank <= 5) {
+      drawRichWings(2, '#E0F2FE', '#0369A1', 66, 8);
+    } else if (rank <= 8) {
+      drawRichWings(2, '#D1FAE5', '#047857', 58, 6);
+    } else if (rank <= 12) {
+      drawRichWings(1, '#E2E8F0', '#0F766E', 48, 4);
+    }
+
+    // 입체 이중 베벨 메탈릭 방패 엠블럼
+    cx.shadowColor = 'rgba(0,0,0,0.75)'; cx.shadowBlur = 10;
+    const outer = cx.createLinearGradient(ex, 22, ex, 126);
+    outer.addColorStop(0, '#FFFFFF'); outer.addColorStop(0.35, t.stroke); outer.addColorStop(1, t.bg2);
+    cx.fillStyle = outer;
+    cx.beginPath(); cx.moveTo(ex, 22); cx.lineTo(ex + 38, 46); cx.lineTo(ex + 28, 102); cx.lineTo(ex, 124); cx.lineTo(ex - 28, 102); cx.lineTo(ex - 38, 46); cx.closePath(); cx.fill();
+    cx.shadowBlur = 0;
+    const inner = cx.createLinearGradient(ex, 30, ex, 114);
+    inner.addColorStop(0, t.wing); inner.addColorStop(0.55, t.bg1); inner.addColorStop(1, t.bg2);
+    cx.fillStyle = inner;
+    cx.beginPath(); cx.moveTo(ex, 31); cx.lineTo(ex + 29, 50); cx.lineTo(ex + 21, 96); cx.lineTo(ex, 114); cx.lineTo(ex - 21, 96); cx.lineTo(ex - 29, 50); cx.closePath(); cx.fill();
+    // 유리 광택 하이라이트
+    cx.fillStyle = 'rgba(255,255,255,0.28)';
+    cx.beginPath(); cx.moveTo(ex, 31); cx.lineTo(ex + 28, 50); cx.lineTo(ex + 6, 70); cx.lineTo(ex - 16, 46); cx.closePath(); cx.fill();
+    cx.fillStyle = '#FFFFFF'; cx.font = '900 28px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.shadowColor = 'rgba(0,0,0,0.8)'; cx.shadowBlur = 4;
+    cx.fillText(t.short, ex, ey);
+    cx.shadowBlur = 0;
+    // 상위 1~3위 상단 왕관 젬 & 반짝이
+    if (rank <= 3) {
+      cx.fillStyle = rank === 1 ? '#FEF08A' : (rank === 2 ? '#FCA5A5' : '#E9D5FF');
+      cx.beginPath(); cx.moveTo(ex, 4); cx.lineTo(ex + 12, 20); cx.lineTo(ex, 31); cx.lineTo(ex - 12, 20); cx.closePath(); cx.fill();
+      cx.strokeStyle = '#FFFFFF'; cx.lineWidth = 2; cx.stroke();
+    }
+
+    // 오른쪽 HD 닉네임 플레이트
+    const grad = cx.createLinearGradient(162, 0, 498, 148);
+    grad.addColorStop(0, isMe ? '#F59E0B' : t.bg1);
+    grad.addColorStop(1, isMe ? '#92400E' : t.bg2);
+    cx.fillStyle = grad;
+    cx.beginPath(); cx.roundRect(162, 34, 336, 84, 20); cx.fill();
+    cx.strokeStyle = isMe ? '#FEF08A' : t.stroke; cx.lineWidth = rank <= 3 ? 6 : 3.5; cx.stroke();
+    cx.fillStyle = isMe ? '#FFFBEB' : t.stroke;
+    cx.font = 'bold 19px sans-serif'; cx.textAlign = 'left';
+    cx.fillText(t.label, 184, 58);
+    cx.fillStyle = isMe ? '#1A0B02' : t.txt;
+    cx.font = 'bold 31px sans-serif';
+    cx.fillText(text, 184, 92);
+
+    const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true }));
+    // 닉네임 플레이트를 선명하게 키우되(최대 3.30×0.96), 머리 위(y=3.48)로 여유 있게 배치해 얼굴/헤드폰을 가리지 않음!
+    const nw = Math.min(t.w * 0.56, 3.30);
+    const nh = Math.min(t.h * 0.56, 0.96);
+    sp.scale.set(nw, nh, 1); sp.position.set(0, 3.48, 0);
+    return sp;
+  }
+  const myCurRank = () => fameTier().rank; // KT-CORELOOP: 티어 = 누적 명성 기준 (보유 잔고 순위 아님)
+  const myTagText = () => {
+    const nick = (typeof window !== 'undefined' && window.__ktMyNick) || '★ 나';
+    const base = myIsBeg() ? (fameValue() <= 2 ? '⛈️ 전설거지' : (fameValue() <= 5 ? '🌧️ 숙련거지' : '🥫 초보거지')) : nick; // KT-CORELOOP: 거지 여부는 누적 명성 기준
+    const parts = [];
+    if (S.title) parts.push(`[${S.title}]`);
+    else if (S.crew && S.crew !== '무소속') parts.push(`[${S.crew}]`);
+    parts.push(base);
+    if (S.partner) parts.push((S.married ? '💍' : '💕') + S.partner);
+    return parts.join(' ');
+  };
+  applyMyTierLook(me);
+
+  let myPet = buildPet(S.pet);
+  if (myPet) { myPet.position.set(-1.1, 0, 3.4); scenePlaza.add(myPet); }
+  const targetPos = new THREE.Vector3(0, 0, 3.2);
+
+  function rebuildMe() {
+    const oldPos = me.position.clone(), oldRot = me.rotation.y;
+    scenePlaza.remove(me);
+    const isBeg = myIsBeg();
+    const myR = myCurRank();
+    const isChamp = !isBeg && myR === 1;
+    me = buildChar(S.kind, isBeg, S.eq, isChamp, myR);
+    applyMyTierLook(me);
+    me.position.copy(oldPos); me.rotation.y = oldRot; scenePlaza.add(me);
+    if (myPet) { scenePlaza.remove(myPet); myPet = null; }
+    if (S.pet) { myPet = buildPet(S.pet); myPet.position.set(me.position.x - 1.1, 0, me.position.z + 0.3); scenePlaza.add(myPet); }
+    syncRoomChar();
+  }
+
+  // 탭 리플
+  const ripple = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.36, 24), new THREE.MeshBasicMaterial({ color: 0xFCA311, transparent: true, opacity: 0, side: THREE.DoubleSide }));
+  ripple.rotation.x = -Math.PI / 2; ripple.position.y = 0.22; scenePlaza.add(ripple);
+  let rippleT = 0;
+
+  // ===== 3D 초대형 철창 감옥 ("🚨 깡통 교도소") =====
+  const jailGroup = new THREE.Group();
+  const jailPos = new THREE.Vector3(-15.5, 0, 12.5);
+  jailGroup.position.copy(jailPos);
+  const jailBase = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.28, 9.6), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.9 }));
+  jailBase.position.y = 0.14; jailGroup.add(jailBase);
+  const barMat = new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.85, roughness: 0.3 });
+  for (let b = -4.2; b <= 4.21; b += 1.05) {
+    [[-4.3, b], [4.3, b], [b, -4.3], [b, 4.3]].forEach(([bx, bz]) => {
+      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 5.2, 6), barMat);
+      bar.position.set(bx, 2.7, bz); jailGroup.add(bar);
+    });
+  }
+  const jailRoof = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.3, 9.6), new THREE.MeshStandardMaterial({ color: 0x0F172A }));
+  jailRoof.position.y = 5.4; jailGroup.add(jailRoof);
+  const jailBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 12), new THREE.MeshBasicMaterial({ color: 0xEF4444 }));
+  jailBeacon.position.y = 6.0; jailGroup.add(jailBeacon);
+  const jcv = document.createElement('canvas'); jcv.width = 512; jcv.height = 128;
+  const jcx = jcv.getContext('2d');
+  jcx.fillStyle = '#7F1D1D'; jcx.fillRect(0, 0, 512, 128);
+  jcx.strokeStyle = '#FCA5A5'; jcx.lineWidth = 10; jcx.strokeRect(6, 6, 500, 116);
+  jcx.fillStyle = '#FEF2F2'; jcx.font = 'bold 50px sans-serif'; jcx.textAlign = 'center'; jcx.textBaseline = 'middle';
+  jcx.fillText('🚨 깡통 교도소', 256, 66);
+  const jtx = new THREE.CanvasTexture(jcv); jtx.encoding = THREE.sRGBEncoding;
+  const jSign = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 1.85), new THREE.MeshBasicMaterial({ map: jtx, side: THREE.DoubleSide }));
+  jSign.position.set(0, 7.25, 4.45); jailGroup.add(jSign);
+  scenePlaza.add(jailGroup);
+
+  const badWords = ['시발','씨발','ㅅㅂ','병신','ㅂㅅ','개새','꺼져','죽어','fuck','shit','좆','지랄'];
+  let myJailedUntil = 0;
+  function dressPrisoner(group) {
+    if (group.userData.prisonerGear) return;
+    const pg = new THREE.Group();
+    // 1. 흑백 줄무늬 죄수복 띠 3줄 (몸통 둘레!)
+    const whiteStripe = new THREE.MeshBasicMaterial({ color: 0xF8FAFC });
+    const blackStripe = new THREE.MeshBasicMaterial({ color: 0x0F172A });
+    [0.52, 0.72, 0.92].forEach((yy, idx) => {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.14, 16, 1, true), idx % 2 === 0 ? whiteStripe : blackStripe);
+      band.position.y = yy; pg.add(band);
+    });
+    // 2. 줄무늬 죄수 모자
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.24, 12), whiteStripe);
+    cap.position.y = 1.66; pg.add(cap);
+    const capBand = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.08, 12), blackStripe);
+    capBand.position.y = 1.56; pg.add(capBand);
+    // 3. 무거운 철구 족쇄 (발옆에 쇠사슬 + 검은 공!)
+    const chain = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.06, 0.06), new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.8 }));
+    chain.position.set(0.62, 0.14, 0.2); pg.add(chain);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 12), new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.7, roughness: 0.3 }));
+    ball.position.set(0.95, 0.28, 0.2); pg.add(ball);
+    group.add(pg);
+    group.userData.prisonerGear = pg;
+  }
+
+  function sendNpcToJail(npcHit, reason = '악성 행동') {
+    const ch = npcHit.parent;
+    npcHit.userData.toxic = true;
+    npcHit.userData.jailedUntil = Date.now() + 30000;
+    ch.userData.fixed = true;
+    ch.position.set(jailPos.x + (Math.random() - 0.5) * 2.2, 0, jailPos.z + (Math.random() - 0.5) * 2.2);
+    dressPrisoner(ch);
+    if (!ch.userData.toxicTag) {
+      const tx = makeNameTag(`🚨 죄수 ${npcHit.userData.name}`, false, 25);
+      tx.position.set(0, 3.65, 0); tx.scale.set(2.8, 0.72, 1);
+      ch.add(tx); ch.userData.toxicTag = tx;
+    }
+    pushChat('시스템', `🚨 [${npcHit.userData.name}]님이 ${reason}(으)로 죄수복 입고 깡통 교도소에 30초 수감됐어요!`, '#EF4444');
+    toast(`🔒 ${npcHit.userData.name} 죄수복 입고 감옥 수감 완료!`);
+  }
+  function sendMeToJail(reason = '욕설 감지') {
+    myJailedUntil = Date.now() + 20000;
+    me.position.set(jailPos.x, 0, jailPos.z);
+    targetPos.set(jailPos.x, 0, jailPos.z);
+    dressPrisoner(me);
+    pushChat('시스템', `🚨 ★ 나님이 ${reason}(으)로 죄수복 입고 깡통 교도소에 20초 수감됐어요!`, '#EF4444');
+    toast('🔒 욕설 감지! 죄수복 입고 20초 동안 감옥에 수감됩니다!');
+  }
+
+  // NPC 26명 (순위별 등급 뱃지 + 클릭 가능한 히트박스!)
+  const npcs = [];
+  const npcHitMeshes = [];
+  const kinds = ['blob', 'acorn', 'cloud', 'cat', 'potato', 'duck', 'sweetpotato'];
+  const npcNames = ['말랑킹','도토리부자','구름요정','냥냥타워','감자대장','깡통헌터','별똥러버','졸린슬라임','네온토끼','힙합고양이','골드피그','룰렛장인','달빛여우','불꽃오리','미러볼킹','주사위신','밤하늘','캔디팝','로켓개구리','치즈냥','버섯돌이','디제이곰','새벽감성','눈물깡통','파산요정','거지대장'];
+  const npcPtsList = [640,420,260,175,120,75,45,38,35,32,28,25,24,22,20,19,18,16,15,14,13,12,11,7,2,5];
+  const npcFavs = ['황금깡통 룰렛','홀짝 주사위','깡스닥 급등주','동전 올인','1:1 PvP'];
+  const beggarQuotes = {
+    '눈물깡통': '한 푼만 줍쇼... EDM 들으면서 우는 중 😭',
+    '파산요정': '룰렛 황금깡통에 전 재산 탕진했어요...',
+    '거지대장': '엄마 미안해... 주식 풀매수했어 🥫'
+  };
+  for (let i = 0; i < 26; i++) {
+    const rank = i + 1;
+    const nPts = npcPtsList[i];
+    const isBeg = nPts < 10;
+    const nm = npcNames[i % npcNames.length];
+    const ch = buildChar(kinds[i % kinds.length], isBeg, isBeg ? '' : (rank === 1 ? 'crown' : (i % 5 === 4 ? 'mushhat' : (i % 5 === 1 ? 'wings' : ''))), !isBeg && rank === 1, rank);
+    if (isBeg) decorateBeggar(ch, nPts);
+    addTierAura(ch, rank);
     ch.add(makeNameTag(isBeg ? (nPts <= 2 ? `⛈️ ${nm}` : (nPts <= 5 ? `🌧️ ${nm}` : `🥫 ${nm}`)) : nm, false, isBeg ? 25 : rank));
     // 탭 판정용 투명 캡슐 히트박스
     const hit = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 3.0, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
@@ -4195,6 +4508,7 @@
     const lb = document.getElementById('myLikeBadge');
     if (lb) lb.textContent = `❤️${S.likes || 0}`;
     document.getElementById('modeBadge').textContent = viewMode === 'room' ? '내 집 실내' : '광장';
+    if (typeof renderFameHud === 'function') renderFameHud();
     if (typeof drawBillboard === 'function') drawBillboard();
   }
   function addPts(delta, msg, burstCol) {
@@ -4256,7 +4570,17 @@
   };
 
   function renderSheet() {
-    const hdr = (t) => `<div class="sheet-hdr"><h2>${t}</h2><button class="close-x" id="closeSh">✕</button></div>`;
+    const KT_AXIS = {
+      act: '출석·구걸·퀴즈 보상 → <b>전액 누적 명성</b> 적립 · 티어 승급',
+      bet: '티켓 대결 상금 → <b>누적 명성 적립</b> · 보유 잔고는 그대로',
+      stock: '매도 차익·배당금 → <b>누적 명성 적립</b>',
+      shop: '꾸미기 결제는 <b>잔고만 차감</b> · 티어 하락 없음',
+      pet: '펫 입양은 <b>잔고만 차감</b> · 누적 명성은 그대로',
+      realty: '분양·건물 구매는 <b>잔고만 차감</b> · 티어는 누적 명성으로',
+      home: '집 꾸미기는 티어와 무관 · <b>명성은 활동으로만</b> 쌓입니다',
+      rank: '티어 = <b>누적 명성</b> 순 · 이 순위는 보유 잔고 순'
+    };
+    const hdr = (t) => `<div class="sheet-hdr"><h2>${t}</h2><button class="close-x" id="closeSh">✕</button></div>` + (KT_AXIS[activeTab] ? `<div class="kt-axis">${KT_AXIS[activeTab]}</div>` : '');
     let h = '';
     if (activeTab === 'rank') {
       const list = getRankList();
@@ -5389,6 +5713,7 @@
   menuToggleBtn.onclick = () => {
     const col = document.body.classList.toggle('ui-collapsed');
     menuToggleBtn.textContent = col ? '☰ 메뉴' : '✕ 닫기';
+    try { if (window.__ktSyncFameHud) window.__ktSyncFameHud(); } catch (e) {}
     sfx('tap');
   };
 
@@ -5431,7 +5756,7 @@
       document.getElementById('cityBtn').textContent = '🎪 광장';
       document.getElementById('modeBadge').textContent = '깡통 주거 도시';
       if (!cityMe) {
-        cityMe = buildChar(S.kind, S.pts < 10, S.eq);
+        cityMe = buildChar(S.kind, myIsBeg(), S.eq, !myIsBeg() && myCurRank() === 1, myCurRank());
         cityMe.position.set(0, 0, 0);
         sceneCity.add(cityMe);
       }
@@ -5660,44 +5985,9 @@
       }
       const nBy = (n.userData && typeof n.userData.baseBodyY === 'number') ? n.userData.baseBodyY : 0.72;
       n.userData.body.position.y = nBy > 0 ? (nBy + Math.abs(Math.sin(t * 4.2 + n.userData.ph)) * 0.14) : 0;
-      if (n.userData.halo) { n.userData.halo.rotation.z = t * 1.4; n.userData.halo.rotation.y = t * 0.9; }
-      if (n.userData.auraOrbs) {
-        n.userData.auraOrbs.forEach((orb, idx) => {
-          const p = (t * 0.85 + idx * 0.35) % 1;
-          const ang = t * 2.4 + orb.userData.ph;
-          orb.position.set(Math.cos(ang) * orb.userData.rad, 0.3 + p * (orb.userData.maxH || 3.1), Math.sin(ang) * orb.userData.rad);
-          orb.rotation.y = t * 3.2;
-          orb.scale.setScalar(0.55 + Math.sin(p * Math.PI) * 0.78);
-        });
-      }
-      if (n.userData.flames) {
-        n.userData.flames.forEach((fl, idx) => {
-          const p = (t * 1.9 + idx * 0.27) % 1;
-          const ang = t * 3.1 + fl.userData.ph;
-          fl.position.set(Math.cos(ang) * fl.userData.rad, 0.25 + p * 1.95, Math.sin(ang) * fl.userData.rad);
-          fl.scale.set(1 - p * 0.5, 0.6 + (1 - p) * 0.9, 1 - p * 0.5);
-          fl.material.opacity = (1 - p) * 0.95;
-        });
-      }
-      if (n.userData.leaves) {
-        n.userData.leaves.forEach((lf, idx) => {
-          const ang = t * 1.7 + lf.userData.ph;
-          lf.position.set(
-            Math.cos(ang) * (lf.userData.rad + Math.sin(t * 2 + idx) * 0.25),
-            0.9 + ((t * 0.7 + idx * 0.33) % 1) * 3.2,
-            Math.sin(ang) * (lf.userData.rad + Math.cos(t * 2 + idx) * 0.25)
-          );
-          lf.rotation.set(t * 3.5 + idx, t * 2.8, t * 4.2);
-        });
-      }
-      if (n.userData.bolts) {
-        n.userData.bolts.forEach(bg => {
-          const flash = Math.sin(t * 18 + bg.userData.ph) > 0.72;
-          bg.visible = flash;
-          if (flash) bg.rotation.y = t * 6 + bg.userData.ph;
-        });
-      }
+      animateTierFxLocal(n, t);
     });
+    if (me) animateTierFxLocal(me, t);
 
     if (roomMe) {
       const rBy = (roomMe.userData && typeof roomMe.userData.baseBodyY === 'number') ? roomMe.userData.baseBodyY : 0.72;
@@ -6028,7 +6318,7 @@
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false }));
     sp.scale.set(10, 2.5, 1); sp.position.set(d.x, 14, d.z); sceneGuildCity.add(sp);
   });
-  let gcMe = buildChar(S.kind, S.pts < 10, S.eq, S.pts >= 10 && myCurRank() === 1);
+  let gcMe = buildChar(S.kind, myIsBeg(), S.eq, !myIsBeg() && myCurRank() === 1, myCurRank());
   gcMe.position.set(0, 0, 10); sceneGuildCity.add(gcMe);
   function syncGuildCity() {
     const lv = S.gcLv || 1;
@@ -6062,7 +6352,7 @@
     document.getElementById('evtBox').style.display = 'none';
     viewMode = 'guildcity';
     sceneGuildCity.remove(gcMe);
-    gcMe = buildChar(S.kind, S.pts < 10, S.eq, S.pts >= 10 && myCurRank() === 1);
+    gcMe = buildChar(S.kind, myIsBeg(), S.eq, !myIsBeg() && myCurRank() === 1, myCurRank());
     gcMe.position.set(0, 0, 10); sceneGuildCity.add(gcMe);
     syncGuildCity();
     document.getElementById('modeBadge').textContent = '길드 도시';
@@ -6180,7 +6470,7 @@
     const ox = capyMe ? capyMe.position.x : 0;
     const oz = capyMe ? capyMe.position.z : 16.5;
     if (capyMe) sceneCapy.remove(capyMe);
-    capyMe = capyMode === 'disguise' ? makeCapyMesh(true) : buildChar(S.kind, S.pts === 0, S.eq);
+    capyMe = capyMode === 'disguise' ? makeCapyMesh(true) : buildChar(S.kind, myIsBeg(), S.eq, !myIsBeg() && myCurRank() === 1, myCurRank());
     capyMe.position.set(ox, 0, oz);
     sceneCapy.add(capyMe);
     const rTxt = document.getElementById('capyRoleTxt');
@@ -7245,8 +7535,18 @@
   }
   renderQuests(); renderGuildWar(); renderHouseVotes();
   // === 1~6번 출시 준비: 첫 30초 온보딩 + ⚡ 저사양 모드 토글 + 멀티플레이 실시간 이벤트 동기화 ===
+  function fillOnboard() {
+    try {
+      const ft = window.__ktFameTier ? window.__ktFameTier() : null; if (!ft) return;
+      const tn = document.getElementById('obTierName'), g = document.getElementById('obGap'), bf = document.getElementById('obBarFill');
+      if (tn) tn.textContent = ft.label;
+      if (g) g.textContent = ft.next ? (ft.gap + 'P') : '최고 티어';
+      if (bf) bf.style.width = ft.pct + '%';
+    } catch (e) {}
+  }
   try {
-    if (!localStorage.getItem('kt_onboard_v1')) {
+    if (!localStorage.getItem('kt_onboard_v2')) {
+      fillOnboard();
       const obm = document.getElementById('onboardModal');
       if (obm) obm.style.display = 'flex';
     }
@@ -7254,7 +7554,7 @@
   const obBtn = document.getElementById('onboardCloseBtn');
   if (obBtn) obBtn.onclick = () => {
     const obm = document.getElementById('onboardModal'); if (obm) obm.style.display = 'none';
-    try { localStorage.setItem('kt_onboard_v1', '1'); } catch (e) {}
+    try { localStorage.setItem('kt_onboard_v2', '1'); } catch (e) {}
     sfx('win');
   };
   let isLowSpec = false;
@@ -7460,6 +7760,7 @@
         delete d.tickets; delete d.ticketDate; delete d.pvpWins; delete d.pvpLosses;
         delete d.dailyEarned; delete d.dailyEarnedDate; delete d.betEarned; delete d.betDate;
         delete d.adClaims;
+        delete d.fame; delete d.tierRank; delete d.fameDate; delete d.fameToday; // KT-CORELOOP: 명성은 서버 lifetime_earned가 진실
         return d;
       } catch (e) { return {}; }
     }
@@ -7468,7 +7769,7 @@
       const keys = Object.keys(data);
       if (!keys.length) return false;
       keys.forEach(k => {
-        if (k === 'pts' || k === 'tickets' || k === 'ticketDate' || k === 'pvpWins' || k === 'pvpLosses' || k === 'dailyEarned' || k === 'dailyEarnedDate' || k === 'betEarned' || k === 'betDate' || k === 'adClaims') return;
+        if (k === 'pts' || k === 'tickets' || k === 'ticketDate' || k === 'pvpWins' || k === 'pvpLosses' || k === 'dailyEarned' || k === 'dailyEarnedDate' || k === 'betEarned' || k === 'betDate' || k === 'adClaims' || k === 'fame' || k === 'tierRank' || k === 'fameDate' || k === 'fameToday') return;
         S[k] = data[k];
       });
       if (S.room) S.room = Object.assign({}, DEF.room, S.room);
@@ -7644,6 +7945,8 @@
         S.dailyEarned = Math.max(0, Math.floor(num(row.daily_earned) || 0)); S.dailyEarnedDate = today();
         S.betEarned = Math.max(0, Math.floor(num(row.bet_earned) || 0)); S.betDate = today();
         if (num(row.likes) >= 0) S.likes = Math.max(Math.floor(num(row.likes) || 0), S.likes || 0);
+        if (typeof row.lifetime_earned === 'number' && isFinite(row.lifetime_earned)) S.fame = Math.max(0, Math.floor(row.lifetime_earned));
+        try { if (typeof window.__ktFameSet === 'function') window.__ktFameSet(S.fame, { silent: true }); } catch (e) {}
         if (row.kind && typeof S.chOwned !== 'undefined' && S.chOwned.includes(row.kind)) S.kind = row.kind;
         if (row.guild && !S.crew) S.crew = row.guild;
         // 서버 data 가 있으면 적용(서버 우선). 비어 있으면 지금 로컬을 그대로 올린다.
@@ -7705,6 +8008,7 @@
       if (!isCloud()) {
         const amt = typeof localAmt === 'function' ? Math.max(0, Math.floor(localAmt() || 0)) : Math.max(0, Math.floor(localAmt || 0));
         S.pts = Math.max(0, (S.pts || 0) + amt);
+        if (amt > 0) { try { if (window.__ktFameAdd) window.__ktFameAdd(amt); } catch (e) {} } // KT-CORELOOP: 누적 명성 적립
         commitLocalAndUi();
         emit(amt);
         return Promise.resolve({ ok: true, awarded: amt, local: true });
@@ -7737,6 +8041,7 @@
           serverPts = Math.max(0, Math.floor(num(data.pts))); pendingDelta = 0; S.pts = serverPts;
           const awarded = Math.max(0, Math.floor(num(data.awarded) || 0));
           S.dailyEarned = Math.max(0, Math.floor(num(data.daily_earned) || 0)); S.dailyEarnedDate = today();
+          try { if (window.__ktFameSync) window.__ktFameSync(data.lifetime_earned, awarded); } catch (e) {}
           persistSyncState(); commitLocalAndUi(); setOnline();
           emit(awarded);
           return { ok: true, awarded, local: false, pts: serverPts };
@@ -7771,6 +8076,7 @@
       S.tickets = t - 1;
       S.betDate = today();
       if (win && reward > 0) { S.pts = (S.pts || 0) + reward; S.betEarned = daily + reward; }
+      if (reward > 0) { try { if (window.__ktFameAdd) window.__ktFameAdd(reward); } catch (e) {} } // KT-CORELOOP: 대결 상금도 누적 명성
       if (game === 'pvp') { S.pvpWins = (S.pvpWins || 0) + (win ? 1 : 0); S.pvpLosses = (S.pvpLosses || 0) + (win ? 0 : 1); }
       commitLocalAndUi();
       return { ok: true, win, reward, pts: S.pts, tickets: S.tickets, wins: S.pvpWins || 0, losses: S.pvpLosses || 0, dailyEarned: (S.betDate === today() ? (S.betEarned || 0) : 0), dailyCap: BET_DAILY_CAP, detail, local: true };
@@ -7795,6 +8101,7 @@
           S.tickets = Math.max(0, Math.floor(num(data.tickets))); S.ticketDate = today();
           S.pvpWins = Math.floor(num(data.wins) || 0); S.pvpLosses = Math.floor(num(data.losses) || 0);
           S.betEarned = Math.max(0, Math.floor(num(data.bet_earned) || 0)); S.betDate = today();
+          try { if (window.__ktFameSync) window.__ktFameSync(data.lifetime_earned, Math.max(0, Math.floor(num(data.reward) || 0))); } catch (e) {}
           persistSyncState(); commitLocalAndUi(); setOnline();
           return {
             ok: true, win: !!data.win, reward: Math.max(0, Math.floor(num(data.reward) || 0)), pts: serverPts,
@@ -8552,27 +8859,45 @@
       return mpSendTrusted('pvp_rps', { choice });
     };
 
-    // #4 first 30s tutorial strip
-    if (!localStorage.getItem('kt_tut_done')) {
-      const tut = document.createElement('div');
+    // #4 첫 60초 튜토리얼 스트립 — 코어 루프(내 티어 · 다음 승급까지 N P · 가장 빠른 승급 행동)만 크게
+    if (!localStorage.getItem('kt_tut_v2_done')) {
+      let tut = document.getElementById('tutStrip');
+      if (tut) tut.remove();
+      tut = document.createElement('div');
       tut.id = 'tutStrip';
-      tut.style.cssText = 'position:fixed;bottom:148px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(15,23,42,0.92);border:1.5px solid #38BDF8;color:#E0F2FE;padding:7px 13px;border-radius:99px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,0.55);white-space:nowrap';
-      let step = 1;
-      tut.innerHTML = '<span>🎯 튜토리얼 1/2: 화면 조이스틱으로 걸어 보세요!</span><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
+      tut.style.cssText = 'position:fixed;bottom:148px;left:50%;transform:translateX(-50%);z-index:14;padding:8px 12px;border-radius:14px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:8px;';
       document.body.appendChild(tut);
-      document.getElementById('tutSkip').onclick = () => { localStorage.setItem('kt_tut_done', '1'); tut.remove(); };
+      let step = 1;
       const jChk = setInterval(() => {
-        if (step === 1 && typeof joyActive !== 'undefined' && joyActive) {
-          step = 2;
-          tut.innerHTML = '<span>🎉 튜토리얼 2/2: <b>50P 뿌리기</b>나 <b>이벤트</b>를 눌러 보세요!</span><button id="tutClaim" style="background:#10B981;border:none;color:#052E16;border-radius:99px;padding:3px 9px;font-weight:900;font-size:10.5px;cursor:pointer">완료 +100P</button>';
+        try {
+          if (step === 1 && typeof joyActive !== 'undefined' && joyActive) { step = 2; drawTut(); return; }
+          if (step === 2 && (S.check === today() || localStorage.getItem('kt_att_last') === today())) { step = 3; drawTut(); return; }
+          if (step === 2 && window.__ktFameTier) { const g = tut.querySelector('.tut-gap b'); if (g) { const nf = window.__ktFameTier(); const v = (nf.next ? nf.gap : 0) + 'P'; if (g.textContent !== v) g.textContent = v; } }
+        } catch (e) {}
+      }, 300);
+      const finishTut = () => { try { localStorage.setItem('kt_tut_v2_done', '1'); } catch (e) {} clearInterval(jChk); tut.remove(); };
+      function drawTut() {
+        const ft = (window.__ktFameTier && window.__ktFameTier()) || { label: '전설거지', gap: 10, next: { name: '아이언' } };
+        const gapTxt = ft.next ? ('다음 승급까지 <span class="tut-gap"><b>' + ft.gap + 'P</b></span>') : '최고 등급';
+        if (step === 1) {
+          tut.innerHTML = '<span class="tut-k">1/3</span><span>내 티어 <b style="color:#F3E3B8">' + ft.label + '</b> · ' + gapTxt + '</span><span style="opacity:.5">|</span><span>조이스틱으로 이동</span><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
+          document.getElementById('tutSkip').onclick = finishTut;
+        } else if (step === 2) {
+          tut.innerHTML = '<span class="tut-k">2/3</span><span>가장 빠른 승급: <b style="color:#F3E3B8">출석 +30P</b> · ' + gapTxt + '</span><button id="tutGo" class="tut-btn">출석 받기</button><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
+          document.getElementById('tutGo').onclick = () => {
+            try { if (document.body.classList.contains('ui-collapsed')) { const mb = document.getElementById('menuToggleBtn'); if (mb) mb.click(); } } catch (e) {}
+            try { if (typeof setTab === 'function') setTab('act'); } catch (e) {}
+          };
+          document.getElementById('tutSkip').onclick = finishTut;
+        } else {
+          tut.innerHTML = '<span class="tut-k">3/3</span><span>튜토리얼 완료 <b style="color:#E8CB8B">+100P</b> → 누적 명성 적립</span><button id="tutClaim" class="tut-btn">+100P 받기</button>';
           document.getElementById('tutClaim').onclick = () => {
-            localStorage.setItem('kt_tut_done', '1');
-            window.__ktClaim('tutorial', 100, (amt) => `🎁 튜토리얼 완료! +${amt}P 지급!`);
-            tut.remove();
-            clearInterval(jChk);
+            window.__ktClaim('tutorial', 100, (amt) => '튜토리얼 완료 +' + amt + 'P · 누적 명성에 적립');
+            finishTut();
           };
         }
-      }, 300);
+      }
+      drawTut();
     }
 
     // #5 30-day attendance board + 5 achievement badges
@@ -10017,6 +10342,7 @@
 </script>
 <button id="ktMoreBtn">⚙️ 더보기</button>
 <div id="ktQuickDrawer">
+  <div id="ktFameLink" style="grid-column:span 2;font-size:10px;color:#D9B36A;text-align:center;letter-spacing:0.01em;padding:1px 0 5px;border-bottom:1px solid rgba(217,179,106,0.18)">번 만큼 오른다 · 모든 보상은 누적 명성 → 승급</div>
   <button id="kdSocial" class="gold">🏘️ 이웃 집 구경</button>
   <button id="kdCity">🏘️ 도시 이동</button>
   <button id="kdLogin">🔑 계정 로그인 · 회원가입</button>
@@ -10047,11 +10373,13 @@
   more.addEventListener('click', (e) => {
     e.stopPropagation(); syncMuteLabel();
     dr.classList.toggle('open');
+    try { if (window.__ktSyncFameHud) window.__ktSyncFameHud(); } catch (e) {}
   });
   document.addEventListener('pointerdown', (e) => {
     if (!dr.classList.contains('open')) return;
     if (e.target.closest('#ktQuickDrawer,#ktMoreBtn')) return;
     dr.classList.remove('open');
+    try { if (window.__ktSyncFameHud) window.__ktSyncFameHud(); } catch (e) {}
   }, true);
   const wire = (id, fn) => {
     const el = document.getElementById(id);
