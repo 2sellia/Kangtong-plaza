@@ -668,7 +668,7 @@
     <div class="ob-title">거지에서 챌린저까지</div>
     <div class="ob-tier"><div><small>내 티어</small><b id="obTierName">전설거지</b></div><div class="ob-gap"><small>다음 승급까지</small><b id="obGap">10P</b></div></div>
     <div class="ob-bar"><i id="obBarFill"></i></div>
-    <div class="ob-how"><b>오늘 오르는 길</b><br/><span class="ob-num">+30P</span> 출석 체크 · <span class="ob-num">+30P</span> 이웃 집 방문 6회 · <span class="ob-num">+100P</span> 튜토리얼<br/><span style="color:rgba(245,238,220,0.55)">보유 잔고가 아니라 <b style="color:#D9B36A">번 만큼(누적 명성)</b> 오릅니다 · 결제 없음</span></div>
+    <div class="ob-how"><b>오늘 오르는 길</b><br/><span style="white-space:nowrap"><span class="ob-num">+30P</span> 출석 체크</span> · <span style="white-space:nowrap"><span class="ob-num">+30P</span> 이웃 집 방문 6회</span> · <span style="white-space:nowrap"><span class="ob-num">+100P</span> 튜토리얼</span><br/><span style="color:rgba(245,238,220,0.55)">보유 잔고가 아니라 <b style="color:#D9B36A">번 만큼(누적 명성)</b> 오릅니다 · 결제 없음</span></div>
     <button id="onboardCloseBtn" class="ob-go">바로 시작하기</button>
     <div class="ob-foot">오늘의 승급 게이지는 광장 화면 왼쪽 위에 항상 떠 있습니다</div>
   </div>
@@ -3913,6 +3913,8 @@
     if (!myIsBeg()) addTierAura(ch, myCurRank());
   }
   setInterval(function () { try { syncFameHudVisibility(); } catch (e) {} }, 250);
+  // 구버전 저장(보유 P 기준 순위) 1회 이관: 명성 시대는 0에서 시작, 최고 티어 기록도 새 사다리 기준으로 초기화
+  if (!S._coreFameV1) { S._coreFameV1 = 1; S.fame = 0; S.fameToday = 0; S.fameDate = ''; S.tierRank = 25; if (S.bestRank < 25) S.bestRank = 25; try { save(); } catch (e) {} }
 
   // 내 캐릭터 + 펫
   let me = buildChar(S.kind, myIsBeg(), S.eq, !myIsBeg() && myCurRank() === 1, myCurRank());
@@ -8982,9 +8984,15 @@
       let step = 1;
       const jChk = setInterval(() => {
         try {
-          if (step === 1 && typeof joyActive !== 'undefined' && joyActive) { step = 2; drawTut(); return; }
-          if (step === 2 && (S.check === today() || localStorage.getItem('kt_att_last') === today())) { step = 3; drawTut(); return; }
-          if (step === 2 && window.__ktFameTier) { const g = tut.querySelector('.tut-gap b'); if (g) { const nf = window.__ktFameTier(); const v = (nf.next ? nf.gap : 0) + 'P'; if (g.textContent !== v) g.textContent = v; } }
+          const doneToday = (typeof S !== 'undefined' && (S.check === today() || localStorage.getItem('kt_att_last') === today()));
+          const moved = (typeof joyActive !== 'undefined' && joyActive);
+          if (step === 1 && (moved || doneToday)) { step = doneToday ? 3 : 2; drawTut(); return; }
+          if (step === 2 && doneToday) { step = 3; drawTut(); return; }
+          if ((step === 1 || step === 2) && window.__ktFameTier) {
+            const nf = window.__ktFameTier();
+            const g = tut.querySelector('.tut-gap b'); if (g) { const v = (nf.next ? nf.gap : 0) + 'P'; if (g.textContent !== v) g.textContent = v; }
+            const tl = tut.querySelector('.tut-tier'); if (tl && tl.textContent !== nf.label) tl.textContent = nf.label;
+          }
         } catch (e) {}
       }, 300);
       const finishTut = () => { try { localStorage.setItem('kt_tut_v2_done', '1'); } catch (e) {} clearInterval(jChk); tut.remove(); };
@@ -8992,7 +9000,7 @@
         const ft = (window.__ktFameTier && window.__ktFameTier()) || { label: '전설거지', gap: 10, next: { name: '아이언' } };
         const gapTxt = ft.next ? ('다음 승급까지 <span class="tut-gap"><b>' + ft.gap + 'P</b></span>') : '최고 등급';
         if (step === 1) {
-          tut.innerHTML = '<span class="tut-k">1/3</span><span>내 티어 <b style="color:#F3E3B8">' + ft.label + '</b> · ' + gapTxt + '</span><span style="opacity:.5">|</span><span>조이스틱으로 이동</span><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
+          tut.innerHTML = '<span class="tut-k">1/3</span><span>내 티어 <b style="color:#F3E3B8" class="tut-tier">' + ft.label + '</b> · ' + gapTxt + '</span><span style="opacity:.5">|</span><span>조이스틱으로 이동</span><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
           document.getElementById('tutSkip').onclick = finishTut;
         } else if (step === 2) {
           tut.innerHTML = '<span class="tut-k">2/3</span><span>가장 빠른 승급: <b style="color:#F3E3B8">출석 +30P</b> · ' + gapTxt + '</span><button id="tutGo" class="tut-btn">출석 받기</button><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
