@@ -416,7 +416,7 @@
   <div style="display:flex;gap:5px;margin-bottom:6px">
     <button class="chip" id="upInfoBtn" style="flex:1;min-width:0;padding:8px 4px;font-size:11px">👤 정보</button>
     <button class="chip" id="upLikeBtn" style="flex:1;min-width:0;padding:8px 4px;font-size:11px;color:#FB7185;border-color:rgba(251,113,133,0.45)">❤️ 추천</button>
-    <button class="chip acc" id="upPvpBtn" style="flex:1;min-width:0;padding:8px 4px;font-size:11px">⚔️ PvP</button>
+    <button class="chip acc" id="upPvpBtn" style="flex:1;min-width:0;padding:8px 4px;font-size:11px">⚔️ 대결</button>
   </div>
   <button class="chip" id="upGiveBtn" style="display:none;width:100%;padding:7px;margin-bottom:6px;background:rgba(251,191,36,0.18);border-color:#FCA311;color:#FCA311;font-size:11.5px">🪙 5P 적선하고 인기도 ❤️+2 받기</button>
   <button class="chip" id="upJailBtn" style="width:100%;padding:7px;margin-bottom:6px;background:rgba(220,38,38,0.22);border-color:#EF4444;color:#FCA5A5;font-size:11.5px">🚨 악성 신고 / ⛓️ 감옥 넣기</button>
@@ -4591,7 +4591,7 @@
             document.getElementById('pvpHudRes').textContent = `🏆 승리! (${rpsName[myPick]} vs ${rpsName[opPick]}) · 전적 ${wl}`;
             sfx('win');
             if (typeof spawnBurst === 'function') spawnBurst(0, 1.8, 0, 0xFFD166, 16);
-            toast(`⚔️ PvP 승리! (${rpsName[myPick]} vs ${rpsName[opPick]}) · ${wl}`);
+            toast(`⚔️ 1:1 대결 승리! (${rpsName[myPick]} vs ${rpsName[opPick]}) · ${wl}`);
           } else {
             pvpWinner = -1;
             document.getElementById('pvpHudRes').textContent = `💥 패배... (${rpsName[myPick]} vs ${rpsName[opPick]}) · 전적 ${wl} (P는 그대로)`;
@@ -4677,7 +4677,7 @@
       else if (viewMode === 'guildcity') __mbEl.textContent = '길드 도시';
       else if (viewMode === 'capy') __mbEl.textContent = '카피바라 온천';
       else if (viewMode === 'casino') { if (!__cur || __cur === '광장') __mbEl.textContent = 'VIP 게임 라운지'; }
-      else if (viewMode === 'pvp') __mbEl.textContent = '1:1 PvP 아레나';
+      else if (viewMode === 'pvp') __mbEl.textContent = '1:1 대결 아레나';
       else __mbEl.textContent = '광장';
     }
     if (typeof renderFameHud === 'function') renderFameHud();
@@ -4786,11 +4786,11 @@
         : (adQ.left > 0
           ? `<button class="chip" id="adTicketBtn" style="width:100%;padding:10px;margin-bottom:8px;font-weight:900;font-size:12.5px;border-color:#FDE047;color:#FEF08A;background:rgba(253,224,71,0.10)">📺 광고 보고 티켓 +1 (오늘 ${adQ.left}회 남음 · 하루 ${adQ.limit}회)</button>`
           : `<div style="font-size:11px;color:#FCA5A5;background:rgba(127,29,29,0.30);border:1px solid rgba(248,113,113,0.4);border-radius:10px;padding:7px 10px;margin-bottom:8px;text-align:center">📺 오늘 광고 티켓 보상(${adQ.limit}회)을 모두 받았어요. 내일 다시 충전돼요!</div>`);
-      h = hdr('🎟️ 티켓 대결 & PvP')
+      h = hdr('🎟️ 티켓 대결 · 1:1')
         + `<div style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.5);border-radius:12px;padding:7px 10px;margin-bottom:8px;font-size:11px;color:#A7F3D0;text-align:left;line-height:1.55">🎟️ <b>오늘 남은 티켓 ${tk}장</b> (매일 5장 무료 지급)<br>P는 걸지 않아요! 이기면 <b>고정 소량 보상</b>만 받아요 · 오늘 남은 보상 <b>${capLeft}P</b> / 150P</div>`
         + adTicketRow
         + `<div class="tabs">`
-        + [['crowd','군중'],['coin','동전'],['dice','홀짝'],['roulette','룰렛'],['pvp','⚔️PvP']].map(([k,n])=>`<button data-bm="${k}" class="${betMode===k?'active':''}">${n}</button>`).join('')
+        + [['crowd','군중'],['coin','동전'],['dice','홀짝'],['roulette','룰렛'],['pvp','⚔️1:1']].map(([k,n])=>`<button data-bm="${k}" class="${betMode===k?'active':''}">${n}</button>`).join('')
         + `</div>`;
       if (betMode === 'crowd') {
         h += `<div style="font-size:12px;color:var(--muted)">지금 접속자가 1,300명을 넘을까? (🎟️ 1장)</div><div class="bet-grid"><button class="bet-opt" data-play="over">넘는다<small>승리 +8P</small></button><button class="bet-opt" data-play="under">못 넘는다<small>승리 +12P</small></button></div>`;
@@ -5710,7 +5710,7 @@
     if (activeEmo === 'dance') { S.likes = (S.likes || 0) + 1; save(); updatePts(); pushChat('★ 나', '💃 비트에 맞춰 칼군무 추는 중!! (인기도 ❤️+1)', '#F9A8D4'); }
     else if (activeEmo === 'bow') pushChat('★ 나', '🙇 모두에게 크게 한 번 절합니다!', '#FEF08A');
     else if (activeEmo === 'fire') { sfx('win'); pushChat('★ 나', '🎉 페스티벌 폭죽 팡팡!!', '#38BDF8'); }
-    else if (activeEmo === 'taunt') pushChat('★ 나', '🔥 1:1 PvP 아무나 덤벼!!', '#EF4444');
+    else if (activeEmo === 'taunt') pushChat('★ 나', '🔥 1:1 대결 아무나 덤벼!!', '#EF4444');
     toast(`${b.textContent} 액션 발동!`);
   });
   const myCrewLabel = document.getElementById('myCrewLabel');
