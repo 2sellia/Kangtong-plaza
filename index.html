@@ -3777,7 +3777,11 @@
       const drawerOpen = !!(dr && dr.classList.contains('open'));
       const onb = document.getElementById('onboardModal');
       const onbOpen = !!(onb && onb.style.display === 'flex');
-      hud.classList.toggle('kf-on', plaza && !menuOpen && !drawerOpen && !onbOpen);
+      const evt = document.getElementById('evtBox');
+      const evtOpen = !!(evt && evt.style.display && evt.style.display !== 'none');
+      const pick = document.getElementById('bgmPicker');
+      const pickOpen = !!(pick && pick.style.display && pick.style.display !== 'none');
+      hud.classList.toggle('kf-on', plaza && !menuOpen && !drawerOpen && !onbOpen && !evtOpen && !pickOpen);
     } catch (e) {}
   }
   window.__ktSyncFameHud = syncFameHudVisibility;
