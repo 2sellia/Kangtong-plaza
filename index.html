@@ -1017,7 +1017,52 @@
 
     try { __ktMktRollClose(); __ktMktTickSave = (__ktMktTickSave || 0) + 1; if (__ktMktTickSave % 15 === 0) save(); } catch (e) {}
     if (typeof drawBillboard === 'function') drawBillboard();
-    if (activeTab === 'stock') renderSheet();
+    if (activeTab === 'stock') {
+      if (typeof __ktPatchMarketSheet === 'function' && __ktPatchMarketSheet()) {
+        // 부분 갱신 성공 — 버튼 DOM을 유지해 클릭이 씹히지 않는다
+      } else renderSheet();
+    }
+  }
+
+  function __ktPatchMarketSheet() {
+    const cdEl = sheet.querySelector('[data-kt-mkt-cd]');
+    if (!cdEl) return false;
+    const cbEl = sheet.querySelector('[data-kt-mkt-cb]');
+    if (!cbEl || cbEl.dataset.ktMktCb !== (cbAlert ? '1' : '0')) return false;
+    const totalVal = MK.reduce((s, m) => s + (S.stocks.hold[m.id] || 0) * m.price, 0);
+    const __mkS = __ktMktSummary();
+    const __mkDelta = __mkS.hasPrev ? (totalVal - __mkS.prevVal) : 0;
+    const __mkCol = (v) => v >= 0 ? '#9FD8B5' : '#E58A8A';
+    cdEl.textContent = __ktMktFmtCd(__mkS.next);
+    const stEl = sheet.querySelector('[data-kt-mkt-stats]');
+    if (stEl) stEl.innerHTML = `상승 <b style="color:#9FD8B5">${__mkS.up}</b> · 하락 <b style="color:#E58A8A">${__mkS.down}</b> <span style="color:#6f6a60">|</span> 최대 ${__mkS.top ? __mkS.top.name : '-'} <b style="color:${__mkCol(__mkS.topGap)}">${__mkS.topGap >= 0 ? '+' : ''}${__mkS.topGap.toFixed(1)}%</b>`;
+    const valEl = sheet.querySelector('[data-kt-mkt-val]');
+    if (valEl) valEl.innerHTML = __mkS.hasPrev
+      ? `내 보유 평가액 <b>${totalVal}P</b> · 어제 종가 대비 <b style="color:${__mkCol(__mkDelta)}">${__mkDelta >= 0 ? '+' : ''}${__mkDelta}P</b>`
+      : `내 보유 평가액 <b>${totalVal}P</b> · 오늘 시가 기준`;
+    MK.forEach(m => {
+      const diff = m.price - m.prev, up = m.price >= m.base;
+      const pct = ((m.price - m.base) / m.base) * 100;
+      const q = S.stocks.hold[m.id] || 0;
+      const halted = m.halt > 0;
+      const row = sheet.querySelector(`[data-kt-mkt-row="${m.id}"]`);
+      if (row) row.style.borderColor = halted ? 'rgba(251,113,133,0.65)' : '';
+      const qEl = sheet.querySelector(`[data-kt-mkt-q="${m.id}"]`);
+      if (qEl) { qEl.style.color = up ? '#6EE7B7' : '#FB7185'; qEl.textContent = `${m.price}P (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) · 보유 ${q}주${halted ? ' · 거래정지' : ''}`; }
+      const chEl = sheet.querySelector(`[data-kt-mkt-ch="${m.id}"]`);
+      if (chEl) chEl.innerHTML = mkSvgChart(m.hist, diff >= 0);
+      const bBuy = sheet.querySelector(`[data-stb="${m.id}"]`);
+      if (bBuy) bBuy.disabled = halted || S.pts < m.price;
+      const bSell = sheet.querySelector(`[data-sts="${m.id}"]`);
+      if (bSell) bSell.disabled = halted || q <= 0;
+      sheet.querySelectorAll(`[data-stp="${m.id}"]`).forEach(bp => { bp.disabled = !!mkPred || halted; });
+    });
+    const predEl = sheet.querySelector('[data-kt-mkt-pred]');
+    if (predEl) {
+      if (mkPred) { predEl.style.display = 'block'; predEl.textContent = `⏳ ${mkPred.dir === 'up' ? '▲ 상승' : '▼ 하락'} 예측 진행 중 (다음 틱 결과 발표)`; }
+      else { predEl.style.display = 'none'; predEl.textContent = ''; }
+    }
+    return true;
   }
 
   // ===== KT-RET30: '오늘의 장' — 깡스닥은 매일 09:00(KST, UTC 00:00) 새 시세로 개장한다 =====
@@ -4896,10 +4941,10 @@
       const __mkCol = (v) => v >= 0 ? '#9FD8B5' : '#E58A8A';
       h = hdr('📈 깡스닥 · 실시간 깡통 거래소')
         + (cbAlert ? `<div style="background:rgba(251,113,133,0.18);border:1px solid #FB7185;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;color:#FB7185;margin-bottom:8px">${cbAlert}</div>` : '')
-        + `<div style="background:linear-gradient(160deg,rgba(28,24,19,0.96),rgba(12,11,10,0.94));border:1px solid rgba(217,179,106,0.45);border-radius:12px;padding:9px 11px;margin-bottom:8px;color:#F5EEDC">`
-        + `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap"><b style="color:#E8CB8B;font-family:var(--serif);font-size:12.5px">오늘의 장</b><span style="font-size:10.5px;color:#9c9a92">매일 09:00 개장 · 다음 개장까지 <b style="color:#E8CB8B">${__ktMktFmtCd(__mkS.next)}</b></span></div>`
-        + `<div style="font-size:11px;margin-top:5px;color:#D8D2C4">상승 <b style="color:#9FD8B5">${__mkS.up}</b> · 하락 <b style="color:#E58A8A">${__mkS.down}</b> <span style="color:#6f6a60">|</span> 최대 ${__mkS.top ? __mkS.top.name : '-'} <b style="color:${__mkCol(__mkS.topGap)}">${__mkS.topGap >= 0 ? '+' : ''}${__mkS.topGap.toFixed(1)}%</b></div>`
-        + `<div style="font-size:11px;margin-top:2px;color:#D8D2C4">${__mkS.hasPrev ? '내 보유 평가액 <b>' + totalVal + 'P</b> · 어제 종가 대비 <b style="color:' + __mkCol(__mkDelta) + '">' + (__mkDelta >= 0 ? '+' : '') + __mkDelta + 'P</b>' : '내 보유 평가액 <b>' + totalVal + 'P</b> · 오늘 시가 기준'}</div>`
+        + `<div data-kt-mkt-cb="${cbAlert ? '1' : '0'}" style="background:linear-gradient(160deg,rgba(28,24,19,0.96),rgba(12,11,10,0.94));border:1px solid rgba(217,179,106,0.45);border-radius:12px;padding:9px 11px;margin-bottom:8px;color:#F5EEDC">`
+        + `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap"><b style="color:#E8CB8B;font-family:var(--serif);font-size:12.5px">오늘의 장</b><span style="font-size:10.5px;color:#9c9a92">매일 09:00 개장 · 다음 개장까지 <b data-kt-mkt-cd style="color:#E8CB8B">${__ktMktFmtCd(__mkS.next)}</b></span></div>`
+        + `<div data-kt-mkt-stats style="font-size:11px;margin-top:5px;color:#D8D2C4">상승 <b style="color:#9FD8B5">${__mkS.up}</b> · 하락 <b style="color:#E58A8A">${__mkS.down}</b> <span style="color:#6f6a60">|</span> 최대 ${__mkS.top ? __mkS.top.name : '-'} <b style="color:${__mkCol(__mkS.topGap)}">${__mkS.topGap >= 0 ? '+' : ''}${__mkS.topGap.toFixed(1)}%</b></div>`
+        + `<div data-kt-mkt-val style="font-size:11px;margin-top:2px;color:#D8D2C4">${__mkS.hasPrev ? '내 보유 평가액 <b>' + totalVal + 'P</b> · 어제 종가 대비 <b style="color:' + __mkCol(__mkDelta) + '">' + (__mkDelta >= 0 ? '+' : '') + __mkDelta + 'P</b>' : '내 보유 평가액 <b>' + totalVal + 'P</b> · 오늘 시가 기준'}</div>`
         + `</div>`
         + `<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:8px"><span>20초마다 배당 지급</span><span>4초마다 시세 갱신</span></div>`;
       MK.forEach(m => {
@@ -4907,11 +4952,11 @@
         const pct = ((m.price - m.base) / m.base) * 100;
         const q = S.stocks.hold[m.id] || 0;
         const halted = m.halt > 0;
-        h += `<div class="row" style="flex-direction:column;align-items:stretch;gap:7px;${halted ? 'border-color:rgba(251,113,133,0.65)' : ''}">`
+        h += `<div class="row" data-kt-mkt-row="${m.id}" style="flex-direction:column;align-items:stretch;gap:7px;${halted ? 'border-color:rgba(251,113,133,0.65)' : ''}">`
           + `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">`
-          + `<div class="info"><b>${m.name} <span style="font-size:10px;color:var(--muted)">${m.cat}</span></b><small style="color:${up ? '#6EE7B7' : '#FB7185'}">${m.price}P (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) · 보유 ${q}주${halted ? ' · 거래정지' : ''}</small>`
+          + `<div class="info"><b>${m.name} <span style="font-size:10px;color:var(--muted)">${m.cat}</span></b><small data-kt-mkt-q="${m.id}" style="color:${up ? '#6EE7B7' : '#FB7185'}">${m.price}P (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) · 보유 ${q}주${halted ? ' · 거래정지' : ''}</small>`
           + `<div style="font-size:10px;color:#9c9a92;margin-top:2px">${__mkS.hasPrev ? '어제 종가 ' + __mkPrev(m) + 'P → 오늘 시가 ' + __mkOpen(m) + 'P <span style="color:' + __mkCol(__mkGap(m)) + '">(' + (__mkGap(m) >= 0 ? '+' : '') + __mkGap(m).toFixed(1) + '%)</span>' : '오늘 시가 ' + __mkOpen(m) + 'P'}</div></div>`
-          + mkSvgChart(m.hist, diff >= 0)
+          + `<span data-kt-mkt-ch="${m.id}" style="display:inline-flex">${mkSvgChart(m.hist, diff >= 0)}</span>`
           + `</div>`
           + `<div style="display:flex;gap:5px">`
           + `<button class="chip acc" style="flex:1;min-width:0;padding:6px 4px" data-stb="${m.id}" ${halted || S.pts < m.price ? 'disabled' : ''}>매수</button>`
@@ -4920,7 +4965,7 @@
           + `<button class="chip" style="flex:1;min-width:0;padding:6px 4px;color:#FB7185;border-color:rgba(251,113,133,0.4)" data-stp="${m.id}" data-dir="down" ${mkPred || halted ? 'disabled' : ''}>▼예측</button>`
           + `</div></div>`;
       });
-      if (mkPred) h += `<div style="font-size:11.5px;color:var(--accent);text-align:center;margin-top:4px">⏳ ${mkPred.dir === 'up' ? '▲ 상승' : '▼ 하락'} 예측 진행 중 (다음 틱 결과 발표)</div>`;
+      h += `<div data-kt-mkt-pred style="font-size:11.5px;color:var(--accent);text-align:center;margin-top:4px;display:${mkPred ? 'block' : 'none'}">${mkPred ? `⏳ ${mkPred.dir === 'up' ? '▲ 상승' : '▼ 하락'} 예측 진행 중 (다음 틱 결과 발표)` : ''}</div>`;
       sheet.innerHTML = h;
       sheet.querySelectorAll('[data-stb]').forEach(b => b.onclick = () => {
         const m = MK.find(x => x.id === b.dataset.stb);
