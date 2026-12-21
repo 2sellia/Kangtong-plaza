@@ -276,6 +276,7 @@
   /* BGM 선택 패널이 더보기 버튼·오프라인 배지 위로 겹치지 않게 위치·표시 정리 */
   #bgmPicker { top:112px !important; }
   #bgmPicker[style*="display: flex"] ~ #cloudStatusPill { display:none !important; }
+  body:has(#ktQuickDrawer.open) #cloudStatusPill { display:none !important; }
   #ktFameHud .kf-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; white-space:nowrap; }
   #ktFameHud .kf-tier { font-size:12.5px; font-weight:700; color:#F3E3B8; letter-spacing:0.02em; overflow:hidden; text-overflow:ellipsis; }
   #ktFameHud .kf-tier .kf-ico { font-family:-apple-system,sans-serif; margin-right:3px; }
