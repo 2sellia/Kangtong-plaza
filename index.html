@@ -3778,7 +3778,7 @@
           }, waitMs);
         });
       });
-
+    } else if (activeTab === 'stock') {
       const totalVal = MK.reduce((s, m) => s + (S.stocks.hold[m.id] || 0) * m.price, 0);
       h = hdr('📈 깡스닥 · 실시간 깡통 거래소')
         + (cbAlert ? `<div style="background:rgba(251,113,133,0.18);border:1px solid #FB7185;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;color:#FB7185;margin-bottom:8px">${cbAlert}</div>` : '')
