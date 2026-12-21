@@ -8984,7 +8984,7 @@
       let step = 1;
       const jChk = setInterval(() => {
         try {
-          const doneToday = (typeof S !== 'undefined' && (S.check === today() || localStorage.getItem('kt_att_last') === today()));
+          const doneToday = (typeof S !== 'undefined' && (S.check === today || localStorage.getItem('kt_att_last') === today)); // 주의: 이 스코프엔 const today(날짜 문자열)가 있어 today()가 아님
           const moved = (typeof joyActive !== 'undefined' && joyActive);
           if (step === 1 && (moved || doneToday)) { step = doneToday ? 3 : 2; drawTut(); return; }
           if (step === 2 && doneToday) { step = 3; drawTut(); return; }
