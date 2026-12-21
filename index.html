@@ -4194,7 +4194,7 @@
       if (hint) hint.style.display = 'none';
     } else {
       chatInput.disabled = true; chatInput.style.opacity = '0.65';
-      const needTerms = !!(a && a.ok && a.uid && window.__ktTermsAccepted && !window.__ktTermsAccepted());
+      const __a = window.__ktMpAuth; const needTerms = !!(__a && __a.ok && __a.uid && window.__ktTermsAccepted && !window.__ktTermsAccepted());
       chatInput.placeholder = needTerms ? '📜 약관에 동의하면 채팅할 수 있어요' : '🔑 로그인하면 채팅할 수 있어요';
       if (chatSendBtn) { chatSendBtn.disabled = true; chatSendBtn.style.opacity = '0.55'; chatSendBtn.textContent = '🔒'; chatSendBtn.title = needTerms ? '약관 동의 필요' : '🔑 로그인하면 채팅할 수 있어요'; }
       if (hint) { hint.style.display = 'block'; hint.textContent = needTerms ? '📜 눌러서 약관에 동의하고 채팅하기' : '🔑 로그인하면 채팅할 수 있어요'; }
