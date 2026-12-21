@@ -714,7 +714,7 @@
   const KEY = 'kangtong-3d-v1';
   const DEF = {
     pts: 200000, kind: 'starter', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, test200k: true, crew: '무소속', guestbook: {}, houseLikes: {},
-    own: [], eq: '', pets: [], pet: '', home: 0,
+    own: [], eq: '', pets: [], pet: '', home: 0, chOwned: [], ownedChars: {}, bestRank: 99,
     room: { wall: 'navy', floor: 'slate', walls: ['cream', 'navy'], floors: ['wood', 'slate'], furn: [], placed: [] },
     stocks: { hold: {}, avg: {} }
   };
@@ -737,7 +737,7 @@
   function today() { return new Date().toISOString().slice(0, 10); }
 
   // ===== 데이터 =====
-  const CH_NAMES = { starter: '기본 인형', gothic: '고딕 걸 VIP', doll: '고퀄 여캐 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+  const CH_NAMES = { starter: '기본 인형', gothic: '고딕 걸', doll: '고퀄 여캐 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
   const CH_COLS = { starter: 0x60A5FA, gothic: 0x1E1B24, doll: 0x3B82F6, blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
   const SHOP = [
     ['crown', '왕관', 50],
@@ -756,18 +756,22 @@
     ['viking', '🪖 바이킹 투구', 190],
     ['bfly', '🦋 나비 날개', 240]
   ];
+  // 캐릭터 등급: 무료 기본 3종 → 티어 해금 6종 → P 상점 프리미엄
+  // 4번째 값 = 해금 조건 순위(rank ≤ 값)
   const CHAR_SHOP = [
-    ['starter', '🧍 기본 인형 (시작)', 0],
-    ['blob', '🥫 파스텔 깡통 변신', 100],
-    ['acorn', '도토리 깡통 변신', 120],
-    ['cloud', '구름이 깡통 변신', 150],
-    ['potato', '감자 깡통 변신', 180],
-    ['cat', '냥냥이 깡통 변신', 220],
-    ['duck', '🐥 하찮은 오리 변신', 160],
-    ['sweetpotato', '🍠 멍한 고구마 변신', 180],
-    ['gothic', '🖤 고딕 걸 (24본·테스트)', 0],
+    ['starter', '🧍 기본 인형 (무료)', 0],
+    ['blob', '🥫 파스텔 깡통 (무료)', 0],
+    ['duck', '🐥 하찮은 오리 (무료)', 0],
+    ['acorn', '도토리 깡통 변신', 0, 12],
+    ['cloud', '구름이 깡통 변신', 0, 8],
+    ['potato', '감자 깡통 변신', 0, 5],
+    ['cat', '냥냥이 깡통 변신', 0, 3],
+    ['sweetpotato', '🍠 멍한 고구마 변신', 0, 2],
+    ['gothic', '🖤 고딕 걸 (24본)', 0, 1],
     ['doll', '✨ 고퀄 여캐 아바타 (24본)', 500]
   ];
+  const FREE_CHARS = ['starter', 'blob', 'duck'];
+  const chTierReq = (k) => { const it = CHAR_SHOP.find(x => x[0] === k); return (it && it[3]) || 0; };
   const PETS = [
     ['chick', '병아리', 40, 0xFFD84D],
     ['slime', '슬라임', 70, 0x8EE3A1],
@@ -3325,7 +3329,26 @@
     }
   }, 18000);
 
+  function checkTierUnlocks(quiet) {
+    try {
+      if (!S.chOwned) S.chOwned = [];
+      FREE_CHARS.forEach(k => { if (!S.chOwned.includes(k)) S.chOwned.push(k); });
+      if (S.ownedChars) Object.keys(S.ownedChars).forEach(k => { if (S.ownedChars[k] && !S.chOwned.includes(k)) S.chOwned.push(k); });
+      if (S.bestRank == null) S.bestRank = 99;
+      let dirty = false;
+      const r = myCurRank();
+      const got = [];
+      CHAR_SHOP.forEach(it => {
+        const req = it[3] || 0;
+        if (req && r <= req && !S.chOwned.includes(it[0])) { S.chOwned.push(it[0]); got.push(it[1]); if (S.ownedChars) S.ownedChars[it[0]] = true; dirty = true; }
+      });
+      if (r < S.bestRank) { S.bestRank = r; dirty = true; }
+      if (dirty) save();
+      if (got.length && !quiet) { toast(`🏆 티어 보상 해금: ${got.join(', ')}`); sfx('win'); }
+    } catch (e) {}
+  }
   function updatePts() {
+    if (typeof checkTierUnlocks === 'function') checkTierUnlocks();
     document.getElementById('pts').textContent = S.pts;
     const lb = document.getElementById('myLikeBadge');
     if (lb) lb.textContent = `❤️${S.likes || 0}`;
@@ -3582,25 +3605,27 @@
         renderSheet();
       });
     } else if (activeTab === 'shop') {
-      const CH_ICON = { doll: ['🧍', '#1E3A8A,#3B82F6'], blob: ['🥫', '#831843,#F472B6'], acorn: ['📦', '#78350F,#F59E0B'], cloud: ['☁️', '#0C4A6E,#38BDF8'], potato: ['🥔', '#713F12,#EAB308'], cat: ['🐤', '#9A3412,#FB923C'], duck: ['🐥', '#713F12,#FDE047'], sweetpotato: ['🍠', '#4C1D95,#A78BFA'] };
+      const CH_ICON = { doll: ['🧍', '#1E3A8A,#3B82F6'], blob: ['🥫', '#831843,#F472B6'], acorn: ['📦', '#78350F,#F59E0B'], cloud: ['☁️', '#0C4A6E,#38BDF8'], potato: ['🥔', '#713F12,#EAB308'], cat: ['🐤', '#9A3412,#FB923C'], duck: ['🐥', '#713F12,#FDE047'], sweetpotato: ['🍠', '#4C1D95,#A78BFA'], starter: ['🧍', '#1E3A8A,#60A5FA'], gothic: ['🖤', '#1E1B24,#7C3AED'] };
       const ACC_ICON = { crown: '👑', shades: '🕶️', mushhat: '🍄', halo: '😇', headphones: '🎧', bunny: '🐰', cap: '🧢', wings: '🪽', devil: '😈', catEars: '🐱', sword: '⚔️', cape: '🦸', wizard: '🧙', flower: '🌸', bfly: '🦋' };
       h = hdr('👑 꾸미기 & 캐릭터 상점');
-      S.chOwned = S.chOwned || ['doll'];
-      if (!S.chOwned.includes('doll')) S.chOwned.push('doll');
+      checkTierUnlocks(true);
       // 상단 현재 착장 / 빠른 미리보기 안내 바!
       h += `<div style="background:rgba(30,41,59,0.92);border:1px solid rgba(250,204,21,0.45);border-radius:12px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px">`
         + `<div style="font-size:11px;color:#F8FAFC"><b>현재:</b> ${CH_ICON[S.kind]?CH_ICON[S.kind][0]:'🧍'} ${CH_NAMES[S.kind]||S.kind} ${S.eq ? '· ' + (ACC_ICON[S.eq]||'') + ' 장착' : ''}</div>`
         + `<span style="font-size:10px;color:#FDE047;font-weight:800">미리보기 탭 → 10초 광장!</span></div>`;
-      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 변신 스킨</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
-      CHAR_SHOP.forEach(([k, n, p]) => {
+      h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 스킨 <span style="color:#94A3B8;font-weight:600">무료 3종 · 티어 해금 6종 · P 상점</span></div><div style="font-size:10px;color:#94A3B8;margin:-2px 0 6px">내 최고 티어 ${getTierMeta(S.bestRank || 99).label} · 티어를 올리면 캐릭터가 한 종씩 해금!</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
+      CHAR_SHOP.forEach(([k, n, p, tierReq]) => {
         const own = S.chOwned.includes(k), on = S.kind === k;
+        const treq = tierReq || 0, locked = !own && treq > 0;
         const [ic, bg] = CH_ICON[k] || ['✨', '#1E293B,#475569'];
-        h += `<div style="background:rgba(15,23,42,0.85);border:${on ? '2px solid #FACC15' : '1px solid rgba(255,255,255,0.14)'};border-radius:14px;padding:8px;text-align:center">`
+        const sub = own ? (on ? '착용 중' : '보유 중') : (locked ? `🔒 ${getTierMeta(treq).label} 달성 시 해금` : p.toLocaleString() + 'P');
+        h += `<div style="background:rgba(15,23,42,0.85);border:${on ? '2px solid #FACC15' : '1px solid rgba(255,255,255,0.14)'};border-radius:14px;padding:8px;text-align:center;${locked ? 'opacity:0.78' : ''}">`
           + `<div style="height:54px;border-radius:10px;background:linear-gradient(135deg,${bg});display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:6px">${ic}</div>`
           + `<div style="font-size:11.5px;font-weight:800;color:#F8FAFC;margin-bottom:2px">${n}</div>`
-          + `<div style="font-size:10px;color:#94A3B8;margin-bottom:6px">${own ? (on ? '착용 중' : '보유 중') : p.toLocaleString() + 'P'}</div>`
+          + `<div style="font-size:10px;color:${locked ? '#FBBF24' : '#94A3B8'};margin-bottom:6px">${sub}</div>`
           + `<div style="display:flex;gap:4px"><button class="chip" style="flex:1;padding:5px 0;font-size:10px" data-prev-ch="${k}">👁️ 미리보기</button>`
           + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="eq">${on ? '중' : '착용'}</button>`
+                 : locked ? `<button class="chip" style="flex:1;padding:5px 0;font-size:10px" disabled>🔒 티어</button>`
                  : `<button class="chip acc" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="buy" ${S.pts < p ? 'disabled' : ''}>구매</button>`)
           + `</div></div>`;
       });
@@ -3673,7 +3698,7 @@
       window.__ktStartShopPreview = startShopPreview;
       sheet.querySelectorAll('[data-prev-ch]').forEach(b => b.onclick = () => {
         const pk = b.dataset.prevCh, orig = S.kind, it = CHAR_SHOP.find(x => x[0] === pk);
-        const canBuy = !S.chOwned.includes(pk) && S.pts >= it[2];
+        const canBuy = !S.chOwned.includes(pk) && !chTierReq(pk) && S.pts >= it[2];
         startShopPreview(
           it[1],
           () => { S.kind = pk; rebuildMe(); },
@@ -3695,6 +3720,7 @@
         clearTimeout(window.__shopPrevT);
         const k = b.dataset.cs, it = CHAR_SHOP.find(x=>x[0]===k);
         if (b.dataset.cm === 'buy') {
+          if (chTierReq(k) && !S.chOwned.includes(k)) { toast(`🔒 ${getTierMeta(chTierReq(k)).label} 달성 시 해금되는 캐릭터예요!`); return; }
           if (S.pts < it[2]) return;
           S.pts -= it[2]; S.chOwned.push(k); S.kind = k;
           toast(`🎉 [${it[1]}] 캐릭터 구매 & 변신 완료!`); sfx('win');
