@@ -4755,11 +4755,12 @@
     let h = '';
     if (activeTab === 'rank') {
       const list = getRankList();
-      h = hdr(`🏆 실시간 접속자 랭킹 · ${onlineCnt.toLocaleString()}명`);
+      h = hdr(`🏆 실시간 접속자 랭킹 · <span data-kt-rank-cnt>${onlineCnt.toLocaleString()}</span>명`) + '<div data-kt-rank-list>';
       list.forEach((row, i) => {
         const med = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `${i + 1}위`));
         h += `<div class="row" style="${row.me ? 'border-color:rgba(252,163,17,0.7);background:rgba(252,163,17,0.14)' : ''}"><div class="info"><b>${med} ${row.name}</b><small>${row.me ? '내 현재 순위' : '광장 접속 중'}</small></div><span class="chip ${row.me ? 'acc' : 'ok'}">${row.pts.toLocaleString()}P</span></div>`;
       });
+      h += '</div>';
       sheet.innerHTML = h;
     } else if (activeTab === 'act') {
       const chked = S.check === today();
@@ -5328,7 +5329,34 @@
         pushBigWin(names[Math.floor(Math.random() * names.length)], labels[Math.floor(Math.random() * labels.length)], amt);
       } else drawMainJackpot();
     }
-    if (activeTab === 'rank') renderSheet();
+    if (activeTab === 'rank') {
+      const cntEl = sheet.querySelector('[data-kt-rank-cnt]');
+      const listEl = sheet.querySelector('[data-kt-rank-list]');
+      if (cntEl && listEl) {
+        cntEl.textContent = onlineCnt.toLocaleString();
+        const list = getRankList();
+        const rows = listEl.querySelectorAll('.row');
+        if (rows.length === list.length) {
+          list.forEach((row, i) => {
+            const el = rows[i];
+            const med = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `${i + 1}위`));
+            el.style.borderColor = row.me ? 'rgba(252,163,17,0.7)' : '';
+            el.style.background = row.me ? 'rgba(252,163,17,0.14)' : '';
+            const b = el.querySelector('b'); if (b) b.textContent = `${med} ${row.name}`;
+            const sm = el.querySelector('small'); if (sm) sm.textContent = row.me ? '내 현재 순위' : '광장 접속 중';
+            const ch = el.querySelector('.chip');
+            if (ch) { ch.textContent = `${row.pts.toLocaleString()}P`; ch.className = `chip ${row.me ? 'acc' : 'ok'}`; }
+          });
+        } else {
+          listEl.innerHTML = list.map((row, i) => {
+            const med = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `${i + 1}위`));
+            return `<div class="row" style="${row.me ? 'border-color:rgba(252,163,17,0.7);background:rgba(252,163,17,0.14)' : ''}"><div class="info"><b>${med} ${row.name}</b><small>${row.me ? '내 현재 순위' : '광장 접속 중'}</small></div><span class="chip ${row.me ? 'acc' : 'ok'}">${row.pts.toLocaleString()}P</span></div>`;
+          }).join('');
+        }
+      } else {
+        renderSheet();
+      }
+    }
   }, 9000);
   // 깡스닥 '오늘의 장' 초기화 — 어제 종가(마지막으로 본 시세)를 저장해 두고 오늘 시가를 연다
   try { __ktMktDayInit(); } catch (e) {}
