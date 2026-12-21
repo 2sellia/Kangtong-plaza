@@ -1,0 +1,631 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>HF Preview</title>
+<style>html,body{margin:0;background:#141117;overflow:hidden}canvas{display:block}</style></head><body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // ===== 🎨 하이패션 절차 생성 아바타 3종: 미드나잇 고딕 · 버건디 히메 · 아이보리 발레코어 =====
+  // AI 2D 시안(keep_4b_midnight_gothic / keep_6_burgundy_hime / keep_7_ivory_balletcore)을
+  // three.js 절차 지오메트리로 직접 제작한 프리미엄(500P) 캐릭터. 외부 에셋·라이선스 없음(100% 자체 제작).
+  // 기존 buildChar · walkLimbs · 상점 미리보기 · 멀티플레이 파이프라인을 그대로 재사용한다.
+  const __ktHFMatCache = {};
+  const __ktHFGeoCache = {};
+  const __ktHF = {
+    mat: function (hex, o) {
+      o = o || {};
+      const key = hex + '|' + (o.r != null ? o.r : 0.6) + '|' + (o.m || 0) + '|' + (o.sl || 0) + '|' + (o.t ? 1 : 0) + '|' + (o.o != null ? o.o : 1) + '|' + (o.e != null ? o.e : '') + '|' + (o.ei != null ? o.ei : 0.5) + '|' + (o.dw === false ? 0 : 1);
+      if (__ktHFMatCache[key]) return __ktHFMatCache[key];
+      const p = { color: hex, roughness: o.r != null ? o.r : 0.6, metalness: o.m != null ? o.m : 0.04, side: THREE.DoubleSide, transparent: !!o.t, opacity: o.o != null ? o.o : 1 };
+      if (o.dw === false) p.depthWrite = false;
+      if (o.e != null) { p.emissive = o.e; p.emissiveIntensity = o.ei != null ? o.ei : 0.5; }
+      else if (o.sl) { p.emissive = hex; p.emissiveIntensity = o.sl; }
+      const m = new THREE.MeshStandardMaterial(p);
+      __ktHFMatCache[key] = m;
+      return m;
+    },
+    geo: function (key, make) { return __ktHFGeoCache[key] || (__ktHFGeoCache[key] = make()); }
+  };
+  const __ktHFM = (hex, o) => __ktHF.mat(hex, o);
+  const __ktHFSph = () => __ktHF.geo('sph', () => new THREE.SphereGeometry(1, 16, 12));
+  const __ktHFSphLo = () => __ktHF.geo('sphLo', () => new THREE.SphereGeometry(1, 10, 8));
+  function __ktHFCyl(rt, rb, h, seg, open) {
+    const key = 'c|' + rt + '|' + rb + '|' + h + '|' + (seg || 10) + '|' + (open ? 1 : 0);
+    return __ktHF.geo(key, () => new THREE.CylinderGeometry(rt, rb, h, seg || 10, 1, !!open));
+  }
+  function __ktHFBox(w, h, d) {
+    return __ktHF.geo('b|' + w + '|' + h + '|' + d, () => new THREE.BoxGeometry(w, h, d));
+  }
+  function __ktHFAdd(parent, geo, mat, px, py, pz, rx, ry, rz, sx, sy, sz) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(px || 0, py || 0, pz || 0);
+    if (rx || ry || rz) m.rotation.set(rx || 0, ry || 0, rz || 0);
+    if (sx != null) m.scale.set(sx, sy == null ? sx : sy, sz == null ? sx : sz);
+    parent.add(m);
+    return m;
+  }
+  function __ktHFRing(r, tube, zScale, mat) {
+    const geo = __ktHF.geo('t|' + r + '|' + tube, () => new THREE.TorusGeometry(r, tube, 8, 36));
+    const m = new THREE.Mesh(geo, mat);
+    m.rotation.x = Math.PI / 2;
+    m.scale.set(1, zScale == null ? 1 : zScale, 1);
+    return m;
+  }
+  function __ktHFAddRing(parent, r, tube, zScale, mat, y) {
+    const rg = __ktHFRing(r, tube, zScale, mat);
+    if (y) rg.position.y = y;
+    parent.add(rg);
+    return rg;
+  }
+  function __ktHFLathe(profile, zScale, mat, seg) {
+    const geo = new THREE.LatheGeometry(profile.map(p => new THREE.Vector2(p[0], p[1])), seg || 22);
+    const m = new THREE.Mesh(geo, mat);
+    m.scale.z = zScale == null ? 0.74 : zScale;
+    return m;
+  }
+  function __ktHFStrandGeo(len, w, tip, bend) {
+    const tp = tip == null ? 0.12 : tip, bd = bend || 0;
+    const key = 's|' + len + '|' + w + '|' + tp + '|' + bd;
+    return __ktHF.geo(key, () => {
+      const g0 = new THREE.CylinderGeometry(w, w * tp, len, 6, 4);
+      g0.translate(0, -len / 2, 0);
+      if (bd) {
+        const pos = g0.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const f = Math.max(0, Math.min(1, -pos.getY(i) / len));
+          pos.setX(i, pos.getX(i) + bd * f * f);
+        }
+        pos.needsUpdate = true;
+        g0.computeVertexNormals();
+      }
+      return g0;
+    });
+  }
+  function __ktHFStrand(parent, mat, x, y, z, len, w, zScale, rx, ry, rz, bend, tip) {
+    const m = new THREE.Mesh(__ktHFStrandGeo(len, w, tip == null ? 0.12 : tip, bend || 0), mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    if (rx || ry || rz) m.rotation.set(rx || 0, ry || 0, rz || 0);
+    m.scale.z = zScale == null ? 0.5 : zScale;
+    parent.add(m);
+    return m;
+  }
+  function __ktHFSkirt(opt) {
+    const h = opt.topY - opt.hemY;
+    const seg = opt.seg || 48;
+    const key = 'sk|' + opt.topR + '|' + opt.hemR + '|' + h + '|' + seg + '|' + (opt.pleats || 0) + '|' + (opt.amp || 0) + '|' + (opt.wave || 0) + '|' + (opt.sharp ? 1 : 0) + '|' + (opt.phase || 0);
+    const geo = __ktHF.geo(key, () => {
+      const g0 = new THREE.CylinderGeometry(opt.topR, opt.hemR, h, seg, 5, true);
+      const pos = g0.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const t = Math.max(0, Math.min(1, (h / 2 - y) / h));
+        const ang = Math.atan2(x, z);
+        let rr = 1;
+        if (opt.pleats) {
+          if (opt.sharp) rr = 1 - (opt.amp || 0.08) * Math.pow(Math.abs(Math.sin(ang * opt.pleats / 2)), 0.7) * (0.3 + 0.7 * t);
+          else rr = 1 + (opt.amp || 0.05) * Math.sin(ang * opt.pleats) * (0.25 + 0.75 * t);
+        }
+        pos.setX(i, x * rr);
+        pos.setZ(i, z * rr);
+        if (opt.wave) pos.setY(i, y + Math.sin(ang * (opt.pleats || 8) + (opt.phase || 0)) * opt.wave * t);
+      }
+      pos.needsUpdate = true;
+      g0.computeVertexNormals();
+      return g0;
+    });
+    const m = new THREE.Mesh(geo, opt.mat);
+    m.position.y = (opt.topY + opt.hemY) / 2;
+    m.scale.z = opt.zScale == null ? 0.86 : opt.zScale;
+    return m;
+  }
+  function __ktHFBow(parent, mat, cx, cy, cz, size, ry, rz) {
+    const g = new THREE.Group();
+    g.position.set(cx, cy, cz);
+    if (ry) g.rotation.y = ry;
+    if (rz) g.rotation.z = rz;
+    const s = size || 0.05;
+    [-1, 1].forEach(sd => {
+      __ktHFAdd(g, __ktHFSph(), mat, sd * s, 0.01 * s, 0, 0, 0, sd * 0.42, s, s * 0.62, s * 0.28);
+      __ktHFAdd(g, __ktHFBox(s * 0.34, s * 0.32, s * 0.10), mat, sd * s * 0.52, -s * 0.72, 0, 0, 0, sd * -0.38);
+    });
+    __ktHFAdd(g, __ktHFSphLo(), mat, 0, 0, s * 0.12, 0, 0, 0, s * 0.36, s * 0.38, s * 0.32);
+    parent.add(g);
+    return g;
+  }
+  function __ktHFPath(p0, p1, p2, n) {
+    const out = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, u = 1 - t;
+      out.push([u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1], u * u * p0[2] + 2 * u * t * p1[2] + t * t * p2[2]]);
+    }
+    return out;
+  }
+  function __ktHFBraid(parent, mat, matHi, pts, size) {
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i], f = i / Math.max(1, pts.length - 1);
+      const sz = size * (1 - 0.3 * f);
+      const side = (i % 2 === 0) ? 1 : -1;
+      __ktHFAdd(parent, __ktHFSphLo(), (i % 4 === 3) ? matHi : mat,
+        p[0] + side * sz * 0.5, p[1], p[2], 0, 0, side * 0.55, sz * 1.15, sz * 1.5, sz * 0.82);
+    }
+  }
+  function __ktHFBackHair(parent, mat, len, topR, botR, thetaStart, thetaLen, zScale) {
+    const key = 'bh|' + len + '|' + topR + '|' + botR + '|' + thetaStart + '|' + thetaLen;
+    const geo = __ktHF.geo(key, () => {
+      const g0 = new THREE.CylinderGeometry(topR, botR, len, 22, 6, true, thetaStart, thetaLen);
+      g0.translate(0, -len / 2, 0);
+      const pos = g0.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const f = Math.max(0, Math.min(1, -y / len));
+        const ang = Math.atan2(x, z);
+        const wv = 1 + Math.sin(f * 7 + ang * 3) * 0.05 * f;
+        pos.setX(i, x * wv);
+        pos.setZ(i, z * wv - 0.01 * f);
+      }
+      pos.needsUpdate = true;
+      g0.computeVertexNormals();
+      return g0;
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.position.y = 0.02;
+    m.scale.z = zScale == null ? 0.85 : zScale;
+    parent.add(m);
+    return m;
+  }
+  function __ktHFHairCap(head, mat) {
+    const capGeo = __ktHF.geo('hfCap', () => new THREE.SphereGeometry(0.166, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.56));
+    const cap = new THREE.Mesh(capGeo, mat);
+    cap.position.set(0, 0.012, -0.006);
+    cap.scale.set(0.94, 1.04, 0.98);
+    cap.rotation.x = -0.42;
+    head.add(cap);
+    __ktHFAdd(head, __ktHFSph(), mat, 0, 0.045, -0.018, 0, 0, 0, 0.142, 0.135, 0.142);
+    return cap;
+  }
+  function __ktHFFace(head, pal) {
+    const skin = __ktHFM(pal.skin, { r: 0.62, sl: 0.18 });
+    const skull = __ktHF.geo('hfSkull', () => {
+      const g0 = new THREE.SphereGeometry(0.155, 24, 18);
+      const pos = g0.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        if (y < 0) {
+          const k = Math.pow(-y / 0.155, 1.35);
+          pos.setX(i, x * (1 - 0.34 * k));
+          pos.setZ(i, z * (1 - 0.16 * Math.pow(-y / 0.155, 1.4)));
+        }
+      }
+      pos.needsUpdate = true; g0.computeVertexNormals();
+      return g0;
+    });
+    __ktHFAdd(head, skull, skin, 0, 0, 0, 0, 0, 0, 0.9, 1.03, 0.92);
+    [-1, 1].forEach(sd => __ktHFAdd(head, __ktHFSphLo(), skin, sd * 0.132, -0.012, -0.006, 0, 0, 0, 0.022, 0.04, 0.03));
+    const eyeMat = __ktHFM(pal.eye, { r: 0.25, e: pal.eye, ei: 0.7 });
+    const irisDark = __ktHFM(pal.eyeDark || 0x2A1B3D, { r: 0.3, sl: 0.2 });
+    const lashMat = __ktHFM(pal.lash || 0x1C1722, { r: 0.5, sl: 0.06 });
+    const whiteMat = __ktHFM(0xFFF9F4, { r: 0.4, sl: 0.35 });
+    const hiMat = __ktHFM(0xFFFFFF, { e: 0xFFFFFF, ei: 1.0, r: 0.2 });
+    [-1, 1].forEach(sd => {
+      const eg = new THREE.Group();
+      eg.position.set(sd * 0.056, 0.012, 0.122);
+      eg.rotation.y = sd * 0.30;
+      __ktHFAdd(eg, __ktHFSph(), whiteMat, 0, 0, 0, 0, 0, 0, 0.038, 0.046, 0.011);
+      __ktHFAdd(eg, __ktHFSph(), eyeMat, 0, -0.002, 0.008, 0, 0, 0, 0.027, 0.036, 0.009);
+      __ktHFAdd(eg, __ktHFSphLo(), irisDark, 0, -0.002, 0.013, 0, 0, 0, 0.012, 0.018, 0.006);
+      __ktHFAdd(eg, __ktHFSphLo(), hiMat, -sd * 0.009, 0.015, 0.017, 0, 0, 0, 0.008, 0.010, 0.004);
+      __ktHFAdd(eg, __ktHFSphLo(), hiMat, sd * 0.007, -0.014, 0.016, 0, 0, 0, 0.004, 0.005, 0.003);
+      __ktHFAdd(eg, __ktHF.geo('lashArc', () => new THREE.TorusGeometry(0.036, 0.0055, 5, 14, Math.PI)), lashMat, 0, 0.006, 0.012, 0, 0, 0, 1.08, 0.82, 1);
+      __ktHFAdd(eg, __ktHFBox(0.022, 0.007, 0.006), lashMat, sd * 0.038, 0.022, 0.011, 0, 0, sd * -0.45);
+      __ktHFAdd(eg, __ktHFBox(0.052, 0.0065, 0.006), __ktHFM(pal.brow || 0x4A4258, { r: 0.6, sl: 0.08 }), 0, 0.078, 0.006, 0, 0, sd * -0.10);
+      head.add(eg);
+    });
+    __ktHFAdd(head, __ktHFSphLo(), __ktHFM(pal.skinShade || 0xE8BFB5, { r: 0.65, sl: 0.15 }), 0, -0.038, 0.133, 0, 0, 0, 0.010, 0.013, 0.008);
+    __ktHFAdd(head, __ktHFSphLo(), __ktHFM(pal.lip || 0xC0707E, { r: 0.5, sl: 0.25 }), 0, -0.086, 0.124, 0, 0, 0, 0.024, 0.008, 0.006);
+    const blushMat = __ktHFM(0xF4A6A0, { r: 0.7, t: true, o: 0.3 });
+    [-1, 1].forEach(sd => __ktHFAdd(head, __ktHFSphLo(), blushMat, sd * 0.088, -0.045, 0.106, 0, sd * -0.5, 0, 0.030, 0.016, 0.006));
+  }
+
+  function __ktBuildHF(kind, body, g) {
+    const M = __ktHFM, A = __ktHFAdd;
+    const isM = kind === 'midnight', isB = kind === 'burgundy', isI = kind === 'ivory';
+    const pal = isM
+      ? { skin: 0xF4E2DA, eye: 0x8E6FE0, eyeDark: 0x2E1D55, lip: 0xB8627F, brow: 0x857C9E, hair: 0xCFC7E3, hairHi: 0xE9E3F8, lash: 0x1A1422 }
+      : (isB
+        ? { skin: 0xF6E6DC, eye: 0xC23048, eyeDark: 0x4A0C16, lip: 0xB05868, brow: 0x262530, hair: 0x191922, hairHi: 0x3B4470, lash: 0x0E0D14 }
+        : { skin: 0xF5E4D8, eye: 0x69A8DD, eyeDark: 0x1E3F6B, lip: 0xD08A90, brow: 0xC2A46A, hair: 0xEBD5A4, hairHi: 0xF8ECCF, lash: 0x3A2E22 });
+    body.position.y = 0;
+    const skin = M(pal.skin, { r: 0.62, sl: 0.18 });
+    const gold = M(0xD9B36A, { r: 0.22, m: 0.9, sl: 0.32 });
+    const hairMat = M(pal.hair, { r: 0.36, m: 0.1, sl: 0.2 });
+    const hairHiMat = M(pal.hairHi, { r: 0.32, m: 0.14, sl: 0.24 });
+
+    // ---------- 골격: 몸통/목/어깨 ----------
+    A(body, __ktHFSph(), M(0x1A1622, { r: 0.7, sl: 0.08 }), 0, 1.285, 0, 0, 0, 0, 0.133, 0.13, 0.096); // 골반(속옷 톤)
+    body.add(__ktHFLathe([[0.085, 1.37], [0.097, 1.43], [0.094, 1.49], [0.108, 1.55], [0.132, 1.61], [0.142, 1.67], [0.14, 1.73], [0.122, 1.79], [0.09, 1.84], [0.05, 1.87], [0.04, 1.91]], 0.72, skin, 22));
+    A(body, __ktHFSph(), skin, 0, 1.835, 0, 0, 0, 0, 0.205, 0.055, 0.082);  // 어깨 연결 라인
+    A(body, __ktHFCyl(0.036, 0.043, 0.14, 12), skin, 0, 1.9, 0);            // 목
+
+    // ---------- 머리 ----------
+    const head = new THREE.Group();
+    head.position.set(0, 2.13, 0);
+    body.add(head);
+    __ktHFFace(head, pal);
+
+    // ---------- 팔 (피벗=어깨, walkLimbs 연동) ----------
+    const armL = new THREE.Group(), armR = new THREE.Group();
+    const shoulderMat = isB ? M(0xF3EEE4, { r: 0.68, sl: 0.16 }) : skin;
+    [armL, armR].forEach((arm, idx) => {
+      const sd = idx === 0 ? -1 : 1;
+      arm.position.set(sd * 0.222, 1.835, 0);
+      arm.rotation.z = sd * 0.07;
+      body.add(arm);
+      A(arm, __ktHFSph(), shoulderMat, 0, 0, 0, 0, 0, 0, 0.052, 0.052, 0.052);
+      A(arm, __ktHFCyl(0.042, 0.036, 0.33, 10), skin, 0, -0.17, 0);
+      const elbow = new THREE.Group();
+      elbow.position.set(0, -0.34, 0);
+      arm.add(elbow);
+      A(elbow, __ktHFSphLo(), skin, 0, 0, 0, 0, 0, 0, 0.036, 0.036, 0.036);
+      A(elbow, __ktHFCyl(0.035, 0.028, 0.30, 10), skin, 0, -0.15, 0);
+      A(elbow, __ktHFSph(), skin, 0, -0.335, 0.006, 0.1, 0, 0, 0.030, 0.055, 0.020);
+      elbow.rotation.x = -0.14;
+      arm.userData.elbow = elbow;
+    });
+    const elbowL = armL.userData.elbow, elbowR = armR.userData.elbow;
+
+    // ---------- 다리 (피벗=고관절, 무릎 피벗 포함) ----------
+    const legL = new THREE.Group(), legR = new THREE.Group();
+    [legL, legR].forEach((leg, idx) => {
+      const sd = idx === 0 ? -1 : 1;
+      leg.position.set(sd * 0.088, 1.24, 0);
+      body.add(leg);
+      A(leg, __ktHFSph(), skin, 0, -0.005, 0, 0, 0, 0, 0.079, 0.075, 0.079);
+      A(leg, __ktHFCyl(0.078, 0.055, 0.50, 12), skin, 0, -0.25, 0);
+      const knee = new THREE.Group();
+      knee.position.set(0, -0.50, 0);
+      leg.add(knee);
+      A(knee, __ktHFSphLo(), skin, 0, 0, 0, 0, 0, 0, 0.054, 0.056, 0.054);
+      A(knee, __ktHFCyl(0.053, 0.035, 0.58, 12), skin, 0, -0.29, 0);
+      A(knee, __ktHFSph(), skin, 0, -0.16, -0.018, 0, 0, 0, 0.046, 0.13, 0.044); // 종아리 라인
+      const foot = new THREE.Group();
+      foot.position.set(0, -0.58, 0);
+      knee.add(foot);
+      A(foot, __ktHFSphLo(), skin, 0, 0, 0, 0, 0, 0, 0.034, 0.045, 0.04);
+      leg.userData.knee = knee;
+      leg.userData.foot = foot;
+    });
+    const kneeL = legL.userData.knee, kneeR = legR.userData.knee;
+    const footL = legL.userData.foot, footR = legR.userData.foot;
+
+    // ============================================================
+    if (isM) {
+      // ================= 🖤 MIDNIGHT GOTHIC =================
+      const velvet = M(0x14111B, { r: 0.56, sl: 0.12 });
+      const velvet2 = M(0x1D1828, { r: 0.52, sl: 0.14 });
+      const laceLav = M(0xBDB0DC, { r: 0.6, t: true, o: 0.62, sl: 0.22 });
+      const silver = M(0xD6D0E6, { r: 0.25, m: 0.85, sl: 0.28 });
+      const sheer = M(0x17141F, { r: 0.42, t: true, o: 0.62, sl: 0.06 });
+      const opaqueStock = M(0x18141F, { r: 0.6, sl: 0.08 });
+      const leather = M(0x0D0B12, { r: 0.26, m: 0.28, sl: 0.1 });
+      const soleMat = M(0x08070B, { r: 0.5, m: 0.1, sl: 0.06 });
+
+      // 코르셋 보디스
+      body.add(__ktHFLathe([[0.092, 1.385], [0.103, 1.44], [0.097, 1.50], [0.112, 1.56], [0.136, 1.62], [0.148, 1.68], [0.147, 1.73], [0.141, 1.748]], 0.74, velvet, 24));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), velvet2, sd * 0.062, 1.655, 0.078, 0, 0, 0, 0.068, 0.064, 0.058));
+      // 오프숄더 러플 네크라인 + 라벤더 레이스
+      body.add(__ktHFSkirt({ topY: 1.768, hemY: 1.696, topR: 0.132, hemR: 0.18, mat: velvet2, pleats: 14, amp: 0.06, wave: 0.012, seg: 44, zScale: 0.74 }));
+      const nkLace = __ktHFRing(0.179, 0.008, 0.74, laceLav); nkLace.position.y = 1.698; body.add(nkLace);
+      const nkGold = __ktHFRing(0.134, 0.007, 0.74, gold); nkGold.position.y = 1.766; body.add(nkGold);
+      // 코르셋 실버 크로스 레이싱
+      for (let i = 0; i < 5; i++) {
+        const yy = 1.495 + i * 0.043;
+        A(body, __ktHFBox(0.058, 0.005, 0.006), silver, 0, yy, 0.092 + i * 0.003, 0, 0, 0.62);
+        A(body, __ktHFBox(0.058, 0.005, 0.006), silver, 0, yy, 0.092 + i * 0.003, 0, 0, -0.62);
+      }
+      // 허리 벨트 + 실버 버클
+      const belt = __ktHFRing(0.104, 0.015, 0.77, velvet2); belt.position.y = 1.445; body.add(belt);
+      A(body, __ktHFBox(0.046, 0.032, 0.012), silver, 0, 1.445, 0.084);
+      A(body, __ktHFBox(0.026, 0.016, 0.016), velvet, 0, 1.445, 0.088);
+      // 스커트(플레어) + 라벤더 레이스 안감 + 골드 트림
+      body.add(__ktHFSkirt({ topY: 1.445, hemY: 1.005, topR: 0.105, hemR: 0.25, mat: velvet, pleats: 9, amp: 0.05, wave: 0.02, seg: 56, zScale: 0.88 }));
+      body.add(__ktHFSkirt({ topY: 1.2, hemY: 0.978, topR: 0.16, hemR: 0.247, mat: laceLav, pleats: 18, amp: 0.04, wave: 0.014, seg: 56, zScale: 0.88 }));
+      const hemRing = __ktHFRing(0.247, 0.007, 0.88, gold); hemRing.position.y = 1.008; body.add(hemRing);
+      // 초커 + 초승달 펜던트
+      const choker = __ktHFRing(0.046, 0.012, 0.92, velvet); choker.position.y = 1.948; body.add(choker);
+      const moon = A(body, __ktHF.geo('moonArc', () => new THREE.TorusGeometry(0.017, 0.0045, 6, 12, Math.PI * 1.4)), gold, 0, 1.925, 0.054, 0, 0, 0.5, 1, 1, 1);
+      A(body, __ktHFSphLo(), gold, 0, 1.91, 0.056, 0, 0, 0, 0.005, 0.005, 0.004);
+
+      // 팔: 오프숄더 러플 + 블랙 소매 + 나팔 커프스
+      [[armL, elbowL, -1], [armR, elbowR, 1]].forEach(([arm, elbow, sd]) => {
+        arm.add(__ktHFSkirt({ topY: -0.018, hemY: -0.085, topR: 0.044, hemR: 0.076, mat: velvet2, pleats: 8, amp: 0.1, wave: 0.01, seg: 28, zScale: 1 }));
+        const al = __ktHFRing(0.074, 0.007, 1, laceLav); al.position.y = -0.086; arm.add(al);
+        A(arm, __ktHFCyl(0.05, 0.043, 0.265, 12), velvet, 0, -0.2075, 0);
+        A(elbow, __ktHFCyl(0.043, 0.036, 0.24, 12), velvet, 0, -0.115, 0);
+        A(elbow, __ktHFCyl(0.037, 0.098, 0.15, 16, true), velvet2, 0, -0.285, 0);
+        const cl = __ktHFRing(0.098, 0.009, 1, laceLav); cl.position.y = -0.36; elbow.add(cl);
+        const cg = __ktHFRing(0.04, 0.006, 1, silver); cg.position.y = -0.225; elbow.add(cg);
+      });
+
+      // 다리: 시어 스타킹 + 가터 스트랩
+      [[legL, kneeL, footL], [legR, kneeR, footR]].forEach(([leg, knee, foot]) => {
+        A(leg, __ktHFCyl(0.076, 0.061, 0.28, 12), sheer, 0, -0.375, 0);
+        A(leg, __ktHFCyl(0.075, 0.074, 0.034, 12), opaqueStock, 0, -0.228, 0);
+        A(leg, __ktHFBox(0.022, 0.06, 0.007), opaqueStock, 0, -0.193, 0.072);
+        A(leg, __ktHFBox(0.02, 0.02, 0.01), silver, 0, -0.228, 0.077);
+        A(knee, __ktHFCyl(0.054, 0.037, 0.56, 12), sheer, 0, -0.28, 0);
+        // 플랫폼 메리제인
+        A(foot, __ktHFBox(0.105, 0.065, 0.245), soleMat, 0, -0.1275, 0.045);
+        A(foot, __ktHFBox(0.098, 0.03, 0.095), soleMat, 0, -0.145, -0.06);
+        A(foot, __ktHFSph(), leather, 0, -0.055, 0.03, 0.18, 0, 0, 0.05, 0.07, 0.095);
+        A(foot, __ktHFSphLo(), leather, 0, -0.03, 0.105, 0, 0, 0, 0.045, 0.045, 0.055);
+        A(foot, __ktHFCyl(0.043, 0.04, 0.06, 10), leather, 0, -0.055, -0.035);
+        A(foot, __ktHFBox(0.112, 0.018, 0.03), leather, 0, -0.045, 0.065, 0.35, 0, 0);
+        A(foot, __ktHFBox(0.112, 0.018, 0.03), leather, 0, -0.075, 0.015, -0.15, 0, 0);
+        A(foot, __ktHFBox(0.02, 0.024, 0.012), silver, 0.045, -0.043, 0.07);
+      });
+
+      // 머리카락: 실버 라벤더 롱 + 커튼 앞머리 + 레이어드
+      __ktHFHairCap(head, hairMat);
+      __ktHFBackHair(head, hairMat, 0.95, 0.15, 0.215, Math.PI * 0.45, Math.PI * 1.1, 0.85);
+      [-1, 1].forEach(sd => {
+        // 앞쪽 가슴까지 흐르는 사이드 롱 락
+        __ktHFStrand(head, hairMat, sd * 0.132, 0.06, 0.036, 0.74, 0.036, 0.55, 0.02, 0, sd * -0.06, sd * 0.05);
+        __ktHFStrand(head, hairHiMat, sd * 0.118, 0.04, 0.062, 0.52, 0.018, 0.5, 0.02, 0, sd * -0.04, sd * 0.03);
+        // 커튼 앞머리 (중앙에서 옆으로 갈라지는 실루엣)
+        __ktHFStrand(head, hairMat, sd * 0.012, 0.15, 0.108, 0.19, 0.04, 0.45, -0.06, 0, sd * 0.34, sd * 0.045);
+        __ktHFStrand(head, hairMat, sd * 0.058, 0.148, 0.102, 0.145, 0.034, 0.45, -0.05, sd * 0.25, sd * 0.52, sd * 0.035);
+        __ktHFStrand(head, hairHiMat, sd * 0.032, 0.152, 0.112, 0.115, 0.018, 0.45, -0.08, 0, sd * 0.26, sd * 0.02);
+        // 옆/뒤 레이어드 팁
+        __ktHFStrand(head, hairMat, sd * 0.17, -0.02, -0.07, 0.62, 0.05, 0.6, 0.04, 0, sd * 0.05, sd * 0.06);
+        __ktHFStrand(head, hairHiMat, sd * 0.09, -0.05, -0.16, 0.58, 0.045, 0.5, -0.03, 0, sd * 0.02, sd * 0.03);
+      });
+      __ktHFStrand(head, hairMat, 0, -0.05, -0.185, 0.6, 0.055, 0.5, -0.04, 0, 0, 0);
+      // 반묶음 트위스트 + 리본
+      for (let i = -2; i <= 2; i++) A(head, __ktHFSphLo(), hairHiMat, i * 0.045, 0.045, -0.14 + Math.abs(i) * 0.012, 0, 0, 0, 0.026, 0.026, 0.03);
+      __ktHFBow(head, silver, 0, 0.02, -0.162, 0.04, 0, 0);
+
+    } else if (isB) {
+      // ================= 🍷 BURGUNDY HIME =================
+      const shirt = M(0xF3EEE4, { r: 0.68, sl: 0.16 });
+      const shirtShade = M(0xE2DBCE, { r: 0.7, sl: 0.12 });
+      const vest = M(0x6E1E2C, { r: 0.78, sl: 0.12 });
+      const vestRib = M(0x521521, { r: 0.8, sl: 0.1 });
+      const navy = M(0x1B1C28, { r: 0.68, sl: 0.1 });
+      const navyHi = M(0x2A2D42, { r: 0.62, sl: 0.1 });
+      const blackCloth = M(0x131218, { r: 0.6, sl: 0.08 });
+      const ribbonBlk = M(0x111017, { r: 0.45, sl: 0.06 });
+      const leather = M(0x0E0D12, { r: 0.28, m: 0.22, sl: 0.08 });
+      const soleMat = M(0x08070B, { r: 0.5, m: 0.1, sl: 0.06 });
+
+      // 셔츠 깃/카라
+      body.add(__ktHFLathe([[0.092, 1.375], [0.103, 1.44], [0.1, 1.5], [0.113, 1.56], [0.137, 1.62], [0.147, 1.68], [0.145, 1.74], [0.136, 1.8], [0.102, 1.842], [0.056, 1.878], [0.046, 1.895]], 0.74, shirt, 24));
+      A(body, __ktHFCyl(0.047, 0.053, 0.05, 14), shirt, 0, 1.912, 0);
+      // 카라 날개 (V자)
+      A(body, __ktHFBox(0.06, 0.012, 0.045), shirt, -0.034, 1.888, 0.05, 0.35, 0.35, -0.5);
+      A(body, __ktHFBox(0.06, 0.012, 0.045), shirt, 0.034, 1.888, 0.05, 0.35, -0.35, 0.5);
+      // 버건디 니트 베스트
+      body.add(__ktHFLathe([[0.099, 1.4], [0.107, 1.45], [0.104, 1.51], [0.119, 1.57], [0.142, 1.63], [0.153, 1.69], [0.151, 1.74], [0.144, 1.778]], 0.76, vest, 24));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), vest, sd * 0.064, 1.66, 0.082, 0, 0, 0, 0.066, 0.06, 0.056));
+      const vHem = __ktHFRing(0.108, 0.015, 0.77, vestRib); vHem.position.y = 1.406; body.add(vHem);
+      const vNeck = __ktHFRing(0.146, 0.011, 0.76, vestRib); vNeck.position.y = 1.772; body.add(vNeck);
+      // 흰 셔츠 V 네크 인서트 + 리본 타이
+      const vShape = new THREE.Mesh(__ktHF.geo('hfV', () => new THREE.ConeGeometry(0.062, 0.17, 3)), shirt);
+      vShape.position.set(0, 1.745, 0.109); vShape.rotation.set(Math.PI, 0, 0); vShape.scale.set(1, 1, 0.12);
+      body.add(vShape);
+      __ktHFBow(body, ribbonBlk, 0, 1.852, 0.066, 0.05);
+      // 셔츠 칼라 세로 주름(버튼 플래킷)
+      A(body, __ktHFBox(0.012, 0.06, 0.008), shirtShade, 0, 1.8, 0.113);
+
+      // 네이비 플리츠 스커트 (칼주름 18)
+      body.add(__ktHFSkirt({ topY: 1.445, hemY: 1.015, topR: 0.108, hemR: 0.238, mat: navy, pleats: 18, amp: 0.085, sharp: true, wave: 0.008, seg: 72, zScale: 0.88 }));
+      const wb = __ktHFRing(0.107, 0.019, 0.79, navyHi); wb.position.y = 1.432; body.add(wb);
+      A(body, __ktHFBox(0.03, 0.03, 0.012), gold, 0, 1.432, 0.086);
+
+      // 팔: 흰 긴소매 + 커프스
+      [[armL, elbowL, -1], [armR, elbowR, 1]].forEach(([arm, elbow, sd]) => {
+        A(arm, __ktHFSph(), shirt, 0, -0.03, 0, 0, 0, 0, 0.058, 0.07, 0.058);
+        A(arm, __ktHFCyl(0.048, 0.042, 0.28, 12), shirt, 0, -0.2, 0);
+        A(elbow, __ktHFCyl(0.042, 0.036, 0.25, 12), shirt, 0, -0.12, 0);
+        A(elbow, __ktHFCyl(0.043, 0.046, 0.06, 12), shirtShade, 0, -0.295, 0);
+        A(elbow, __ktHFBox(0.012, 0.014, 0.008), ribbonBlk, 0, -0.295, 0.045);
+      });
+
+      // 다리: 니하이 삭스 + 로퍼
+      [[legL, kneeL, footL], [legR, kneeR, footR]].forEach(([leg, knee, foot]) => {
+        A(knee, __ktHFSphLo(), blackCloth, 0, 0, 0, 0, 0, 0, 0.057, 0.058, 0.057);
+        A(knee, __ktHFCyl(0.057, 0.039, 0.57, 12), blackCloth, 0, -0.285, 0);
+        __ktHFAddRing(knee, 0.056, 0.011, 1, blackCloth, -0.01);
+        A(foot, __ktHFBox(0.105, 0.05, 0.25), soleMat, 0, -0.135, 0.045);
+        A(foot, __ktHFBox(0.1, 0.035, 0.095), soleMat, 0, -0.1425, -0.065);
+        A(foot, __ktHFSph(), leather, 0, -0.075, 0.035, 0.1, 0, 0, 0.052, 0.058, 0.115);
+        A(foot, __ktHFSphLo(), leather, 0, -0.055, 0.115, 0, 0, 0, 0.05, 0.045, 0.05);
+        A(foot, __ktHFCyl(0.045, 0.043, 0.075, 10), leather, 0, -0.062, -0.025);
+        A(foot, __ktHFBox(0.108, 0.022, 0.035), leather, 0, -0.05, 0.075, 0.2, 0, 0);
+        A(foot, __ktHFBox(0.032, 0.018, 0.01), gold, 0, -0.05, 0.096);
+      });
+
+      // 머리카락: 흑발 히메컷 + 블루 하이라이트 + 금 장식
+      __ktHFHairCap(head, hairMat);
+      __ktHFBackHair(head, hairMat, 0.88, 0.148, 0.2, Math.PI * 0.46, Math.PI * 1.08, 0.85);
+      // 일자 앞머리 (7가닥)
+      for (let i = -3; i <= 3; i++) {
+        const bx = i * 0.031;
+        const bz = Math.sqrt(Math.max(0.0001, 0.135 * 0.135 - bx * bx)) * 0.94 + 0.004;
+        __ktHFStrand(head, (i === -1 || i === 2) ? hairHiMat : hairMat, bx, 0.14, bz, 0.118 + (i % 2 === 0 ? 0 : 0.008), 0.026, 0.42, -0.1, bx * 2.4, 0, 0, 0.55);
+      }
+      [-1, 1].forEach(sd => {
+        // 히메 사이드 컷 (일자로 떨어지는 옆머리)
+        A(head, __ktHFCyl(0.03, 0.027, 0.32, 8), hairMat, sd * 0.134, -0.08, 0.042, 0.04, 0, sd * -0.02);
+        A(head, __ktHFCyl(0.022, 0.02, 0.30, 8), hairHiMat, sd * 0.154, -0.07, 0.012, 0.02, 0, sd * -0.04);
+        // 뒤 레이어드 + 블루 광택 스트랜드
+        __ktHFStrand(head, hairMat, sd * 0.16, -0.02, -0.085, 0.7, 0.05, 0.6, 0.03, 0, sd * 0.04, sd * 0.04, 0.35);
+        __ktHFStrand(head, hairHiMat, sd * 0.1, -0.04, -0.17, 0.7, 0.02, 0.4, -0.02, 0, sd * 0.02, sd * 0.02, 0.3);
+      });
+      __ktHFStrand(head, hairMat, 0, -0.04, -0.19, 0.74, 0.06, 0.5, -0.03, 0, 0, 0, 0.4);
+      // 캔자시(금 머리핀 + 버건디 젬)
+      A(head, __ktHFBox(0.012, 0.1, 0.012), gold, -0.142, 0.045, 0.066, 0, 0, 0.55);
+      A(head, __ktHFBox(0.012, 0.07, 0.012), gold, -0.162, 0.03, 0.052, 0, 0, 0.2);
+      A(head, __ktHFSphLo(), M(0x9C2438, { r: 0.25, m: 0.3, sl: 0.35 }), -0.132, 0.062, 0.072, 0, 0, 0, 0.017, 0.017, 0.012);
+      A(head, __ktHFSphLo(), gold, -0.16, -0.035, 0.055, 0, 0, 0, 0.009, 0.014, 0.009);
+      A(head, __ktHFSphLo(), gold, -0.172, -0.02, 0.05, 0, 0, 0, 0.007, 0.012, 0.007);
+
+    } else {
+      // ================= 🤍 IVORY BALLETCORE =================
+      const ivory = M(0xF4EBD7, { r: 0.72, sl: 0.2 });
+      const ivory2 = M(0xE9DDC4, { r: 0.75, sl: 0.16 });
+      const chiffon = M(0xFCF5E8, { r: 0.85, sl: 0.24, t: true, o: 0.78 });
+      const blackCloth = M(0x15131A, { r: 0.62, sl: 0.08 });
+      const blackTier = M(0x1B1822, { r: 0.58, sl: 0.1 });
+      const ribbonBlk = M(0x121016, { r: 0.45, sl: 0.06 });
+      const leather = M(0x0F0D13, { r: 0.28, m: 0.2, sl: 0.08 });
+      const soleMat = M(0x09080C, { r: 0.5, m: 0.1, sl: 0.06 });
+
+      // 아이보리 코르셋 보디스
+      body.add(__ktHFLathe([[0.093, 1.385], [0.104, 1.44], [0.099, 1.5], [0.114, 1.56], [0.138, 1.62], [0.149, 1.68], [0.148, 1.735], [0.146, 1.758]], 0.75, ivory, 24));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), ivory2, sd * 0.062, 1.66, 0.08, 0, 0, 0, 0.068, 0.062, 0.058));
+      // 상단 러플 + 골드 파이핑
+      body.add(__ktHFSkirt({ topY: 1.775, hemY: 1.72, topR: 0.136, hemR: 0.168, mat: ivory, pleats: 16, amp: 0.05, wave: 0.01, seg: 44, zScale: 0.75 }));
+      const topGold = __ktHFRing(0.137, 0.008, 0.75, gold); topGold.position.y = 1.773; body.add(topGold);
+      // 코르셋 골드 크로스 레이싱 (6단)
+      for (let i = 0; i < 6; i++) {
+        const yy = 1.462 + i * 0.043;
+        A(body, __ktHFBox(0.058, 0.006, 0.007), gold, 0, yy, 0.096 + i * 0.0035, 0, 0, 0.64);
+        A(body, __ktHFBox(0.058, 0.006, 0.007), gold, 0, yy, 0.096 + i * 0.0035, 0, 0, -0.64);
+      }
+      A(body, __ktHFBox(0.007, 0.25, 0.006), gold, -0.036, 1.57, 0.105, 0.03, 0, 0);
+      A(body, __ktHFBox(0.007, 0.25, 0.006), gold, 0.036, 1.57, 0.105, 0.03, 0, 0);
+      __ktHFBow(body, ribbonBlk, 0, 1.705, 0.115, 0.042);
+      A(body, __ktHFSph(), ivory, 0, 1.378, 0.088, 0, 0, 0, 0.045, 0.055, 0.014); // 코르셋 포인트 탭
+
+      // 3단 티어 스커트 (블랙 ×2 + 아이보리 레이스)
+      body.add(__ktHFSkirt({ topY: 1.44, hemY: 1.19, topR: 0.106, hemR: 0.215, mat: blackCloth, pleats: 12, amp: 0.06, wave: 0.022, seg: 56, zScale: 0.9 }));
+      body.add(__ktHFSkirt({ topY: 1.27, hemY: 1.08, topR: 0.16, hemR: 0.25, mat: blackTier, pleats: 14, amp: 0.055, wave: 0.026, seg: 56, zScale: 0.9 }));
+      body.add(__ktHFSkirt({ topY: 1.16, hemY: 1.0, topR: 0.185, hemR: 0.258, mat: ivory, pleats: 18, amp: 0.05, wave: 0.02, seg: 64, zScale: 0.9 }));
+      const t1 = __ktHFRing(0.213, 0.009, 0.9, ivory2); t1.position.y = 1.192; body.add(t1);
+      const t2 = __ktHFRing(0.249, 0.007, 0.9, gold); t2.position.y = 1.083; body.add(t2);
+      const t3 = __ktHFRing(0.257, 0.006, 0.9, gold); t3.position.y = 1.004; body.add(t3);
+      __ktHFBow(body, ribbonBlk, 0.14, 1.425, 0.035, 0.038, 1.0, 0.3);
+
+      // 팔: 오프숄더 러플 + 시폰 퍼프 소매 + 나팔 커프스 + 블랙 리본
+      [[armL, elbowL, -1], [armR, elbowR, 1]].forEach(([arm, elbow, sd]) => {
+        arm.add(__ktHFSkirt({ topY: -0.005, hemY: -0.062, topR: 0.044, hemR: 0.08, mat: ivory, pleats: 8, amp: 0.09, wave: 0.01, seg: 28, zScale: 1 }));
+        A(arm, __ktHFSph(), chiffon, 0, -0.13, 0, 0, 0, 0, 0.076, 0.115, 0.076);
+        __ktHFAddRing(arm, 0.04, 0.009, 1, ribbonBlk, -0.235);
+        __ktHFBow(arm, ribbonBlk, sd * 0.045, -0.235, 0.01, 0.024, 0, sd * -0.4);
+        A(elbow, __ktHFCyl(0.048, 0.064, 0.2, 12), chiffon, 0, -0.13, 0);
+        A(elbow, __ktHFCyl(0.06, 0.1, 0.1, 16, true), chiffon, 0, -0.29, 0);
+        __ktHFAddRing(elbow, 0.1, 0.008, 1, ribbonBlk, -0.338);
+        __ktHFBow(elbow, ribbonBlk, sd * 0.098, -0.335, 0.02, 0.03, 0, sd * -0.3);
+      });
+
+      // 다리: 발레코어 레그워머 + 블랙 컴뱃부츠
+      [[legL, kneeL, footL], [legR, kneeR, footR]].forEach(([leg, knee, foot]) => {
+        A(knee, __ktHFCyl(0.062, 0.056, 0.3, 14), ivory, 0, -0.21, 0);
+        __ktHFAddRing(knee, 0.062, 0.014, 1, ivory2, -0.062);
+        [-0.13, -0.2, -0.27].forEach(yy => __ktHFAddRing(knee, 0.06, 0.006, 1, ivory2, yy));
+        // 레그워머 위 크로스 블랙 리본
+        for (let i = 0; i < 3; i++) {
+          const yy = -0.09 - i * 0.05;
+          A(knee, __ktHFBox(0.07, 0.011, 0.008), ribbonBlk, 0, yy, 0.061, 0, 0, 0.45);
+          A(knee, __ktHFBox(0.07, 0.011, 0.008), ribbonBlk, 0, yy, 0.061, 0, 0, -0.45);
+        }
+        __ktHFBow(knee, ribbonBlk, 0.062, -0.24, 0.02, 0.03, 1.3, 0.2);
+        // 컴뱃부츠
+        A(foot, __ktHFBox(0.11, 0.05, 0.255), soleMat, 0, -0.135, 0.045);
+        A(foot, __ktHFBox(0.105, 0.035, 0.1), soleMat, 0, -0.1425, -0.06);
+        A(foot, __ktHFSph(), leather, 0, -0.07, 0.04, 0.1, 0, 0, 0.052, 0.065, 0.11);
+        A(foot, __ktHFSphLo(), leather, 0, -0.055, 0.115, 0, 0, 0, 0.05, 0.045, 0.05);
+        A(foot, __ktHFCyl(0.048, 0.053, 0.24, 12), leather, 0, 0.075, -0.01);
+        for (let i = 0; i < 3; i++) {
+          const yy = -0.04 + i * 0.05;
+          A(foot, __ktHFBox(0.07, 0.011, 0.008), ribbonBlk, 0, yy, 0.045, 0, 0, 0.5);
+          A(foot, __ktHFBox(0.07, 0.011, 0.008), ribbonBlk, 0, yy, 0.045, 0, 0, -0.5);
+        }
+      });
+
+      // 머리카락: 금발 + 센터파트 앞머리 + 양갈래 땋은머리 + 블랙 리본
+      __ktHFHairCap(head, hairMat);
+      __ktHFBackHair(head, hairMat, 0.6, 0.146, 0.18, Math.PI * 0.46, Math.PI * 1.08, 0.85);
+      [-1, 1].forEach(sd => {
+        // 센터파트 앞머리 (옆으로 흐르는 커튼 뱅)
+        __ktHFStrand(head, hairMat, sd * 0.016, 0.152, 0.108, 0.17, 0.038, 0.45, -0.06, 0, sd * 0.42, sd * 0.05);
+        __ktHFStrand(head, hairHiMat, sd * 0.07, 0.148, 0.1, 0.145, 0.034, 0.45, -0.05, sd * 0.3, sd * 0.62, sd * 0.04);
+        __ktHFStrand(head, hairMat, sd * 0.118, 0.09, 0.07, 0.28, 0.026, 0.5, -0.02, 0, sd * 0.1, sd * 0.025);
+        // 뒤 풍성한 레이어드
+        __ktHFStrand(head, hairMat, sd * 0.158, -0.01, -0.08, 0.56, 0.05, 0.6, 0.03, 0, sd * 0.04, sd * 0.05);
+        __ktHFStrand(head, hairHiMat, sd * 0.08, -0.05, -0.16, 0.5, 0.045, 0.5, -0.03, 0, sd * 0.02, sd * 0.03);
+        // 양갈래 땋은머리 (머리 옆 → 어깨 앞 → 허리)
+        const pts = __ktHFPath([sd * 0.134, 0.02, 0.05], [sd * 0.175, -0.3, 0.125], [sd * 0.15, -0.78, 0.105], 11);
+        __ktHFBraid(head, hairMat, hairHiMat, pts, 0.031);
+        // 땋은머리 위쪽/끝 블랙 리본
+        __ktHFBow(head, ribbonBlk, sd * 0.142, 0.03, 0.062, 0.036, sd * 0.3, sd * 0.25);
+        __ktHFBow(head, ribbonBlk, sd * 0.15, -0.8, 0.108, 0.032, sd * 0.2, sd * 0.2);
+      });
+      __ktHFStrand(head, hairMat, 0, -0.05, -0.175, 0.5, 0.055, 0.5, -0.04, 0, 0, 0);
+    }
+
+    // ---------- 공통: 발밑 골드 링(1등) + 그림자 + walkLimbs ----------
+    if (g.userData.isGold) { /* handled by caller */ }
+    g.userData.baseBodyY = 0;
+    g.userData.walkLimbs = { armL: armL, armR: armR, legL: legL, legR: legR, kneeL: kneeL, kneeR: kneeR, elbowL: elbowL, elbowR: elbowR };
+    g.userData.body = body;
+  }
+
+
+(function(){
+  const q = new URLSearchParams(location.search);
+  const yaw = parseFloat(q.get('yaw') || '0');
+  const W = 1860, H = 1030;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(W, H);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x17131d);
+  scene.add(new THREE.HemisphereLight(0xF5B692, 0x2F4440, 0.55));
+  const sun = new THREE.DirectionalLight(0xFFA46B, 0.55); sun.position.set(-28, 12, -16); scene.add(sun);
+  const key = new THREE.DirectionalLight(0xFFF1DD, 0.85); key.position.set(2.5, 4.5, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xD9B36A, 0.7); rim.position.set(-1.5, 3.5, -5); scene.add(rim);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(8, 48), new THREE.MeshStandardMaterial({ color: 0x1a1428, roughness: 0.6, metalness: 0.3 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = 0.19; scene.add(floor);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(3.4, 3.48, 64), new THREE.MeshBasicMaterial({ color: 0xD9B36A }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.2; scene.add(ring);
+  const kinds = ['midnight', 'burgundy', 'ivory'];
+  const xs = [-2.05, 0, 2.05];
+  const chars = [];
+  kinds.forEach((k, i) => {
+    const g = new THREE.Group();
+    const body = new THREE.Group(); g.add(body);
+    __ktBuildHF(k, body, g);
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 16), new THREE.MeshBasicMaterial({ color: 0x0A121C, transparent: true, opacity: 0.28 }));
+    sh.rotation.x = -Math.PI / 2; sh.position.y = 0.012; g.add(sh);
+    g.position.set(xs[i], 0.0, 0);
+    g.rotation.y = yaw;
+    scene.add(g);
+    chars.push(g);
+  });
+  const cam = new THREE.PerspectiveCamera(26, 1, 0.05, 100);
+  const vw = W / 3, vhTop = 720, vhBot = H - vhTop;
+  renderer.setScissorTest(true);
+  // top row: full body
+  chars.forEach((g, i) => {
+    renderer.setViewport(i * vw, vhBot, vw, vhTop);
+    renderer.setScissor(i * vw, vhBot, vw, vhTop);
+    cam.fov = 26; cam.aspect = vw / vhTop;
+    cam.position.set(xs[i] + 0.25 * Math.sin(yaw), 1.18, 5.05 * Math.cos(yaw));
+    cam.lookAt(xs[i], 1.17, 0);
+    cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+  });
+  // bottom row: bust closeup
+  chars.forEach((g, i) => {
+    renderer.setViewport(i * vw, 0, vw, vhBot);
+    renderer.setScissor(i * vw, 0, vw, vhBot);
+    cam.fov = 24; cam.aspect = vw / vhBot;
+    cam.position.set(xs[i] + 0.6 * Math.sin(yaw), 1.95, 1.72 * Math.cos(yaw));
+    cam.lookAt(xs[i], 1.92, 0);
+    cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+  });
+  window.__hfReady = true;
+})();
+</script></body></html>
