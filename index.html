@@ -327,7 +327,7 @@
   #onboardModal .ob-how .ob-num { color:#E8CB8B; font-weight:800; }
   #onboardModal .ob-go { width:100%; padding:13px; border-radius:13px; border:0; background:linear-gradient(135deg,#F3E3B8 0%,#D9B36A 48%,#B8893A 100%); color:#16120A; font-size:14px; font-weight:900; letter-spacing:0.06em; cursor:pointer; box-shadow:0 8px 22px rgba(184,137,58,0.35); font-family:var(--serif); }
   #onboardModal .ob-foot { margin-top:9px; font-size:9.5px; color:rgba(245,238,220,0.48); letter-spacing:0.01em; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif; }
-  #tutStrip { background:linear-gradient(160deg, rgba(22,19,14,0.95), rgba(9,8,6,0.96)) !important; border:1px solid rgba(217,179,106,0.55) !important; color:#F5EEDC !important; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif !important; box-shadow:0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(243,227,184,0.12) !important; white-space:normal !important; max-width:calc(100vw - 24px); }
+  #tutStrip { background:linear-gradient(160deg, rgba(22,19,14,0.95), rgba(9,8,6,0.96)) !important; border:1px solid rgba(217,179,106,0.55) !important; color:#F5EEDC !important; font-family:-apple-system,"Apple SD Gothic Neo",sans-serif !important; box-shadow:0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(243,227,184,0.12) !important; white-space:normal !important; max-width:calc(100vw - 24px); bottom:202px !important; }
   #tutStrip .tut-k { color:#D9B36A; font-family:var(--serif); letter-spacing:0.06em; font-weight:700; }
   #tutStrip .tut-gap b { color:#E8CB8B; }
   #tutStrip .tut-btn { background:linear-gradient(135deg,#F3E3B8,#D9B36A 55%,#B8893A); border:0; color:#16120A; border-radius:99px; padding:4px 11px; font-weight:900; font-size:10.5px; cursor:pointer; white-space:nowrap; }
@@ -1059,10 +1059,10 @@
       m.hist = __ktMktBuildHist(d, prev, open);
     });
     const oldToast = (S.mkt && S.mkt.toastD) || '';
-    S.mkt = { d: d, prev: prevMap, open: openMap, close: Object.assign({}, openMap), toastD: oldToast };
+    const needToast = oldToast !== d;
+    S.mkt = { d: d, prev: prevMap, open: openMap, close: Object.assign({}, openMap), toastD: d };
     try { save(); } catch (e) {}
-    if (S.mkt.toastD !== d) {
-      S.mkt.toastD = d;
+    if (needToast) {
       setTimeout(() => {
         try {
           const sm = __ktMktSummary();
@@ -1101,7 +1101,7 @@
   }
   window.__ktMktState = function () {
     return JSON.parse(JSON.stringify({
-      d: S.mkt && S.mkt.d, hasPrev: !!(S.mkt && S.mkt.prev), prev: S.mkt && S.mkt.prev,
+      d: S.mkt && S.mkt.d, toastD: S.mkt && S.mkt.toastD, hasPrev: !!(S.mkt && S.mkt.prev), prev: S.mkt && S.mkt.prev,
       open: S.mkt && S.mkt.open, close: S.mkt && S.mkt.close,
       summary: __ktMktSummary(), prices: MK.map(m => ({ id: m.id, p: m.price, prev: m.prev, h: m.hist.length }))
     }));
