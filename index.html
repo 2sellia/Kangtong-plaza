@@ -197,16 +197,17 @@
   }
   #ktQuickDrawer {
     display: none; position: fixed; top: 114px; right: 12px; z-index: 80;
-    width: 224px; padding: 10px; border-radius: 16px;
+    width: 268px; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 10px; border-radius: 16px;
     background: rgba(10,14,28,0.96); border: 1.5px solid rgba(250,204,21,0.45);
     box-shadow: 0 14px 36px rgba(0,0,0,0.65);
-    grid-template-columns: 1fr 1fr; gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
   }
   #ktQuickDrawer.open { display: grid; }
   #ktQuickDrawer button {
-    padding: 8px 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
+    min-width: 0; padding: 8px 5px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
     background: rgba(255,255,255,0.08); color: #F8FAFC;
-    font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
   }
   #ktQuickDrawer button.gold { background: rgba(252,163,17,0.22); border-color: #FCA311; color: #FEF08A; }
   #casinoRoomHud { top: 82px !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; }
@@ -4453,7 +4454,7 @@
   const sheet = document.getElementById('sheet');
 
   function runPvpMatch(oppName) {
-    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
+    if (window.__ktTickets() <= 0) { (window.__ktTicketEmptyToast || function () { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); })(); return; }
     sfx('tap');
 
     // 전용 1:1 PvP 듀얼 아레나 진입! (P는 오가지 않고 티켓 1장 + 승패 전적만 쌓인다)
@@ -4617,7 +4618,18 @@
     document.getElementById('pts').textContent = S.pts;
     const lb = document.getElementById('myLikeBadge');
     if (lb) lb.textContent = `❤️${S.likes || 0}`;
-    document.getElementById('modeBadge').textContent = viewMode === 'room' ? '내 집 실내' : '광장';
+    const __mbEl = document.getElementById('modeBadge');
+    if (__mbEl) {
+      const __cur = __mbEl.textContent || '';
+      if (viewMode === 'room') __mbEl.textContent = '내 집 실내';
+      else if (viewMode === 'visit') { if (!/집 구경$/.test(__cur)) __mbEl.textContent = '이웃 집 구경'; }
+      else if (viewMode === 'city') __mbEl.textContent = '깡통 주거 도시';
+      else if (viewMode === 'guildcity') __mbEl.textContent = '길드 도시';
+      else if (viewMode === 'capy') __mbEl.textContent = '카피바라 온천';
+      else if (viewMode === 'casino') { if (!__cur || __cur === '광장') __mbEl.textContent = 'VIP 카지노'; }
+      else if (viewMode === 'pvp') __mbEl.textContent = '1:1 PvP 아레나';
+      else __mbEl.textContent = '광장';
+    }
     if (typeof renderFameHud === 'function') renderFameHud();
     if (typeof drawBillboard === 'function') drawBillboard();
   }
@@ -4754,7 +4766,7 @@
       const psb = sheet.querySelector('#pvpSendBtn');
       if (psb) psb.onclick = () => {
         const opp = pvpSel;
-        if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
+        if (window.__ktTickets() <= 0) { (window.__ktTicketEmptyToast || function () { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); })(); return; }
         sfx('tap');
         toast(`📨 ${opp}에게 티켓 대결 신청을 보냈어요...`);
         setTimeout(() => {
@@ -4767,7 +4779,7 @@
         const modeNow = betMode;
         window.__ktLastBet = { mode: modeNow, pick: pick };   // 📺 패배 후 "광고 보고 한 번 더"가 같은 종목·같은 선택으로 재도전
         clearTimeout(window.__ktBetAdCloseT); const __baB = document.getElementById('baAdBox'); if (__baB) __baB.style.display = 'none';
-        if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
+        if (window.__ktTickets() <= 0) { (window.__ktTicketEmptyToast || function () { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); })(); return; }
         sfx('tap');
         window.__ktBetPlay(modeNow, pick).then(res => {
           if (!res || !res.ok) {
@@ -5523,7 +5535,7 @@
   });
   document.getElementById('upPvpBtn').onclick = () => {
     if (!popUser) return;
-    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
+    if (window.__ktTickets() <= 0) { (window.__ktTicketEmptyToast || function () { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); })(); return; }
     const targetName = popUser.name;
     userPop.style.display = 'none';
     toast(`📨 ${targetName}에게 티켓 대결 신청을 보냈어요...`);
@@ -5596,7 +5608,7 @@
   document.getElementById('evtCloseBtn').onclick = () => { document.getElementById('evtBox').style.display = 'none'; };
   document.getElementById('airdropBtn').onclick = () => { triggerAirdrop(); document.getElementById('evtBox').style.display = 'none'; };
   document.getElementById('jpBuyBtn').onclick = () => {
-    if (window.__ktTickets() <= 0) { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); return; }
+    if (window.__ktTickets() <= 0) { (window.__ktTicketEmptyToast || function () { toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)'); })(); return; }
     window.__ktBetPlay('lottery', 'draw').then(res => {
       if (!res || !res.ok) { toast((res && String(res.error || '').includes('no_tickets')) ? '🎟️ 오늘 티켓 다 씀! 대결 탭에서 📺 광고로 +1' : '⚠️ 지금은 응모할 수 없어요'); return; }
       if (res.win) {
@@ -8206,6 +8218,12 @@
       return { ok: true, win, reward, pts: S.pts, tickets: S.tickets, wins: S.pvpWins || 0, losses: S.pvpLosses || 0, dailyEarned: (S.betDate === today() ? (S.betEarned || 0) : 0), dailyCap: BET_DAILY_CAP, detail, local: true };
     }
     window.__ktTickets = function () { if (!isCloud()) return localTickets(); if (S.ticketDate !== today()) return DAILY_TICKETS; return Math.max(0, Math.floor(isFinite(num(S.tickets)) ? num(S.tickets) : DAILY_TICKETS)); };
+    window.__ktTicketEmptyToast = function () {
+      let q = null;
+      try { q = (window.__ktAds && window.__ktAds.quota) ? window.__ktAds.quota('ad_ticket') : null; } catch (e) {}
+      if (q && q.left <= 0) toast('🎟️ 오늘 티켓을 다 썼어요! 내일 다시 채워져요 · 지금은 출석·이웃 방문으로 P를 모아보세요');
+      else toast('🎟️ 오늘 티켓을 다 썼어요! 대결 탭에서 📺 광고로 +1 (하루 3회)');
+    };
     window.__ktBetPlay = function (game, pick) {
       if (!isCloud()) return Promise.resolve(localBet(game, pick));
       return enqueue(async () => {
@@ -8995,7 +9013,7 @@
       const jChk = setInterval(() => {
         try {
           const doneToday = (typeof S !== 'undefined' && (S.check === today || localStorage.getItem('kt_att_last') === today)); // 주의: 이 스코프엔 const today(날짜 문자열)가 있어 today()가 아님
-          const moved = (typeof joyActive !== 'undefined' && joyActive);
+          const moved = (typeof joyActive !== 'undefined' && joyActive) || (typeof kbActive !== 'undefined' && kbActive);
           if (step === 1 && (moved || doneToday)) { step = doneToday ? 3 : 2; drawTut(); return; }
           if (step === 2 && doneToday) { step = 3; drawTut(); return; }
           if ((step === 1 || step === 2) && window.__ktFameTier) {
@@ -9010,7 +9028,7 @@
         const ft = (window.__ktFameTier && window.__ktFameTier()) || { label: '전설거지', gap: 10, next: { name: '아이언' } };
         const gapTxt = ft.next ? ('다음 승급까지 <span class="tut-gap"><b>' + ft.gap + 'P</b></span>') : '최고 등급';
         if (step === 1) {
-          tut.innerHTML = '<span class="tut-k">1/3</span><span>내 티어 <b style="color:#F3E3B8" class="tut-tier">' + ft.label + '</b> · ' + gapTxt + '</span><span style="opacity:.5">|</span><span>조이스틱으로 이동</span><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
+          tut.innerHTML = '<span class="tut-k">1/3</span><span>내 티어 <b style="color:#F3E3B8" class="tut-tier">' + ft.label + '</b> · ' + gapTxt + '</span><span style="opacity:.5">|</span><span>' + (window.__ktIsDesktop ? 'WASD로 이동' : '조이스틱으로 이동') + '</span><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
           document.getElementById('tutSkip').onclick = finishTut;
         } else if (step === 2) {
           tut.innerHTML = '<span class="tut-k">2/3</span><span>가장 빠른 승급: <b style="color:#F3E3B8">출석 +30P</b> · ' + gapTxt + '</span><button id="tutGo" class="tut-btn">출석 받기</button><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
@@ -10475,7 +10493,7 @@
   <div id="ktFameLink" style="grid-column:span 2;font-size:10px;color:#D9B36A;text-align:center;letter-spacing:0.01em;padding:1px 0 5px;border-bottom:1px solid rgba(217,179,106,0.18)">번 만큼 오른다 · 모든 보상은 누적 명성 → 승급</div>
   <button id="kdSocial" class="gold">🏘️ 이웃 집 구경</button>
   <button id="kdCity">🏘️ 도시 이동</button>
-  <button id="kdLogin">🔑 계정 로그인 · 회원가입</button>
+  <button id="kdLogin">🔑 로그인 · 가입</button>
   <button id="kdParty" class="gold">🍻 파티/한턱내기</button>
   <button id="kdEvt">🎉 이벤트</button>
   <button id="kdDrop" class="gold">💸 50P 뿌리기</button>
