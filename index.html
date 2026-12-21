@@ -348,7 +348,7 @@
 <button id="chatToggleBtn" style="position:fixed;right:14px;bottom:84px;z-index:16;background:rgba(15,10,28,0.82);border:1.5px solid rgba(252,163,17,0.65);color:#FFF8EC;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">💬 채팅</button>
 <button id="begQuickBtn" style="position:fixed;right:14px;bottom:128px;z-index:16;background:rgba(120,53,15,0.9);border:1.5px solid #FACC15;color:#FEF08A;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">🙏 구걸하기</button>
 <button id="throwBtn" style="position:fixed;left:96px;top:158px;right:auto;bottom:auto;width:auto;height:auto;z-index:26;background:linear-gradient(135deg,#F59E0B,#D97706);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(245,158,11,0.4);white-space:nowrap">💸 50P 뿌리기</button>
-<div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:262px;max-height:284px;z-index:24;background:rgba(10,6,20,0.94);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
+<div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:262px;max-height:336px;z-index:24;background:rgba(10,6,20,0.94);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
   <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#FCA311;padding:0 2px"><span>💬 채팅</span><button id="chatCloseBtn" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:14px">✕</button></div>
   <div id="chatTabs" style="display:flex;gap:4px">
     <button class="chip acc" data-ch="all" style="flex:1;min-width:0;padding:4px 0;font-size:10.5px">🌐 전체</button>
@@ -361,6 +361,7 @@
     <button id="chatSendBtn" class="chip acc" style="min-width:0;padding:5px 9px;font-size:11px">전송</button>
   </div>
   <div id="chatLockHint" style="display:none;font-size:10.5px;font-weight:700;color:#FDE68A;background:rgba(120,53,15,0.55);border:1px solid rgba(251,191,36,0.55);border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35">🔑 로그인하면 채팅할 수 있어요</div>
+  <div id="ktChatSafetyNotice" style="font-size:10px;color:#CBD5E1;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);border-radius:8px;padding:4px 7px;line-height:1.35">🛡️ 욕설·사기·현금거래 유도 금지 · 메시지 옆 ⚠️신고 / 🚫차단으로 바로 조치 <button id="ktChatRulesBtn" style="background:none;border:0;color:#7DD3FC;text-decoration:underline;cursor:pointer;padding:0;font-size:10px">약관·규칙</button></div>
 </div>
 <button id="evtToggleBtn" style="position:fixed;left:12px;top:158px;right:auto;bottom:auto;width:auto;height:auto;z-index:26;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(147,51,234,0.4);white-space:nowrap">🎉 이벤트</button>
 <div id="evtBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;width:min(340px,calc(100vw - 24px));max-height:62vh;overflow-y:auto;z-index:28;background:rgba(12,6,26,0.97);border:1.5px solid #C084FC;border-radius:18px;padding:12px;color:#FFF8EC;box-shadow:0 16px 42px rgba(0,0,0,0.8);font-size:12px">
@@ -588,6 +589,7 @@
     </div>
     <div id="authUserBox" style="display:none;background:rgba(52,211,153,0.14);border:1px solid #34D399;border-radius:12px;padding:10px;margin-bottom:10px;font-size:12px;color:#A7F3D0"></div>
     <div id="authFormBox">
+      <div style="font-size:10.5px;color:#FCA5A5;background:rgba(127,29,29,0.35);border:1px solid rgba(248,113,113,0.45);border-radius:8px;padding:6px 8px;margin-bottom:8px;text-align:left;line-height:1.45">🔞 <b>만 14세 미만 아동은 가입할 수 없습니다.</b> 만 16세 미만은 법정대리인의 동의가 필요합니다. 가입 시 <button id="authTermsLink" style="background:none;border:0;color:#7DD3FC;text-decoration:underline;cursor:pointer;padding:0;font-size:10.5px">이용약관</button>·<button id="authPrivacyLink" style="background:none;border:0;color:#7DD3FC;text-decoration:underline;cursor:pointer;padding:0;font-size:10.5px">개인정보처리방침</button>에 동의한 것으로 봅니다.</div>
       <input id="authEmail" type="email" placeholder="이메일 주소" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:13px;margin-bottom:7px" />
       <input id="authPw" type="password" placeholder="비밀번호 (6자 이상)" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FFF;font-size:13px;margin-bottom:9px" />
       <div style="display:flex;gap:6px;margin-bottom:10px">
@@ -762,7 +764,7 @@
   const CHAR_SHOP = [
     ['gothic', '🖤 고딕 걸 (무료)', 0],
     ['starter', '🧍 기본 인형 (무료)', 0],
-    ['vrmtest', '🧪 VRM 테스트 (VRoid 무료)', 0],
+    ['vrmtest', '🧪 VRM 테스트 (pixiv 샘플)', 0],
     ['blob', '🥫 파스텔 깡통', 80],
     ['duck', '🐥 하찮은 오리', 100],
     ['acorn', '도토리 깡통 변신', 0, 12],
@@ -4163,7 +4165,8 @@
   }
   function isChatUnlocked() {
     const a = window.__ktMpAuth;
-    return !!(a && a.ok && a.uid);
+    if (!(a && a.ok && a.uid)) return false;
+    return !window.__ktTermsAccepted || window.__ktTermsAccepted();
   }
   function updateChatLockUI() {
     const unlocked = isChatUnlocked();
@@ -4175,9 +4178,10 @@
       if (hint) hint.style.display = 'none';
     } else {
       chatInput.disabled = true; chatInput.style.opacity = '0.65';
-      chatInput.placeholder = '🔑 로그인하면 채팅할 수 있어요';
-      if (chatSendBtn) { chatSendBtn.disabled = true; chatSendBtn.style.opacity = '0.55'; chatSendBtn.textContent = '🔒'; chatSendBtn.title = '🔑 로그인하면 채팅할 수 있어요'; }
-      if (hint) hint.style.display = 'block';
+      const needTerms = !!(a && a.ok && a.uid && window.__ktTermsAccepted && !window.__ktTermsAccepted());
+      chatInput.placeholder = needTerms ? '📜 약관에 동의하면 채팅할 수 있어요' : '🔑 로그인하면 채팅할 수 있어요';
+      if (chatSendBtn) { chatSendBtn.disabled = true; chatSendBtn.style.opacity = '0.55'; chatSendBtn.textContent = '🔒'; chatSendBtn.title = needTerms ? '약관 동의 필요' : '🔑 로그인하면 채팅할 수 있어요'; }
+      if (hint) { hint.style.display = 'block'; hint.textContent = needTerms ? '📜 눌러서 약관에 동의하고 채팅하기' : '🔑 로그인하면 채팅할 수 있어요'; }
     }
   }
   window.__ktUpdateChatLockUI = updateChatLockUI;
@@ -4185,19 +4189,20 @@
   if (chatLockHintEl) {
     chatLockHintEl.style.cursor = 'pointer';
     chatLockHintEl.title = '눌러서 로그인하기';
-    chatLockHintEl.onclick = () => { const ab = document.getElementById('authOpenBtn'); if (ab) ab.click(); };
+    chatLockHintEl.onclick = () => { const a = window.__ktMpAuth; if (a && a.ok && a.uid && window.__ktTermsAccepted && !window.__ktTermsAccepted()) { if (window.__ktOpenTermsGate) window.__ktOpenTermsGate(); return; } const ab = document.getElementById('authOpenBtn'); if (ab) ab.click(); };
   }
   updateChatLockUI();
   function renderChatLog() {
     if (!chatLog) return;
-    chatLog.innerHTML = chatLogs[chatChannel].map(r =>
-      `<div><b style="color:${r.col}">${r.who}:</b> ${r.text.replace(/[<>]/g, '')}</div>`
-    ).join('');
+    chatLog.innerHTML = chatLogs[chatChannel].map((r, idx) => {
+      const acts = (r.meta && r.meta.peerId) ? ` <button class="kt-msg-act" data-kt-chat-act="report" data-idx="${idx}" title="신고">⚠️</button><button class="kt-msg-act" data-kt-chat-act="block" data-idx="${idx}" title="차단">🚫</button>` : '';
+      return `<div><b style="color:${r.col}">${r.who}:</b> ${r.text.replace(/[<>]/g, '')}${acts}</div>`;
+    }).join('');
     chatLog.scrollTop = chatLog.scrollHeight;
   }
-  function pushChat(who, text, col = '#6EE7B7', ch = 'all') {
+  function pushChat(who, text, col = '#6EE7B7', ch = 'all', meta = null) {
     const target = chatLogs[ch] ? ch : 'all';
-    chatLogs[target].push({ who, text, col });
+    chatLogs[target].push({ who, text, col, meta });
     if (chatLogs[target].length > 35) chatLogs[target].shift();
     if (target === chatChannel) renderChatLog();
   }
@@ -4233,6 +4238,9 @@
     }
     const v = chatInput.value.trim();
     if (!v) return;
+    if (window.__ktTermsAccepted && !window.__ktTermsAccepted()) { if (window.__ktOpenTermsGate) window.__ktOpenTermsGate(); return; }
+    const scamMsg = window.__ktFilterMessage ? window.__ktFilterMessage(v) : '';
+    if (scamMsg) { toast('⛔ ' + scamMsg); sfx('lose'); return; }
     chatInput.value = ''; sfx('tap');
     const hasBad = badWords.some(w => v.toLowerCase().includes(w));
     if (hasBad) {
@@ -7586,8 +7594,10 @@
       mpChannel.on('broadcast', { event: 'chat' }, ({ payload }) => {
         if (!payload || !payload.uid || mpIsSelfPayload(payload)) return; // 세션 uid 없는 채팅은 무시
         const peerId = payload.uid;
+        if (window.__ktIsBlocked && window.__ktIsBlocked(peerId)) return;
         const peerNick = mpPinnedNick(payload);
-        pushChat(`🌐 ${peerNick}`, payload.msg, '#34D399');
+        pushChat(`🌐 ${peerNick}`, payload.msg, '#34D399', 'all', { peerId, nick: peerNick, msg: payload.msg });
+        if (window.__ktIsBlocked && window.__ktIsBlocked(peerId)) return;
         const p = getOrCreatePeer(peerId, peerNick, 0x38BDF8);
         attachSpeechBubble(p.g, payload.msg, false);
       });
@@ -7660,7 +7670,11 @@
           <option value="도배">신고 사유: 채팅 도배</option>
           <option value="욕설">신고 사유: 욕설 · 비하</option>
           <option value="비매너">신고 사유: 게임 방해 · 비매너</option>
+          <option value="사기·거래">신고 사유: 사기 · 현금거래 유도</option>
+          <option value="성적·불쾌">신고 사유: 성적 · 불쾌한 내용</option>
         </select>
+        <button id="piReportBtn" style="width:100%;padding:9px;border-radius:11px;border:1px solid #FACC15;background:rgba(120,53,15,0.65);color:#FEF08A;font-weight:900;cursor:pointer">⚠️ 신고하기 (무료 · 운영자 확인)</button>
+        <button id="piBlockBtn" style="width:100%;padding:9px;border-radius:11px;border:1px solid #94A3B8;background:rgba(51,65,85,0.75);color:#E2E8F0;font-weight:900;cursor:pointer">🚫 차단하기 (내 화면에서 숨김)</button>
         <button id="piJailVoteBtn" style="width:100%;padding:9px;border-radius:11px;border:1px solid #FB7185;background:#7F1D1D;color:#FEF2F2;font-weight:900;cursor:pointer">🚨 감옥 신고 투표 (50P · 3표 시 수감)</button>
         <div style="font-size:10.5px;color:#94A3B8;text-align:center">악용 방지: 50P 비용 · 10분 쿨다운 · 3명 동의 필수</div>
       </div>
@@ -7669,6 +7683,18 @@
     let selPeer = null;
     pm.addEventListener('click', (e) => { if (e.target === pm) pm.style.display = 'none'; });
     document.getElementById('piClose').onclick = () => { pm.style.display = 'none'; };
+    document.getElementById('piReportBtn').onclick = () => {
+      if (!selPeer) return;
+      const reason = document.getElementById('piJailReason').value;
+      if (window.__ktLogReport) window.__ktLogReport({ targetUid: selPeer.id, targetNick: selPeer.nick, reason: reason, message: '', channel: 'peer' });
+      pm.style.display = 'none';
+      toast('🚨 신고가 접수되었습니다. 운영자가 확인합니다.');
+    };
+    document.getElementById('piBlockBtn').onclick = () => {
+      if (!selPeer) return;
+      if (window.__ktBlockUser) window.__ktBlockUser(selPeer.id, selPeer.nick);
+      pm.style.display = 'none';
+    };
     document.getElementById('piPvpBtn').onclick = () => {
       if (!selPeer) return;
       pm.style.display = 'none';
@@ -7693,6 +7719,7 @@
       window.__ktJailVotes[selPeer.id].add(mpAuthUid);
       const cnt = window.__ktJailVotes[selPeer.id].size;
       mpSendTrusted('jail_vote', { targetId: selPeer.id, targetNick: selPeer.nick, voterId: mpAuthUid, reason });
+      if (window.__ktLogReport) window.__ktLogReport({ targetUid: selPeer.id, targetNick: selPeer.nick, reason: reason, message: '', channel: 'jail_vote' });
       toast(`🚨 ${selPeer.nick} 신고 접수 (${cnt}/3표 · 사유: ${reason}) · -50P`);
       pm.style.display = 'none';
     };
@@ -7710,7 +7737,7 @@
       hits.sort((a, b) => a.d[0].distance - b.d[0].distance);
       const { id, p } = hits[0];
       selPeer = { id, nick: p.nick || id };
-      const kindMap = { starter: '기본 인형', gothic: '고딕 걸 VIP (24본)', vrmtest: 'VRM 테스트 (VRoid 무료)', doll: '24본 고퀄 여캐', blob: '파스텔 깡통', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+      const kindMap = { starter: '기본 인형', gothic: '고딕 걸 VIP (24본)', vrmtest: 'VRM 테스트 (pixiv 샘플)', doll: '24본 고퀄 여캐', blob: '파스텔 깡통', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
       const actMap = { beg: '🙏 구걸 중', dance: '💃 댄스 중', jump: '🦘 점프 중', bow: '🙇 인사 중', fire: '🔥 불타오름' };
       document.getElementById('piNick').textContent = `👤 ${selPeer.nick}`;
       document.getElementById('piMeta').innerHTML =
@@ -8185,6 +8212,362 @@
       renderCT();
       eb0.appendChild(box);
     }
+  /* ================= COMPLIANCE 2026-12-21: 약관·개인정보·라이선스·UGC 신고/차단·연령 고지 ================= */
+  (function initKtCompliance(){
+    const TERMS_VERSION = '2026-12-21';
+    const K_BLOCKED = 'kt_blocked_v1', K_REPORTS = 'kt_reports_v1', K_TERMS = 'kt_terms_accepted_v1';
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+    function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+    // ---------- 차단 ----------
+    function blockedMap() { return readJSON(K_BLOCKED, {}); }
+    function isBlocked(uid) { return !!(uid && blockedMap()[uid]); }
+    function applyBlocks() {
+      try {
+        Object.keys(mpPeers || {}).forEach((id) => {
+          const p = mpPeers[id];
+          if (p && p.g) p.g.visible = !isBlocked(id);
+        });
+      } catch (e) {}
+    }
+    function blockUser(uid, nick) {
+      if (!uid) return;
+      const m = blockedMap();
+      m[uid] = { nick: nick || '유저', at: Date.now() };
+      writeJSON(K_BLOCKED, m);
+      applyBlocks();
+      try { if (typeof renderChatLog === 'function') renderChatLog(); } catch (e) {}
+      try { if (typeof toast === 'function') toast('🚫 ' + (nick || '유저') + '님을 차단했습니다. 내 화면에서 숨겨져요.'); } catch (e) {}
+    }
+    function unblockUser(uid) {
+      const m = blockedMap(); delete m[uid]; writeJSON(K_BLOCKED, m); applyBlocks();
+      try { if (typeof renderChatLog === 'function') renderChatLog(); } catch (e) {}
+    }
+    window.__ktIsBlocked = isBlocked;
+    window.__ktBlockUser = blockUser;
+    window.__ktUnblockUser = unblockUser;
+    setInterval(applyBlocks, 700);
+
+    // ---------- 신고 기록 (localStorage + 나중에 서버 훅) ----------
+    function logReport(o) {
+      const list = readJSON(K_REPORTS, []);
+      const auth = window.__ktMpAuth || {};
+      const entry = Object.assign({
+        id: 'r_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        ts: new Date().toISOString(),
+        reporterUid: auth.uid || null,
+        reporterNick: auth.nick || '나',
+        targetUid: null, targetNick: '유저', reason: '기타', message: '', channel: 'chat'
+      }, o || {});
+      list.push(entry);
+      while (list.length > 200) list.shift();
+      writeJSON(K_REPORTS, list);
+      try { if (typeof window.__ktReportSink === 'function') window.__ktReportSink(entry); } catch (e) {}
+      return entry;
+    }
+    window.__ktLogReport = logReport;
+    window.__ktGetReports = () => readJSON(K_REPORTS, []);
+
+    // ---------- 약관 동의 ----------
+    function termsState() { return readJSON(K_TERMS, null); }
+    function hasAcceptedTerms() { const s = termsState(); return !!(s && s.version === TERMS_VERSION); }
+    window.__ktTermsAccepted = hasAcceptedTerms;
+    function acceptTerms() {
+      writeJSON(K_TERMS, { version: TERMS_VERSION, at: new Date().toISOString() });
+      const g = $('ktTermsGate'); if (g) g.style.display = 'none';
+      try { if (typeof updateChatLockUI === 'function') updateChatLockUI(); } catch (e) {}
+      try { if (typeof toast === 'function') toast('✅ 약관에 동의했습니다. 이제 채팅할 수 있어요!'); } catch (e) {}
+    }
+
+    // ---------- 전송 필터 (사기·현금거래 유도·개인정보 요구·부적절 표현) ----------
+    const SCAM_PATTERNS = [
+      { re: /(현금|계좌|송금|입금|환전|충전|출금|카카오페이|토스|페이팔)/i, msg: '현금 거래·충전·환전 유도 문구는 보낼 수 없어요.' },
+      { re: /(카톡|카카오톡|텔레그램|텔레|디스코드|디코|오픈채팅|위챗|라인\s*id)/i, msg: '외부 메신저로 유도하는 문구는 보낼 수 없어요.' },
+      { re: /(선입금|먼저\s*입금|대리\s*작업|계정\s*(팔|삽|사|거래)|아이디\s*(팔|삽|사|거래)|현질|매크로|핵\s*판)/i, msg: '사기·거래 유도 문구는 보낼 수 없어요.' },
+      { re: /(주민번호|주민등록번호|전화번호\s*(알려|줄|줘)|집주소|몸\s*사진|사진\s*보내|성관계|야한\s*(얘기|사진)|섹스)/i, msg: '개인정보나 부적절한 대화 유도는 보낼 수 없어요.' }
+    ];
+    window.__ktFilterMessage = function (v) {
+      const s = String(v || '').toLowerCase().replace(/\s+/g, ' ');
+      for (const p of SCAM_PATTERNS) { if (p.re.test(s)) return p.msg; }
+      return '';
+    };
+
+    // ---------- 공용: 법률 문서 모달 ----------
+    function injectCss() {
+      if ($('ktComplianceCss')) return;
+      const st = document.createElement('style');
+      st.id = 'ktComplianceCss';
+      st.textContent = `
+        #ktLegalModal{display:none;position:fixed;inset:0;z-index:95;background:rgba(4,6,16,.86);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:12px}
+        #ktLegalModal .ktl-box{width:min(380px,96vw);max-height:88vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#161A36,#0B0F1F);border:1.5px solid #D9B36A;border-radius:20px;color:#F5EEDC;box-shadow:0 20px 60px rgba(0,0,0,.8);overflow:hidden}
+        #ktLegalModal .ktl-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(217,179,106,.28);font-weight:900;color:#F3E3B8;font-size:14px}
+        #ktLegalModal .ktl-tabs{display:flex;gap:5px;padding:8px 10px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+        #ktLegalModal .ktl-tabs button{flex:0 0 auto;border:1px solid rgba(217,179,106,.35);background:rgba(217,179,106,.08);color:#F5EEDC;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+        #ktLegalModal .ktl-tabs button.active{background:#D9B36A;color:#1A1204;border-color:#D9B36A}
+        #ktLegalModal .ktl-body{padding:12px 14px 16px;overflow-y:auto;font-size:12px;line-height:1.65;color:#E7E2D4}
+        #ktLegalModal .ktl-body h3{font-size:13.5px;color:#F3E3B8;margin:14px 0 6px}
+        #ktLegalModal .ktl-body h3:first-child{margin-top:0}
+        #ktLegalModal .ktl-body p{margin:0 0 8px}
+        #ktLegalModal .ktl-body ul{margin:0 0 8px;padding-left:17px}
+        #ktLegalModal .ktl-body li{margin-bottom:3px}
+        #ktLegalModal .ktl-body a{color:#7DD3FC;text-decoration:underline;word-break:break-all}
+        #ktLegalModal .ktl-note{font-size:10.5px;color:#A8B0C0;background:rgba(255,255,255,.05);border-radius:8px;padding:7px 9px;margin-top:10px}
+        #ktLegalModal .ktl-close{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:4px 9px;font-weight:800;cursor:pointer}
+        #ktTermsGate{display:none;position:fixed;inset:0;z-index:96;background:rgba(4,6,16,.88);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:14px}
+        #ktTermsGate .ktg-box{width:min(370px,96vw);max-height:86vh;overflow-y:auto;background:linear-gradient(155deg,#1B1F3E,#0B0F1F);border:1.5px solid #D9B36A;border-radius:20px;padding:16px;color:#F5EEDC;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+        #ktTermsGate h3{margin:0 0 8px;font-size:15px;color:#F3E3B8}
+        #ktTermsGate .ktg-list{font-size:11.5px;line-height:1.6;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;margin-bottom:10px}
+        #ktTermsGate .ktg-btns{display:flex;gap:6px;flex-wrap:wrap}
+        #ktTermsGate button{flex:1;min-width:110px;border-radius:11px;padding:9px 10px;font-size:12px;font-weight:900;cursor:pointer;border:1px solid rgba(217,179,106,.45);background:rgba(217,179,106,.12);color:#F5EEDC}
+        #ktTermsGate button.acc{background:#D9B36A;color:#1A1204;border-color:#D9B36A}
+        .kt-msg-act{border:0;background:rgba(255,255,255,.1);color:#CBD5E1;border-radius:5px;padding:0 3px;font-size:9.5px;cursor:pointer;margin-left:2px;vertical-align:middle}
+        .kt-msg-act:hover{background:rgba(255,255,255,.22)}
+        #ktLegalModal .ktl-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 8px;margin-bottom:5px}
+        #ktLegalModal .ktl-row button{border:1px solid #FB7185;background:rgba(127,29,29,.55);color:#FECACA;border-radius:7px;padding:4px 8px;font-size:10px;font-weight:800;cursor:pointer}
+      `;
+      document.head.appendChild(st);
+    }
+
+    const CREDITS_HTML = `
+      <h3>깡통광장 3D — 저작권·라이선스</h3>
+      <p>이 게임에 사용된 제3자 자산의 출처와 라이선스입니다. 각 라이선스 원문이 우선합니다.</p>
+      <h3>엔진 · 라이브러리</h3>
+      <ul>
+        <li><b>three.js r128</b> — MIT © 2010-2021 three.js authors · <a href="https://github.com/mrdoob/three.js/blob/r128/LICENSE" target="_blank" rel="noopener">라이선스</a></li>
+        <li><b>GLTFLoader · SkeletonUtils · RGBELoader</b> (three@0.128.0 examples) — MIT</li>
+        <li><b>Supabase JS v2</b> — MIT © 2020 Supabase · <a href="https://github.com/supabase/supabase-js/blob/master/LICENSE" target="_blank" rel="noopener">라이선스</a></li>
+      </ul>
+      <h3>폰트</h3>
+      <ul>
+        <li><b>Noto Serif KR</b> (Google Fonts) — SIL Open Font License 1.1 © 2012 Google Inc. · <a href="https://fonts.google.com/noto/specimen/Noto+Serif+KR/license" target="_blank" rel="noopener">라이선스</a></li>
+      </ul>
+      <h3>3D 캐릭터</h3>
+      <ul>
+        <li><b>고딕 걸</b> — Mint “Anime Woman Character” (CC0 1.0), EvonX 24본 리깅 적용 · <a href="https://mint.gg/free-3d-models/anime-woman-character" target="_blank" rel="noopener">출처</a></li>
+        <li><b>바이올렛/트윈테일 여캐</b> — Mint “VTuber Style Anime Girl” (CC0 1.0), EvonX 24본 리깅 적용 · <a href="https://mint.gg/free-3d-models/vtuber-style-anime-girl" target="_blank" rel="noopener">출처</a></li>
+        <li><b>VRM 테스트</b> — pixiv Inc. “VRM1_Constraint_Twist_Sample” (VRM Public License 1.0, © 2022 pixiv Inc., 상업적 사용 허용·출처표시 불요) · <a href="https://github.com/vrm-c/vrm-specification/tree/master/samples/VRM1_Constraint_Twist_Sample" target="_blank" rel="noopener">출처</a></li>
+      </ul>
+      <h3>가구 · 환경 (CC0 1.0 Universal)</h3>
+      <ul>
+        <li><b>Wooden Lounge HDRI</b> — Poly Haven · <a href="https://polyhaven.com/a/wooden_lounge" target="_blank" rel="noopener">출처</a> · <a href="https://polyhaven.com/license" target="_blank" rel="noopener">라이선스</a></li>
+        <li><b>Vintage Brass Chandelier</b> — Kirill Sannikov / Poly Haven, Mint 배포 · <a href="https://mint.gg/free-3d-models/vintage-brass-chandelier" target="_blank" rel="noopener">출처</a></li>
+        <li><b>Antique Brass Candelabra</b> — Poly Haven, Mint 배포 · <a href="https://mint.gg/free-3d-models/antique-brass-candelabra" target="_blank" rel="noopener">출처</a></li>
+        <li><b>Leather Armchair</b> — Mint · <a href="https://mint.gg/free-3d-models/leather-armchair" target="_blank" rel="noopener">출처</a></li>
+        <li><b>Tufted Leather Sofa</b> — Mint · <a href="https://mint.gg/free-3d-models/tufted-leather-sofa" target="_blank" rel="noopener">출처</a></li>
+        <li><b>Areca Palm in White Planter</b> — Mint · <a href="https://mint.gg/free-3d-models/areca-palm-in-white-planter" target="_blank" rel="noopener">출처</a></li>
+      </ul>
+      <h3>음악 · 이미지</h3>
+      <ul>
+        <li><b>배경음악(BGM) 전체</b> — 이 프로젝트를 위해 AI 음악 생성 도구로 새로 만든 인스트루멘탈 곡. 제3자 음원·샘플 미사용.</li>
+        <li><b>캐릭터 시안·썸네일</b> — AI 이미지 생성 도구로 제작한 오리지널 시안(디자인 참고용).</li>
+      </ul>
+      <h3>게임 코드 · 창작물</h3>
+      <p>위 오픈소스·제3자 자산을 제외한 게임 코드, 세계관, 캐릭터 설정, 텍스트, UI 디자인은 © 2026 조준오(2sellia).</p>
+      <div class="ktl-note">CC0 1.0 원문: creativecommons.org/publicdomain/zero/1.0/ · 이 화면은 정보 제공용이며 법률 자문이 아닙니다.</div>
+    `;
+
+    const TERMS_HTML = `
+      <h3>깡통광장 3D 이용약관 (시행 2026-12-21)</h3>
+      <p>본 약관은 조준오(운영자, 이하 "운영자")가 제공하는 모바일·PC 웹게임 서비스 “깡통광장 3D”(이하 "서비스")의 이용 조건을 정합니다.</p>
+      <h3>제1조 (목적 · 정의)</h3>
+      <ul>
+        <li><b>서비스</b>: 웹 브라우저(모바일·PC)로 접속해 이용하는 3D 소셜 게임 및 관련 페이지.</li>
+        <li><b>P(포인트)</b>: 서비스 안에서만 쓰이는 무료 게임머니. 현금·유가증권·타인의 재산으로 교환·양도·환급할 수 없습니다.</li>
+        <li><b>이용자 콘텐츠(UGC)</b>: 이용자가 채팅·닉네임·방명록 등으로 올리는 글·표시.</li>
+      </ul>
+      <h3>제2조 (약관의 효력 · 변경)</h3>
+      <p>이 약관은 서비스 화면에 게시함으로써 효력이 생깁니다. 운영자는 관련 법령을 지키는 범위에서 약관을 변경할 수 있으며, 변경 시 게임 내 공지 또는 화면 게시로 알립니다.</p>
+      <h3>제3조 (계정 · 연령)</h3>
+      <ul>
+        <li>만 14세 미만 아동은 가입할 수 없습니다. 만 16세 미만 청소년이 인터넷게임 회원으로 가입하려면 법정대리인(친권자)의 동의가 필요합니다(청소년보호법 제24조).</li>
+        <li>이용자는 자신의 계정 정보를 안전하게 관리해야 하며, 타인의 계정을 사용하거나 양도·거래할 수 없습니다.</li>
+      </ul>
+      <h3>제4조 (P의 성질)</h3>
+      <ul>
+        <li>P는 무료로 얻는 게임 머니이며 <b>현금으로 환급·환전·재매입되지 않습니다.</b> P를 현금으로 사고파는 행위는 금지됩니다.</li>
+        <li>P는 서비스 종료·계정 제한·약관 위반 조치 시 소멸될 수 있으며, 운영자는 P에 대해 금전적 보상을 하지 않습니다.</li>
+      </ul>
+      <h3>제5조 (금지 행위)</h3>
+      <ul>
+        <li>욕설·비하·성적·혐오·차별 표현, 괴롭힘, 위협, 불법 정보.</li>
+        <li>현금 거래·충전·환전·대리 작업·계정/아이디 거래 유도, 사기, 외부 메신저로의 유도.</li>
+        <li>다른 이용자의 개인정보를 요구·수집·유포하는 행위.</li>
+        <li>도배·광고·스팸, 해킹·매크로·버그 악용, 게임 정상 운영 방해.</li>
+        <li>운영자가 승인하지 않은 방법으로 점수·P를 획득하는 행위.</li>
+      </ul>
+      <h3>제6조 (UGC 관리 · 신고 · 차단)</h3>
+      <ul>
+        <li>이용자는 다른 이용자나 메시지를 <b>신고</b>하고 <b>차단</b>할 수 있습니다. 차단한 상대의 메시지·캐릭터는 내 화면에 표시되지 않습니다.</li>
+        <li>운영자는 신고를 확인하여 경고·채팅 제한·게임 내 수감·계정 정지 등의 조치를 할 수 있습니다.</li>
+        <li>운영자는 금지 행위가 확인되면 사전 통지 없이 게시물 삭제 또는 이용 제한을 할 수 있습니다.</li>
+      </ul>
+      <h3>제7조 (모바일 이용 · 데이터 · 기기 제약)</h3>
+      <ul>
+        <li>모바일 웹은 통신 데이터(3G/LTE/5G/Wi-Fi)를 사용하며, 이에 따른 데이터 요금은 이용자가 부담합니다.</li>
+        <li><b>저사양 기기·발열·배터리·네트워크 상태에 따라 3D 그래픽이 느려지거나 일부 연출이 제한될 수 있습니다.</b> 운영자는 고의·중과실이 없는 한 기기 성능·통신 환경으로 인한 손해에 책임을 지지 않습니다.</li>
+        <li>브라우저 저장공간을 삭제하면 로컬에 저장된 진행 데이터·차단 목록이 사라질 수 있으므로, 계정 로그인을 권장합니다.</li>
+      </ul>
+      <h3>제8조 (유료 서비스 · 청약철회)</h3>
+      <p>현재 유료 결제 서비스는 없습니다. 향후 유료 아이템·재화를 도입하는 경우 결제 전 가격·환불 조건·청약철회 제한 사항을 별도로 고지하고, 관련 법령(전자상거래법 등)에 따라 처리합니다.</p>
+      <h3>제9조 (서비스 변경 · 중단 · 책임)</h3>
+      <p>운영자는 서비스 일부를 변경·중단할 수 있으며, 가능한 범위에서 사전 공지합니다. 천재지변·통신 장애·외부 서비스(Supabase, GitHub Pages 등) 장애 등 운영자의 통제를 벗어난 사유로 인한 손해에 대해 책임을 지지 않습니다.</p>
+      <h3>제10조 (준거법 · 분쟁)</h3>
+      <p>이 약관은 대한민국 법률에 따르며, 분쟁은 관련 법령이 정한 관할 법원에서 해결합니다.</p>
+      <div class="ktl-note">문의·신고: <a href="https://github.com/2sellia/Kangtong-plaza/issues" target="_blank" rel="noopener">github.com/2sellia/Kangtong-plaza/issues</a></div>
+    `;
+
+    const PRIVACY_HTML = `
+      <h3>깡통광장 3D 개인정보처리방침 (시행 2026-12-21)</h3>
+      <p>운영자 조준오(이하 "운영자")는 「개인정보 보호법」 제30조에 따라 이용자의 개인정보 처리 방침을 아래와 같이 공개합니다.</p>
+      <h3>1. 수집하는 정보 (실제 수집 항목만)</h3>
+      <ul>
+        <li><b>닉네임</b> — 이용자가 직접 입력한 게임 표시 이름.</li>
+        <li><b>계정 정보</b> — 이메일 회원가입 시 이메일 주소·비밀번호(암호화되어 Supabase Auth에 저장), Google/카카오 로그인 시 해당 계정의 식별자·닉네임·프로필 이미지 URL 등 제공 동의 범위.</li>
+        <li><b>게임 진행 데이터</b> — P(포인트), 보유 부동산·캐릭터·꾸미기·길드·랭킹 등 게임 상태.</li>
+        <li><b>채팅·신고 기록</b> — 전체 채팅 메시지(멀티플레이 채널), 신고 사유·대상·시각, 차단 목록.</li>
+        <li><b>기기·접속 식별자</b> — 익명 로그인 시 Supabase가 발급하는 UUID, 브라우저 localStorage의 임시 ID.</li>
+      </ul>
+      <h3>2. 수집 · 이용 목적</h3>
+      <ul>
+        <li>게임 진행 데이터 보관 및 기기 변경 시 복구(계정 연동).</li>
+        <li>실시간 멀티플레이·채팅 서비스 제공, 신고·차단 처리 및 이용자 안전.</li>
+        <li>부정 이용 방지, 서비스 운영·문의 대응.</li>
+      </ul>
+      <h3>3. 모바일 브라우저 · 로컬 저장소 사용</h3>
+      <ul>
+        <li>서비스는 모바일 브라우저(카카오톡 인앱 브라우저, Chrome, Safari 등)에서 동작하며, 게임 설정·진행 데이터 일부·차단 목록·신고 기록·약관 동의 시각을 <b>이용자 기기의 localStorage(브라우저 저장소)</b>에 저장합니다.</li>
+        <li>이 로컬 데이터는 기기 밖으로 전송되지 않는 항목과, 로그인 시 서버(Supabase)에 저장되는 항목이 있습니다.</li>
+        <li>이용자가 브라우저의 저장 공간·캐시를 삭제하면 로컬 데이터는 즉시 파기되며, 계정에 저장된 서버 데이터는 유지됩니다.</li>
+        <li>서비스는 쿠키 기반 광고 추적을 하지 않으며, 광고·분석 SDK를 사용하지 않습니다. 폰트(Google Fonts) 로딩 시 Google에 접속 IP 등 기본 요청 정보가 전달될 수 있습니다.</li>
+      </ul>
+      <h3>4. 보관 기간 · 파기</h3>
+      <ul>
+        <li>회원 탈퇴 또는 계정 삭제 요청 시 지체 없이 해당 계정의 개인정보·게임 데이터를 삭제합니다.</li>
+        <li>신고·차단 기록은 처리·분쟁 대응에 필요한 기간 동안 보관 후 파기하며, 법령상 보존 의무가 있으면 해당 기간 보관합니다.</li>
+        <li>로컬 저장소 데이터는 이용자가 브라우저 저장 공간을 삭제하면 즉시 파기됩니다.</li>
+      </ul>
+      <h3>5. 제3자 제공 · 처리 위탁 · 국외 이전</h3>
+      <ul>
+        <li><b>Supabase Inc.</b> — 데이터베이스·인증·실시간 채널 처리 위탁(해외 서버에서 저장·처리될 수 있음).</li>
+        <li><b>GitHub Pages</b> — 정적 웹사이트 호스팅(접속 로그는 GitHub 정책에 따름).</li>
+        <li><b>Google Fonts</b> — 웹폰트 제공.</li>
+        <li>Google/카카오 로그인 선택 시 해당 사업자가 인증을 처리합니다.</li>
+        <li>운영자는 개인정보를 판매하지 않으며, 법령상 요구 또는 이용자 동의 없이는 제3자에게 제공하지 않습니다.</li>
+      </ul>
+      <h3>6. 만 14세 미만 아동</h3>
+      <p>서비스는 <b>만 14세 미만 아동의 가입을 받지 않으며</b>, 아동의 개인정보를 수집하지 않습니다. 만 14세 미만임이 확인되면 계정을 삭제합니다. (개인정보보호법 제22조의2)</p>
+      <h3>7. 이용자의 권리 · 행사 방법</h3>
+      <ul>
+        <li>개인정보 열람·정정·삭제·처리 정지를 요청할 수 있습니다.</li>
+        <li>계정 삭제: <a href="./account-deletion.html" target="_blank" rel="noopener">account-deletion.html</a> 안내 또는 아래 문의처.</li>
+        <li>문의처: <a href="https://github.com/2sellia/Kangtong-plaza/issues" target="_blank" rel="noopener">github.com/2sellia/Kangtong-plaza/issues</a> (운영자 조준오)</li>
+      </ul>
+      <h3>8. 안전성 확보 조치</h3>
+      <p>비밀번호는 Supabase Auth에서 암호화 저장, 통신은 HTTPS, 데이터베이스는 행 수준 보안(RLS)으로 본인 데이터만 접근하도록 설정합니다.</p>
+      <div class="ktl-note">본 방침은 게임 내 [🔐 개인정보처리방침]과 공개 페이지 privacy.html에서 동일하게 확인할 수 있습니다.</div>
+    `;
+
+    function openLegal(tab) {
+      injectCss();
+      let modal = $('ktLegalModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'ktLegalModal';
+        modal.innerHTML = '<div class="ktl-box"><div class="ktl-head"><span id="ktlTitle">⚖️ 법률·정책 안내</span><button class="ktl-close" id="ktlClose">✕</button></div><div class="ktl-tabs"><button data-ktl="credits">⚖️ 라이선스</button><button data-ktl="terms">📜 이용약관</button><button data-ktl="privacy">🔐 개인정보</button><button data-ktl="blocked">🚫 차단·신고</button></div><div class="ktl-body" id="ktlBody"></div></div>';
+        document.body.appendChild(modal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+        $('ktlClose').onclick = () => { modal.style.display = 'none'; };
+        modal.querySelectorAll('[data-ktl]').forEach((b) => {
+          b.onclick = () => { setLegalTab(b.dataset.ktl); };
+        });
+      }
+      modal.style.display = 'flex';
+      setLegalTab(tab || 'credits');
+    }
+    function setLegalTab(tab) {
+      const modal = $('ktLegalModal'); if (!modal) return;
+      modal.querySelectorAll('[data-ktl]').forEach((b) => b.classList.toggle('active', b.dataset.ktl === tab));
+      const body = $('ktlBody'); const title = $('ktlTitle');
+      if (tab === 'terms') { title.textContent = '📜 이용약관'; body.innerHTML = TERMS_HTML; }
+      else if (tab === 'privacy') { title.textContent = '🔐 개인정보처리방침'; body.innerHTML = PRIVACY_HTML; }
+      else if (tab === 'blocked') { title.textContent = '🚫 차단 목록 · 신고 내역'; renderBlockedTab(body); }
+      else { title.textContent = '⚖️ 저작권·라이선스'; body.innerHTML = CREDITS_HTML; }
+      body.scrollTop = 0;
+    }
+    function renderBlockedTab(body) {
+      const m = blockedMap(); const keys = Object.keys(m);
+      const reps = readJSON(K_REPORTS, []).slice().reverse();
+      let h = '<h3>차단한 유저 (' + keys.length + '명)</h3>';
+      if (!keys.length) h += '<p>차단한 유저가 없습니다.</p>';
+      else h += keys.map((uid) => '<div class="ktl-row"><span>🚫 ' + esc(m[uid].nick || '유저') + '</span><button data-kt-unblock="' + esc(uid) + '">차단 해제</button></div>').join('');
+      h += '<h3 style="margin-top:14px">최근 신고 접수 (' + reps.length + '건)</h3>';
+      if (!reps.length) h += '<p>접수된 신고가 없습니다.</p>';
+      else h += reps.slice(0, 20).map((r) => '<div class="ktl-row"><span style="font-size:11px">' + esc((r.ts || '').replace('T', ' ').slice(0, 16)) + ' · ' + esc(r.targetNick || '유저') + ' · ' + esc(r.reason || '기타') + (r.message ? ' · “' + esc(String(r.message).slice(0, 20)) + '”' : '') + '</span></div>').join('');
+      h += '<div class="ktl-note">신고 기록은 이 기기에 저장되며, 운영자 확인 후 조치됩니다. 긴급·반복 피해는 GitHub 이슈로도 알려 주세요.</div>';
+      body.innerHTML = h;
+      body.querySelectorAll('[data-kt-unblock]').forEach((b) => { b.onclick = () => { unblockUser(b.dataset.ktUnblock); renderBlockedTab(body); }; });
+    }
+    window.__ktOpenLegal = openLegal;
+    window.__ktOpenTermsGate = openTermsGate;
+
+    function openTermsGate() {
+      injectCss();
+      let g = $('ktTermsGate');
+      if (!g) {
+        g = document.createElement('div');
+        g.id = 'ktTermsGate';
+        g.innerHTML = '<div class="ktg-box"><h3>📜 채팅 전 약관 동의</h3><div class="ktg-list">채팅을 이용하려면 아래에 동의해 주세요.<br>· <b>금지:</b> 욕설·비하, 성적·혐오 표현, 사기, <b>현금 거래·충전·환전 유도</b>, 개인정보 요구, 도배·광고<br>· <b>신고·차단:</b> 메시지 옆 ⚠️/🚫 버튼으로 언제든 신고·차단할 수 있어요.<br>· <b>연령:</b> 만 14세 미만 가입 불가, 만 16세 미만은 법정대리인 동의 필요<br>· <b>P(포인트):</b> 무료 게임머니로 현금 환급·교환 불가</div><div class="ktg-btns"><button id="ktgViewTerms">📜 약관 전문</button><button id="ktgViewPrivacy">🔐 개인정보</button></div><div class="ktg-btns" style="margin-top:8px"><button class="acc" id="ktgAgree">동의하고 채팅 시작</button></div></div>';
+        document.body.appendChild(g);
+        g.addEventListener('click', (e) => { if (e.target === g) g.style.display = 'none'; });
+        $('ktgViewTerms').onclick = () => openLegal('terms');
+        $('ktgViewPrivacy').onclick = () => openLegal('privacy');
+        $('ktgAgree').onclick = () => acceptTerms();
+      }
+      g.style.display = 'flex';
+    }
+
+    // 첫 채팅 열기 시 약관 동의 게이트
+    const chatToggle = $('chatToggleBtn');
+    if (chatToggle) chatToggle.addEventListener('click', () => {
+      if (!hasAcceptedTerms()) setTimeout(() => { if ($('chatBox') && $('chatBox').style.display !== 'none') openTermsGate(); }, 0);
+    });
+    const chatBoxEl = $('chatBox');
+    if (chatBoxEl) chatBoxEl.addEventListener('click', (e) => {
+      if (e.target && e.target.closest('#ktChatRulesBtn')) { openLegal('terms'); }
+    });
+
+    // 더보기 서랍 버튼 (동적 위임)
+    document.addEventListener('click', (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('#kdLegal,#kdTerms,#kdPrivacy,#kdBlocked,#authTermsLink,#authPrivacyLink,#ktLegalLink') : null;
+      if (!t) return;
+      if (t.id === 'kdLegal') openLegal('credits');
+      else if (t.id === 'kdTerms' || t.id === 'authTermsLink') openLegal('terms');
+      else if (t.id === 'kdPrivacy' || t.id === 'authPrivacyLink') openLegal('privacy');
+      else if (t.id === 'kdBlocked') openLegal('blocked');
+      const dr = $('ktQuickDrawer'); if (dr) dr.classList.remove('open');
+    });
+
+    // 채팅 로그 위임: 신고/차단 버튼
+    if (chatLog) chatLog.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-kt-chat-act]') : null;
+      if (!btn) return;
+      const idx = +btn.dataset.idx;
+      const item = (chatLogs[chatChannel] || [])[idx];
+      if (!item || !item.meta) return;
+      const meta = item.meta;
+      if (btn.dataset.ktChatAct === 'block') { blockUser(meta.peerId, meta.nick); try { renderChatLog(); } catch (er) {} return; }
+      if (btn.dataset.ktChatAct === 'report') {
+        const reason = prompt('신고 사유를 입력해 주세요 (예: 욕설, 도배, 사기·현금거래 유도, 부적절한 내용)', '부적절한 채팅');
+        if (reason == null) return;
+        logReport({ targetUid: meta.peerId, targetNick: meta.nick, reason: String(reason || '기타').slice(0, 60), message: String(meta.msg || '').slice(0, 140), channel: chatChannel });
+        try { if (typeof toast === 'function') toast('🚨 신고가 접수되었습니다. 운영자가 확인합니다.'); } catch (er) {}
+      }
+    });
+  })();
+
+  try { if (typeof updateChatLockUI === 'function') updateChatLockUI(); } catch (e) {}
   animate();
 })();
 </script>
@@ -8202,6 +8585,10 @@
   <button id="kdDay">☀️ 낮</button>
   <button id="kdSunset">🌇 노을</button>
   <button id="kdNight" style="grid-column:span 2">🌃 클럽 (야간)</button>
+  <button id="kdLegal" style="grid-column:span 2">⚖️ 저작권·라이선스</button>
+  <button id="kdTerms" style="padding:7px 4px;font-size:10.5px">📜 이용약관</button>
+  <button id="kdPrivacy" style="padding:7px 4px;font-size:10.5px">🔐 개인정보</button>
+  <button id="kdBlocked" style="grid-column:span 2">🚫 차단·신고 내역</button>
 </div>
 <script>
 (() => {

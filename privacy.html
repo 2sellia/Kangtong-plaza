@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>개인정보처리방침 · 깡통광장 3D</title>
+<meta name="theme-color" content="#0B0F1F" />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(circle at 50% 0%, #1B2045 0%, #0B0F1F 60%); color:#E7E2D4; font-family:'Noto Serif KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; line-height:1.7; }
+  header { position:sticky; top:0; background:rgba(11,15,31,.92); backdrop-filter:blur(10px); border-bottom:1px solid rgba(217,179,106,.3); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  header b { color:#F3E3B8; font-size:15px; }
+  header a { color:#7DD3FC; font-size:12px; text-decoration:none; white-space:nowrap; }
+  main { width:min(720px,100%); margin:0 auto; padding:18px 18px 48px; font-size:14px; }
+  h3 { color:#F3E3B8; font-size:16px; margin:22px 0 8px; }
+  h3:first-child { margin-top:0; }
+  p { margin:0 0 10px; }
+  ul { margin:0 0 10px; padding-left:20px; }
+  li { margin-bottom:4px; }
+  a { color:#7DD3FC; text-decoration:underline; word-break:break-all; }
+  .note { font-size:12px; color:#A8B0C0; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:10px 12px; margin-top:16px; }
+  footer { margin-top:28px; display:flex; flex-wrap:wrap; gap:8px; }
+  footer a { display:inline-block; padding:8px 12px; border-radius:999px; border:1px solid rgba(217,179,106,.4); background:rgba(217,179,106,.1); color:#F5EEDC; text-decoration:none; font-size:12px; font-weight:700; }
+</style>
+</head>
+<body>
+<header><b>🥫 깡통광장 3D</b><a href="./">게임으로 돌아가기</a></header>
+<main>
+
+      <h3>깡통광장 3D 개인정보처리방침 (시행 2026-12-21)</h3>
+      <p>운영자 조준오(이하 "운영자")는 「개인정보 보호법」 제30조에 따라 이용자의 개인정보 처리 방침을 아래와 같이 공개합니다.</p>
+      <h3>1. 수집하는 정보 (실제 수집 항목만)</h3>
+      <ul>
+        <li><b>닉네임</b> — 이용자가 직접 입력한 게임 표시 이름.</li>
+        <li><b>계정 정보</b> — 이메일 회원가입 시 이메일 주소·비밀번호(암호화되어 Supabase Auth에 저장), Google/카카오 로그인 시 해당 계정의 식별자·닉네임·프로필 이미지 URL 등 제공 동의 범위.</li>
+        <li><b>게임 진행 데이터</b> — P(포인트), 보유 부동산·캐릭터·꾸미기·길드·랭킹 등 게임 상태.</li>
+        <li><b>채팅·신고 기록</b> — 전체 채팅 메시지(멀티플레이 채널), 신고 사유·대상·시각, 차단 목록.</li>
+        <li><b>기기·접속 식별자</b> — 익명 로그인 시 Supabase가 발급하는 UUID, 브라우저 localStorage의 임시 ID.</li>
+      </ul>
+      <h3>2. 수집 · 이용 목적</h3>
+      <ul>
+        <li>게임 진행 데이터 보관 및 기기 변경 시 복구(계정 연동).</li>
+        <li>실시간 멀티플레이·채팅 서비스 제공, 신고·차단 처리 및 이용자 안전.</li>
+        <li>부정 이용 방지, 서비스 운영·문의 대응.</li>
+      </ul>
+      <h3>3. 모바일 브라우저 · 로컬 저장소 사용</h3>
+      <ul>
+        <li>서비스는 모바일 브라우저(카카오톡 인앱 브라우저, Chrome, Safari 등)에서 동작하며, 게임 설정·진행 데이터 일부·차단 목록·신고 기록·약관 동의 시각을 <b>이용자 기기의 localStorage(브라우저 저장소)</b>에 저장합니다.</li>
+        <li>이 로컬 데이터는 기기 밖으로 전송되지 않는 항목과, 로그인 시 서버(Supabase)에 저장되는 항목이 있습니다.</li>
+        <li>이용자가 브라우저의 저장 공간·캐시를 삭제하면 로컬 데이터는 즉시 파기되며, 계정에 저장된 서버 데이터는 유지됩니다.</li>
+        <li>서비스는 쿠키 기반 광고 추적을 하지 않으며, 광고·분석 SDK를 사용하지 않습니다. 폰트(Google Fonts) 로딩 시 Google에 접속 IP 등 기본 요청 정보가 전달될 수 있습니다.</li>
+      </ul>
+      <h3>4. 보관 기간 · 파기</h3>
+      <ul>
+        <li>회원 탈퇴 또는 계정 삭제 요청 시 지체 없이 해당 계정의 개인정보·게임 데이터를 삭제합니다.</li>
+        <li>신고·차단 기록은 처리·분쟁 대응에 필요한 기간 동안 보관 후 파기하며, 법령상 보존 의무가 있으면 해당 기간 보관합니다.</li>
+        <li>로컬 저장소 데이터는 이용자가 브라우저 저장 공간을 삭제하면 즉시 파기됩니다.</li>
+      </ul>
+      <h3>5. 제3자 제공 · 처리 위탁 · 국외 이전</h3>
+      <ul>
+        <li><b>Supabase Inc.</b> — 데이터베이스·인증·실시간 채널 처리 위탁(해외 서버에서 저장·처리될 수 있음).</li>
+        <li><b>GitHub Pages</b> — 정적 웹사이트 호스팅(접속 로그는 GitHub 정책에 따름).</li>
+        <li><b>Google Fonts</b> — 웹폰트 제공.</li>
+        <li>Google/카카오 로그인 선택 시 해당 사업자가 인증을 처리합니다.</li>
+        <li>운영자는 개인정보를 판매하지 않으며, 법령상 요구 또는 이용자 동의 없이는 제3자에게 제공하지 않습니다.</li>
+      </ul>
+      <h3>6. 만 14세 미만 아동</h3>
+      <p>서비스는 <b>만 14세 미만 아동의 가입을 받지 않으며</b>, 아동의 개인정보를 수집하지 않습니다. 만 14세 미만임이 확인되면 계정을 삭제합니다. (개인정보보호법 제22조의2)</p>
+      <h3>7. 이용자의 권리 · 행사 방법</h3>
+      <ul>
+        <li>개인정보 열람·정정·삭제·처리 정지를 요청할 수 있습니다.</li>
+        <li>계정 삭제: <a href="./account-deletion.html" target="_blank" rel="noopener">account-deletion.html</a> 안내 또는 아래 문의처.</li>
+        <li>문의처: <a href="https://github.com/2sellia/Kangtong-plaza/issues" target="_blank" rel="noopener">github.com/2sellia/Kangtong-plaza/issues</a> (운영자 조준오)</li>
+      </ul>
+      <h3>8. 안전성 확보 조치</h3>
+      <p>비밀번호는 Supabase Auth에서 암호화 저장, 통신은 HTTPS, 데이터베이스는 행 수준 보안(RLS)으로 본인 데이터만 접근하도록 설정합니다.</p>
+      <div class="ktl-note">본 방침은 게임 내 [🔐 개인정보처리방침]과 공개 페이지 privacy.html에서 동일하게 확인할 수 있습니다.</div>
+    
+<footer>
+  <a href="./privacy.html">🔐 개인정보처리방침</a>
+  <a href="./terms.html">📜 이용약관</a>
+  <a href="./licenses.html">⚖️ 라이선스</a>
+  <a href="./account-deletion.html">🗑️ 계정 삭제</a>
+</footer>
+</main>
+</body>
+</html>
