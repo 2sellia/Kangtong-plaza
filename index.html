@@ -811,7 +811,8 @@
     pts: 200000, kind: 'gothic', tod: 'night', check: '', relief: '', likes: 0, jackpot: 500, debt: 0, ride: '', rideOwned: ['cart'], rideCol: 0xF59E0B, test10k: true, test200k: true, crew: '무소속', guestbook: {}, houseLikes: {},
     own: [], eq: '', pets: [], pet: '', home: 0, chOwned: [], ownedChars: {}, bestRank: 99, fame: 0, tierRank: 25, fameDate: '', fameToday: 0, // KT-CORELOOP: 누적 명성(티어 기준)
     room: { wall: 'navy', floor: 'slate', walls: ['cream', 'navy'], floors: ['wood', 'slate'], furn: [], placed: [] },
-    stocks: { hold: {}, avg: {} }
+    stocks: { hold: {}, avg: {} },
+    mkt: null // KT-RET30: 깡스닥 오늘의 장 (날짜별 시가/종가)
   };
   let S = JSON.parse(JSON.stringify(DEF));
   try {
@@ -965,10 +966,12 @@
       const pct = ((m.price - m.base) / m.base) * 100;
       if (m.halt === 0 && Math.abs(pct) >= 28) triggerCircuitBreaker(m, pct);
     });
+    try { __ktMktRollClose(); } catch (e) {}
     if (typeof drawBillboard === 'function') drawBillboard();
   }
 
   function tickMarket() {
+    if (!S.mkt || S.mkt.d !== today()) { try { __ktMktDayInit(); if (activeTab === 'stock') renderSheet(); } catch (e) {} }
     let anyHalt = false;
     MK.forEach(m => {
       if (m.halt > 0) { m.halt--; anyHalt = true; return; }
@@ -1005,9 +1008,104 @@
       mkPred = null;
     }
 
+    try { __ktMktRollClose(); __ktMktTickSave = (__ktMktTickSave || 0) + 1; if (__ktMktTickSave % 15 === 0) save(); } catch (e) {}
     if (typeof drawBillboard === 'function') drawBillboard();
     if (activeTab === 'stock') renderSheet();
   }
+
+  // ===== KT-RET30: '오늘의 장' — 깡스닥은 매일 09:00(KST, UTC 00:00) 새 시세로 개장한다 =====
+  // 날짜 문자열로 결정적 시드(해시)를 만들어 시가 갭을 정하므로, 내일 다시 열면
+  // "어제 종가 -> 오늘 시가"가 실제로 달라진다. 서버·보상 구조는 건드리지 않는다.
+  let __ktMktTickSave = 0;
+  function __ktHash32(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function __ktMktGapPct(dayStr, id) { // -6.00% ~ +6.00% 결정적 갭
+    return ((__ktHash32(dayStr + ':' + id) % 1201) - 600) / 100;
+  }
+  function __ktMktOpenPrice(dayStr, m, prev) {
+    const gap = __ktMktGapPct(dayStr, m.id);
+    const blend = prev * 0.85 + m.base * 0.15; // 기준가로 15% 회귀 — 장기 폭주 방지
+    let p = Math.round(blend * (1 + gap / 100));
+    p = Math.max(Math.round(m.base * 0.75), Math.min(Math.round(m.base * 1.25), p)); // 서킷브레이커(±28%) 미리 막음
+    return Math.max(8, p);
+  }
+  function __ktMktBuildHist(dayStr, prev, open) {
+    const n = 12, out = [];
+    let h = __ktHash32(dayStr + ':hist');
+    for (let i = 0; i < n; i++) {
+      h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+      const f = i / (n - 1);
+      const jitter = ((h % 7) - 3) * (1 - f) * 0.6;
+      out.push(Math.max(8, Math.round(prev + (open - prev) * f + jitter)));
+    }
+    out[n - 1] = open;
+    return out;
+  }
+  function __ktMktDayInit() {
+    const d = today();
+    if (S.mkt && S.mkt.d === d) return false;
+    const hasPrev = !!(S.mkt && S.mkt.close && Object.keys(S.mkt.close).length);
+    const prevMap = hasPrev ? {} : null, openMap = {};
+    MK.forEach(m => {
+      let prev = hasPrev && S.mkt.close[m.id] ? Math.round(S.mkt.close[m.id]) : m.base;
+      prev = Math.max(8, prev);
+      if (hasPrev) prevMap[m.id] = prev;
+      const open = __ktMktOpenPrice(d, m, prev);
+      openMap[m.id] = open;
+      m.prev = prev; m.price = open; m.halt = 0;
+      m.hist = __ktMktBuildHist(d, prev, open);
+    });
+    const oldToast = (S.mkt && S.mkt.toastD) || '';
+    S.mkt = { d: d, prev: prevMap, open: openMap, close: Object.assign({}, openMap), toastD: oldToast };
+    try { save(); } catch (e) {}
+    if (S.mkt.toastD !== d) {
+      S.mkt.toastD = d;
+      setTimeout(() => {
+        try {
+          const sm = __ktMktSummary();
+          toast('깡스닥 09:00 개장 — 상승 ' + sm.up + ' / 하락 ' + sm.down + ' · 최대 ' + (sm.top ? sm.top.name : '-') + ' ' + (sm.topGap >= 0 ? '+' : '') + sm.topGap.toFixed(1) + '%');
+        } catch (e) {}
+      }, 1600);
+    }
+    return true;
+  }
+  function __ktMktRollClose() {
+    if (!S.mkt) return;
+    S.mkt.close = S.mkt.close || {};
+    MK.forEach(m => { S.mkt.close[m.id] = m.price; });
+  }
+  function __mkPrev(m) { return (S.mkt && S.mkt.prev && S.mkt.prev[m.id] != null) ? S.mkt.prev[m.id] : m.base; }
+  function __mkOpen(m) { return (S.mkt && S.mkt.open && S.mkt.open[m.id] != null) ? S.mkt.open[m.id] : m.base; }
+  function __mkGap(m) { const pv = __mkPrev(m), op = __mkOpen(m); return Math.max(-99, ((op - pv) / Math.max(1, pv)) * 100); }
+  function __ktMktSummary() {
+    const hasPrev = !!(S.mkt && S.mkt.prev);
+    let up = 0, down = 0, top = null, topGap = -999, prevVal = hasPrev ? 0 : -1;
+    MK.forEach(m => {
+      const pv = hasPrev ? S.mkt.prev[m.id] : m.base;
+      const g = ((m.price - pv) / Math.max(1, pv)) * 100;
+      if (g >= 0) up++; else down++;
+      if (g > topGap) { topGap = g; top = m; }
+      if (hasPrev) prevVal += (S.stocks.hold[m.id] || 0) * pv;
+    });
+    const n = new Date();
+    const nxt = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1, 0, 0, 0) - n.getTime();
+    return { hasPrev, up, down, top, topGap: (top ? topGap : 0), prevVal, next: Math.max(0, nxt) };
+  }
+  function __ktMktFmtCd(ms) {
+    const s2 = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(s2 / 3600), mm = Math.floor((s2 % 3600) / 60), ss = s2 % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  window.__ktMktState = function () {
+    return JSON.parse(JSON.stringify({
+      d: S.mkt && S.mkt.d, hasPrev: !!(S.mkt && S.mkt.prev), prev: S.mkt && S.mkt.prev,
+      open: S.mkt && S.mkt.open, close: S.mkt && S.mkt.close,
+      summary: __ktMktSummary(), prices: MK.map(m => ({ id: m.id, p: m.price, prev: m.prev, h: m.hist.length }))
+    }));
+  };
 
   // ===== 132 BPM 4파트 전개형 페스티벌 EDM 풀세트 엔진 (Web Audio API) =====
   let bgmOn = false, bgmTimer = null, bgmStep = 0, bgmCtx = null;
@@ -4769,9 +4867,17 @@
       });
     } else if (activeTab === 'stock') {
       const totalVal = MK.reduce((s, m) => s + (S.stocks.hold[m.id] || 0) * m.price, 0);
+      const __mkS = __ktMktSummary();
+      const __mkDelta = __mkS.hasPrev ? (totalVal - __mkS.prevVal) : 0;
+      const __mkCol = (v) => v >= 0 ? '#9FD8B5' : '#E58A8A';
       h = hdr('📈 깡스닥 · 실시간 깡통 거래소')
         + (cbAlert ? `<div style="background:rgba(251,113,133,0.18);border:1px solid #FB7185;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;color:#FB7185;margin-bottom:8px">${cbAlert}</div>` : '')
-        + `<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:8px"><span>보유 주식 평가액 <b style="color:var(--accent)">${totalVal}P</b></span><span>20초마다 배당 지급</span></div>`;
+        + `<div style="background:linear-gradient(160deg,rgba(28,24,19,0.96),rgba(12,11,10,0.94));border:1px solid rgba(217,179,106,0.45);border-radius:12px;padding:9px 11px;margin-bottom:8px;color:#F5EEDC">`
+        + `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap"><b style="color:#E8CB8B;font-family:var(--serif);font-size:12.5px">오늘의 장</b><span style="font-size:10.5px;color:#9c9a92">매일 09:00 개장 · 다음 개장까지 <b style="color:#E8CB8B">${__ktMktFmtCd(__mkS.next)}</b></span></div>`
+        + `<div style="font-size:11px;margin-top:5px;color:#D8D2C4">상승 <b style="color:#9FD8B5">${__mkS.up}</b> · 하락 <b style="color:#E58A8A">${__mkS.down}</b> <span style="color:#6f6a60">|</span> 최대 ${__mkS.top ? __mkS.top.name : '-'} <b style="color:${__mkCol(__mkS.topGap)}">${__mkS.topGap >= 0 ? '+' : ''}${__mkS.topGap.toFixed(1)}%</b></div>`
+        + `<div style="font-size:11px;margin-top:2px;color:#D8D2C4">${__mkS.hasPrev ? '내 보유 평가액 <b>' + totalVal + 'P</b> · 어제 종가 대비 <b style="color:' + __mkCol(__mkDelta) + '">' + (__mkDelta >= 0 ? '+' : '') + __mkDelta + 'P</b>' : '내 보유 평가액 <b>' + totalVal + 'P</b> · 오늘 시가 기준'}</div>`
+        + `</div>`
+        + `<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:8px"><span>20초마다 배당 지급</span><span>4초마다 시세 갱신</span></div>`;
       MK.forEach(m => {
         const diff = m.price - m.prev, up = m.price >= m.base;
         const pct = ((m.price - m.base) / m.base) * 100;
@@ -4779,7 +4885,8 @@
         const halted = m.halt > 0;
         h += `<div class="row" style="flex-direction:column;align-items:stretch;gap:7px;${halted ? 'border-color:rgba(251,113,133,0.65)' : ''}">`
           + `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">`
-          + `<div class="info"><b>${m.name} <span style="font-size:10px;color:var(--muted)">${m.cat}</span></b><small style="color:${up ? '#6EE7B7' : '#FB7185'}">${m.price}P (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) · 보유 ${q}주${halted ? ' · 거래정지' : ''}</small></div>`
+          + `<div class="info"><b>${m.name} <span style="font-size:10px;color:var(--muted)">${m.cat}</span></b><small style="color:${up ? '#6EE7B7' : '#FB7185'}">${m.price}P (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) · 보유 ${q}주${halted ? ' · 거래정지' : ''}</small>`
+          + `<div style="font-size:10px;color:#9c9a92;margin-top:2px">${__mkS.hasPrev ? '어제 종가 ' + __mkPrev(m) + 'P → 오늘 시가 ' + __mkOpen(m) + 'P <span style="color:' + __mkCol(__mkGap(m)) + '">(' + (__mkGap(m) >= 0 ? '+' : '') + __mkGap(m).toFixed(1) + '%)</span>' : '오늘 시가 ' + __mkOpen(m) + 'P'}</div></div>`
           + mkSvgChart(m.hist, diff >= 0)
           + `</div>`
           + `<div style="display:flex;gap:5px">`
@@ -5148,6 +5255,11 @@
     }
     if (activeTab === 'rank') renderSheet();
   }, 9000);
+  // 깡스닥 '오늘의 장' 초기화 — 어제 종가(마지막으로 본 시세)를 저장해 두고 오늘 시가를 연다
+  try { __ktMktDayInit(); } catch (e) {}
+  window.addEventListener('pagehide', () => { try { __ktMktRollClose(); save(); } catch (e) {} });
+  window.addEventListener('beforeunload', () => { try { __ktMktRollClose(); save(); } catch (e) {} });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { try { __ktMktRollClose(); save(); } catch (e) {} } });
   // 깡스닥 실시간 가격 틱 (4초마다)
   setInterval(tickMarket, 4000);
   // 주주 배당금 지급 (20초마다 보유 주식 가치의 ~5%, 최소 2P)
