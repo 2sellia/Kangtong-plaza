@@ -453,7 +453,8 @@
     <button data-et="codex" class="chip" style="min-width:0;padding:6px 2px;font-size:10.5px;font-weight:900">📖 도감</button>
   </div>
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.55)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b style="color:#FDE047">📅 한 달(30일) 출석 체크</b><span id="attDayLbl" style="font-size:10.5px;color:#FEF08A">0/30일</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><b style="color:#FDE047">📅 한 달(30일) 출석 체크</b><span id="attDayLbl" style="font-size:10.5px;color:#FEF08A">0/30일</span></div>
+    <div style="font-size:9.5px;color:rgba(254,240,138,0.78);margin-bottom:5px">활동 탭 일일 접속 보너스(+30P)와 별도 수령</div>
     <div id="attGrid30" style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:6px;font-size:9px;text-align:center"></div>
     <button id="attClaimBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#FACC15;color:#FEF08A;font-weight:900">🎁 오늘 출석 보상 받기</button>
     <div id="badgeBox" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-size:10px"></div>
@@ -4765,7 +4766,7 @@
     } else if (activeTab === 'act') {
       const chked = S.check === today();
       h = hdr('🪙 활동 & 포인트 벌기')
-        + `<div class="row"><div class="info"><b>매일 출석 체크</b><small>하루 1번 +30P</small></div><button class="chip ${chked?'':'acc'}" id="aChk" ${chked?'disabled':''}>${chked?'완료':'+30P'}</button></div>`
+        + `<div class="row"><div class="info"><b>일일 접속 보너스 (활동)</b><small>하루 1번 +30P · 이벤트 30일 출석판과 별도</small></div><button class="chip ${chked?'':'acc'}" id="aChk" ${chked?'disabled':''}>${chked?'완료':'+30P'}</button></div>`
         + `<div class="row"><div class="info"><b>깡통 흔들기</b><small>랜덤 10~25P 획득</small></div><button class="chip acc" id="aShake">흔들기</button></div>`
         + `<div class="row"><div class="info"><b>한마디 구걸하기</b><small>동정심으로 +15P</small></div><button class="chip acc" id="aBeg">구걸</button></div>`
         + (S.pts === 0 && S.relief !== today() ? `<button class="big-btn" id="aRelief">긴급 구호금 +20P 받기</button>` : '');
