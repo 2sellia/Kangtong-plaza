@@ -5004,8 +5004,10 @@
       h = hdr('👑 꾸미기 & 캐릭터 상점');
       checkTierUnlocks(true);
       // 상단 현재 착장 / 빠른 미리보기 안내 바!
+      const __ktIsHFEq = (S.kind === 'midnight' || S.kind === 'burgundy' || S.kind === 'ivory');
+      const __ktEqLabel = S.eq ? (__ktIsHFEq ? ' · 전용 의상(액세서리 미표시)' : ' · ' + (ACC_ICON[S.eq]||'') + ' 장착') : '';
       h += `<div style="background:rgba(30,41,59,0.92);border:1px solid rgba(250,204,21,0.45);border-radius:12px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px">`
-        + `<div style="font-size:11px;color:#F8FAFC"><b>현재:</b> ${CH_ICON[S.kind]?CH_ICON[S.kind][0]:'🧍'} ${CH_NAMES[S.kind]||S.kind} ${S.eq ? '· ' + (ACC_ICON[S.eq]||'') + ' 장착' : ''}</div>`
+        + `<div style="font-size:11px;color:#F8FAFC"><b>현재:</b> ${CH_ICON[S.kind]?CH_ICON[S.kind][0]:'🧍'} ${CH_NAMES[S.kind]||S.kind}${__ktEqLabel}</div>`
         + `<span style="font-size:10px;color:#FDE047;font-weight:800">미리보기 탭 → 10초 광장!</span></div>`;
       h += `<div style="font-size:11px;font-weight:800;color:#FEF08A;margin:4px 0 6px">🧍 캐릭터 · 스킨 <span style="color:#94A3B8;font-weight:600">무료 3종 · 티어 해금 5종 · P 상점</span></div><div style="font-size:10px;color:#94A3B8;margin:-2px 0 6px">내 최고 티어 ${getTierMeta(S.bestRank || 99).label} · 티어를 올리면 캐릭터가 한 종씩 해금!</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">`;
       CHAR_SHOP.forEach(([k, n, p, tierReq]) => {
