@@ -310,7 +310,7 @@
 
       // 코르셋 보디스
       body.add(__ktHFLathe([[0.092, 1.385], [0.103, 1.44], [0.097, 1.50], [0.112, 1.56], [0.136, 1.62], [0.148, 1.68], [0.147, 1.73], [0.141, 1.748]], 0.74, velvet, 24));
-      [-1, 1].forEach(sd => A(body, __ktHFSph(), velvet2, sd * 0.056, 1.652, 0.068, 0, 0, 0, 0.058, 0.052, 0.044));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), velvet2, sd * 0.05, 1.647, 0.06, 0, 0, 0, 0.052, 0.044, 0.03));
       // 오프숄더 러플 네크라인 + 라벤더 레이스
       body.add(__ktHFSkirt({ topY: 1.768, hemY: 1.696, topR: 0.132, hemR: 0.172, mat: velvet2, pleats: 14, amp: 0.06, wave: 0.012, seg: 44, zScale: 0.74 }));
       const nkLace = __ktHFRing(0.179, 0.008, 0.74, laceLav); nkLace.position.y = 1.698; body.add(nkLace);
@@ -340,8 +340,8 @@
         const al = __ktHFRing(0.07, 0.006, 1, laceLav); al.position.y = -0.053; arm.add(al);
         A(arm, __ktHFCyl(0.05, 0.043, 0.265, 12), velvet, 0, -0.2075, 0);
         A(elbow, __ktHFCyl(0.043, 0.036, 0.24, 12), velvet, 0, -0.115, 0);
-        A(elbow, __ktHFCyl(0.037, 0.098, 0.15, 16, true), velvet2, 0, -0.285, 0);
-        const cl = __ktHFRing(0.098, 0.009, 1, laceLav); cl.position.y = -0.36; elbow.add(cl);
+        A(elbow, __ktHFCyl(0.037, 0.08, 0.125, 16, true), velvet2, 0, -0.275, 0);
+        const cl = __ktHFRing(0.08, 0.008, 1, laceLav); cl.position.y = -0.336; elbow.add(cl);
         const cg = __ktHFRing(0.04, 0.006, 1, silver); cg.position.y = -0.225; elbow.add(cg);
       });
 
@@ -407,12 +407,12 @@
       A(body, __ktHFBox(0.06, 0.012, 0.045), shirt, 0.034, 1.888, 0.05, 0.35, -0.35, 0.5);
       // 버건디 니트 베스트
       body.add(__ktHFLathe([[0.099, 1.4], [0.107, 1.45], [0.104, 1.51], [0.119, 1.57], [0.142, 1.63], [0.153, 1.69], [0.151, 1.74], [0.144, 1.778]], 0.76, vest, 24));
-      [-1, 1].forEach(sd => A(body, __ktHFSph(), vest, sd * 0.052, 1.649, 0.062, 0, 0, 0, 0.052, 0.047, 0.036));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), vest, sd * 0.05, 1.647, 0.06, 0, 0, 0, 0.052, 0.044, 0.03));
       const vHem = __ktHFRing(0.108, 0.015, 0.77, vestRib); vHem.position.y = 1.406; body.add(vHem);
       const vNeck = __ktHFRing(0.146, 0.011, 0.76, vestRib); vNeck.position.y = 1.772; body.add(vNeck);
       // 흰 셔츠 V 네크 인서트 + 리본 타이
-      const vShape = new THREE.Mesh(__ktHF.geo('hfV', () => new THREE.ConeGeometry(0.068, 0.19, 3)), shirt);
-      vShape.position.set(0, 1.72, 0.114); vShape.rotation.set(Math.PI, 0, 0); vShape.scale.set(1, 1, 0.1);
+      const vShape = new THREE.Mesh(__ktHF.geo('hfV', () => new THREE.ConeGeometry(0.06, 0.16, 3)), shirt);
+      vShape.position.set(0, 1.725, 0.112); vShape.rotation.set(Math.PI, 0, 0); vShape.scale.set(1, 1, 0.045);
       body.add(vShape);
       __ktHFBow(body, ribbonBlk, 0, 1.852, 0.066, 0.05);
       // 셔츠 칼라 세로 주름(버튼 플래킷)
@@ -453,7 +453,7 @@
       for (let i = -3; i <= 3; i++) {
         const bx = i * 0.03;
         const bz = Math.sqrt(Math.max(0.0001, 0.1426 * 0.1426 * 0.9 - bx * bx)) * 0.95 + 0.004;
-        __ktHFStrand(head, hairMat, bx, 0.112, bz, 0.12 + (i % 2 === 0 ? 0 : 0.006), 0.035, 0.42, -0.12, bx * 2.4, 0, 0, 0.62);
+        __ktHFStrand(head, hairMat, bx, 0.116, bz, 0.102 + (i % 2 === 0 ? 0 : 0.005), 0.035, 0.42, -0.12, bx * 2.4, 0, 0, 0.62);
       }
       [-1, 1].forEach(sd => {
         // 히메 사이드 컷 (일자로 떨어지는 옆머리)
@@ -484,7 +484,7 @@
 
       // 아이보리 코르셋 보디스
       body.add(__ktHFLathe([[0.093, 1.385], [0.104, 1.44], [0.099, 1.5], [0.114, 1.56], [0.138, 1.62], [0.149, 1.68], [0.148, 1.735], [0.146, 1.758]], 0.75, ivory, 24));
-      [-1, 1].forEach(sd => A(body, __ktHFSph(), ivory2, sd * 0.052, 1.649, 0.062, 0, 0, 0, 0.052, 0.047, 0.036));
+      [-1, 1].forEach(sd => A(body, __ktHFSph(), ivory2, sd * 0.05, 1.647, 0.06, 0, 0, 0, 0.052, 0.044, 0.03));
       // 상단 러플 + 골드 파이핑
       body.add(__ktHFSkirt({ topY: 1.775, hemY: 1.72, topR: 0.135, hemR: 0.158, mat: ivory2, pleats: 16, amp: 0.05, wave: 0.01, seg: 44, zScale: 0.75 }));
       const topGold = __ktHFRing(0.137, 0.008, 0.75, gold); topGold.position.y = 1.773; body.add(topGold);
@@ -515,8 +515,8 @@
         __ktHFAddRing(arm, 0.036, 0.008, 1, ribbonBlk, -0.245);
         __ktHFBow(arm, ribbonBlk, sd * 0.044, -0.24, 0.01, 0.022, 0, sd * -0.4);
         A(elbow, __ktHFCyl(0.046, 0.06, 0.2, 12), chiffon, 0, -0.13, 0);
-        A(elbow, __ktHFCyl(0.05, 0.088, 0.1, 16, true), ivory, 0, -0.29, 0);
-        __ktHFAddRing(elbow, 0.088, 0.007, 1, ribbonBlk, -0.338);
+        A(elbow, __ktHFCyl(0.05, 0.09, 0.105, 16, false), ivory, 0, -0.288, 0);
+        __ktHFAddRing(elbow, 0.09, 0.007, 1, ribbonBlk, -0.339);
         __ktHFBow(elbow, ribbonBlk, sd * 0.086, -0.335, 0.02, 0.028, 0, sd * -0.3);
       });
 
