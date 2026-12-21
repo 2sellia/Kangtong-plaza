@@ -228,15 +228,16 @@
     const M = __ktHFM, A = __ktHFAdd;
     const isM = kind === 'midnight', isB = kind === 'burgundy', isI = kind === 'ivory';
     const pal = isM
-      ? { skin: 0xF6E4DC, eye: 0x8E6FE0, eyeDark: 0x2E1D55, lip: 0xC06A86, brow: 0x7C7396, hair: 0xB9B0D8, hairHi: 0xE2DCF5, lash: 0x1A1422 }
+      ? { skin: 0xF6E4DC, eye: 0x8E6FE0, eyeDark: 0x2E1D55, lip: 0xC06A86, brow: 0x7C7396, hair: 0xB9B0D8, hairHi: 0xE2DCF5, hairDk: 0xA39AC6, lash: 0x1A1422 }
       : (isB
-        ? { skin: 0xF8E8DE, eye: 0xC23048, eyeDark: 0x4A0C16, lip: 0xBA5E70, brow: 0x262530, hair: 0x15151E, hairHi: 0x272E4E, lash: 0x0E0D14 }
-        : { skin: 0xF7E6DA, eye: 0x5EA0DA, eyeDark: 0x1E3F6B, lip: 0xD48E94, brow: 0xB8965A, hair: 0xE4C98A, hairHi: 0xF5E4B8, lash: 0x3A2E22 });
+        ? { skin: 0xF8E8DE, eye: 0xC23048, eyeDark: 0x4A0C16, lip: 0xBA5E70, brow: 0x262530, hair: 0x15151E, hairHi: 0x272E4E, hairDk: 0x0F0F16, lash: 0x0E0D14 }
+        : { skin: 0xF7E6DA, eye: 0x5EA0DA, eyeDark: 0x1E3F6B, lip: 0xD48E94, brow: 0xB8965A, hair: 0xE4C98A, hairHi: 0xF5E4B8, hairDk: 0xD2B374, lash: 0x3A2E22 });
     body.position.y = 0;
     const skin = M(pal.skin, { r: 0.62, sl: 0.14 });
     const gold = M(0xD9B36A, { r: 0.22, m: 0.9, sl: 0.24 });
     const hairMat = M(pal.hair, { r: 0.38, m: 0.08, sl: 0.13 });
     const hairHiMat = M(pal.hairHi, { r: 0.32, m: 0.12, sl: 0.15 });
+    const hairDkMat = M(pal.hairDk || pal.hair, { r: 0.42, m: 0.06, sl: 0.1 });
 
     // ---------- 골격: 몸통/목/어깨 ----------
     A(body, __ktHFSph(), M(0x1A1622, { r: 0.7, sl: 0.08 }), 0, 1.285, 0, 0, 0, 0, 0.133, 0.13, 0.096); // 골반(속옷 톤)
@@ -365,22 +366,22 @@
 
       // 머리카락: 실버 라벤더 롱 + 커튼 앞머리 + 레이어드
       __ktHFHairCap(head, hairMat);
-      __ktHFBackHair(head, hairMat, 0.82, 0.13, 0.162, Math.PI * 0.46, Math.PI * 1.08, 0.58);
+      __ktHFBackHair(head, hairDkMat, 0.82, 0.13, 0.162, Math.PI * 0.46, Math.PI * 1.08, 0.58);
       [-1, 1].forEach(sd => {
         // 앞쪽 가슴까지 흐르는 사이드 롱 락
-        __ktHFStrand(head, hairMat, sd * 0.134, 0.06, 0.036, 0.76, 0.036, 0.55, 0.02, 0, sd * -0.06, sd * 0.05);
-        __ktHFStrand(head, hairHiMat, sd * 0.12, 0.04, 0.062, 0.54, 0.018, 0.5, 0.02, 0, sd * -0.04, sd * 0.03);
+        __ktHFStrand(head, hairMat, sd * 0.134, 0.06, 0.036, 0.76, 0.034, 0.55, 0.02, 0, sd * -0.06, sd * 0.05);
+        __ktHFStrand(head, hairHiMat, sd * 0.12, 0.04, 0.062, 0.54, 0.016, 0.5, 0.02, 0, sd * -0.04, sd * 0.03);
         // 커튼 앞머리 (이마를 덮고 옆으로 흐르는 실루엣)
-        __ktHFStrand(head, hairMat, sd * 0.02, 0.134, 0.112, 0.225, 0.05, 0.42, -0.16, 0, sd * 0.24, sd * 0.04);
-        __ktHFStrand(head, hairMat, sd * 0.076, 0.13, 0.104, 0.175, 0.038, 0.42, -0.14, sd * 0.3, sd * 0.5, sd * 0.03);
-        __ktHFStrand(head, hairHiMat, sd * 0.042, 0.136, 0.116, 0.16, 0.016, 0.42, -0.17, 0, sd * 0.3, sd * 0.02);
-        __ktHFStrand(head, hairMat, sd * 0.006, 0.132, 0.12, 0.135, 0.022, 0.42, -0.19, 0, sd * 0.06, 0);
+        __ktHFStrand(head, hairMat, sd * 0.02, 0.113, 0.106, 0.205, 0.048, 0.42, -0.13, 0, sd * 0.24, sd * 0.04);
+        __ktHFStrand(head, hairMat, sd * 0.076, 0.11, 0.098, 0.16, 0.036, 0.42, -0.12, sd * 0.3, sd * 0.5, sd * 0.03);
+        __ktHFStrand(head, hairHiMat, sd * 0.042, 0.114, 0.108, 0.145, 0.015, 0.42, -0.14, 0, sd * 0.3, sd * 0.02);
+        __ktHFStrand(head, hairMat, sd * 0.006, 0.112, 0.112, 0.125, 0.022, 0.42, -0.16, 0, sd * 0.06, 0);
         // 옆/뒤 레이어드 팁
         __ktHFStrand(head, hairMat, sd * 0.15, -0.02, -0.075, 0.7, 0.05, 0.55, 0.03, 0, sd * 0.05, sd * 0.06);
         __ktHFStrand(head, hairHiMat, sd * 0.09, -0.05, -0.15, 0.72, 0.045, 0.45, -0.02, 0, sd * 0.02, sd * 0.03);
-        __ktHFStrand(head, hairMat, sd * 0.04, -0.05, -0.165, 0.76, 0.05, 0.45, -0.03, 0, sd * 0.015, sd * 0.02);
+        __ktHFStrand(head, hairDkMat, sd * 0.04, -0.05, -0.16, 0.76, 0.05, 0.45, -0.03, 0, sd * 0.015, sd * 0.02);
       });
-      __ktHFStrand(head, hairMat, 0, -0.05, -0.175, 0.78, 0.055, 0.45, -0.03, 0, 0, 0);
+      __ktHFStrand(head, hairDkMat, 0, -0.05, -0.17, 0.78, 0.055, 0.45, -0.03, 0, 0, 0);
       // 반묶음 트위스트 + 리본
       for (let i = -2; i <= 2; i++) A(head, __ktHFSphLo(), hairHiMat, i * 0.045, 0.045, -0.145 + Math.abs(i) * 0.014, 0, 0, 0, 0.026, 0.026, 0.03);
       __ktHFBow(head, silver, 0, 0.02, -0.172, 0.04, 0, 0);
@@ -424,7 +425,7 @@
 
       // 팔: 흰 긴소매 + 커프스
       [[armL, elbowL, -1], [armR, elbowR, 1]].forEach(([arm, elbow, sd]) => {
-        A(arm, __ktHFSph(), shirt, 0, -0.035, 0, 0, 0, 0, 0.052, 0.066, 0.052);
+        A(arm, __ktHFSph(), shirt, 0, -0.045, 0, 0, 0, 0, 0.048, 0.058, 0.048);
         A(arm, __ktHFCyl(0.046, 0.04, 0.28, 12), shirt, 0, -0.2, 0);
         A(elbow, __ktHFCyl(0.042, 0.036, 0.25, 12), shirt, 0, -0.12, 0);
         A(elbow, __ktHFCyl(0.043, 0.046, 0.06, 12), shirtShade, 0, -0.295, 0);
@@ -447,12 +448,12 @@
 
       // 머리카락: 흑발 히메컷 + 블루 하이라이트 + 금 장식
       __ktHFHairCap(head, hairMat);
-      __ktHFBackHair(head, hairMat, 0.8, 0.128, 0.152, Math.PI * 0.46, Math.PI * 1.08, 0.56);
+      __ktHFBackHair(head, hairDkMat, 0.8, 0.128, 0.152, Math.PI * 0.46, Math.PI * 1.08, 0.56);
       // 일자 앞머리 (7가닥 — 겹치도록 폭을 넓혀 빈틈 없는 히메컷)
       for (let i = -3; i <= 3; i++) {
         const bx = i * 0.03;
-        const bz = Math.sqrt(Math.max(0.0001, 0.1426 * 0.1426 * 0.9 - bx * bx)) * 0.95 + 0.012;
-        __ktHFStrand(head, hairMat, bx, 0.13, bz, 0.13 + (i % 2 === 0 ? 0 : 0.006), 0.035, 0.42, -0.14, bx * 2.4, 0, 0, 0.62);
+        const bz = Math.sqrt(Math.max(0.0001, 0.1426 * 0.1426 * 0.9 - bx * bx)) * 0.95 + 0.004;
+        __ktHFStrand(head, hairMat, bx, 0.112, bz, 0.12 + (i % 2 === 0 ? 0 : 0.006), 0.035, 0.42, -0.12, bx * 2.4, 0, 0, 0.62);
       }
       [-1, 1].forEach(sd => {
         // 히메 사이드 컷 (일자로 떨어지는 옆머리)
@@ -462,7 +463,7 @@
         __ktHFStrand(head, hairMat, sd * 0.146, -0.02, -0.08, 0.72, 0.05, 0.5, 0.03, 0, sd * 0.04, sd * 0.04, 0.35);
         __ktHFStrand(head, hairHiMat, sd * 0.098, -0.04, -0.145, 0.68, 0.012, 0.4, -0.02, 0, sd * 0.02, sd * 0.02, 0.3);
       });
-      __ktHFStrand(head, hairMat, 0, -0.04, -0.165, 0.76, 0.06, 0.42, -0.03, 0, 0, 0, 0.4);
+      __ktHFStrand(head, hairDkMat, 0, -0.04, -0.162, 0.76, 0.06, 0.42, -0.03, 0, 0, 0, 0.4);
       // 캔자시(금 머리핀 + 버건디 젬)
       A(head, __ktHFBox(0.012, 0.1, 0.012), gold, -0.142, 0.045, 0.066, 0, 0, 0.55);
       A(head, __ktHFBox(0.012, 0.07, 0.012), gold, -0.162, 0.03, 0.052, 0, 0, 0.2);
@@ -509,8 +510,8 @@
 
       // 팔: 오프숄더 러플 + 시폰 퍼프 소매 + 나팔 커프스 + 블랙 리본
       [[armL, elbowL, -1], [armR, elbowR, 1]].forEach(([arm, elbow, sd]) => {
-        arm.add(__ktHFSkirt({ topY: -0.005, hemY: -0.062, topR: 0.044, hemR: 0.07, mat: ivory, pleats: 8, amp: 0.09, wave: 0.01, seg: 28, zScale: 1 }));
-        A(arm, __ktHFSph(), chiffon, 0, -0.155, 0, 0, 0, 0, 0.058, 0.1, 0.058);
+        arm.add(__ktHFSkirt({ topY: 0.004, hemY: -0.052, topR: 0.042, hemR: 0.065, mat: ivory, pleats: 8, amp: 0.09, wave: 0.01, seg: 28, zScale: 1 }));
+        A(arm, __ktHFSph(), chiffon, 0, -0.16, 0, 0, 0, 0, 0.054, 0.095, 0.054);
         __ktHFAddRing(arm, 0.036, 0.008, 1, ribbonBlk, -0.245);
         __ktHFBow(arm, ribbonBlk, sd * 0.044, -0.24, 0.01, 0.022, 0, sd * -0.4);
         A(elbow, __ktHFCyl(0.046, 0.06, 0.2, 12), chiffon, 0, -0.13, 0);
@@ -546,16 +547,16 @@
 
       // 머리카락: 금발 + 센터파트 앞머리 + 양갈래 땋은머리 + 블랙 리본
       __ktHFHairCap(head, hairMat);
-      __ktHFBackHair(head, hairMat, 0.5, 0.128, 0.15, Math.PI * 0.46, Math.PI * 1.08, 0.56);
+      __ktHFBackHair(head, hairDkMat, 0.5, 0.128, 0.15, Math.PI * 0.46, Math.PI * 1.08, 0.56);
       [-1, 1].forEach(sd => {
         // 센터파트 앞머리 (옆으로 흐르는 커튼 뱅)
-        __ktHFStrand(head, hairMat, sd * 0.022, 0.134, 0.112, 0.215, 0.05, 0.42, -0.16, 0, sd * 0.3, sd * 0.045);
-        __ktHFStrand(head, hairHiMat, sd * 0.082, 0.13, 0.102, 0.175, 0.04, 0.42, -0.14, sd * 0.3, sd * 0.54, sd * 0.035);
-        __ktHFStrand(head, hairMat, sd * 0.006, 0.132, 0.12, 0.13, 0.022, 0.42, -0.19, 0, sd * 0.07, 0);
-        __ktHFStrand(head, hairMat, sd * 0.118, 0.09, 0.08, 0.3, 0.026, 0.5, -0.08, 0, sd * 0.12, sd * 0.03);
+        __ktHFStrand(head, hairMat, sd * 0.022, 0.113, 0.106, 0.2, 0.048, 0.42, -0.13, 0, sd * 0.3, sd * 0.045);
+        __ktHFStrand(head, hairHiMat, sd * 0.082, 0.11, 0.096, 0.16, 0.038, 0.42, -0.12, sd * 0.3, sd * 0.54, sd * 0.035);
+        __ktHFStrand(head, hairMat, sd * 0.006, 0.112, 0.112, 0.12, 0.022, 0.42, -0.16, 0, sd * 0.07, 0);
+        __ktHFStrand(head, hairMat, sd * 0.118, 0.08, 0.08, 0.3, 0.026, 0.5, -0.08, 0, sd * 0.12, sd * 0.03);
         // 뒤 풍성한 레이어드
         __ktHFStrand(head, hairMat, sd * 0.152, -0.01, -0.08, 0.56, 0.05, 0.55, 0.03, 0, sd * 0.04, sd * 0.05);
-        __ktHFStrand(head, hairHiMat, sd * 0.08, -0.05, -0.155, 0.5, 0.045, 0.45, -0.03, 0, sd * 0.02, sd * 0.03);
+        __ktHFStrand(head, hairDkMat, sd * 0.08, -0.05, -0.15, 0.5, 0.045, 0.45, -0.03, 0, sd * 0.02, sd * 0.03);
         // 양갈래 땋은머리 (머리 옆 → 어깨 앞 → 허리)
         const pts = __ktHFPath([sd * 0.136, 0.012, 0.035], [sd * 0.168, -0.3, 0.105], [sd * 0.148, -0.74, 0.09], 13);
         __ktHFBraid(head, hairMat, hairHiMat, pts, 0.025);
