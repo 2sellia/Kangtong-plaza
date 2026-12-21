@@ -5195,7 +5195,7 @@
       ];
       h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:6px">`;
       HOUSES.forEach(([n,p,desc], i) => {
-        const [grade, col, ico, rent] = REALTY_META[i] || ['일반', '#64748B', '🏠', '+0P/분'];
+        const [grade, col, ico] = REALTY_META[i] || ['일반', '#64748B', '🏠'];
         const owned = i <= S.home, cur = i === S.home, next = i === S.home + 1;
         h += `<div style="background:linear-gradient(160deg,rgba(15,23,42,0.92),rgba(30,41,59,0.78));border:1.5px solid ${cur?'#FACC15':(owned?col:'rgba(255,255,255,0.14)')};border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:5px;box-shadow:${cur?'0 0 18px rgba(250,204,21,0.35)':'none'}">`
           + `<div style="display:flex;justify-content:space-between;align-items:center">`
@@ -5204,7 +5204,7 @@
           + `</div>`
           + `<div style="font-size:13px;font-weight:900;color:#FFF8EC">${n}</div>`
           + `<div style="font-size:10px;color:#94A3B8;line-height:1.25;min-height:24px">${desc}</div>`
-          + `<div style="font-size:10px;font-weight:800;color:#6EE7B7">💰 임대수익 ${rent}</div>`
+          + `<div style="font-size:10px;font-weight:700;color:#C9B38A">🏠 주거 ${i + 1}/${HOUSES.length}단계 · 임대수익 준비 중</div>`
           + `<div style="display:flex;gap:4px">`
           + (!cur ? `<button class="chip" data-prev-hi="${i}" style="padding:5px 7px;font-size:10px;min-width:0">👁️</button>` : '')
           + (owned
