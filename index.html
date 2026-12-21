@@ -2208,10 +2208,10 @@
 
   // ===== 초대형 메인 전광판 (BIG WIN / 잭팟 당첨자) =====
   const BIG_WINS = [
-    { name: '말랑킹', label: '황금깡통 룰렛 x8', amt: 400 },
+    { name: '말랑킹', label: '황금깡통 룰렛 적중', amt: 400 },
     { name: '구름요정', label: '홀짝 딱 7 적중', amt: 225 },
     { name: '도토리부자', label: '깡스닥 급등 매도', amt: 185 },
-    { name: '냥냥타워', label: '동전 앞면 올인', amt: 160 }
+    { name: '냥냥타워', label: '동전 앞면 연승', amt: 160 }
   ];
   const jCanvas = document.createElement('canvas'); jCanvas.width = 1024; jCanvas.height = 512;
   const jCtx = jCanvas.getContext('2d');
@@ -4011,7 +4011,7 @@
     canIn.position.set(0.55, 0.44 * canS, 0.92); canIn.rotation.z = 0.22; group.add(canIn);
 
     // 팻말 문구 (단계별!)
-    const signTxt = lv === 3 ? '전 재산 탕진' : (lv === 2 ? '한푼만..' : '살려주세요');
+    const signTxt = lv === 3 ? '깡통 비었어요' : (lv === 2 ? '한푼만..' : '살려주세요');
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.1, 6), new THREE.MeshBasicMaterial({ color: 0x78350F }));
     pole.position.set(-0.72, 0.55, 0.75); group.add(pole);
     const scv = document.createElement('canvas'); scv.width = 180; scv.height = 84;
@@ -4266,10 +4266,10 @@
   const kinds = ['blob', 'acorn', 'cloud', 'cat', 'potato', 'duck', 'sweetpotato'];
   const npcNames = ['말랑킹','도토리부자','구름요정','냥냥타워','감자대장','깡통헌터','별똥러버','졸린슬라임','네온토끼','힙합고양이','골드피그','룰렛장인','달빛여우','불꽃오리','미러볼킹','주사위신','밤하늘','캔디팝','로켓개구리','치즈냥','버섯돌이','디제이곰','새벽감성','눈물깡통','파산요정','거지대장'];
   const npcPtsList = [640,420,260,175,120,75,45,38,35,32,28,25,24,22,20,19,18,16,15,14,13,12,11,7,2,5];
-  const npcFavs = ['황금깡통 룰렛','홀짝 주사위','깡스닥 급등주','동전 올인','1:1 PvP'];
+  const npcFavs = ['황금깡통 룰렛','홀짝 주사위','깡스닥 급등주','동전 연승','1:1 대결'];
   const beggarQuotes = {
     '눈물깡통': '한 푼만 줍쇼... EDM 들으면서 우는 중 😭',
-    '파산요정': '룰렛 황금깡통에 전 재산 탕진했어요...',
+    '파산요정': '오늘 대결 티켓 다 써버렸어요...',
     '거지대장': '엄마 미안해... 주식 풀매수했어 🥫'
   };
   for (let i = 0; i < 26; i++) {
@@ -5321,7 +5321,7 @@
       jFlash++;
       if (Math.random() < 0.28) {
         const names = ['말랑킹', '도토리부자', '구름요정', '냥냥타워', '감자대장', '깡통헌터'];
-        const labels = ['황금깡통 룰렛 x8', '홀짝 딱 7 적중', '동전 올인 승리', '깡스닥 급등 매도'];
+        const labels = ['황금깡통 룰렛 적중', '홀짝 딱 7 적중', '동전 대결 승리', '깡스닥 급등 매도'];
         const amt = 80 + Math.floor(Math.random() * 320);
         pushBigWin(names[Math.floor(Math.random() * names.length)], labels[Math.floor(Math.random() * labels.length)], amt);
       } else drawMainJackpot();
@@ -5400,7 +5400,7 @@
   }
   pushChat('시스템', '깡통광장 페스티벌 전체 채팅에 오신 걸 환영해요!', '#FCA311', 'all');
   pushChat('말랑킹', '오늘 황금깡통주 분위기 미쳤다 🔥', '#00F5D4', 'all');
-  pushChat('구름요정', '50P PvP 대결 뜰 사람 손!', '#F9A8D4', 'all');
+  pushChat('구름요정', '가위바위보 한 판 뜰 사람 손!', '#F9A8D4', 'all');
   pushChat('길드마스터', '길드 채널에 오신 걸 환영해요! 오늘 레이드 모임 있어요 🛡️', '#60A5FA', 'guild');
   pushChat('시스템', '친한 친구들과 여기서 따로 수다 떨어 보세요! 👥', '#A7F3D0', 'friend');
   document.querySelectorAll('#chatTabs button').forEach(btn => {
@@ -5457,7 +5457,7 @@
     if (Date.now() < begCd) { toast('잠깐 눈치 보고 다시 구걸해요! (쿨타임)'); return; }
     begCd = Date.now() + 10000;
     meBegUntil = Date.now() + 3600;
-    const shouts = ['한 푼만 줍쇼... 전 재산 탕진했어요 😭', '누구 5P만 적선해주실 천사님..', '오늘 룰렛에서 전 재산 날렸습니다 살려주세요 🥫'];
+    const shouts = ['한 푼만 줍쇼... 깡통이 텅 비었어요 😭', '누구 5P만 적선해주실 천사님..', '오늘 티켓 5장 다 써버렸습니다 살려주세요 🥫'];
     pushChat('🥫 ★ 나 (구걸)', shouts[Math.floor(Math.random() * shouts.length)], '#FACC15');
     toast('🙏 광장에 구걸 외쳤어요... 누군가 줄지 지켜보는 중');
     const waitMs = 2400 + Math.floor(Math.random() * 2200);
@@ -5489,7 +5489,7 @@
     '이번 EDM 빌드업 개지리네',
     '도토리바이오 저점 매수 타이밍인가',
     '1위 말랑킹 뱃지 간지 봐라...',
-    '저랑 주사위 20P 한 판 뜨실 분?',
+    '저랑 주사위 한 판 뜨실 분?',
     '서킷브레이커 또 터졌네ㄷㄷ',
     '전광판 2배로 커져서 속이 다 시원함'
   ];
@@ -6983,8 +6983,8 @@
   // ===== 🎰 VIP 카지노 3D 파빌리온 + 바깥쪽 워프 포탈 3개 + 독립 3D 카지노 룸(sceneCasino)! =====
   const __ktCasinoZones = [
     { id: 'dice',     title: '🎲 홀짝 VIP', sub: '주사위 딱 7', x: -31, z: -28, px: -31, pz: -28, bx: -31, bz: -28, col: '#38BDF8', hex: 0x38BDF8, bgHex: 0x061326, hist: ['홀', '짝', '7', '홀'], top: [['★ 나', 200000], ['구름요정', 2250], ['도토리부자', 1450]] },
-    { id: 'coin',     title: '🪙 동전 VIP', sub: '앞/뒤 x1.95', x: 31,  z: -28, px: 31,  pz: -28, bx: 31,  bz: -28, col: '#FB7185', hex: 0xFB7185, bgHex: 0x200816, hist: ['앞', '앞', '뒤', '앞'], top: [['★ 나', 200000], ['도토리부자', 1600], ['감자대장', 980]] },
-    { id: 'roulette', title: '🎰 룰렛 VIP', sub: '황금깡통 x8', x: 31,  z: 28,  px: 31,  pz: 28,  bx: 31,  bz: 28,  col: '#FACC15', hex: 0xFACC15, bgHex: 0x1A1204, hist: ['x2', '꽝', 'x8', 'x2'], top: [['★ 나', 200000], ['말랑킹', 1840], ['냥냥타워', 1220]] }
+    { id: 'coin',     title: '🪙 동전 VIP', sub: '앞/뒤 대결', x: 31,  z: -28, px: 31,  pz: -28, bx: 31,  bz: -28, col: '#FB7185', hex: 0xFB7185, bgHex: 0x200816, hist: ['앞', '앞', '뒤', '앞'], top: [['★ 나', 200000], ['도토리부자', 1600], ['감자대장', 980]] },
+    { id: 'roulette', title: '🎰 룰렛 VIP', sub: '황금깡통 도전', x: 31,  z: 28,  px: 31,  pz: 28,  bx: 31,  bz: 28,  col: '#FACC15', hex: 0xFACC15, bgHex: 0x1A1204, hist: ['x2', '꽝', 'x8', 'x2'], top: [['★ 나', 200000], ['말랑킹', 1840], ['냥냥타워', 1220]] }
   ];
   const sceneCasino = new THREE.Scene();
   sceneCasino.background = new THREE.Color(0x130A06);
@@ -7359,7 +7359,7 @@
   const __casinoHud = document.createElement('div');
   __casinoHud.id = 'casinoRoomHud';
   __casinoHud.style.cssText = 'display:none;position:fixed;top:196px;left:50%;transform:translateX(-50%);z-index:26;gap:6px;align-items:center;white-space:nowrap;max-width:94vw;background:rgba(9,13,24,0.94);border:1.5px solid #FACC15;border-radius:999px;padding:5px 10px;color:#FEF08A;font-size:11.5px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,0.45)';
-  __casinoHud.innerHTML = `<span id="casinoHudTitle" style="white-space:nowrap">🎰 VIP</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:5px 11px;font-weight:900;white-space:nowrap;cursor:pointer">배팅</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.18);color:#FFF;border:0;border-radius:999px;padding:5px 10px;font-weight:800;white-space:nowrap;cursor:pointer">🏛️ 광장</button>`;
+  __casinoHud.innerHTML = `<span id="casinoHudTitle" style="white-space:nowrap">🎰 VIP</span><button id="casinoHudBet" style="background:#FCA311;color:#0F172A;border:0;border-radius:999px;padding:5px 11px;font-weight:900;white-space:nowrap;cursor:pointer">대결</button><button id="casinoHudExit" style="background:rgba(255,255,255,0.18);color:#FFF;border:0;border-radius:999px;padding:5px 10px;font-weight:800;white-space:nowrap;cursor:pointer">🏛️ 광장</button>`;
   document.body.appendChild(__casinoHud);
   document.getElementById('casinoHudBet').onclick = () => { betMode = window.__curCasinoZoneId || 'roulette'; activeTab = 'act'; setTab('act'); };
   document.getElementById('casinoHudExit').onclick = () => { viewMode = 'plaza'; __casinoHud.style.display = 'none'; if (document.getElementById('modeBadge')) document.getElementById('modeBadge').textContent = '광장'; toast('🏛️ 광장으로 돌아왔어요!'); };
@@ -7853,7 +7853,7 @@
           <div style="font-size:16px;font-weight:900;color:#38BDF8;margin-bottom:6px">내 점수: ${myNick()} (${myPts}점)</div>
           <div id="pmAnimStage" style="min-height:46px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#FEF08A;background:rgba(15,23,42,0.8);border-radius:12px;margin-bottom:7px;padding:6px">${lastMsg || '🎲 내 선택!'}</div>
           <div style="display:flex;gap:4px;justify-content:center;margin-bottom:7px">
-            ${[20, 50, 'all'].map(a => `<button class="chip ${stake===a?'acc':''}" data-ps="${a}" style="min-width:0;padding:4px 10px;font-size:11px">${a==='all'?'올인!':a+'점'}</button>`).join('')}
+            ${[20, 50, 'all'].map(a => `<button class="chip ${stake===a?'acc':''}" data-ps="${a}" style="min-width:0;padding:4px 10px;font-size:11px">${a==='all'?'전부!':a+'점'}</button>`).join('')}
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
             <button class="chip" data-pb="head" style="min-width:0;padding:9px;font-size:12px">🪙 앞면</button>
