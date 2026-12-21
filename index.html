@@ -737,8 +737,8 @@
   function today() { return new Date().toISOString().slice(0, 10); }
 
   // ===== 데이터 =====
-  const CH_NAMES = { starter: '기본 인형', doll: '고퀄 여캐 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
-  const CH_COLS = { starter: 0x60A5FA, doll: 0x3B82F6, blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
+  const CH_NAMES = { starter: '기본 인형', trench: '트렌치코트 VIP', doll: '고퀄 여캐 아바타', blob: '파스텔 깡통', acorn: '도토리', cloud: '구름이', cat: '냥냥이', potato: '감자', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+  const CH_COLS = { starter: 0x60A5FA, trench: 0xD6C2A3, doll: 0x3B82F6, blob: 0xFF8FA3, acorn: 0xE6B88A, cloud: 0xE8F4FA, cat: 0xFCA311, potato: 0xE8D0A9, duck: 0xFDE047, sweetpotato: 0x9333EA };
   const SHOP = [
     ['crown', '왕관', 50],
     ['shades', '선글라스', 30],
@@ -765,6 +765,7 @@
     ['cat', '냥냥이 깡통 변신', 220],
     ['duck', '🐥 하찮은 오리 변신', 160],
     ['sweetpotato', '🍠 멍한 고구마 변신', 180],
+    ['trench', '🧥 트렌치코트 VIP (24본·테스트)', 0],
     ['doll', '✨ 고퀄 여캐 아바타 (24본)', 500]
   ];
   const PETS = [
@@ -2128,9 +2129,15 @@
       };
       g.userData.walkLimbs = { armL: mkArm(-1), armR: mkArm(1), legL: mkLeg(-1), legR: mkLeg(1) };
       g.userData.baseBodyY = 0;
-    } else if (kind === 'doll' || !kind) {
+    } else if (kind === 'doll' || kind === 'trench' || !kind) {
       g.userData.baseBodyY = 0;
-      // 실제 CC0 24본 리깅 3D GLB 아바타 탑재! (VTuber Style Anime Girl Rigged · 12개 CC0 애니메이션 내장!)
+      const __isTrench = (kind === 'trench');
+      const __glbUrl = __isTrench ? 'models/anime-woman-character-rigged.glb' : 'models/vtuber-style-anime-girl-rigged.glb';
+      const __protoKey = __isTrench ? '__trenchGirlProto' : '__vtuberGirlProto';
+      const __animsKey = __isTrench ? '__trenchGirlAnims' : '__vtuberGirlAnims';
+      const __waitKey = __isTrench ? '__trenchGirlWaiters' : '__vtuberGirlWaiters';
+      const __loadKey = __isTrench ? '__trenchGirlLoading' : '__vtuberGirlLoading';
+      // 실제 CC0 24본 리깅 3D GLB 아바타 탑재! (12개 CC0 애니메이션 내장!)
       window.__ktGlbMixers = window.__ktGlbMixers || [];
       const mountGlb = (proto, anims) => {
         const clone = (THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
@@ -2167,15 +2174,15 @@
         const gHalo = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.036, 10, 32), new THREE.MeshBasicMaterial({ color: 0xFDE047 }));
         gHalo.rotation.x = Math.PI / 2; gHalo.position.y = 0.05; g.add(gHalo);
       }
-      if (window.__vtuberGirlProto) {
-        mountGlb(window.__vtuberGirlProto, window.__vtuberGirlAnims);
+      if (window[__protoKey]) {
+        mountGlb(window[__protoKey], window[__animsKey]);
       } else {
-        window.__vtuberGirlWaiters = window.__vtuberGirlWaiters || [];
-        window.__vtuberGirlWaiters.push(mountGlb);
-        if (!window.__vtuberGirlLoading && THREE.GLTFLoader) {
-          window.__vtuberGirlLoading = true;
+        window[__waitKey] = window[__waitKey] || [];
+        window[__waitKey].push(mountGlb);
+        if (!window[__loadKey] && THREE.GLTFLoader) {
+          window[__loadKey] = true;
           const gltfLoader = new THREE.GLTFLoader();
-          gltfLoader.load('models/vtuber-style-anime-girl-rigged.glb', (gltf) => {
+          gltfLoader.load(__glbUrl, (gltf) => {
             const root = gltf.scene || gltf.scenes[0];
             // 박스 측정 후 높이 2.35로 정규화 + 발바닥 y=0 착지 + X/Z 정중앙 정렬!
             const box = new THREE.Box3().setFromObject(root);
@@ -2195,7 +2202,7 @@
                 if (m.map) {
                   m.emissiveMap = m.map;
                   m.emissive = new THREE.Color(0xFFFFFF);
-                  m.emissiveIntensity = 0.42;
+                  m.emissiveIntensity = __isTrench ? 0.45 : 0.42;
                 }
                 if (typeof m.metalness === 'number') m.metalness = 0.0;
                 if (typeof m.roughness === 'number') m.roughness = 0.72;
@@ -2203,10 +2210,10 @@
               });
             });
             const anims = gltf.animations || [];
-            window.__vtuberGirlProto = root;
-            window.__vtuberGirlAnims = anims;
-            (window.__vtuberGirlWaiters || []).forEach((fn) => { try { fn(root, anims); } catch(e){} });
-            window.__vtuberGirlWaiters = [];
+            window[__protoKey] = root;
+            window[__animsKey] = anims;
+            (window[__waitKey] || []).forEach((fn) => { try { fn(root, anims); } catch(e){} });
+            window[__waitKey] = [];
           }, undefined, (err) => {
             console.warn('Rigged GLB load failed:', err);
           });
@@ -6930,7 +6937,7 @@
       hits.sort((a, b) => a.d[0].distance - b.d[0].distance);
       const { id, p } = hits[0];
       selPeer = { id, nick: p.nick || id };
-      const kindMap = { starter: '기본 인형', doll: '24본 고퀄 여캐', blob: '파스텔 깡통', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
+      const kindMap = { starter: '기본 인형', trench: '트렌치코트 VIP (24본)', doll: '24본 고퀄 여캐', blob: '파스텔 깡통', duck: '하찮은 오리', sweetpotato: '멍한 고구마' };
       const actMap = { beg: '🙏 구걸 중', dance: '💃 댄스 중', jump: '🦘 점프 중', bow: '🙇 인사 중', fire: '🔥 불타오름' };
       document.getElementById('piNick').textContent = `👤 ${selPeer.nick}`;
       document.getElementById('piMeta').innerHTML =
