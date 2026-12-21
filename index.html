@@ -6757,7 +6757,7 @@
     const rawSave = (typeof save === 'function') ? save : function () {};
     const pill = document.createElement('div');
     pill.id = 'cloudStatusPill';
-    pill.style.cssText = 'position:fixed;right:12px;top:80px;z-index:26;background:rgba(15,23,42,0.86);border:1px solid rgba(148,163,184,0.45);color:#CBD5E1;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap';
+    pill.style.cssText = 'position:fixed;right:12px;top:118px;z-index:26;background:rgba(15,23,42,0.86);border:1px solid rgba(148,163,184,0.45);color:#CBD5E1;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap';
     pill.textContent = '📴 오프라인(로컬)';
     document.body.appendChild(pill);
     function setPill(txt, col) { pill.textContent = txt; pill.style.borderColor = col || 'rgba(148,163,184,0.45)'; pill.style.color = col || '#CBD5E1'; }

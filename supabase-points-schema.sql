@@ -109,6 +109,7 @@ create policy "profiles update own" on public.profiles
 -- 테이블 권한: anon 전면 차단. authenticated 는 "읽기 + 본인 행의 안전한 컬럼만" 쓰기.
 -- pts / tickets / tickets_date / daily_earned / earned_date / wins / losses / migrated 는
 -- 직접 UPDATE/INSERT 불가 (아래 GRANT 목록에 없음) → RPC 로만 변경된다.
+grant usage on schema public to authenticated;
 revoke all on table public.profiles from anon;
 revoke all on table public.profiles from authenticated;
 grant select on table public.profiles to authenticated;
