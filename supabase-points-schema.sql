@@ -168,8 +168,9 @@ insert into public.items (id, kind, name, price) values
   ('acc_djhead','acc','DJ 헤드셋',95), ('acc_devil','acc','악마 뿔',110), ('acc_wizhat','acc','마법사 모자',140),
   ('acc_halo','acc','레인보우 후광',260), ('acc_goggle','acc','네온 고글',120), ('acc_sakura','acc','벚꽃 핀',85),
   ('acc_cape','acc','황금 망토',210), ('acc_viking','acc','바이킹 투구',190), ('acc_bfly','acc','나비 날개',240),
-  -- 캐릭터 (P 상점; 무료 3종·티어 해금 5종은 서버 판매 대상 아님)
+  -- 캐릭터 (P 상점; 무료 3종·티어 해금 5종은 서버 판매 대상 아님) — 하이패션 절차 캐릭터 3종(2026-12-21) 추가
   ('char_blob','char','파스텔 깡통',80), ('char_duck','char','하찮은 오리',100), ('char_doll','char','고퀄 여캐 아바타',500),
+  ('char_midnight','char','미드나잇 고딕',500), ('char_burgundy','char','버건디 히메',500), ('char_ivory','char','아이보리 발레코어',500),
   -- 펫 (PETS)
   ('pet_chick','pet','병아리',40), ('pet_slime','pet','슬라임',70), ('pet_star','pet','별똥이',100),
   ('pet_ghost','pet','유령 꼬마',140), ('pet_fox','pet','불여우',160), ('pet_uni','pet','유니콘',280),
