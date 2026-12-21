@@ -351,7 +351,7 @@
 <button id="chatToggleBtn" style="position:fixed;right:14px;bottom:84px;z-index:16;background:rgba(15,10,28,0.82);border:1.5px solid rgba(252,163,17,0.65);color:#FFF8EC;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">💬 채팅</button>
 <button id="begQuickBtn" style="position:fixed;right:14px;bottom:128px;z-index:16;background:rgba(120,53,15,0.9);border:1.5px solid #FACC15;color:#FEF08A;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)">🙏 구걸하기</button>
 <button id="throwBtn" style="position:fixed;left:96px;top:158px;right:auto;bottom:auto;width:auto;height:auto;z-index:26;background:linear-gradient(135deg,#F59E0B,#D97706);border:1.5px solid #FEF08A;color:#1A0B02;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(245,158,11,0.4);white-space:nowrap">💸 50P 뿌리기</button>
-<div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:262px;max-height:248px;z-index:24;background:rgba(10,6,20,0.94);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
+<div id="chatBox" style="display:none;position:fixed;right:14px;bottom:128px;width:262px;max-height:284px;z-index:24;background:rgba(10,6,20,0.94);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;backdrop-filter:blur(10px);padding:8px;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.6)">
   <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#FCA311;padding:0 2px"><span>💬 채팅</span><button id="chatCloseBtn" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:14px">✕</button></div>
   <div id="chatTabs" style="display:flex;gap:4px">
     <button class="chip acc" data-ch="all" style="flex:1;min-width:0;padding:4px 0;font-size:10.5px">🌐 전체</button>
@@ -363,6 +363,7 @@
     <input id="chatInput" placeholder="메시지 입력..." maxlength="40" style="flex:1;min-width:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:5px 8px;color:#FFF8EC;font-size:11.5px;outline:none">
     <button id="chatSendBtn" class="chip acc" style="min-width:0;padding:5px 9px;font-size:11px">전송</button>
   </div>
+  <div id="chatLockHint" style="display:none;font-size:10.5px;font-weight:700;color:#FDE68A;background:rgba(120,53,15,0.55);border:1px solid rgba(251,191,36,0.55);border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35">🔑 로그인하면 채팅할 수 있어요</div>
 </div>
 <button id="evtToggleBtn" style="position:fixed;left:12px;top:158px;right:auto;bottom:auto;width:auto;height:auto;z-index:26;background:linear-gradient(135deg,#9333EA,#EC4899);border:1.5px solid #F9A8D4;color:#FFF8EC;border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(147,51,234,0.4);white-space:nowrap">🎉 이벤트</button>
 <div id="evtBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;width:min(340px,calc(100vw - 24px));max-height:62vh;overflow-y:auto;z-index:28;background:rgba(12,6,26,0.97);border:1.5px solid #C084FC;border-radius:18px;padding:12px;color:#FFF8EC;box-shadow:0 16px 42px rgba(0,0,0,0.8);font-size:12px">
@@ -4138,8 +4139,40 @@
   const chatBox = document.getElementById('chatBox');
   const chatLog = document.getElementById('chatLog');
   const chatInput = document.getElementById('chatInput');
+  const chatSendBtn = document.getElementById('chatSendBtn');
   let chatChannel = 'all';
   const chatLogs = { all: [], guild: [], friend: [] };
+  // 🔑 실시간 채팅 잠금 UI: 인증 세션(window.__ktMpAuth.ok)이 없으면 입력·전송을 막는다.
+  function chatBasePlaceholder() {
+    return chatChannel === 'guild' ? '길드 메시지 입력...' : (chatChannel === 'friend' ? '친구 메시지 입력...' : '전체 메시지 입력...');
+  }
+  function isChatUnlocked() {
+    const a = window.__ktMpAuth;
+    return !!(a && a.ok && a.uid);
+  }
+  function updateChatLockUI() {
+    const unlocked = isChatUnlocked();
+    const hint = document.getElementById('chatLockHint');
+    if (unlocked) {
+      chatInput.disabled = false; chatInput.style.opacity = '1';
+      chatInput.placeholder = chatBasePlaceholder();
+      if (chatSendBtn) { chatSendBtn.disabled = false; chatSendBtn.style.opacity = '1'; chatSendBtn.textContent = '전송'; chatSendBtn.title = ''; }
+      if (hint) hint.style.display = 'none';
+    } else {
+      chatInput.disabled = true; chatInput.style.opacity = '0.65';
+      chatInput.placeholder = '🔑 로그인하면 채팅할 수 있어요';
+      if (chatSendBtn) { chatSendBtn.disabled = true; chatSendBtn.style.opacity = '0.55'; chatSendBtn.textContent = '🔒'; chatSendBtn.title = '🔑 로그인하면 채팅할 수 있어요'; }
+      if (hint) hint.style.display = 'block';
+    }
+  }
+  window.__ktUpdateChatLockUI = updateChatLockUI;
+  const chatLockHintEl = document.getElementById('chatLockHint');
+  if (chatLockHintEl) {
+    chatLockHintEl.style.cursor = 'pointer';
+    chatLockHintEl.title = '눌러서 로그인하기';
+    chatLockHintEl.onclick = () => { const ab = document.getElementById('authOpenBtn'); if (ab) ab.click(); };
+  }
+  updateChatLockUI();
   function renderChatLog() {
     if (!chatLog) return;
     chatLog.innerHTML = chatLogs[chatChannel].map(r =>
@@ -4162,7 +4195,7 @@
     btn.onclick = () => {
       chatChannel = btn.dataset.ch;
       document.querySelectorAll('#chatTabs button').forEach(b => b.classList.toggle('acc', b === btn));
-      chatInput.placeholder = chatChannel === 'guild' ? '길드 메시지 입력...' : (chatChannel === 'friend' ? '친구 메시지 입력...' : '전체 메시지 입력...');
+      updateChatLockUI();
       renderChatLog(); sfx('tap');
     };
   });
@@ -4178,6 +4211,11 @@
     document.body.classList.remove('chat-open');
   };
   const sendChat = () => {
+    if (!isChatUnlocked()) {
+      toast('🔑 로그인하면 채팅할 수 있어요');
+      updateChatLockUI();
+      return;
+    }
     const v = chatInput.value.trim();
     if (!v) return;
     chatInput.value = ''; sfx('tap');
@@ -4226,7 +4264,7 @@
       }
     }, waitMs);
   };
-  document.getElementById('chatSendBtn').onclick = sendChat;
+  if (chatSendBtn) chatSendBtn.onclick = sendChat;
   // PC 채팅창: Enter로 열고 -> 입력 -> Enter로 전송하고 자동 닫기! (Escape로도 닫기)
   chatInput.addEventListener('keydown', e => {
     if (e.key === 'Enter') {
@@ -6511,8 +6549,8 @@
   };
   function broadcastEvent(evtName, payload) {
     try {
-      if (typeof mpChannel !== 'undefined' && mpChannel) {
-        mpChannel.send({ type: 'broadcast', event: 'world_evt', payload: { evt: evtName, who: myTagText(), data: payload } });
+      if (typeof mpSendTrusted === 'function' && window.__ktMpCanSend && window.__ktMpCanSend()) {
+        mpSendTrusted('world_evt', { evt: evtName, who: myTagText(), data: payload });
       }
     } catch (e) {}
   }
@@ -6525,20 +6563,25 @@
     const pBody = document.getElementById('partyBody');
     if (!pModal || !pOpen || !pBody) return;
     let joined = false, myPts = 100, stake = 50, penalty = '아메리카노 쏘기 ☕', lastMsg = '', busy = false, partyCode = '회식1';
-    function myNick() { return ((document.getElementById('mpNick') || {}).value || '').trim() || ('플레이어_' + (typeof mpId === 'string' ? mpId.slice(-3) : '나')); }
+    function myNick() {
+      try { if (typeof mpDisplayNick === 'function') { const n = mpDisplayNick(); if (n) return n; } } catch (e) {}
+      return ((document.getElementById('mpNick') || {}).value || '').trim() || ('플레이어_' + (typeof mpId === 'string' ? mpId.slice(-3) : '나'));
+    }
     function partyRoomUrl() {
       return 'https://2sellia.github.io/Kangtong-plaza/?room=party-' + encodeURIComponent(partyCode || 'main');
     }
     function syncMyParty(note) {
-      const id = (typeof mpId !== 'undefined' ? mpId : 'me');
+      const uid = (window.__ktMpAuth && window.__ktMpAuth.uid) || null;
+      const id = uid || (typeof mpId !== 'undefined' ? mpId : 'me');
       window.__ktPartyMap = window.__ktPartyMap || {};
       window.__ktPartyMap[id] = { id, name: myNick(), pts: myPts, last: note || lastMsg };
       window.__ktPartyPenalty = penalty;
       window.__ktPartyPlayers = Object.values(window.__ktPartyMap);
       if (typeof drawMainJackpot === 'function') drawMainJackpot();
       try {
-        if (typeof mpChannel !== 'undefined' && mpChannel) {
-          mpChannel.send({ type: 'broadcast', event: 'party_sync', payload: { id, name: myNick(), pts: myPts, last: note || lastMsg, penalty } });
+        // 🔐 로그인 세션(uid)이 있을 때만 방송. mpSendTrusted가 id/uid/nick을 붙인다.
+        if (uid && typeof mpSendTrusted === 'function') {
+          mpSendTrusted('party_sync', { name: myNick(), pts: myPts, last: note || lastMsg, penalty });
         }
       } catch (e) {}
     }
@@ -6781,12 +6824,21 @@
         aUser.style.display = 'block'; aUser.textContent = '✅ 로그인됨: ' + displayName + (u.email ? ' (' + u.email + ')' : '');
         aForm.style.display = 'none'; aOut.style.display = 'block';
         sbUid = u.id; cloudReady = true; setPill('☁️ DB 동기화 OK', '#34D399');
-        const mn = document.getElementById('mpNick'); if (mn && displayName) mn.value = displayName;
+        const mn = document.getElementById('mpNick');
+        if (mn && displayName && !(mpServerNick && window.__ktMpAuth && window.__ktMpAuth.uid === u.id)) mn.value = displayName;
         if (window.__ktLastShownUid !== u.id) { window.__ktLastShownUid = u.id; toast('✅ 로그인 완료: ' + displayName + '님!'); }
+        // 🔐 실제 계정으로 로그인하면 실시간 채널 신원(uid)도 그 계정으로 다시 연결
+        if (window.__ktMpAuth && window.__ktMpAuth.uid && window.__ktMpAuth.uid !== u.id && typeof window.__ktReconnectMp === 'function') {
+          setTimeout(() => { if (window.__ktMpAuth && window.__ktMpAuth.uid !== u.id) window.__ktReconnectMp(); }, 60);
+        }
       } else {
         aBtn.textContent = '🔑 로그인';
         aBtn.style.borderColor = '#A78BFA'; aBtn.style.color = '#DDD6FE';
         aUser.style.display = 'none'; aForm.style.display = 'block'; aOut.style.display = 'none';
+        // 로그아웃으로 세션이 사라졌으면 게스트(익명)로 재연결 시도 → 익명도 꺼져 있으면 실시간만 잠금
+        if (window.__ktMpAuth && window.__ktMpAuth.uid && !u && typeof window.__ktReconnectMp === 'function') {
+          setTimeout(() => { if (window.__ktMpAuth && window.__ktMpAuth.uid) window.__ktReconnectMp(); }, 60);
+        }
       }
     }
     try {
@@ -6934,6 +6986,55 @@
   mpKeyEl.value = localStorage.getItem('kt_mp_key') || SUPABASE_ANON_DEFAULT;
   document.getElementById('mpOpenBtn').onclick = () => { mpModal.style.display = 'flex'; };
   document.getElementById('mpCloseBtn').onclick = () => { mpModal.style.display = 'none'; };
+  // === 🔐 실시간 신원(인증 세션) 상태 ===
+  // 채널 presence key와 모든 broadcast payload.id 는 반드시 Supabase 세션의 user.id(UUID)를 쓴다.
+  // 기존 랜덤 mpId는 표시/로컬 메모 용도로만 남긴다.
+  // 익명 로그인이 꺼져 있고 로그인 세션도 없으면 ok=false → 실시간(채팅·PvP·신고)만 잠기고 게임은 로컬로 계속 동작.
+  // ※ 익명 세션은 기기/브라우저를 바꾸면 새 계정(새 uid)이 된다. 재화 백업 등 영구 계정은 카카오/이메일 로그인으로만 완결된다.
+  window.__ktMpAuth = window.__ktMpAuth || { ok: false, uid: null, anon: false, nick: '', serverNick: '', err: '' };
+  let mpAuthUid = null, mpAuthNick = '', mpServerNick = '', mpAuthAnon = false, mpAuthErr = '';
+  let mpAuthPromise = null, mpChannelTopic = '', mpConnectSeq = 0;
+  const mpUidNick = {}; // uid -> 수신 첫 닉네임 고정 (중간 닉네임 변경 사칭 방지)
+  function mpFallbackNick() { return ('플레이어_' + String(mpId || '').slice(-3)) || '플레이어'; }
+  function mpDisplayNick() {
+    if (mpServerNick) return mpServerNick;
+    const v = ((mpNickEl && mpNickEl.value) || '').trim();
+    return v || mpFallbackNick();
+  }
+  function mpAuthSync() {
+    window.__ktMpAuth = { ok: !!mpAuthUid, uid: mpAuthUid || null, anon: !!mpAuthAnon, nick: mpDisplayNick(), serverNick: mpServerNick || '', err: mpAuthErr || '' };
+    window.__ktMyUid = mpAuthUid || null;
+    if (typeof window.__ktUpdateChatLockUI === 'function') window.__ktUpdateChatLockUI();
+  }
+  function mpPeerId(payload) { return (payload && (payload.uid || payload.id)) || null; }
+  function mpIsSelfPayload(payload) { return !!(payload && mpAuthUid && (payload.uid === mpAuthUid || payload.id === mpAuthUid)); }
+  function mpPinnedNick(payload) {
+    const uid = mpPeerId(payload);
+    if (!uid) return '유저';
+    if (!mpUidNick[uid]) {
+      const first = String((payload && payload.nick) || ('플레이어_' + String(uid).slice(-4))).trim().slice(0, 16);
+      mpUidNick[uid] = first || '유저';
+    }
+    return mpUidNick[uid];
+  }
+  function mpSendTrusted(event, payload) {
+    if (!mpAuthUid || !mpChannel) return false;
+    try {
+      mpChannel.send({ type: 'broadcast', event, payload: Object.assign({}, payload || {}, { id: mpAuthUid, uid: mpAuthUid, nick: mpDisplayNick() }) });
+      return true;
+    } catch (e) { return false; }
+  }
+  window.__ktMpSendTrusted = mpSendTrusted;
+  window.__ktMpCanSend = () => !!(mpAuthUid && mpChannel);
+  window.__ktReconnectMp = function() {
+    try {
+      mpAuthUid = null; mpAuthPromise = null; mpServerNick = ''; mpAuthNick = '';
+      const u = localStorage.getItem('kt_sb_url') || SUPABASE_URL_DEFAULT;
+      const k = localStorage.getItem('kt_sb_key') || SUPABASE_ANON_DEFAULT;
+      connectMultiplayer(u, k, mpDisplayNick());
+    } catch (e) {}
+  };
+  mpAuthSync();
   function getOrCreatePeer(id, nick, col) {
     if (mpPeers[id]) return mpPeers[id];
     const g = new THREE.Group();
@@ -6989,32 +7090,94 @@
     return mpPeers[id];
   }
   function mpBroadcastChat(msg) {
-    if (!mpChannel) return;
-    mpChannel.send({ type: 'broadcast', event: 'chat', payload: { id: mpId, nick: mpNickEl.value.trim() || '유저', msg } });
+    if (!mpAuthUid) { toast('🔑 로그인하면 채팅할 수 있어요'); return false; }
+    return mpSendTrusted('chat', { msg });
   }
-  function connectMultiplayer(url, key, nick) {
+  // 채널 연결 전에 인증 세션 확보: 기존 세션 → 없으면 익명 로그인(signInAnonymously).
+  // 익명 로그인이 꺼져 있으면 uid 없이 null을 돌려주고, 호출부는 실시간만 잠근다(게임은 로컬로 계속).
+  async function mpEnsureSession(client) {
+    if (mpAuthUid) return { uid: mpAuthUid, anon: mpAuthAnon, nick: mpDisplayNick() };
+    if (mpAuthPromise) return mpAuthPromise;
+    mpAuthPromise = (async () => {
+      try {
+        let { data: sessData } = await client.auth.getSession();
+        let session = sessData && sessData.session;
+        if (!session || !session.user) {
+          const anonRes = await client.auth.signInAnonymously().catch(e => ({ data: null, error: e }));
+          const anonData = anonRes && anonRes.data, anonErr = anonRes && anonRes.error;
+          if (anonErr || !anonData || !anonData.user) {
+            mpAuthUid = null; mpAuthAnon = false;
+            mpAuthErr = (anonErr && (anonErr.code || anonErr.error_code || anonErr.message)) || 'anonymous_disabled';
+            return { uid: null, anon: false, err: mpAuthErr };
+          }
+          session = anonData.session || { user: anonData.user };
+        }
+        const user = session && session.user;
+        if (!user || !user.id) { mpAuthErr = 'no_session'; return { uid: null, anon: false, err: mpAuthErr }; }
+        mpAuthUid = user.id;
+        mpAuthAnon = !!user.is_anonymous;
+        // 서버 프로필 닉네임(profiles.nickname)이 있으면 자유 입력보다 우선한다.
+        try {
+          const { data: row, error: pErr } = await client.from('profiles').select('nickname').eq('id', user.id).maybeSingle();
+          if (!pErr && row && row.nickname) {
+            mpServerNick = String(row.nickname).trim().slice(0, 20);
+            if (mpServerNick && mpNickEl) mpNickEl.value = mpServerNick;
+          }
+        } catch (e) {}
+        mpAuthNick = mpDisplayNick();
+        mpAuthErr = '';
+        return { uid: mpAuthUid, anon: mpAuthAnon, nick: mpAuthNick };
+      } catch (e) {
+        mpAuthErr = (e && e.message) || 'auth_error';
+        return { uid: null, anon: false, err: mpAuthErr };
+      } finally {
+        mpAuthPromise = null;
+      }
+    })();
+    return mpAuthPromise;
+  }
+  async function connectMultiplayer(url, key, nick) {
     if (!window.supabase) { mpStatus.textContent = 'Supabase SDK 로딩 실패 (인터넷 확인 필요)'; return; }
     if (!url || !key) { mpStatus.textContent = 'Project URL과 anon key를 모두 입력해 주세요.'; return; }
+    const seq = ++mpConnectSeq;
     try {
       const client = window.__ktSB || window.supabase.createClient(url, key, { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
       window.__ktSB = client;
-      if (mpChannel) mpChannel.unsubscribe();
+      if (mpChannel) { try { mpChannel.unsubscribe(); } catch (e) {} mpChannel = null; }
+      mpAuthUid = null;
+      const auth = await mpEnsureSession(client);
+      if (seq !== mpConnectSeq) return;
+      if (!auth || !auth.uid) {
+        mpAuthSync();
+        mpCntEl.textContent = '실시간 꺼짐';
+        mpStatus.textContent = '🔑 로그인하면 실시간 멀티플레이(채팅·PvP)를 할 수 있어요. 지금은 혼자 하기 모드로 플레이됩니다.';
+        toast('🔑 로그인하면 채팅·멀티플레이가 켜져요! 지금은 혼자 하기 모드');
+        return;
+      }
+      const myUid = auth.uid;
       const srvNames = { '1': 'kangtong-plaza-main', '2': 'kangtong-plaza-ch2', '3': 'kangtong-plaza-ch3' };
       const srvLabels = { '1': '🌐 1섭 ▾', '2': '🏡 2섭 ▾', '3': '🔒 3섭 ▾' };
       const curCh = (window.__ktServerCh || new URLSearchParams(location.search).get('ch') || '1');
       window.__ktServerCh = srvNames[curCh] ? curCh : '1';
       const sBtn = document.getElementById('serverBtn');
       if (sBtn) sBtn.textContent = srvLabels[window.__ktServerCh] || '🌐 1섭 ▾';
-      mpChannel = client.channel(window.__ktCustomRoom ? ('kangtong-plaza-room-' + window.__ktCustomRoom) : (srvNames[window.__ktServerCh] || 'kangtong-plaza-main'), { config: { presence: { key: mpId } } });
+      const topic = window.__ktCustomRoom ? ('kangtong-plaza-room-' + window.__ktCustomRoom) : (srvNames[window.__ktServerCh] || 'kangtong-plaza-main');
+      mpChannelTopic = topic;
+      // 🔐 presence key = 세션 user.id(UUID). private:true → Supabase Realtime이 realtime.messages RLS로 검사.
+      mpChannel = client.channel(topic, { config: { private: true, presence: { key: myUid } } });
+      mpAuthSync();
       mpChannel.on('presence', { event: 'sync' }, () => {
+        if (seq !== mpConnectSeq) return;
         const st = mpChannel.presenceState();
         const cnt = Object.keys(st).length;
         mpCntEl.textContent = `실시간 ${cnt}명`;
         mpStatus.textContent = `✅ ${window.__ktServerCh}섭 연결 완료! 현재 ${cnt}명 접속 중`;
       });
       mpChannel.on('broadcast', { event: 'pos' }, ({ payload }) => {
-        if (!payload || payload.id === mpId) return;
-        let p = getOrCreatePeer(payload.id, payload.nick, 0x38BDF8);
+        if (!payload || mpIsSelfPayload(payload)) return;
+        const peerId = mpPeerId(payload); if (!peerId) return;
+        const peerNick = mpPinnedNick(payload);
+        let p = getOrCreatePeer(peerId, peerNick, 0x38BDF8);
         const isCapyHide = (payload.scene === 'capy' && !!payload.disguise);
         const wantKind = isCapyHide ? '__capy_hide__' : (payload.kind || 'starter');
         if (p.kind !== wantKind) {
@@ -7039,7 +7202,7 @@
               if (tctx.roundRect) { tctx.beginPath(); tctx.roundRect(10, 8, 260, 48, 22); tctx.fill(); } else tctx.fillRect(10, 8, 260, 48);
               tctx.strokeStyle = '#34D399'; tctx.lineWidth = 4; tctx.stroke();
               tctx.fillStyle = '#6EE7B7'; tctx.font = 'bold 26px sans-serif'; tctx.textAlign = 'center';
-              tctx.fillText('🌐 ' + String(payload.nick || payload.id).slice(0, 10), 140, 41);
+              tctx.fillText('🌐 ' + String(peerNick || peerId).slice(0, 10), 140, 41);
               const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tagCv), transparent: true, depthTest: false }));
               tag.scale.set(2.9, 0.66, 1); tag.position.y = (ng.userData && ng.userData.baseBodyY === 0 ? 3.35 : 2.15); tag.renderOrder = 500; ng.add(tag);
             }
@@ -7053,31 +7216,37 @@
         if (p.g.parent !== targetScene) { targetScene.add(p.g); p.g.position.set(p.tx, p.ty, p.tz); }
       });
       mpChannel.on('broadcast', { event: 'capy_sync' }, ({ payload }) => {
-        if (!payload || payload.id === mpId) return;
-        const p = getOrCreatePeer(payload.id, payload.nick || '카피바라', 0x2DD4BF);
+        if (!payload || mpIsSelfPayload(payload)) return;
+        const peerId = mpPeerId(payload); if (!peerId) return;
+        const p = getOrCreatePeer(peerId, mpPinnedNick(payload) || '카피바라', 0x2DD4BF);
         if (p.g.parent !== sceneCapy) sceneCapy.add(p.g);
         p.g.position.set(payload.x || 0, 0, payload.z || 0);
       });
       mpChannel.on('broadcast', { event: 'pvp_rps' }, ({ payload }) => {
-        if (!payload || payload.id === mpId) return;
-        window.__ktLastRemoteRps = payload;
-        toast('⚔️ ' + (payload.nick || '상대') + '님이 가위바위보 선택 완료!');
+        if (!payload || !payload.uid || mpIsSelfPayload(payload)) return; // 세션 uid 없는 패킷 무시
+        const peerNick = mpPinnedNick(payload);
+        window.__ktLastRemoteRps = Object.assign({}, payload, { id: payload.uid, nick: peerNick });
+        toast('⚔️ ' + peerNick + '님이 가위바위보 선택 완료!');
       });
       mpChannel.on('broadcast', { event: 'chat' }, ({ payload }) => {
-        if (!payload || payload.id === mpId) return;
-        pushChat(`🌐 ${payload.nick}`, payload.msg, '#34D399');
-        const p = getOrCreatePeer(payload.id, payload.nick, 0x38BDF8);
+        if (!payload || !payload.uid || mpIsSelfPayload(payload)) return; // 세션 uid 없는 채팅은 무시
+        const peerId = payload.uid;
+        const peerNick = mpPinnedNick(payload);
+        pushChat(`🌐 ${peerNick}`, payload.msg, '#34D399');
+        const p = getOrCreatePeer(peerId, peerNick, 0x38BDF8);
         attachSpeechBubble(p.g, payload.msg, false);
       });
       // 조건부 감옥 신고 투표 실시간 수신 (3명 이상 동의 + 사유 필수 시에만 수감!)
       window.__ktJailVotes = window.__ktJailVotes || {};
       mpChannel.on('broadcast', { event: 'jail_vote' }, ({ payload }) => {
-        if (!payload || !payload.targetId || !payload.voterId) return;
+        if (!payload || !payload.uid || !payload.targetId || !payload.voterId) return;
+        if (String(payload.voterId) !== String(payload.uid)) return; // 발신 uid와 투표자 uid 불일치 → 위조 무시
+        if (mpIsSelfPayload(payload)) return;
         window.__ktJailVotes[payload.targetId] = window.__ktJailVotes[payload.targetId] || new Set();
-        window.__ktJailVotes[payload.targetId].add(payload.voterId);
+        window.__ktJailVotes[payload.targetId].add(payload.uid);
         const cnt = window.__ktJailVotes[payload.targetId].size;
         toast(`🚨 [${payload.targetNick || '유저'}] 신고 투표 ${cnt}/3 (${payload.reason || '비매너'})`);
-        if (cnt >= 3 && payload.targetId === mpId) {
+        if (cnt >= 3 && payload.targetId === myUid) {
           if (typeof jailMe === 'function') jailMe();
           else {
             myJailedUntil = Date.now() + 25000;
@@ -7089,20 +7258,29 @@
         }
       });
       mpChannel.on('broadcast', { event: 'party_sync' }, ({ payload }) => {
-        if (!payload || !payload.id) return;
+        if (!payload || !payload.uid || mpIsSelfPayload(payload)) return;
+        const peerNick = mpPinnedNick(payload);
         window.__ktPartyMap = window.__ktPartyMap || {};
-        window.__ktPartyMap[payload.id] = { id: payload.id, name: payload.name || '유저', pts: payload.pts, last: payload.last || '' };
+        window.__ktPartyMap[payload.uid] = { id: payload.uid, name: peerNick || payload.name || '유저', pts: payload.pts, last: payload.last || '' };
         if (window.__ktPartyPenalty === undefined && payload.penalty) window.__ktPartyPenalty = payload.penalty;
         window.__ktPartyPlayers = Object.values(window.__ktPartyMap);
         if (typeof drawMainJackpot === 'function') drawMainJackpot();
         if (typeof window.__ktRenderParty === 'function') window.__ktRenderParty();
       });
       mpChannel.subscribe(async status => {
+        if (seq !== mpConnectSeq) return;
         if (status === 'SUBSCRIBED') {
-          await mpChannel.track({ nick, joinedAt: Date.now() });
-          localStorage.setItem('kt_mp_url', url); localStorage.setItem('kt_mp_key', key); localStorage.setItem('kt_mp_nick', nick);
+          const myNickNow = mpDisplayNick();
+          await mpChannel.track({ uid: myUid, nick: myNickNow, joinedAt: Date.now() });
+          localStorage.setItem('kt_mp_url', url); localStorage.setItem('kt_mp_key', key); localStorage.setItem('kt_mp_nick', myNickNow);
+          mpAuthSync();
           toast('🌐 실시간 멀티플레이 서버 연결 성공!');
           if (typeof window.__ktInitCloud === 'function') window.__ktInitCloud(client);
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+          mpStatus.textContent = (status === 'CHANNEL_ERROR')
+            ? '🔒 실시간 채널 권한 확인 필요 — Supabase SQL Editor에서 supabase-realtime-rls.sql을 실행해 주세요.'
+            : '실시간 연결이 끊어졌어요. 잠시 후 다시 접속해 주세요.';
+          mpCntEl.textContent = '실시간 끊김';
         }
       });
     } catch (e) { mpStatus.textContent = '연결 오류: ' + e.message; }
@@ -7144,6 +7322,8 @@
     };
     document.getElementById('piJailVoteBtn').onclick = () => {
       if (!selPeer) return;
+      if (!mpAuthUid) return toast('🔑 로그인하면 감옥 신고를 할 수 있어요');
+      if (!mpChannel) return toast('⏳ 실시간 연결 중이에요. 잠시 후 다시 시도해 주세요.');
       const lastVote = +(localStorage.getItem('kt_jail_vote_cd') || 0);
       if (Date.now() < lastVote) {
         const leftM = Math.ceil((lastVote - Date.now()) / 60000);
@@ -7155,9 +7335,9 @@
       localStorage.setItem('kt_jail_vote_cd', String(Date.now() + 10 * 60 * 1000));
       window.__ktJailVotes = window.__ktJailVotes || {};
       window.__ktJailVotes[selPeer.id] = window.__ktJailVotes[selPeer.id] || new Set();
-      window.__ktJailVotes[selPeer.id].add(mpId);
+      window.__ktJailVotes[selPeer.id].add(mpAuthUid);
       const cnt = window.__ktJailVotes[selPeer.id].size;
-      if (mpChannel) mpChannel.send({ type: 'broadcast', event: 'jail_vote', payload: { targetId: selPeer.id, targetNick: selPeer.nick, voterId: mpId, reason } });
+      mpSendTrusted('jail_vote', { targetId: selPeer.id, targetNick: selPeer.nick, voterId: mpAuthUid, reason });
       toast(`🚨 ${selPeer.nick} 신고 접수 (${cnt}/3표 · 사유: ${reason}) · -50P`);
       pm.style.display = 'none';
     };
@@ -7186,7 +7366,7 @@
     });
   })();
   setInterval(() => {
-    if (!mpChannel) return;
+    if (!mpChannel || !mpAuthUid) return;
     const tgt = viewMode === 'city' ? cityMe : (viewMode === 'casino' && typeof casinoMe !== 'undefined' ? casinoMe : (viewMode === 'capy' && typeof capyMe !== 'undefined' ? capyMe : (viewMode === 'guildcity' && typeof gcMe !== 'undefined' ? gcMe : me)));
     if (!tgt) return;
     let myAct = '';
@@ -7195,8 +7375,9 @@
     else if (__jumping || tgt.position.y > 0.15) myAct = 'jump';
     const isMoving = !!(joyActive || kbActive || (targetPos && tgt === me && Math.hypot(targetPos.x - me.position.x, targetPos.z - me.position.z) > 0.12));
     mpChannel.send({ type: 'broadcast', event: 'pos', payload: {
-      id: mpId,
-      nick: mpNickEl.value.trim() || '유저',
+      id: mpAuthUid,
+      uid: mpAuthUid,
+      nick: mpDisplayNick(),
       x: +tgt.position.x.toFixed(2),
       y: +tgt.position.y.toFixed(2),
       z: +tgt.position.z.toFixed(2),
@@ -7227,8 +7408,11 @@
 
   (function initLaunchPolish() {
     // #3 live sync helpers
-    window.__ktSendCapy = (x, z) => { try { if (mpChannel) mpChannel.send({ type: 'broadcast', event: 'capy_sync', payload: { id: mpId, nick: mpNickEl ? mpNickEl.value : '유저', x, z } }); } catch (e) {} };
-    window.__ktSendRps = (choice) => { try { if (mpChannel) mpChannel.send({ type: 'broadcast', event: 'pvp_rps', payload: { id: mpId, nick: mpNickEl ? mpNickEl.value : '유저', choice } }); } catch (e) {} };
+    window.__ktSendCapy = (x, z) => { return mpSendTrusted('capy_sync', { x, z }); };
+    window.__ktSendRps = (choice) => {
+      if (!mpAuthUid) { toast('🔑 로그인하면 PvP를 할 수 있어요'); return false; }
+      return mpSendTrusted('pvp_rps', { choice });
+    };
 
     // #4 first 30s tutorial strip
     if (!localStorage.getItem('kt_tut_done')) {
