@@ -271,6 +271,8 @@
   /* ===== KT-CORELOOP: 명성(누적 획득 P) 승급 사다리 · HUD 게이지 · 승급 연출 ===== */
   #ktFameHud { display:none; position:fixed; left:12px; top:118px; z-index:24; width:min(238px, calc(100vw - 140px)); box-sizing:border-box; padding:7px 11px 8px; border-radius:13px; cursor:pointer; text-align:left; color:#F5EEDC; background:linear-gradient(150deg, rgba(22,19,15,0.94), rgba(9,8,7,0.95)); border:1px solid rgba(217,179,106,0.52); box-shadow:0 10px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(243,227,184,0.16); font-family:var(--serif); -webkit-tap-highlight-color:transparent; }
   #ktFameHud.kf-on { display:block; }
+  /* 메뉴(독) 열리면 390px 폭에서 dock 오른쪽과 겹치던 오프라인 배지를 함께 숨긴다 */
+  body:not(.ui-collapsed) #cloudStatusPill { display:none !important; }
   #ktFameHud .kf-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; white-space:nowrap; }
   #ktFameHud .kf-tier { font-size:12.5px; font-weight:700; color:#F3E3B8; letter-spacing:0.02em; overflow:hidden; text-overflow:ellipsis; }
   #ktFameHud .kf-tier .kf-ico { font-family:-apple-system,sans-serif; margin-right:3px; }
