@@ -538,7 +538,23 @@
     <div style="display:flex;gap:6px"><a id="photoDl" download="kangtong-plaza-shot.png" class="chip acc" style="flex:1;text-decoration:none;text-align:center;padding:7px;font-size:12px">💾 저장하기</a><button id="photoClose" class="chip" style="flex:1;padding:7px;font-size:12px">닫기</button></div>
   </div>
 </div>
+<div id="socialModal" style="display:none;position:fixed;inset:0;z-index:80;background:rgba(6,8,18,0.82);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:14px">
+  <div style="width:min(380px,94vw);max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(165deg,#141628,#0B0D17 60%);border:1.5px solid rgba(217,179,106,0.6);border-radius:20px;padding:14px;color:#F5EEDC;box-shadow:0 20px 60px rgba(0,0,0,0.75)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="font-size:15px;color:#D9B36A">🏘️ 이웃 광장</b>
+      <button id="socialCloseBtn" class="chip" style="min-width:0;padding:4px 9px;font-size:11px">닫기</button>
+    </div>
+    <div id="socialTabs" style="display:flex;gap:5px;margin-bottom:9px">
+      <button class="chip acc" data-st="homes" style="flex:1;min-width:0;padding:6px 2px;font-size:11px">🏘️ 구경</button>
+      <button class="chip" data-st="inbox" style="flex:1;min-width:0;padding:6px 2px;font-size:11px">📬 내 집 기록</button>
+      <button class="chip" data-st="rank" style="flex:1;min-width:0;padding:6px 2px;font-size:11px">🏆 주간 순위</button>
+    </div>
+    <div id="socialBody" style="flex:1;overflow-y:auto;font-size:11.5px;line-height:1.45;padding-right:2px"></div>
+    <div style="font-size:10px;color:#8B93A7;margin-top:8px;text-align:center">같은 이웃 집은 하루 1번만 방문 보상(최대 30P/일) · 하트는 집당 1번</div>
+  </div>
+</div>
 <div id="guestbookBar" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:22;background:rgba(12,6,26,0.92);border:1.5px solid #38BDF8;border-radius:14px;padding:8px 10px;min-width:268px;max-width:92vw;color:#FFF8EC;font-size:11.5px">
+  <div id="gbHostInfo" style="font-size:10.5px;color:#BAE6FD;margin-bottom:5px;line-height:1.4"></div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b id="gbTitle">📝 집들이 방명록</b><button id="gbLikeBtn" class="chip" style="min-width:0;padding:3px 8px;font-size:11px;color:#FB7185;border-color:#FB7185">❤️ 집 추천</button></div>
   <div id="gbList" style="max-height:54px;overflow-y:auto;color:#CBD5E1;margin-bottom:5px;line-height:1.35"></div>
   <div style="display:flex;gap:4px"><input id="gbInput" placeholder="방명록 한마디..." maxlength="30" style="flex:1;min-width:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:4px 7px;color:#FFF8EC;font-size:11px"><button id="gbSendBtn" class="chip acc" style="min-width:0;padding:4px 9px;font-size:11px">등록</button></div>
@@ -8568,11 +8584,682 @@
   })();
 
   try { if (typeof updateChatLockUI === 'function') updateChatLockUI(); } catch (e) {}
+  // ===== 🏘️ 이웃 방문 · 방명록 · 하트 · 주간 순위 (로컬 폴백 + 서버 RPC) =====
+  // · 주소/계정 정보는 절대 표시하지 않는다: 화면에는 닉네임·꾸민 모습(캐릭터/인테리어/부동산)·하트 수만.
+  // · 서버(로그인+supabase-points/social 스키마)가 없으면 localStorage(S.social)로 동일하게 동작한다.
+  (function initSocialVisits() {
+    const VISIT_REWARD = 5;
+    const VISIT_DAILY_CAP = 30;
+    const GB_MAX = 30;
+    const KIND_NAMES = {
+      starter: '기본 인형', gothic: '고딕 걸', vrmtest: 'VRM 테스트', doll: '고퀄 여캐 아바타',
+      blob: '파스텔 깡통', duck: '하찮은 오리', acorn: '도토리 깡통', cloud: '구름이 깡통',
+      potato: '감자 깡통', cat: '냥냥이 깡통', sweetpotato: '멍한 고구마'
+    };
+    const LOT_NAMES = { lot1: '리버뷰 A구역', lot2: '스카이라인 B구역', lot3: '코너 상가 C구역', lot4: '펜트하우스 특구 D' };
+    const NPC_KINDS = { '말랑킹': 'blob', '도토리부자': 'acorn', '구름요정': 'cloud', '냥냥타워': 'cat', '파산요정': 'potato', '감자대장': 'potato' };
+    const NPC_HEARTS_BASE = { '말랑킹': 42, '도토리부자': 31, '구름요정': 27, '냥냥타워': 18, '파산요정': 9 };
+
+    function ktSocDefault() {
+      return {
+        inbox: [], guestbook: [], hearts: 0, heartsBy: [], heartsGiven: {},
+        daily: { day: '', targets: [], earned: 0, returned: [] },
+        weekly: { week: '', count: 0, hosts: {} },
+        outbox: [], pendingReturn: [], unread: 0, serverSeen: []
+      };
+    }
+    function ktSoc() {
+      if (!S.social || typeof S.social !== 'object') S.social = ktSocDefault();
+      const d = ktSocDefault();
+      for (const k in d) if (S.social[k] === undefined) S.social[k] = d[k];
+      return S.social;
+    }
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function dateKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    function weekKey() { const d = new Date(); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return dateKey(d); }
+    function ktSocResetPeriods() {
+      const so = ktSoc(), t = dateKey(), w = weekKey();
+      if (!so.daily || so.daily.day !== t) so.daily = { day: t, targets: [], earned: 0, returned: [] };
+      if (!Array.isArray(so.daily.targets)) so.daily.targets = [];
+      if (!Array.isArray(so.daily.returned)) so.daily.returned = [];
+      if (typeof so.daily.earned !== 'number') so.daily.earned = 0;
+      if (!so.weekly || so.weekly.week !== w) so.weekly = { week: w, count: 0, hosts: {} };
+      if (!so.weekly.hosts) so.weekly.hosts = {};
+      return so;
+    }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function timeAgo(ts) { const d = Math.max(0, Date.now() - (ts || 0)); if (d < 60000) return '방금 전'; if (d < 3600000) return Math.floor(d / 60000) + '분 전'; if (d < 86400000) return Math.floor(d / 3600000) + '시간 전'; return Math.floor(d / 86400000) + '일 전'; }
+    function mySocNick() {
+      const n = String(window.__ktMyNick || '').trim();
+      if (n && n !== '★ 나') return n.slice(0, 16);
+      const inp = ((document.getElementById('mpNick') || {}).value || '').trim();
+      return (inp || '플레이어').slice(0, 16);
+    }
+    function hasBadWord(v) {
+      try { return (typeof badWords !== 'undefined' && badWords.some(w => String(v).toLowerCase().includes(w))); } catch (e) { return false; }
+    }
+    function isCloudOn() { return !!(window.__ktCloudActive && window.__ktCloudActive()); }
+    function socClient() {
+      const cli = window.__ktSB;
+      if (!cli || typeof cli.rpc !== 'function') return null;
+      const a = window.__ktMpAuth;
+      const st = window.__ktCloudState ? window.__ktCloudState() : null;
+      if (!(a && a.uid) && !(st && (st.ready || st.uid))) return null;
+      return cli;
+    }
+    async function socRpc(name, args) {
+      const cli = socClient(); if (!cli) return null;
+      try {
+        const { data, error } = await cli.rpc(name, args || {});
+        if (error) return null;
+        return data;
+      } catch (e) { return null; }
+    }
+
+    // ---------- 이웃(집) 목록: 도시 NPC 이웃 + 서버 공개 프로필 + 실시간 접속 이웃 ----------
+    let socRosterCache = null, socRosterAt = 0;
+    try {
+      const raw = JSON.parse(localStorage.getItem('kt_social_roster') || 'null');
+      if (raw && Array.isArray(raw.items)) { socRosterCache = raw.items; socRosterAt = raw.at || 0; }
+    } catch (e) {}
+
+    function npcHost(owner) {
+      const h = (typeof cityHomes !== 'undefined' ? cityHomes : []).find(x => x && x.owner === owner) || { owner: owner, tier: '이웃', desc: '아늑한 이웃 집' };
+      return {
+        key: 'npc:' + owner, uid: null, nick: owner, tier: h.tier || '이웃', desc: h.desc || '아늑한 이웃 집',
+        kind: NPC_KINDS[owner] || 'starter', eq: owner === '말랑킹' ? 'crown' : '',
+        npc: true, raw: h, room: null, ownedLots: [], heartsServer: null
+      };
+    }
+    function realHostFromPublic(j) {
+      return {
+        key: 'u:' + j.uid, uid: j.uid, nick: String(j.nickname || '플레이어').slice(0, 20), tier: '이웃', desc: '',
+        kind: j.kind || 'starter', eq: j.eq || '', npc: false, room: (j.room && typeof j.room === 'object') ? j.room : null,
+        ownedLots: Array.isArray(j.ownedLots) ? j.ownedLots : [], heartsServer: Math.max(0, Number(j.hearts) || 0),
+        guestbookServer: Array.isArray(j.guestbook) ? j.guestbook : null, updated_at: j.updated_at || 0
+      };
+    }
+    function getRoster() {
+      const list = [];
+      (typeof cityHomes !== 'undefined' ? cityHomes : []).forEach(h => { if (h && !String(h.owner || '').includes('나')) list.push(npcHost(h.owner)); });
+      if (Array.isArray(socRosterCache)) socRosterCache.forEach(j => { try { if (j && j.uid) list.push(realHostFromPublic(j)); } catch (e) {} });
+      try {
+        if (typeof mpPeers !== 'undefined' && mpPeers) {
+          const myUid = window.__ktMpAuth && window.__ktMpAuth.uid;
+          Object.keys(mpPeers).forEach(uid => {
+            if (!uid || uid === myUid || list.some(x => x.uid === uid)) return;
+            const p = mpPeers[uid]; if (!p) return;
+            list.push({ key: 'u:' + uid, uid: uid, nick: String(p.nick || '이웃').slice(0, 20), tier: '이웃', desc: '지금 광장에 함께 있어요', kind: p.kind || 'starter', eq: '', npc: false, room: null, ownedLots: [], heartsServer: 0, localOnly: true });
+          });
+        }
+      } catch (e) {}
+      return list;
+    }
+    function findHostByNick(owner) {
+      if (!owner) return null;
+      if (socCurrentHost && socCurrentHost.nick === owner) return socCurrentHost;
+      const all = getRoster();
+      return all.find(h => h.npc && h.nick === owner) || all.find(h => h.nick === owner) || null;
+    }
+    function hostHearts(host) {
+      if (!host) return 0;
+      if (host.uid) return Math.max(0, Number(host.heartsServer) || 0);
+      return (NPC_HEARTS_BASE[host.nick] || 0) + ((S.houseLikes && S.houseLikes[host.nick]) || 0);
+    }
+    async function refreshRosterFromServer(force) {
+      const now = Date.now();
+      if (!force && socRosterCache && now - socRosterAt < 60000) return socRosterCache;
+      if (!isCloudOn()) return socRosterCache || [];
+      const data = await socRpc('list_public_homes', { p_limit: 24 });
+      if (Array.isArray(data)) {
+        socRosterCache = data; socRosterAt = now;
+        try { localStorage.setItem('kt_social_roster', JSON.stringify({ at: now, items: data })); } catch (e) {}
+      }
+      return socRosterCache || [];
+    }
+    async function fetchHostDetails(host) {
+      if (!host || !host.uid || !isCloudOn()) return;
+      const data = await socRpc('get_public_home', { p_host: host.uid });
+      if (!data || typeof data !== 'object') return;
+      try {
+        if (data.room && typeof data.room === 'object') host.room = data.room;
+        if (Array.isArray(data.ownedLots)) host.ownedLots = data.ownedLots;
+        if (typeof data.hearts === 'number') host.heartsServer = data.hearts;
+        if (Array.isArray(data.guestbook)) host.guestbookServer = data.guestbook;
+        if (data.kind) host.kind = data.kind;
+        if (data.eq) host.eq = data.eq;
+      } catch (e) {}
+      if (socCurrentHost && socCurrentHost.key === host.key && viewMode === 'visit') {
+        syncGuestbookUI(host.nick);
+        try { if (socVisitHostMesh && socVisitHostMesh.parent) { socVisitHostMesh.parent.remove(socVisitHostMesh); socVisitHostMesh = null; } } catch (e) {}
+        try { decorateVisitScene(host); } catch (e) {}
+      }
+    }
+
+    // ---------- 방명록(집에 남긴 한 줄) ----------
+    function hostGuestbook(host) {
+      if (!host) return [];
+      if (host.uid) {
+        if (host.guestbookServer) return host.guestbookServer.map(g => ({ by: g.author_nick || g.by || '이웃', text: g.body || g.text || '', at: Date.parse(g.created_at || g.at) || Date.now() }));
+        const lg = (S.guestbook && S.guestbook[host.nick]) || [];
+        return lg;
+      }
+      const lg = (S.guestbook && S.guestbook[host.nick]) || [];
+      return lg;
+    }
+
+    // ---------- 서버 동기화(있으면) / 로컬 아웃박스 ----------
+    const ktSocQueue = function (type, data) {
+      const so = ktSoc();
+      so.outbox = so.outbox || [];
+      so.outbox.push(Object.assign({ type: type, at: Date.now(), tried: 0 }, data || {}));
+      if (so.outbox.length > 40) so.outbox = so.outbox.slice(-40);
+      save();
+    };
+    async function flushSocialOutbox() {
+      if (!isCloudOn()) return;
+      const so = ktSoc();
+      if (!so.outbox || !so.outbox.length) return;
+      const rest = [];
+      for (const item of so.outbox) {
+        let ok = false;
+        try {
+          if (item.type === 'visit') { const d = await socRpc('record_visit', { p_host: item.hostUid, p_venue: item.venue || 'home', p_message: item.message || null }); ok = !!(d && d.ok); }
+          else if (item.type === 'guestbook') { const d = await socRpc('leave_guestbook', { p_host: item.hostUid, p_body: item.body }); ok = !!(d && d.body); }
+          else if (item.type === 'heart') { const d = await socRpc('give_house_heart', { p_host: item.hostUid }); ok = !!(d && d.ok); }
+          else ok = true;
+        } catch (e) {}
+        if (!ok) { item.tried = (item.tried || 0) + 1; if (item.tried < 20) rest.push(item); }
+      }
+      so.outbox = rest; save();
+    }
+    function mergeServerInbox(data) {
+      if (!data || typeof data !== 'object') return false;
+      const so = ktSoc();
+      let hasNew = false;
+      (Array.isArray(data.visits) ? data.visits : []).forEach(v => {
+        const id = 'sv:' + v.id;
+        if (!so.inbox.some(x => x.id === id)) {
+          so.inbox.unshift({ id: id, by: v.by || '이웃', at: Date.parse(v.at) || Date.now(), venue: v.venue || 'home', message: v.message || '', server: true });
+          if (!(so.serverSeen || []).includes(id)) { so.serverSeen = [id].concat(so.serverSeen || []).slice(0, 120); hasNew = true; }
+        }
+      });
+      (Array.isArray(data.guestbook) ? data.guestbook : []).forEach(g => {
+        const id = 'sg:' + g.id;
+        if (!so.guestbook.some(x => x.id === id)) so.guestbook.unshift({ id: id, by: g.by || '이웃', text: g.text || '', at: Date.parse(g.at) || Date.now(), server: true });
+      });
+      so.inbox.sort((a, b) => (b.at || 0) - (a.at || 0)); so.inbox = so.inbox.slice(0, 60);
+      so.guestbook.sort((a, b) => (b.at || 0) - (a.at || 0)); so.guestbook = so.guestbook.slice(0, 60);
+      if (typeof data.hearts === 'number' && data.hearts >= 0) so.hearts = data.hearts;
+      if (Array.isArray(data.heartsBy)) so.heartsBy = data.heartsBy.slice(0, 10);
+      if (Array.isArray(data.hearts_by)) so.heartsBy = data.hearts_by.map(h => ({ by: h.by || '이웃', at: Date.parse(h.at) || Date.now() })).slice(0, 10);
+      if (hasNew) so.unread = (so.unread || 0) + 1;
+      save(); updateSocialBadge(); renderSocialIfOpen();
+      return hasNew;
+    }
+    let socPolling = false;
+    async function pollServerInbox(silent) {
+      if (!isCloudOn() || socPolling) return;
+      socPolling = true;
+      try {
+        const data = await socRpc('my_social_inbox', { p_limit: 30 });
+        if (data) {
+          const isNew = mergeServerInbox(data);
+          if (isNew && !silent) {
+            const latest = ktSoc().inbox[0];
+            if (latest) { toast(`📬 ${latest.by}님이 우리 집에 다녀갔어요!`); if (typeof sfx === 'function') sfx('win'); }
+          }
+        }
+      } finally { socPolling = false; }
+    }
+
+    // ---------- NPC 이웃 답방(로컬 폴백에서도 "다녀감" 기록이 쌓이게) ----------
+    function addInbox(entry) {
+      const so = ktSoc();
+      so.inbox.unshift(entry);
+      if (so.inbox.length > 60) so.inbox.length = 60;
+      so.unread = (so.unread || 0) + 1;
+    }
+    function scheduleReturnVisit(host) {
+      if (!host || !host.npc) return;
+      const so = ktSocResetPeriods();
+      if (so.daily.returned.includes(host.key)) return;
+      so.daily.returned.push(host.key);
+      const msgs = [
+        '우리 집 구경 잘 했어요? 다음엔 더 예쁘게 꾸며 둘게요 🏠',
+        '와아 우리 집에 와줘서 고마워! 다음에 또 놀러와 🥫',
+        '집이 너무 아늑해서 나도 우리 집 꾸미는 법 배웠어요 ✨',
+        '방명록 보고 왔어요! 우리 집도 놀러오세요 ❤️'
+      ];
+      const at = Date.now() + (4000 + Math.floor(Math.random() * 3000));
+      so.pendingReturn.push({ id: 'rv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), by: host.nick, at: at, venue: 'home', msg: msgs[Math.floor(Math.random() * msgs.length)], heart: Math.random() < 0.6 });
+      save();
+    }
+    function flushPendingReturns() {
+      const so = ktSocResetPeriods();
+      if (!so.pendingReturn || !so.pendingReturn.length) return;
+      const now = Date.now();
+      let changed = false;
+      for (let i = so.pendingReturn.length - 1; i >= 0; i--) {
+        const r = so.pendingReturn[i];
+        if ((r.at || 0) <= now) {
+          so.pendingReturn.splice(i, 1); changed = true;
+          addInbox({ id: r.id, by: r.by, at: r.at || now, venue: r.venue || 'home', message: r.msg || '', local: true });
+          if (r.heart) { so.hearts = (so.hearts || 0) + 1; so.heartsBy = [{ by: r.by, at: now }].concat(so.heartsBy || []).slice(0, 10); }
+          so.guestbook.unshift({ id: 'gb_' + r.id, by: r.by, text: r.msg || '다녀갔어요!', at: r.at || now });
+          if (so.guestbook.length > 60) so.guestbook.length = 60;
+          save();
+          toast(`📬 ${r.by}님이 우리 집에 다녀갔어요!${r.heart ? ' ❤️' : ''}`);
+          if (typeof sfx === 'function') sfx('win');
+        }
+      }
+      if (changed) { save(); updateSocialBadge(); renderSocialIfOpen(); }
+    }
+
+    // ---------- 방문 장면(집 구경) ----------
+    let socCurrentHost = null, socVisitFrom = 'plaza', socVisitHandled = false;
+    let socVisitHostMesh = null, socVisitDecor = [];
+    function clearVisitExtras() {
+      try {
+        if (socVisitHostMesh && socVisitHostMesh.parent) socVisitHostMesh.parent.remove(socVisitHostMesh);
+        socVisitDecor.forEach(m => { if (m && m.parent) m.parent.remove(m); });
+      } catch (e) {}
+      socVisitHostMesh = null; socVisitDecor = [];
+    }
+    function decorateVisitScene(host) {
+      clearVisitExtras();
+      try {
+        if (typeof buildChar === 'function') {
+          const hc = buildChar(host.kind || 'starter', false, host.eq || '');
+          hc.position.set(0, 0, -3.2); hc.rotation.y = 0.08;
+          sceneVisit.add(hc); socVisitHostMesh = hc;
+        }
+      } catch (e) {}
+      const room = host.room;
+      if (room && typeof WALLS !== 'undefined' && typeof FLOORS !== 'undefined') {
+        try {
+          const w = WALLS.find(x => x[0] === room.wall) || WALLS[0];
+          const f = FLOORS.find(x => x[0] === room.floor) || FLOORS[0];
+          const floorP = new THREE.Mesh(new THREE.PlaneGeometry(23.4, 19.4), new THREE.MeshStandardMaterial({ color: f[2], roughness: 0.8 }));
+          floorP.rotation.x = -Math.PI / 2; floorP.position.set(0, 0.012, 0); sceneVisit.add(floorP); socVisitDecor.push(floorP);
+          const backP = new THREE.Mesh(new THREE.PlaneGeometry(23.4, 5.0), new THREE.MeshStandardMaterial({ color: w[2], roughness: 0.65 }));
+          backP.position.set(0, 2.6, -9.77); sceneVisit.add(backP); socVisitDecor.push(backP);
+          const placed = Array.isArray(room.placed) ? room.placed : [];
+          const posMap = { bed: [-6.5, -5.5], desk: [5.8, -6.8], plant: [-9.2, 5.5], sofa: [0, 3.2], lamp: [8.8, 4.4], frame: [-1.5, -9.5] };
+          placed.forEach(k => {
+            const pos = posMap[k]; if (!pos) return;
+            const grp = new THREE.Group();
+            if (k === 'bed') { const b = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.55, 2.2), new THREE.MeshStandardMaterial({ color: 0xFDE68A, roughness: 0.8 })); b.position.y = 0.35; grp.add(b); const p = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 0.7), new THREE.MeshStandardMaterial({ color: 0xFFFFFF })); p.position.set(0, 0.72, -0.7); grp.add(p); }
+            else if (k === 'desk') { const b = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.16, 1.2), new THREE.MeshStandardMaterial({ color: 0x92400E })); b.position.y = 1.0; grp.add(b); [-1.05, 1.05].forEach(x => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.0, 1.0), new THREE.MeshStandardMaterial({ color: 0x78350F })); l.position.set(x, 0.5, 0); grp.add(l); }); }
+            else if (k === 'plant') { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.32, 0.6, 10), new THREE.MeshStandardMaterial({ color: 0xC9734F })); pot.position.y = 0.3; grp.add(pot); const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.62, 0), new THREE.MeshStandardMaterial({ color: 0x52B788, flatShading: true })); leaf.position.y = 1.0; grp.add(leaf); }
+            else if (k === 'sofa') { const s = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.6, 1.2), new THREE.MeshStandardMaterial({ color: 0xE07A5F })); s.position.y = 0.34; grp.add(s); const bk = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.8, 0.36), new THREE.MeshStandardMaterial({ color: 0xC9644A })); bk.position.set(0, 0.86, -0.42); grp.add(bk); }
+            else if (k === 'lamp') { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 2.2, 8), new THREE.MeshStandardMaterial({ color: 0x475569 })); pole.position.y = 1.1; grp.add(pole); const sh = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.56, 10), new THREE.MeshBasicMaterial({ color: 0xFFE082 })); sh.position.y = 2.2; grp.add(sh); }
+            else if (k === 'frame') { const fr = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 0.12), new THREE.MeshStandardMaterial({ color: 0x7A4E2D })); fr.position.y = 3.2; grp.add(fr); const art = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.25, 0.14), new THREE.MeshBasicMaterial({ color: 0xFDE68A })); art.position.set(0, 3.2, 0.03); grp.add(art); }
+            grp.position.set(pos[0], 0, pos[1]); sceneVisit.add(grp); socVisitDecor.push(grp);
+          });
+        } catch (e) {}
+      }
+    }
+    function enterVisit(host, fromMode) {
+      socCurrentHost = host;
+      socVisitFrom = fromMode || (viewMode && viewMode !== 'visit' ? viewMode : 'plaza');
+      const hObj = host.npc
+        ? Object.assign({}, host.raw || { owner: host.nick, tier: host.tier, desc: host.desc })
+        : { owner: host.nick, tier: '이웃', desc: host.desc || ((KIND_NAMES[host.kind] || '이웃') + '의 집') };
+      try { openHouseInterior(hObj); } catch (e) { toast('집을 여는 중 문제가 생겼어요'); return false; }
+      try { decorateVisitScene(host); } catch (e) {}
+      viewMode = 'visit';
+      socVisitHandled = true;
+      try { syncGuestbookUI(host.nick); } finally { socVisitHandled = false; }
+      const mb = document.getElementById('modeBadge'); if (mb) mb.textContent = `${host.nick}의 집 구경`;
+      const cb = document.getElementById('cityBtn'); if (cb) cb.textContent = '🏘️ 도시로';
+      tYaw = 0; tPitch = 0.34; tDist = 17.5;
+      return true;
+    }
+    function leaveVisitToOrigin() {
+      socCurrentHost = null;
+      if (typeof syncGuestbookUI === 'function') syncGuestbookUI('');
+      const back = (socVisitFrom && socVisitFrom !== 'visit') ? socVisitFrom : 'city';
+      viewMode = back;
+      const cb = document.getElementById('cityBtn'), mb = document.getElementById('modeBadge');
+      if (back === 'plaza') {
+        if (cb) cb.textContent = '🏘️ 도시'; if (mb) mb.textContent = '광장';
+        tYaw = 0; tPitch = 0.28; tDist = 15.5;
+        toast('🎪 광장으로 돌아왔어요!');
+      } else if (back === 'room') {
+        if (cb) cb.textContent = '🏘️ 도시'; if (mb) mb.textContent = '내 집 실내';
+        tYaw = 0; tPitch = 0.42; tDist = 36.0;
+        toast('🏠 우리 집으로 돌아왔어요!');
+      } else {
+        if (cb) cb.textContent = '🎪 광장'; if (mb) mb.textContent = '깡통 주거 도시';
+        tYaw = 0; tPitch = 0.36; tDist = 20;
+        toast('🏘️ 도시 거리로 나왔어요!');
+      }
+    }
+
+    // ---------- 방문 등록(기록·보상·답방 예약·서버 기록) ----------
+    async function registerVisit(host) {
+      const so = ktSocResetPeriods();
+      const key = host.key || host.nick;
+      const alreadyToday = so.daily.targets.includes(key);
+      let reward = 0;
+      if (!alreadyToday) {
+        so.daily.targets.push(key);
+        so.weekly.count = (so.weekly.count || 0) + 1;
+        so.weekly.hosts[host.nick] = (so.weekly.hosts[host.nick] || 0) + 1;
+        const remain = Math.max(0, VISIT_DAILY_CAP - (so.daily.earned || 0));
+        reward = Math.min(VISIT_REWARD, remain);
+      }
+      save();
+      if (host.npc && !alreadyToday) scheduleReturnVisit(host);
+      // 서버 기록: 실제 유저(uid)면 RPC, 서버가 없으면 아웃박스에 쌓아 두었다가 연결되면 전송
+      if (!host.npc && host.uid) {
+        if (isCloudOn()) {
+          const d = await socRpc('record_visit', { p_host: host.uid, p_venue: 'home', p_message: null });
+          if (!(d && d.ok)) ktSocQueue('visit', { hostUid: host.uid, venue: 'home' });
+        } else {
+          ktSocQueue('visit', { hostUid: host.uid, venue: 'home' });
+        }
+      }
+      // 보상: 가능하면 항상 서버/로컬 공용 헌입(__ktClaim) 경로 사용
+      // · 서버 모드: claim_reward('visit' → reward_rules 5P·하루 6회=30P). P 직접 증감 없음.
+      // · 로컬 모드: __ktClaim 의 로컬 폴백이 소액 적립을 처리(자체 일일 상한 30P).
+      if (reward > 0) {
+        if (typeof window.__ktClaim === 'function') {
+          Promise.resolve(window.__ktClaim('visit', reward, (awarded) => awarded > 0
+            ? `🏠 ${host.nick}의 집 방문! +${awarded}P (오늘 ${Math.min(VISIT_DAILY_CAP, (so.daily.earned || 0) + awarded)}/${VISIT_DAILY_CAP}P)`
+            : `🏠 ${host.nick}의 집 방문!`)).then(res => {
+              if (res && res.ok) { so.daily.earned = Math.min(VISIT_DAILY_CAP, (so.daily.earned || 0) + (Number(res.awarded) || 0)); save(); updateSocialBadge(); }
+            }).catch(() => {});
+        } else {
+          so.daily.earned = (so.daily.earned || 0) + reward;
+          S.pts = Math.max(0, (S.pts || 0) + reward);
+          save(); if (typeof updatePts === 'function') updatePts();
+          toast(`🏠 ${host.nick}의 집 방문! +${reward}P (오늘 ${so.daily.earned}/${VISIT_DAILY_CAP}P)`);
+        }
+      } else {
+        toast(alreadyToday ? `🏠 ${host.nick}의 집에 다시 놀러왔어요 (방문 보상은 같은 집 하루 1회)` : `🏠 ${host.nick}의 집 방문! 오늘 보상 한도(${VISIT_DAILY_CAP}P)를 다 채웠어요`);
+      }
+      save(); updateSocialBadge();
+    }
+    async function visitHost(host) {
+      if (!host) return;
+      closeSocial();
+      const from = (viewMode && viewMode !== 'visit') ? viewMode : 'plaza';
+      const ok = enterVisit(host, from);
+      if (!ok) return;
+      if (typeof sfx === 'function') sfx('portal');
+      await registerVisit(host);
+      fetchHostDetails(host);
+    }
+    window.__ktSocialVisit = visitHost;
+
+    // ---------- 방명록 바 UI (기존 #guestbookBar 재사용·덮어쓰기) ----------
+    syncGuestbookUI = function (owner) {
+      curVisitOwner = owner || '';
+      const bar = document.getElementById('guestbookBar');
+      if (!bar) return;
+      if (!owner) { bar.style.display = 'none'; socCurrentHost = null; return; }
+      let host = (socCurrentHost && socCurrentHost.nick === owner) ? socCurrentHost : findHostByNick(owner);
+      if (!host) { bar.style.display = 'none'; return; }
+      if (socCurrentHost !== host) {
+        socCurrentHost = host;
+        if (!socVisitHandled) registerVisit(host); // 도시에서 집을 직접 탭해 들어온 경우도 동일하게 기록
+      }
+      bar.style.display = 'block';
+      const info = document.getElementById('gbHostInfo');
+      const kindName = KIND_NAMES[host.kind] || host.kind || '이웃';
+      const lotsTxt = (Array.isArray(host.ownedLots) && host.ownedLots.length)
+        ? host.ownedLots.map(id => LOT_NAMES[id] || id).join(', ')
+        : (host.npc ? (host.desc || '이웃 집') : '보유 부동산 없음');
+      if (info) {
+        info.innerHTML = `<div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><div style="flex:1;min-width:0">🎭 <b style="color:#F5EEDC">${esc(host.nick)}</b> · ${esc(kindName)} · <span style="color:#FB7185;font-weight:800">❤️ ${hostHearts(host)}</span><br/>🏢 ${esc(lotsTxt)}</div><button id="gbLeaveBtn" class="chip" style="min-width:0;padding:3px 7px;font-size:10px;white-space:nowrap">✕ 나가기</button></div>`;
+        const lb = document.getElementById('gbLeaveBtn');
+        if (lb) lb.onclick = (e) => { e.stopPropagation(); leaveVisitToOrigin(); };
+      }
+      const title = document.getElementById('gbTitle');
+      if (title) title.textContent = `📝 ${host.nick}의 집 방명록`;
+      const list = hostGuestbook(host);
+      const items = list.slice(-4).map(x => {
+        if (typeof x === 'string') return `<div>• ${esc(x)}</div>`;
+        const who = x.by ? `<b>${esc(x.by)}</b>: ` : '';
+        return `<div>• ${who}${esc(x.text || x.body || '')}</div>`;
+      });
+      document.getElementById('gbList').innerHTML = items.length ? items.join('') : '<div style="color:#94A3B8">첫 방문을 남겨 보세요!</div>';
+      const likeBtn = document.getElementById('gbLikeBtn');
+      if (likeBtn) likeBtn.textContent = `❤️ 하트 ${hostHearts(host)}`;
+    };
+
+    document.getElementById('gbLikeBtn').onclick = async () => {
+      const host = socCurrentHost; if (!host) return;
+      const so = ktSocResetPeriods();
+      const t = dateKey();
+      const key = host.key || host.nick;
+      if (so.heartsGiven[key] === t) return toast('❤️ 오늘은 이미 하트를 눌렀어요! (하루 1번)');
+      if (host.uid && !host.localOnly) {
+        if (isCloudOn()) {
+          const data = await socRpc('give_house_heart', { p_host: host.uid });
+          if (data && data.ok) {
+            host.heartsServer = Math.max(0, Number(data.hearts) || 0);
+            so.heartsGiven[key] = t; save();
+            if (typeof sfx === 'function') sfx('win');
+            syncGuestbookUI(host.nick);
+            toast(data.new_heart ? `❤️ ${host.nick}의 집에 하트를 남겼어요!` : '❤️ 이미 하트를 눌렀던 집이에요');
+            return;
+          }
+          ktSocQueue('heart', { hostUid: host.uid }); save();
+          return toast('📴 하트를 임시 저장했어요 — 연결되면 전달돼요');
+        }
+        ktSocQueue('heart', { hostUid: host.uid });
+        host.heartsServer = Math.max(0, Number(host.heartsServer) || 0) + 1;
+        so.heartsGiven[key] = t; save();
+        if (typeof sfx === 'function') sfx('win');
+        syncGuestbookUI(host.nick);
+        toast(`❤️ ${host.nick}의 집에 하트를 남겼어요!`);
+        return;
+      }
+      so.heartsGiven[key] = t;
+      S.houseLikes = S.houseLikes || {};
+      S.houseLikes[host.nick] = (S.houseLikes[host.nick] || 0) + 1;
+      save();
+      if (typeof sfx === 'function') sfx('win');
+      syncGuestbookUI(host.nick);
+      toast(`❤️ ${host.nick}의 집에 하트를 남겼어요!`);
+    };
+
+    document.getElementById('gbSendBtn').onclick = async () => {
+      const host = socCurrentHost; const inp = document.getElementById('gbInput');
+      if (!host || !inp) return;
+      let v = (inp.value || '').trim().slice(0, GB_MAX);
+      if (!v) return;
+      // 컴플라이언스 공용 필터 재사용: 사기·현금거래·개인정보 유도(__ktFilterMessage) + 공용 욕설 목록(badWords)
+      const blockedMsg = window.__ktFilterMessage ? window.__ktFilterMessage(v) : '';
+      if (blockedMsg) { toast('⛔ ' + blockedMsg); if (typeof sfx === 'function') sfx('lose'); return; }
+      if (hasBadWord(v)) { toast('⚠️ 욕설이 포함되어 등록할 수 없어요'); return; }
+      inp.value = '';
+      const entry = { by: mySocNick(), text: v.replace(/[<>]/g, ''), at: Date.now() };
+      if (host.uid && !host.localOnly) {
+        if (isCloudOn()) {
+          const data = await socRpc('leave_guestbook', { p_host: host.uid, p_body: entry.text });
+          if (data && data.body) {
+            host.guestbookServer = [{ id: data.id, author_nick: data.author_nick || entry.by, body: data.body, created_at: data.created_at || new Date().toISOString() }].concat(host.guestbookServer || []);
+            if (typeof sfx === 'function') sfx('tap');
+            toast(`📝 ${host.nick}의 방명록에 남겼어요!`);
+            syncGuestbookUI(host.nick); return;
+          }
+          ktSocQueue('guestbook', { hostUid: host.uid, body: entry.text });
+          host.guestbookServer = [{ id: 'local_' + Date.now(), author_nick: entry.by, body: entry.text, created_at: new Date().toISOString() }].concat(host.guestbookServer || []);
+          save(); toast('📴 방명록을 임시 저장했어요 — 연결되면 전달돼요');
+          syncGuestbookUI(host.nick); return;
+        }
+        ktSocQueue('guestbook', { hostUid: host.uid, body: entry.text });
+        host.guestbookServer = [{ id: 'local_' + Date.now(), author_nick: entry.by, body: entry.text, created_at: new Date().toISOString() }].concat(host.guestbookServer || []);
+        save(); if (typeof sfx === 'function') sfx('tap');
+        toast(`📝 ${host.nick}의 방명록에 남겼어요!`);
+        syncGuestbookUI(host.nick); return;
+      }
+      S.guestbook = S.guestbook || {};
+      S.guestbook[host.nick] = S.guestbook[host.nick] || [];
+      S.guestbook[host.nick].push(entry);
+      if (S.guestbook[host.nick].length > 20) S.guestbook[host.nick].shift();
+      save(); if (typeof sfx === 'function') sfx('tap');
+      toast(`📝 ${host.nick}의 방명록에 남겼어요!`);
+      syncGuestbookUI(host.nick);
+    };
+    const gbInpEl = document.getElementById('gbInput');
+    if (gbInpEl) gbInpEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); document.getElementById('gbSendBtn').onclick(); } });
+
+    // ---------- 이웃 광장 모달 ----------
+    let socialTab = 'homes', socialOpen = false, lastRosterRender = [], socServerRank = null;
+    function renderHomes() {
+      const so = ktSocResetPeriods();
+      const roster = getRoster();
+      lastRosterRender = roster;
+      const myLots = (S.ownedLots && S.ownedLots.length) ? S.ownedLots.map(id => LOT_NAMES[id] || id).join(', ') : '보유 부동산 없음';
+      let html = `<div style="background:linear-gradient(135deg,rgba(217,179,106,0.16),rgba(255,255,255,0.04));border:1px solid rgba(217,179,106,0.5);border-radius:12px;padding:8px 10px;margin-bottom:8px">
+        <div style="font-weight:900;color:#F5EEDC">🏠 내 집 · ${esc(mySocNick())}</div>
+        <div style="color:#C9B98F;font-size:10.5px;margin-top:2px">❤️ 받은 하트 ${so.hearts || 0} · 📝 방명록 ${(so.guestbook || []).length} · 📬 다녀간 이웃 ${(so.inbox || []).length}</div>
+        <div style="color:#9AA3B8;font-size:10.5px;margin-top:2px">🏢 ${esc(myLots)}</div>
+      </div>`;
+      html += `<div style="font-size:11px;color:#D9B36A;font-weight:800;margin:2px 0 6px">🏘️ 놀러갈 이웃 집 <span style="color:#7E8699;font-weight:600">(${roster.length}곳 · 오늘 방문 보상 ${so.daily.earned}/${VISIT_DAILY_CAP}P)</span></div>`;
+      if (!roster.length) html += `<div style="color:#94A3B8;padding:10px;text-align:center">아직 구경할 이웃 집이 없어요</div>`;
+      roster.forEach((h, i) => {
+        const heart = hostHearts(h);
+        const visited = so.daily.targets.includes(h.key || h.nick);
+        const kindName = KIND_NAMES[h.kind] || '이웃';
+        const desc = h.npc ? `${h.tier || '이웃'} · ${h.desc || ''}` : `${kindName} · ${(h.ownedLots || []).length ? '부동산 ' + (h.ownedLots || []).length + '곳' : '아직 부동산 없음'}`;
+        html += `<div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:8px 9px;margin-bottom:6px">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:800;color:#F5EEDC">${esc(h.nick)} <span style="font-size:9.5px;color:${h.npc ? '#B9A16B' : '#7DD3FC'}">${h.npc ? '이웃' : '유저'}</span> <span style="color:#FB7185;font-weight:700">❤️${heart}</span></div>
+            <div style="font-size:10.5px;color:#9AA3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🎭 ${esc(kindName)} · ${esc(desc)}${visited ? ' · <span style="color:#6EE7B7">오늘 방문함</span>' : ''}</div>
+          </div>
+          <button class="chip acc soc-go" data-idx="${i}" style="min-width:0;padding:5px 9px;font-size:10.5px;white-space:nowrap">놀러가기</button>
+        </div>`;
+      });
+      return html;
+    }
+    function renderInbox() {
+      const so = ktSocResetPeriods();
+      let html = `<div style="display:flex;gap:6px;margin-bottom:8px">
+        <div style="flex:1;background:rgba(251,113,133,0.10);border:1px solid rgba(251,113,133,0.35);border-radius:10px;padding:6px;text-align:center"><b style="font-size:15px;color:#FB7185">${so.hearts || 0}</b><div style="font-size:9.5px;color:#C9A2A8">받은 하트</div></div>
+        <div style="flex:1;background:rgba(217,179,106,0.10);border:1px solid rgba(217,179,106,0.35);border-radius:10px;padding:6px;text-align:center"><b style="font-size:15px;color:#D9B36A">${(so.inbox || []).length}</b><div style="font-size:9.5px;color:#B8AC8B">다녀간 이웃</div></div>
+        <div style="flex:1;background:rgba(125,211,252,0.10);border:1px solid rgba(125,211,252,0.35);border-radius:10px;padding:6px;text-align:center"><b style="font-size:15px;color:#7DD3FC">${so.weekly.count || 0}</b><div style="font-size:9.5px;color:#9BB4C2">이번 주 내 방문</div></div>
+      </div>`;
+      html += `<div style="font-size:11px;color:#D9B36A;font-weight:800;margin:4px 0">📬 다녀간 이웃 <span style="color:#7E8699;font-weight:600">(${(so.inbox || []).length})</span></div>`;
+      if (!(so.inbox || []).length) html += `<div style="color:#94A3B8;padding:8px 2px 12px">아직 다녀간 이웃이 없어요. 이웃 집에 놀러 가면 답방이 와요!</div>`;
+      (so.inbox || []).slice(0, 15).forEach(v => {
+        html += `<div style="background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:6px 8px;margin-bottom:5px">
+          <div><b style="color:#F5EEDC">${esc(v.by)}</b>님이 다녀갔어요 <span style="color:#7E8699;font-size:10px">· ${timeAgo(v.at)}</span></div>
+          ${v.message ? `<div style="color:#B8C2D6;font-size:10.5px;margin-top:2px">“${esc(v.message)}”</div>` : ''}
+        </div>`;
+      });
+      html += `<div style="font-size:11px;color:#D9B36A;font-weight:800;margin:10px 0 5px">📝 우리 집 방명록 <span style="color:#7E8699;font-weight:600">(${(so.guestbook || []).length})</span></div>`;
+      if (!(so.guestbook || []).length) html += `<div style="color:#94A3B8;padding:4px 2px">아직 받은 방명록이 없어요</div>`;
+      (so.guestbook || []).slice(0, 12).forEach(g => {
+        html += `<div style="padding:4px 2px;border-bottom:1px dashed rgba(255,255,255,0.08)"><b style="color:#F5EEDC">${esc(g.by)}</b>: ${esc(g.text)} <span style="color:#7E8699;font-size:9.5px">· ${timeAgo(g.at)}</span></div>`;
+      });
+      if ((so.heartsBy || []).length) {
+        html += `<div style="font-size:11px;color:#D9B36A;font-weight:800;margin:10px 0 5px">❤️ 하트 눌러준 이웃</div><div style="color:#FCA5A5;font-size:10.5px">${so.heartsBy.slice(0, 8).map(h => esc(h.by) + ' ❤️').join('  ')}</div>`;
+      }
+      return html;
+    }
+    function renderRank() {
+      const so = ktSocResetPeriods();
+      const myNick = mySocNick();
+      let vRows, hRows;
+      if (socServerRank && Array.isArray(socServerRank.top_visitors)) {
+        vRows = socServerRank.top_visitors.map(x => [x.nickname, x.count, !!x.me]);
+        hRows = (socServerRank.top_homes || []).map(x => [x.nickname + '의 집', x.hearts, !!x.me]);
+        if (!vRows.some(r => r[2])) vRows.push([myNick, so.weekly.count || 0, true]);
+        if (!hRows.some(r => r[2])) hRows.push([myNick + '의 집', so.hearts || 0, true]);
+      } else {
+        const visitors = {}; [['말랑킹', 7], ['구름요정', 5], ['도토리부자', 4], ['냥냥타워', 3]].forEach(([n, c]) => visitors[n] = c);
+        visitors[myNick] = (visitors[myNick] || 0) + (so.weekly.count || 0);
+        const homes = {}; ['말랑킹', '도토리부자', '구름요정', '냥냥타워', '파산요정'].forEach(n => homes[n] = (NPC_HEARTS_BASE[n] || 0) + ((S.houseLikes && S.houseLikes[n]) || 0));
+        homes[myNick + '의 집'] = so.hearts || 0;
+        vRows = Object.entries(visitors).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).map(([n, c]) => [n, c, n === myNick]);
+        hRows = Object.entries(homes).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).map(([n, c]) => [n, c, n === myNick + '의 집']);
+      }
+      let html = `<div style="font-size:10.5px;color:#9AA3B8;margin-bottom:6px">📅 이번 주(${esc(so.weekly.week)}~) 기준 · 월요일에 새로 시작</div>`;
+      html += `<div style="font-size:11px;color:#D9B36A;font-weight:800;margin-bottom:4px">👣 이번 주 많이 놀러 다닌 이웃</div>`;
+      vRows.slice(0, 6).forEach((r, i) => { html += `<div style="display:flex;justify-content:space-between;padding:4px 6px;border-radius:8px;margin-bottom:3px;background:${r[2] ? 'rgba(217,179,106,0.18)' : 'rgba(255,255,255,0.04)'}"><span>${['🥇', '🥈', '🥉'][i] || ((i + 1) + '.')} <b>${esc(r[0])}</b>${r[2] ? ' <span style="color:#6EE7B7;font-size:10px">나</span>' : ''}</span><span style="color:#D9B36A">${r[1]}회</span></div>`; });
+      html += `<div style="font-size:11px;color:#D9B36A;font-weight:800;margin:10px 0 4px">❤️ 이번 주 인기 많은 집</div>`;
+      hRows.slice(0, 6).forEach((r, i) => { html += `<div style="display:flex;justify-content:space-between;padding:4px 6px;border-radius:8px;margin-bottom:3px;background:${r[2] ? 'rgba(251,113,133,0.15)' : 'rgba(255,255,255,0.04)'}"><span>${['🥇', '🥈', '🥉'][i] || ((i + 1) + '.')} <b>${esc(r[0])}</b>${r[2] ? ' <span style="color:#6EE7B7;font-size:10px">나</span>' : ''}</span><span style="color:#FB7185">❤️ ${r[1]}</span></div>`; });
+      html += `<div style="font-size:10px;color:#6F7789;margin-top:8px">${isCloudOn() ? '서버 방문·하트 기록 기준으로 집계돼요.' : '오프라인(로컬) 기록 기준이에요.'}</div>`;
+      return html;
+    }
+    function renderSocial() {
+      if (!socialOpen) return;
+      const body = document.getElementById('socialBody'); if (!body) return;
+      ktSocResetPeriods();
+      body.innerHTML = socialTab === 'inbox' ? renderInbox() : (socialTab === 'rank' ? renderRank() : renderHomes());
+      if (socialTab === 'homes') {
+        body.querySelectorAll('.soc-go').forEach(btn => {
+          btn.onclick = () => { const h = lastRosterRender[+btn.dataset.idx]; if (h) visitHost(h); };
+        });
+      }
+      document.querySelectorAll('#socialTabs button').forEach(b => b.classList.toggle('acc', b.dataset.st === socialTab));
+    }
+    function renderSocialIfOpen() { if (socialOpen) renderSocial(); }
+    async function refreshServerRank() {
+      if (!isCloudOn()) { socServerRank = null; return; }
+      const data = await socRpc('social_weekly_ranking', {});
+      if (data && typeof data === 'object') { socServerRank = data; if (socialOpen && socialTab === 'rank') renderSocial(); }
+    }
+    function updateSocialBadge() {
+      const btn = document.getElementById('kdSocial'); if (!btn) return;
+      const n = (S.social && S.social.unread) || 0;
+      btn.textContent = n > 0 ? `🏘️ 이웃 집 구경 (${n})` : '🏘️ 이웃 집 구경';
+    }
+    function openSocial(tab) {
+      const m = document.getElementById('socialModal'); if (!m) return;
+      socialOpen = true; m.style.display = 'flex';
+      if (tab) socialTab = tab;
+      const so = ktSocResetPeriods();
+      if (socialTab === 'inbox') { so.unread = 0; save(); updateSocialBadge(); }
+      renderSocial();
+      refreshRosterFromServer(false).then(() => renderSocial());
+      if (socialTab === 'rank') refreshServerRank();
+      pollServerInbox(true);
+      flushSocialOutbox();
+      if (typeof sfx === 'function') sfx('tap');
+    }
+    function closeSocial() { const m = document.getElementById('socialModal'); if (m) m.style.display = 'none'; socialOpen = false; }
+    window.__ktSocialOpen = function (tab) { openSocial(tab || 'homes'); };
+    window.__ktSocialState = function () {
+      const so = ktSocResetPeriods();
+      return {
+        social: JSON.parse(JSON.stringify(so)),
+        currentHost: socCurrentHost ? { nick: socCurrentHost.nick, key: socCurrentHost.key, uid: socCurrentHost.uid || null } : null,
+        viewMode: viewMode, cloud: isCloudOn(), rosterCount: getRoster().length,
+        visitReward: VISIT_REWARD, visitDailyCap: VISIT_DAILY_CAP
+      };
+    };
+
+    // ---------- 초기화 ----------
+    (function initSocialUI() {
+      const m = document.getElementById('socialModal');
+      if (m) {
+        m.addEventListener('click', e => { if (e.target === m) closeSocial(); });
+        const cb = document.getElementById('socialCloseBtn'); if (cb) cb.onclick = () => closeSocial();
+        document.querySelectorAll('#socialTabs button').forEach(b => { b.onclick = () => { socialTab = b.dataset.st; if (socialTab === 'inbox') { ktSoc().unread = 0; save(); updateSocialBadge(); } if (socialTab === 'rank') refreshServerRank(); renderSocial(); if (typeof sfx === 'function') sfx('tap'); }; });
+      }
+      ktSocResetPeriods();
+      updateSocialBadge();
+      setTimeout(flushPendingReturns, 1800);
+      setInterval(flushPendingReturns, 1500);
+      setInterval(updateSocialBadge, 6000);
+      setInterval(() => { if (socialOpen) renderSocialIfOpen(); }, 20000);
+      setInterval(() => { if (isCloudOn()) { pollServerInbox(false); flushSocialOutbox(); } }, 45000);
+      window.addEventListener('online', () => { flushSocialOutbox(); if (socialOpen) pollServerInbox(true); });
+    })();
+  })();
   animate();
 })();
 </script>
 <button id="ktMoreBtn">⚙️ 더보기</button>
 <div id="ktQuickDrawer">
+  <button id="kdSocial" class="gold">🏘️ 이웃 집 구경</button>
   <button id="kdCity">🏘️ 도시 이동</button>
   <button id="kdLogin">🔑 계정 로그인 · 회원가입</button>
   <button id="kdParty" class="gold">🍻 파티/한턱내기</button>
@@ -8612,6 +9299,7 @@
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => { fn(); dr.classList.remove('open'); });
   };
+  wire('kdSocial', () => window.__ktSocialOpen && window.__ktSocialOpen());
   wire('kdCity', () => document.getElementById('cityBtn')?.click());
   wire('kdLogin', () => document.getElementById('authOpenBtn')?.click());
   wire('kdParty', () => document.getElementById('partyOpenBtn')?.click());
