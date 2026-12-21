@@ -5620,6 +5620,7 @@
     throwCd = Date.now() + 5000;
     S.pts -= 50;
     S.likes = (S.likes || 0) + 5;
+    if (typeof ensureDailyQuests === 'function') ensureDailyQuests();
     S.qDrop = (S.qDrop || 0) + 1;
     save(); updatePts(); rebuildMe(); sfx('win');
     if (typeof renderQuests === 'function') renderQuests();
@@ -6695,6 +6696,7 @@
       prog: 0
     });
     toast('🥕 먹이를 톡 건네는 중... 냠냠!');
+    if (typeof ensureDailyQuests === 'function') ensureDailyQuests();
     S.qCapy = (S.qCapy || 0) + 1; save();
     if (typeof renderQuests === 'function') renderQuests();
     sfx('tap');
@@ -7670,6 +7672,7 @@
         c.userData = { val: 10, vy: 0.08 + Math.random() * 0.05 };
         scenePlaza.add(c); airdropCoins.push(c);
       }
+      if (typeof ensureDailyQuests === 'function') ensureDailyQuests();
       S.qPinata = (S.qPinata || 0) + 1; save(); renderQuests();
       pushChat('🎆 대성공!', '거대 황금 깡통 피냐타 폭발!! 동전 16개(+10P)가 쏟아졌습니다!!', '#FACC15', 'all');
       toast('💥 피냐타 폭발!! 황금 동전 16개가 흩어졌어요!');
@@ -7679,7 +7682,22 @@
   };
 
   // ===== 📋 3번: 일일 퀘스트 3종 · 🚩 4번: 길드전 깃발 · 🏠 5번: 베스트 하우스 투표 =====
+  function ensureDailyQuests() {
+    const d = new Date();
+    const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if (S.qDay !== today) {
+      const hadPrev = !!S.qDay;
+      S.qDay = today;
+      if (hadPrev || S.qdDrop || S.qdCapy || S.qdPin) {
+        S.qDrop = 0; S.qdDrop = false;
+        S.qCapy = 0; S.qdCapy = false;
+        S.qPinata = 0; S.qdPin = false;
+        try { save(); } catch (e) {}
+      }
+    }
+  }
   function renderQuests() {
+    ensureDailyQuests();
     const qb = document.getElementById('questBox'); if (!qb) return;
     const qs = [
       { id: 'drop', label: '💸 50P 뿌리기', cur: S.qDrop || 0, max: 1, rew: 40, done: !!S.qdDrop },
