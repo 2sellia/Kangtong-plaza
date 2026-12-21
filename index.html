@@ -759,7 +759,7 @@
   // 캐릭터 등급: 무료 기본 2종(고딕 걸·기본 인형) → 티어 해금 5종 → P 상점(밈 스킨·프리미엄)
   // 4번째 값 = 해금 조건 순위(rank ≤ 값)
   const CHAR_SHOP = [
-    ['gothic', '🖤 고딕 걸 (무료 기본)', 0],
+    ['gothic', '🖤 고딕 걸 (무료)', 0],
     ['starter', '🧍 기본 인형 (무료)', 0],
     ['blob', '🥫 파스텔 깡통', 80],
     ['duck', '🐥 하찮은 오리', 100],
@@ -3624,7 +3624,7 @@
           + `<div style="font-size:11.5px;font-weight:800;color:#F8FAFC;margin-bottom:2px">${n}</div>`
           + `<div style="font-size:10px;color:${locked ? '#FBBF24' : '#94A3B8'};margin-bottom:6px">${sub}</div>`
           + `<div style="display:flex;gap:4px"><button class="chip" style="flex:1;padding:5px 0;font-size:10px" data-prev-ch="${k}">👁️ 미리보기</button>`
-          + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="eq">${on ? '중' : '착용'}</button>`
+          + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="eq">${on ? '착용 중' : '착용'}</button>`
                  : locked ? `<button class="chip" style="flex:1;padding:5px 0;font-size:10px" disabled>🔒 티어</button>`
                  : `<button class="chip acc" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="buy" ${S.pts < p ? 'disabled' : ''}>구매</button>`)
           + `</div></div>`;
@@ -7022,7 +7022,7 @@
     if (!localStorage.getItem('kt_tut_done')) {
       const tut = document.createElement('div');
       tut.id = 'tutStrip';
-      tut.style.cssText = 'position:fixed;bottom:148px;left:50%;transform:translateX(-50%);z-index:25;background:rgba(15,23,42,0.92);border:1.5px solid #38BDF8;color:#E0F2FE;padding:7px 13px;border-radius:99px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,0.55);white-space:nowrap';
+      tut.style.cssText = 'position:fixed;bottom:148px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(15,23,42,0.92);border:1.5px solid #38BDF8;color:#E0F2FE;padding:7px 13px;border-radius:99px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,0.55);white-space:nowrap';
       let step = 1;
       tut.innerHTML = '<span>🎯 튜토리얼 1/2: 화면 조이스틱으로 걸어 보세요!</span><button id="tutSkip" style="background:none;border:none;color:#94A3B8;font-size:12px;cursor:pointer">✕</button>';
       document.body.appendChild(tut);
