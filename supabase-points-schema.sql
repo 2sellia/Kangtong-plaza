@@ -65,6 +65,7 @@ alter table public.profiles add column if not exists bet_date date not null defa
 alter table public.profiles add column if not exists wins integer not null default 0;                  -- 대결 전적
 alter table public.profiles add column if not exists losses integer not null default 0;
 alter table public.profiles add column if not exists migrated boolean not null default false;          -- 로컬 1회 이관 완료 여부
+alter table public.profiles add column if not exists lifetime_earned bigint not null default 0;     -- KT-CORELOOP: 누적 명성(활동으로 번 P 합계, 지출해도 감소 없음). 티어 승급 기준. 클라이언트 UPDATE 불가, 원장 트리거로만 적립
 
 -- 기존 pts(integer) → bigint 승격 (이미 bigint면 no-op)
 do $$
@@ -140,6 +141,36 @@ revoke all on table public.points_ledger from anon;
 revoke all on table public.points_ledger from authenticated;
 grant select on table public.points_ledger to authenticated;
 -- INSERT/UPDATE/DELETE 는 아무에게도 주지 않는다 (SECURITY DEFINER RPC 만 기록)
+
+-- ============================================================
+-- 2-b) KT-CORELOOP: 누적 명성(lifetime_earned) 자동 적립 트리거
+--   · points_ledger 에 양수(+) 적립이 기록될 때마다 profiles.lifetime_earned 를 같은 만큼 올린다.
+--   · 시작 잔액 이관(reason='migration')은 '번 돈'이 아니므로 제외한다 → 신규 유저 명성 0에서 시작.
+--   · claim_reward(포인트/티켓 어느 버전이든) · bet_play · 앞으로의 모든 적립 경로가 자동으로 이 축에 모인다.
+--   · 클라이언트는 이 값을 직접 바꿀 수 없다 (profiles UPDATE GRANT 목록에 없음).
+-- ============================================================
+create or replace function public.kt_ledger_accrue_lifetime()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.delta > 0 and new.reason <> 'migration' then
+    update public.profiles
+       set lifetime_earned = lifetime_earned + new.delta
+     where id = new.user_id;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists kt_ledger_accrue_lifetime on public.points_ledger;
+create trigger kt_ledger_accrue_lifetime
+after insert on public.points_ledger
+for each row execute function public.kt_ledger_accrue_lifetime();
+revoke all on function public.kt_ledger_accrue_lifetime() from public;
+revoke all on function public.kt_ledger_accrue_lifetime() from anon;
+revoke all on function public.kt_ledger_accrue_lifetime() from authenticated;
 
 
 -- ============================================================
@@ -368,6 +399,7 @@ begin
     'kind', v_row.kind, 'eq', v_row.eq, 'guild', v_row.guild, 'data', coalesce(v_row.data, '{}'::jsonb),
     'tickets', v_row.tickets, 'wins', v_row.wins, 'losses', v_row.losses,
     'daily_earned', v_row.daily_earned, 'bet_earned', v_row.bet_earned,
+    'lifetime_earned', v_row.lifetime_earned,
     'migrated', v_row.migrated, 'updated_at', v_row.updated_at
   );
 end;
@@ -608,6 +640,7 @@ begin
     'game', p_game, 'win', v_win, 'reward', v_reward, 'pts', v_pts,
     'tickets', v_tickets - 1, 'wins', v_wins, 'losses', v_losses,
     'bet_earned', v_bet_daily + v_reward, 'bet_cap', v_daily_cap,
+    'lifetime_earned', v_row.lifetime_earned + v_reward,
     'detail', v_detail
   );
 end;
@@ -717,7 +750,8 @@ begin
 
   return jsonb_build_object(
     'awarded', v_award, 'pts', v_pts, 'reason', p_reason,
-    'count_today', v_count + 1, 'daily_earned', v_daily + v_award, 'daily_cap', v_daily_cap
+    'count_today', v_count + 1, 'daily_earned', v_daily + v_award, 'daily_cap', v_daily_cap,
+    'lifetime_earned', v_row.lifetime_earned + v_award
   );
 end;
 $$;
@@ -726,6 +760,15 @@ revoke all on function public.claim_reward(text) from public;
 revoke all on function public.claim_reward(text) from anon;
 grant execute on function public.claim_reward(text) to authenticated;
 
+
+-- ============================================================
+-- 10-b) KT-CORELOOP 일회성 백필 — 이미 쌓인 원장(+)에서 누적 명성을 복원 (여러 번 실행해도 안전)
+-- ============================================================
+update public.profiles p
+   set lifetime_earned = greatest(p.lifetime_earned,
+         coalesce((select sum(l.delta) from public.points_ledger l
+                    where l.user_id = p.id and l.delta > 0 and l.reason <> 'migration'), 0))
+ where true;
 
 -- ============================================================
 -- 11) (선택) 확인용 쿼리 — 실행 후 주석을 풀고 눈으로 확인

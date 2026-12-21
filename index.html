@@ -3986,7 +3986,7 @@
     sp.scale.set(nw, nh, 1); sp.position.set(0, 3.48, 0);
     return sp;
   }
-  const myCurRank = () => fameTier().rank; // KT-CORELOOP: 티어 = 누적 명성 기준 (보유 잔고 순위 아님)
+  function myCurRank() { return fameTier().rank; } // KT-CORELOOP: 티어 = 누적 명성 기준 (보유 잔고 순위 아님). function 선언이라 hoist됨
   const myTagText = () => {
     const nick = (typeof window !== 'undefined' && window.__ktMyNick) || '★ 나';
     const base = myIsBeg() ? (fameValue() <= 2 ? '⛈️ 전설거지' : (fameValue() <= 5 ? '🌧️ 숙련거지' : '🥫 초보거지')) : nick; // KT-CORELOOP: 거지 여부는 누적 명성 기준
