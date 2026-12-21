@@ -3010,6 +3010,7 @@
   function buildChar(kind, beg, eq = '', isGold = false, rank = 1) {
     const wear = beg ? 2 : (rank >= 23 ? 2 : (rank >= 13 ? 1 : 0)); // 0=멀쩡, 1=살짝망가짐, 2=심하게망가짐!
     const g = new THREE.Group();
+    g.userData.charKind = kind || 'doll';
     const bodyMat = isGold
       ? new THREE.MeshStandardMaterial({ color: 0xFFD700, emissive: 0xB45309, emissiveIntensity: 0.35, metalness: 0.92, roughness: 0.14 })
       : (beg
@@ -3991,14 +3992,17 @@
 
   function decorateBeggar(group, pts = 5) {
     const lv = pts <= 2 ? 3 : (pts <= 5 ? 2 : 1); // 1:초보(6~9P), 2:숙련(3~5P), 3:전설(0~2P)
-    // 1단계 공통: 먹구름 & 기본 깡통
+    const isTall = ['gothic', 'doll', 'vrmtest', 'midnight', 'burgundy', 'ivory'].includes(group.userData && group.userData.charKind);
+    const cloudLift = isTall ? 0.90 : 0;
+    const puffScale = isTall ? 0.78 : 1.0;
+    // 1단계 공통: 먹구름 & 기본 깡통 (키 큰 캐릭터는 얼굴을 가리지 않도록 머리 위로 띄움!)
     const cm = new THREE.MeshBasicMaterial({ color: lv === 3 ? 0x1E293B : (lv === 2 ? 0x334155 : 0x64748B) });
     const puffs = lv === 3
       ? [[0,2.52,0,0.58],[-0.48,2.38,0.08,0.42],[0.5,2.4,-0.06,0.44],[0,2.36,-0.32,0.4]]
       : (lv === 2 ? [[0,2.38,0,0.48],[-0.38,2.26,0.06,0.34],[0.4,2.28,-0.05,0.36]] : [[0,2.26,0,0.38]]);
     puffs.forEach(([x, y, z, r]) => {
-      const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), cm);
-      puff.position.set(x, y, z); group.add(puff);
+      const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r * puffScale, 0), cm);
+      puff.position.set(x * puffScale, y + cloudLift, z * puffScale); group.add(puff);
     });
     const canS = lv === 3 ? 1.18 : (lv === 2 ? 1.0 : 0.78);
     const can = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * canS, 0.3 * canS, 0.44 * canS, 10), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.75, roughness: 0.4 }));
@@ -4026,7 +4030,7 @@
       const drops = lv === 3 ? [-0.45,-0.25,-0.05,0.15,0.35,0.48] : [-0.32,-0.1,0.14,0.34];
       drops.forEach((rx, i) => {
         const drop = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, lv === 3 ? 0.34 : 0.22, 5), rm);
-        drop.position.set(rx, 1.85 - (i % 2) * 0.24, 0.12); group.add(drop);
+        drop.position.set(rx * puffScale, 1.85 + cloudLift - (i % 2) * 0.24, 0.12); group.add(drop);
       });
       const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.14, 0.34, 10), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.7 }));
       cup.position.set(-0.48, 0.21, 0.92); cup.rotation.z = -0.18; group.add(cup);
@@ -4040,7 +4044,7 @@
       const matBox = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.08, 2.3), new THREE.MeshStandardMaterial({ color: 0xA16207, roughness: 0.96 }));
       matBox.position.set(0, 0.04, 0.15); group.add(matBox);
       const bolt = new THREE.Mesh(new THREE.ConeGeometry(0.24, 1.15, 4), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
-      bolt.position.set(0.42, 2.15, 0.08); bolt.rotation.z = Math.PI + 0.35; group.add(bolt);
+      bolt.position.set(0.42, 2.15 + cloudLift, 0.08); bolt.rotation.z = Math.PI + 0.35; group.add(bolt);
       const auraBeg = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.68, 24), new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
       auraBeg.rotation.x = -Math.PI / 2; auraBeg.position.y = 0.06; group.add(auraBeg);
     }
