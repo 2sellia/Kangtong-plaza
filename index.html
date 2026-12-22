@@ -9407,15 +9407,19 @@
       { id: 'mk_halo', name: '🌈 시즌1 후광 스킨', base: 260 }
     ];
     let mktInv = JSON.parse(localStorage.getItem('kt_mkt_inv') || '{}');
+    let _lastMktHtml = '';
     function renderMarket() {
       const ml = document.getElementById('marketList'); if (!ml) return;
-      ml.innerHTML = MKT.map(it => {
+      const mHtml = MKT.map(it => {
         const wave = Math.round(Math.sin(Date.now() / 12000 + it.base) * 35);
         const price = Math.max(80, it.base + wave);
         const owned = +(mktInv[it.id] || 0);
         const up = wave >= 0;
         return '<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.28);padding:5px 7px;border-radius:7px"><span>' + it.name + ' <b style="color:' + (up ? '#34D399' : '#FB7185') + '">' + price + 'P</b></span><span style="display:flex;gap:4px"><button data-mbuy="' + it.id + '" data-mp="' + price + '" style="background:#0284C7;border:none;color:#FFF;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer">매수</button>' + (owned > 0 ? '<button data-msell="' + it.id + '" data-mp="' + price + '" style="background:#E11D48;border:none;color:#FFF;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer">매도(' + owned + ')</button>' : '') + '</span></div>';
       }).join('');
+      if (mHtml === _lastMktHtml) return;
+      _lastMktHtml = mHtml;
+      ml.innerHTML = mHtml;
       ml.querySelectorAll('[data-mbuy]').forEach(b => b.onclick = () => {
         const pr = +b.dataset.mp, id = b.dataset.mbuy;
         if (typeof S === 'undefined' || (S.pts || 0) < pr) return toast('⚠️ 포인트가 부족해요!');
