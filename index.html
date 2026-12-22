@@ -9456,7 +9456,7 @@
           if (idx === 0 || el.id === 'evtTabs' || el.classList.contains('kt-axis')) return; // header + axis subtitle + tabs always visible
           const txt = el.textContent || '';
           const isAtt = txt.includes('출석') || txt.includes('퀘스트');
-          const isMap = txt.includes('카피바라') || txt.includes('길드 도시') || txt.includes('명예의 전당') || txt.includes('토너먼트');
+          const isMap = !isAtt && (txt.includes('카피바라') || txt.includes('길드 도시') || txt.includes('명예의 전당') || txt.includes('토너먼트'));
           const isEco = txt.includes('경매장') || txt.includes('공동 목표') || txt.includes('은행') || txt.includes('티켓 대결') || txt.includes('잭팟') || txt.includes('광고');
           const isCodex = txt.includes('도감') || txt.includes('크루') || txt.includes('초대') || txt.includes('댄스') || txt.includes('포토') || txt.includes('퀴즈') || txt.includes('낚시') || txt.includes('시즌 1');
           let show = false;
