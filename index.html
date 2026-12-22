@@ -7880,7 +7880,8 @@
           <input id="pmPen" value="${penalty}" style="flex:1.4;min-width:0;padding:7px 9px;border-radius:10px;border:1px solid #475569;background:#0F172A;color:#FEF08A;font-size:12px" />
           <input id="pmCode" value="${partyCode}" placeholder="방코드" style="flex:0.8;min-width:0;padding:7px 8px;border-radius:10px;border:1px solid #38BDF8;background:#0F172A;color:#BAE6FD;font-size:12px" />
         </div>
-        <button id="pmStart" class="chip acc" style="width:100%;padding:11px;font-size:13.5px;font-weight:900">🍻 한턱내기 대결방 입장 (100점 시작 · 실제 P는 안 움직여요!)</button>`;
+        <button id="pmStart" class="chip acc" style="width:100%;padding:11px;font-size:13.5px;font-weight:900;white-space:normal;line-height:1.3">🍻 한턱내기 대결방 입장</button>
+        <div style="text-align:center;font-size:11px;color:#94A3B8;margin-top:6px">100점 시작 · 실제 P는 움직이지 않아요</div>`;
       document.getElementById('pmStart').onclick = () => {
         const nk = (document.getElementById('pmMyNick').value || '').trim();
         if (nk && document.getElementById('mpNick')) document.getElementById('mpNick').value = nk;
