@@ -470,7 +470,7 @@
     </div>
     <div style="padding:8px;border-radius:10px;background:rgba(139,92,246,0.14);border:1px solid rgba(167,139,250,0.45)">
       <div style="display:flex;justify-content:space-between;font-weight:900;color:#DDD6FE;margin-bottom:4px"><span>📖 희귀도 도감</span><span id="codexPct" style="font-size:10px;color:#C4B5FD">3/12</span></div>
-      <div id="codexGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;font-size:9px;text-align:center"></div>
+      <div id="codexGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:10.5px;text-align:center"></div>
     </div>
     <div style="padding:8px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.45)">
       <div style="display:flex;justify-content:space-between;font-weight:900;color:#6EE7B7;margin-bottom:3px"><span>🤝 단짝 / 길드 공동 목표</span><span id="guildGoalPct" style="font-size:10px;color:#A7F3D0">0/500P</span></div>
@@ -9370,7 +9370,7 @@
       let cnt = 0;
       cg.innerHTML = CODEX.map(it => {
         const has = owned.has(it.k); if (has) cnt++;
-        return '<div style="padding:3px 1px;border-radius:6px;border:1px solid ' + (has ? it.c : 'rgba(255,255,255,0.1)') + ';background:' + (has ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.28)') + ';opacity:' + (has ? '1' : '0.45') + '"><div style="font-size:13px">' + it.i + '</div><div style="font-size:7.5px;color:' + it.c + '">' + it.r + '</div></div>';
+        return '<div style="padding:4px 2px;border-radius:6px;border:1px solid ' + (has ? it.c : 'rgba(255,255,255,0.14)') + ';background:' + (has ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.28)') + ';opacity:' + (has ? '1' : '0.58') + '"><div style="font-size:15px;line-height:1.2">' + it.i + '</div><div style="font-size:9.5px;font-weight:700;color:' + it.c + '">' + it.r + '</div></div>';
       }).join('');
       if (cp) cp.textContent = cnt + '/' + CODEX.length;
     }
