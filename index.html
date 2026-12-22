@@ -9587,9 +9587,13 @@
     function isBlocked(uid) { return !!(uid && blockedMap()[uid]); }
     function applyBlocks() {
       try {
-        Object.keys(mpPeers || {}).forEach((id) => {
+        const ids = Object.keys(mpPeers || {});
+        if (!ids.length) return;
+        const bm = blockedMap();
+        ids.forEach((id) => {
           const p = mpPeers[id];
-          if (p && p.g) p.g.visible = !isBlocked(id);
+          const vis = !bm[id];
+          if (p && p.g && p.g.visible !== vis) p.g.visible = vis;
         });
       } catch (e) {}
     }
