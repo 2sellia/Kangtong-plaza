@@ -5025,7 +5025,7 @@
         const sub = own ? (on ? '착용 중' : '보유 중') : (locked ? `🔒 ${getTierMeta(treq).label} 달성 시 해금` : p.toLocaleString() + 'P');
         h += `<div style="background:${hf ? 'linear-gradient(160deg,rgba(28,24,19,0.96),rgba(12,11,10,0.94))' : 'rgba(15,23,42,0.85)'};border:${on ? '2px solid #FACC15' : (hf ? '1px solid rgba(217,179,106,0.6)' : '1px solid rgba(255,255,255,0.14)')};border-radius:14px;padding:8px;text-align:center;${locked ? 'opacity:0.78' : ''}">`
           + `<div style="height:54px;border-radius:10px;background:linear-gradient(135deg,${bg});display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:6px;${hf ? 'border:1px solid rgba(217,179,106,0.35)' : ''}">${ic}</div>`
-          + `<div style="font-size:11.5px;font-weight:800;color:${hf ? '#F3E3B8' : '#F8FAFC'};margin-bottom:2px;${hf ? 'font-family:var(--serif);letter-spacing:0.01em' : ''}">${n}</div>`
+          + `<div style="font-size:11.5px;font-weight:800;color:${hf ? '#F3E3B8' : '#F8FAFC'};margin-bottom:2px;${hf ? 'font-family:var(--serif);letter-spacing:0.01em' : ''}">${n.startsWith(ic + ' ') ? n.slice(ic.length + 1) : n}</div>`
           + `<div style="font-size:10px;color:${locked ? '#FBBF24' : '#94A3B8'};margin-bottom:6px">${sub}</div>`
           + `<div style="display:flex;gap:4px"><button class="chip" style="flex:1;padding:5px 0;font-size:10px" data-prev-ch="${k}">👁️ 미리보기</button>`
           + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;padding:5px 0;font-size:10px" data-cs="${k}" data-cm="eq">${on ? '착용 중' : '착용'}</button>`
@@ -5039,7 +5039,7 @@
         const ic = ACC_ICON[k] || '🎀';
         h += `<div style="background:rgba(15,23,42,0.85);border:${on ? '2px solid #38BDF8' : '1px solid rgba(255,255,255,0.14)'};border-radius:14px;padding:8px;text-align:center">`
           + `<div style="height:44px;border-radius:10px;background:rgba(56,189,248,0.12);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:5px">${ic}</div>`
-          + `<div style="font-size:11px;font-weight:800;color:#F8FAFC;margin-bottom:2px">${n}</div>`
+          + `<div style="font-size:11px;font-weight:800;color:#F8FAFC;margin-bottom:2px">${n.startsWith(ic + ' ') ? n.slice(ic.length + 1) : n}</div>`
           + `<div style="font-size:10px;color:#94A3B8;margin-bottom:6px">${own ? (on ? '장착 중' : '보유 중') : p.toLocaleString() + 'P'}</div>`
           + `<div style="display:flex;gap:4px"><button class="chip" style="flex:1;padding:5px 0;font-size:10px" data-prev-eq="${k}">👁️ 입기</button>`
           + (own ? `<button class="chip ${on ? 'ok' : ''}" style="flex:1;padding:5px 0;font-size:10px" data-sk="${k}" data-sm="eq">${on ? '해제' : '장착'}</button>`
