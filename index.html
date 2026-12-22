@@ -214,8 +214,8 @@
   /* 하단 순수 조작부 전용! (좌: 이동 조이스틱 · 우: ↑ JUMP) / 채팅·메뉴는 상단 좌측 정렬! */
   #joyWrap { bottom: 88px !important; left: 18px !important; }
   #jumpBtn { bottom: 88px !important; right: 20px !important; top: auto !important; left: auto !important; width: 68px !important; height: 68px !important; }
-  #chatToggleBtn { top: 82px !important; left: 12px !important; bottom: auto !important; right: auto !important; padding: 5px 11px !important; font-size: 11px !important; }
-  #menuToggleBtn { top: 82px !important; left: 88px !important; bottom: auto !important; right: auto !important; padding: 5px 11px !important; font-size: 11px !important; }
+  #chatToggleBtn { top: 86px !important; left: 12px !important; bottom: auto !important; right: auto !important; padding: 5px 11px !important; font-size: 11px !important; }
+  #menuToggleBtn { top: 86px !important; left: 88px !important; bottom: auto !important; right: auto !important; padding: 5px 11px !important; font-size: 11px !important; }
   @media (min-width: 769px) {
     #jumpBtn { bottom: 28px !important; right: 28px !important; }
   }
@@ -270,7 +270,7 @@
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
   /* ===== KT-CORELOOP: 명성(누적 획득 P) 승급 사다리 · HUD 게이지 · 승급 연출 ===== */
-  #ktFameHud { display:none; position:fixed; left:12px; top:118px; z-index:24; width:min(238px, calc(100vw - 140px)); box-sizing:border-box; padding:7px 11px 8px; border-radius:13px; cursor:pointer; text-align:left; color:#F5EEDC; background:linear-gradient(150deg, rgba(22,19,15,0.94), rgba(9,8,7,0.95)); border:1px solid rgba(217,179,106,0.52); box-shadow:0 10px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(243,227,184,0.16); font-family:var(--serif); -webkit-tap-highlight-color:transparent; }
+  #ktFameHud { display:none; position:fixed; left:12px; top:124px; z-index:24; width:min(238px, calc(100vw - 140px)); box-sizing:border-box; padding:7px 11px 8px; border-radius:13px; cursor:pointer; text-align:left; color:#F5EEDC; background:linear-gradient(150deg, rgba(22,19,15,0.94), rgba(9,8,7,0.95)); border:1px solid rgba(217,179,106,0.52); box-shadow:0 10px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(243,227,184,0.16); font-family:var(--serif); -webkit-tap-highlight-color:transparent; }
   #ktFameHud.kf-on { display:block; }
   /* 메뉴(독) 열리면 390px 폭에서 dock 오른쪽과 겹치던 오프라인 배지를 함께 숨긴다 */
   body:not(.ui-collapsed) #cloudStatusPill { display:none !important; }
