@@ -9453,7 +9453,7 @@
       function applyEvtTab(t) {
         tabs.forEach(b => b.classList.toggle('active', b.dataset.et === t));
         Array.from(eb.children).forEach((el, idx) => {
-          if (idx < 2) return; // header + tabs always visible
+          if (idx === 0 || el.id === 'evtTabs' || el.classList.contains('kt-axis')) return; // header + axis subtitle + tabs always visible
           const txt = el.textContent || '';
           const isAtt = txt.includes('출석') || txt.includes('퀘스트');
           const isMap = txt.includes('카피바라') || txt.includes('길드 도시') || txt.includes('명예의 전당') || txt.includes('토너먼트');
