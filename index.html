@@ -101,11 +101,11 @@
     z-index: 25; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
     scrollbar-width: thin; scrollbar-color: rgba(217,179,106,0.45) transparent;
   }
-  #evtBox { scrollbar-width: thin; scrollbar-color: rgba(217,179,106,0.45) transparent; }
-  .sheet::-webkit-scrollbar, #evtBox::-webkit-scrollbar { width: 6px; }
-  .sheet::-webkit-scrollbar-track, #evtBox::-webkit-scrollbar-track { background: transparent; margin: 12px 0; }
-  .sheet::-webkit-scrollbar-thumb, #evtBox::-webkit-scrollbar-thumb { background: rgba(217,179,106,0.38); border-radius: 99px; }
-  .sheet::-webkit-scrollbar-thumb:hover, #evtBox::-webkit-scrollbar-thumb:hover { background: rgba(217,179,106,0.62); }
+  #evtBox, #ktlBody { scrollbar-width: thin; scrollbar-color: rgba(217,179,106,0.45) transparent; }
+  .sheet::-webkit-scrollbar, #evtBox::-webkit-scrollbar, #ktlBody::-webkit-scrollbar { width: 6px; }
+  .sheet::-webkit-scrollbar-track, #evtBox::-webkit-scrollbar-track, #ktlBody::-webkit-scrollbar-track { background: transparent; margin: 12px 0; }
+  .sheet::-webkit-scrollbar-thumb, #evtBox::-webkit-scrollbar-thumb, #ktlBody::-webkit-scrollbar-thumb { background: rgba(217,179,106,0.38); border-radius: 99px; }
+  .sheet::-webkit-scrollbar-thumb:hover, #evtBox::-webkit-scrollbar-thumb:hover, #ktlBody::-webkit-scrollbar-thumb:hover { background: rgba(217,179,106,0.62); }
   .sheet.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
   .sheet-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .sheet-hdr h2 { margin: 0; font-size: 15px; }
