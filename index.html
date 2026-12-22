@@ -9367,17 +9367,20 @@
       { k: 'crown', i: '👑', n: '왕관', r: '에픽', c: '#C084FC' },
       { k: 'halo', i: '🌈', n: '후광', r: '전설', c: '#FACC15' }
     ];
+    let _lastCodexHtml = '', _lastCodexPct = '';
     function renderCodex() {
       const cg = document.getElementById('codexGrid');
       const cp = document.getElementById('codexPct');
       if (!cg) return;
       const owned = new Set(['blob', ...(typeof S !== 'undefined' && S.ownedChars ? Object.keys(S.ownedChars) : []), ...(typeof S !== 'undefined' && S.rideOwned ? S.rideOwned : [])]);
       let cnt = 0;
-      cg.innerHTML = CODEX.map(it => {
+      const cHtml = CODEX.map(it => {
         const has = owned.has(it.k); if (has) cnt++;
         return '<div style="padding:4px 2px;border-radius:6px;border:1px solid ' + (has ? it.c : 'rgba(255,255,255,0.14)') + ';background:' + (has ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.28)') + ';opacity:' + (has ? '1' : '0.58') + '"><div style="font-size:15px;line-height:1.2">' + it.i + '</div><div style="font-size:9.5px;font-weight:700;color:' + it.c + '">' + it.r + '</div></div>';
       }).join('');
-      if (cp) cp.textContent = cnt + '/' + CODEX.length;
+      if (cHtml !== _lastCodexHtml) { _lastCodexHtml = cHtml; cg.innerHTML = cHtml; }
+      const pTxt = cnt + '/' + CODEX.length;
+      if (cp && pTxt !== _lastCodexPct) { _lastCodexPct = pTxt; cp.textContent = pTxt; }
     }
     renderCodex(); setInterval(() => { const eb = document.getElementById('evtBox'); if (eb && eb.style.display !== 'none') renderCodex(); }, 6000);
     let gPool = +(localStorage.getItem('kt_guild_pool') || 120);
