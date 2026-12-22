@@ -9414,7 +9414,7 @@
         const price = Math.max(80, it.base + wave);
         const owned = +(mktInv[it.id] || 0);
         const up = wave >= 0;
-        return '<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.28);padding:4px 6px;border-radius:7px"><span>' + it.name + ' <b style="color:' + (up ? '#34D399' : '#FB7185') + '">' + price + 'P</b></span><span style="display:flex;gap:3px"><button data-mbuy="' + it.id + '" data-mp="' + price + '" style="background:#0284C7;border:none;color:#FFF;border-radius:5px;padding:2px 6px;font-size:9.5px;cursor:pointer">매수</button>' + (owned > 0 ? '<button data-msell="' + it.id + '" data-mp="' + price + '" style="background:#E11D48;border:none;color:#FFF;border-radius:5px;padding:2px 6px;font-size:9.5px;cursor:pointer">매도(' + owned + ')</button>' : '') + '</span></div>';
+        return '<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.28);padding:5px 7px;border-radius:7px"><span>' + it.name + ' <b style="color:' + (up ? '#34D399' : '#FB7185') + '">' + price + 'P</b></span><span style="display:flex;gap:4px"><button data-mbuy="' + it.id + '" data-mp="' + price + '" style="background:#0284C7;border:none;color:#FFF;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer">매수</button>' + (owned > 0 ? '<button data-msell="' + it.id + '" data-mp="' + price + '" style="background:#E11D48;border:none;color:#FFF;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer">매도(' + owned + ')</button>' : '') + '</span></div>';
       }).join('');
       ml.querySelectorAll('[data-mbuy]').forEach(b => b.onclick = () => {
         const pr = +b.dataset.mp, id = b.dataset.mbuy;
