@@ -455,7 +455,7 @@
   <div style="margin-bottom:8px;padding:8px;border-radius:10px;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.55)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><b style="color:#FDE047">📅 한 달(30일) 출석 체크</b><span id="attDayLbl" style="font-size:10.5px;color:#FEF08A">0/30일</span></div>
     <div style="font-size:9.5px;color:rgba(254,240,138,0.78);margin-bottom:5px">활동 탭 일일 접속 보너스(+30P)와 별도 수령</div>
-    <div id="attGrid30" style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:6px;font-size:9px;text-align:center"></div>
+    <div id="attGrid30" style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:6px;font-size:10.5px;text-align:center"></div>
     <button id="attClaimBtn" class="chip" style="width:100%;min-width:0;padding:6px;font-size:11.5px;border-color:#FACC15;color:#FEF08A;font-weight:900">🎁 오늘 출석 보상 받기</button>
     <div id="badgeBox" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-size:10px"></div>
   </div>
@@ -9193,7 +9193,7 @@
           const special = d === 7 || d === 14 || d === 21 || d === 30;
           const bg = done ? 'rgba(16,185,129,0.45)' : (special ? 'rgba(250,204,21,0.22)' : 'rgba(255,255,255,0.06)');
           const bd = done ? '#34D399' : (special ? '#FACC15' : 'rgba(255,255,255,0.14)');
-          return '<div style="padding:3px 1px;border-radius:6px;background:' + bg + ';border:1px solid ' + bd + ';line-height:1.15"><b style="color:' + (done ? '#A7F3D0' : '#E2E8F0') + '">' + (done ? '✓' : d) + '</b><div style="font-size:8px;color:' + (special ? '#FDE047' : '#94A3B8') + '">' + r + '</div></div>';
+          return '<div style="padding:4px 1px;border-radius:6px;background:' + bg + ';border:1px solid ' + bd + ';line-height:1.2"><b style="color:' + (done ? '#A7F3D0' : '#E2E8F0') + '">' + (done ? '✓' : d) + '</b><div style="font-size:9.5px;color:' + (special ? '#FDE047' : '#CBD5E1') + '">' + r + '</div></div>';
         }).join('');
       }
       if (btn) {
