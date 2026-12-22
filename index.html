@@ -9184,10 +9184,11 @@
     const bBox = document.getElementById('badgeBox');
     const today = new Date().toISOString().slice(0, 10);
     let streak = +(localStorage.getItem('kt_att_days') || 0);
+    let _lastAttGrid = '', _lastAttBadges = '', _lastAttBtn = '';
     function renderAttAndBadges() {
       if (lbl) lbl.textContent = (streak || 0) + '/30일';
       if (grid) {
-        grid.innerHTML = REWARDS.map((r, i) => {
+        const gHtml = REWARDS.map((r, i) => {
           const d = i + 1;
           const done = d <= streak;
           const special = d === 7 || d === 14 || d === 21 || d === 30;
@@ -9195,13 +9196,16 @@
           const bd = done ? '#34D399' : (special ? '#FACC15' : 'rgba(255,255,255,0.14)');
           return '<div style="padding:4px 1px;border-radius:6px;background:' + bg + ';border:1px solid ' + bd + ';line-height:1.2"><b style="color:' + (done ? '#A7F3D0' : '#E2E8F0') + '">' + (done ? '✓' : d) + '</b><div style="font-size:9.5px;color:' + (special ? '#FDE047' : '#CBD5E1') + '">' + r + '</div></div>';
         }).join('');
+        if (gHtml !== _lastAttGrid) { _lastAttGrid = gHtml; grid.innerHTML = gHtml; }
       }
       if (btn) {
-        if (localStorage.getItem('kt_att_last') === today) {
-          btn.textContent = '✅ 오늘 출석 완료'; btn.disabled = true; btn.style.opacity = '0.6';
-        } else {
-          const nextR = REWARDS[streak % 30];
-          btn.textContent = '🎁 ' + ((streak % 30) + 1) + '일차 출석 +' + nextR + 'P';
+        const isDone = localStorage.getItem('kt_att_last') === today;
+        const bText = isDone ? '✅ 오늘 출석 완료' : '🎁 ' + ((streak % 30) + 1) + '일차 출석 +' + REWARDS[streak % 30] + 'P';
+        if (bText !== _lastAttBtn) {
+          _lastAttBtn = bText;
+          btn.textContent = bText;
+          btn.disabled = isDone;
+          btn.style.opacity = isDone ? '0.6' : '';
         }
       }
       if (bBox) {
@@ -9214,7 +9218,8 @@
           { t: '📅 7일 개근', ok: streak >= 7 },
           { t: '👑 30일 전설', ok: streak >= 30 }
         ];
-        bBox.innerHTML = badges.map(b => '<span style="padding:2px 6px;border-radius:99px;border:1px solid ' + (b.ok ? '#34D399;background:rgba(16,185,129,0.22);color:#A7F3D0' : 'rgba(148,163,184,0.35);color:#94A3B8') + '">' + b.t + '</span>').join('');
+        const bHtml = badges.map(b => '<span style="padding:2px 6px;border-radius:99px;border:1px solid ' + (b.ok ? '#34D399;background:rgba(16,185,129,0.22);color:#A7F3D0' : 'rgba(148,163,184,0.35);color:#94A3B8') + '">' + b.t + '</span>').join('');
+        if (bHtml !== _lastAttBadges) { _lastAttBadges = bHtml; bBox.innerHTML = bHtml; }
       }
     }
     if (btn) btn.onclick = () => {
