@@ -1840,8 +1840,8 @@
       porch.position.set(0, 0.11, frontZ * 3.1); g.add(porch);
       topH = 5.6;
     }
-    const scv = document.createElement('canvas'); scv.width = 256; scv.height = 72;
-    const scx = scv.getContext('2d');
+    const scv = document.createElement('canvas'); scv.width = 512; scv.height = 144;
+    const scx = scv.getContext('2d'); scx.scale(2, 2);
     scx.fillStyle = 'rgba(15,23,42,0.92)'; scx.beginPath(); scx.roundRect(8, 8, 240, 56, 14); scx.fill();
     scx.strokeStyle = h.lv === 3 ? '#FEF08A' : '#38BDF8'; scx.lineWidth = 4; scx.stroke();
     scx.fillStyle = '#FFF8EC'; scx.font = 'bold 22px sans-serif'; scx.textAlign = 'center';
@@ -1850,7 +1850,7 @@
     scx.fillText(`${h.tier} · 탭해서 구경`, 128, 55);
     const stx = new THREE.CanvasTexture(scv); stx.encoding = THREE.sRGBEncoding;
     const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: stx, depthTest: false }));
-    sign.scale.set(5.6, 1.56, 1); sign.position.y = topH + 1.5; g.add(sign);
+    sign.scale.set(3.8, 1.06, 1); sign.position.y = topH + 1.15; g.add(sign);
     const hit = new THREE.Mesh(new THREE.BoxGeometry(11.4, topH + 3.0, 8.6), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     hit.position.y = topH / 2; hit.userData = h; g.add(hit); cityHouseHits.push(hit);
     g.position.set(h.x, 0, h.z);
