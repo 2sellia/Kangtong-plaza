@@ -6874,7 +6874,7 @@
     peerBubbles.push({ sp, target, until: Date.now() + 5000 });
   }
   // 3. 도시 브랜드 팝업스토어 (sceneCity 빈 필지)
-  const popupG = new THREE.Group(); popupG.position.set(22, 0, -24);
+  const popupG = new THREE.Group(); popupG.position.set(9, 0, -24);
   const pb = new THREE.Mesh(new THREE.BoxGeometry(9, 4.6, 6.2), new THREE.MeshStandardMaterial({ color: 0xEC4899, metalness: 0.35, roughness: 0.25 }));
   pb.position.y = 2.3; popupG.add(pb);
   const pNeon = new THREE.Mesh(new THREE.BoxGeometry(9.3, 0.35, 6.5), new THREE.MeshBasicMaterial({ color: 0x22D3EE }));
