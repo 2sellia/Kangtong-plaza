@@ -156,10 +156,11 @@
 
   /* 토스트 */
   .toast {
-    position: fixed; top: 130px; left: 50%; transform: translateX(-50%) translateY(-8px);
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(8px);
     background: rgba(14, 24, 36, 0.92); border: 1px solid rgba(252,163,17,0.45);
     color: #FFF8EC; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px;
-    z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; white-space: nowrap;
+    max-width: min(92vw, 520px); text-align: center; line-height: 1.35;
+    z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; white-space: normal; word-break: keep-all;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
