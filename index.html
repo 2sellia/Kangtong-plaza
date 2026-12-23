@@ -4338,9 +4338,9 @@
 
   // ===== 3D 실내 방 (디오라마 룸) =====
   sceneRoom.background = new THREE.Color(0x0B0818);
-  sceneRoom.add(new THREE.HemisphereLight(0xFFF6E8, 0x3B4A58, 1.15));
-  const rDir = new THREE.DirectionalLight(0xFFFFFF, 0.95); rDir.position.set(8, 12, 10); sceneRoom.add(rDir);
-  const rFill = new THREE.PointLight(0xFFE4B5, 1.2, 22); rFill.position.set(2, 5, 4); sceneRoom.add(rFill);
+  sceneRoom.add(new THREE.HemisphereLight(0xFFF6E8, 0x3B4A58, 0.72));
+  const rDir = new THREE.DirectionalLight(0xFFFFFF, 0.65); rDir.position.set(8, 12, 10); sceneRoom.add(rDir);
+  const rFill = new THREE.PointLight(0xFFE4B5, 0.55, 22); rFill.position.set(2, 5, 4); sceneRoom.add(rFill);
 
   const roomFloorMat = new THREE.MeshStandardMaterial({ color: 0xB98B63, roughness: 0.8 });
   const roomWallMat = new THREE.MeshStandardMaterial({ color: 0xF4EFE6, roughness: 0.88 });
@@ -4741,11 +4741,7 @@
       sheet.style.maxHeight = '34vh';
       syncRoomDecor();
       syncRoomChar();
-      if (!sceneRoom.userData.fixedLight) {
-        sceneRoom.add(new THREE.HemisphereLight(0xFFFFFF, 0x334155, 1.35));
-        const rdl = new THREE.DirectionalLight(0xFEF3C7, 1.1); rdl.position.set(8, 16, 12); sceneRoom.add(rdl);
-        sceneRoom.userData.fixedLight = true;
-      }
+      sceneRoom.userData.fixedLight = true;
     } else {
       viewMode = 'plaza';
       tDist = 15.5; tPitch = 0.28;
