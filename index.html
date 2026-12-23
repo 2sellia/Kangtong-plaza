@@ -5981,7 +5981,7 @@
       if (typeof syncGuestbookUI === 'function') syncGuestbookUI('');
       document.getElementById('cityBtn').textContent = '🎪 광장';
       document.getElementById('modeBadge').textContent = '깡통 주거 도시';
-      tYaw = 0.62; tPitch = 0.40; tDist = 20;
+      tYaw = 0.50; tPitch = 0.46; tDist = 26;
       toast('🏘️ 도시 거리로 나왔어요!');
       return;
     }
@@ -6000,14 +6000,14 @@
         cityMe.position.set(5.8, 0, 0);
         sceneCity.add(cityMe);
       }
-      tYaw = 0.62; tPitch = 0.40; tDist = 20;
+      tYaw = 0.50; tPitch = 0.46; tDist = 26;
       toast('🏘️ 깡통 주거 도시에 도착! 조이스틱으로 뛰어다니며 집을 탭해 구경하세요!');
     }
   };
   document.getElementById('camResetBtn').onclick = () => {
     sfx('tap');
     if (viewMode === 'room') { tYaw = 0.0; tPitch = 0.42; tDist = 36.0; }
-    else if (viewMode === 'city') { tYaw = 0.62; tPitch = 0.40; tDist = 20; }
+    else if (viewMode === 'city') { tYaw = 0.50; tPitch = 0.46; tDist = 26; }
     else { tYaw = 0.0; tPitch = 0.28; tDist = 15.5; }
   };
   // 첫 터치/클릭 시 브라우저 자동재생 제한 해제용 BGM 스타트
@@ -10324,7 +10324,7 @@
         toast('🏠 우리 집으로 돌아왔어요!');
       } else {
         if (cb) cb.textContent = '🎪 광장'; if (mb) mb.textContent = '깡통 주거 도시';
-        tYaw = 0.62; tPitch = 0.40; tDist = 20;
+        tYaw = 0.50; tPitch = 0.46; tDist = 26;
         toast('🏘️ 도시 거리로 나왔어요!');
       }
     }
