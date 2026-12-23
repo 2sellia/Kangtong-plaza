@@ -3102,6 +3102,10 @@
       // 실제 CC0 24본 리깅 3D GLB 아바타 탑재! (12개 CC0 애니메이션 내장!)
       window.__ktGlbMixers = window.__ktGlbMixers || [];
       const mountGlb = (proto, anims) => {
+        if (body.userData.__glbPlaceholder) {
+          body.remove(body.userData.__glbPlaceholder);
+          body.userData.__glbPlaceholder = null;
+        }
         const clone = (THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
           ? THREE.SkeletonUtils.clone(proto)
           : proto.clone(true);
@@ -3139,6 +3143,18 @@
       if (window[__protoKey]) {
         mountGlb(window[__protoKey], window[__animsKey]);
       } else {
+        // GLB 로딩 중 빈 그림자만 보이지 않도록 럭셔리 실루엣 플레이스홀더 표시
+        const ph = new THREE.Group();
+        const phBodyMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, emissive: 0x0F172A, emissiveIntensity: 0.4, roughness: 0.55, metalness: 0.2, transparent: true, opacity: 0.88 });
+        const phGoldMat = new THREE.MeshBasicMaterial({ color: 0xD9B36A, transparent: true, opacity: 0.85 });
+        const phTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 1.35, 16), phBodyMat);
+        phTorso.position.y = 0.95; ph.add(phTorso);
+        const phHead = new THREE.Mesh(new THREE.SphereGeometry(0.27, 16, 14), phBodyMat);
+        phHead.position.y = 1.98; ph.add(phHead);
+        const phRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.03, 8, 28), phGoldMat);
+        phRing.rotation.x = Math.PI / 2; phRing.position.y = 0.04; ph.add(phRing);
+        body.add(ph);
+        body.userData.__glbPlaceholder = ph;
         window[__waitKey] = window[__waitKey] || [];
         window[__waitKey].push(mountGlb);
         if (!window[__loadKey] && THREE.GLTFLoader) {
