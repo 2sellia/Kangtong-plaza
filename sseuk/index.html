@@ -86,12 +86,12 @@
   .brand-e { font-size: 11px; letter-spacing: 0.16em; color: var(--gold); font-weight: 800; }
   .hdr-right { display: flex; align-items: center; gap: 6px; }
   .pill {
-    min-height: 32px; padding: 0 11px; border-radius: 999px;
+    min-height: 40px; padding: 0 11px; border-radius: 999px;
     font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
     border: 1px solid var(--line); background: var(--gold-bg); color: var(--gold);
   }
   .icon-btn {
-    min-width: 36px; min-height: 36px; border-radius: 999px;
+    min-width: 40px; min-height: 40px; border-radius: 999px;
     background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft);
     display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
   }
@@ -159,7 +159,8 @@
   .cat-lobby-row { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .cat-lobby-row::-webkit-scrollbar { display: none; }
   .cat-tile {
-    flex-shrink: 0; padding: 9px 14px; border-radius: 14px;
+    flex-shrink: 0; min-height: 40px; padding: 9px 14px; border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
     background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft);
     font-size: 12.5px; font-weight: 800; color: var(--text);
   }
@@ -230,15 +231,19 @@
   /* ========== SWIPE ROOM (ULTRA CLEAN!) ========== */
   .room-bar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 4px 16px 6px; flex-shrink: 0; gap: 8px;
+    padding: 4px 12px 4px; flex-shrink: 0; gap: 6px;
   }
   .back-btn {
-    min-height: 36px; padding: 0 12px; border-radius: 999px;
+    min-height: 40px; padding: 0 10px; border-radius: 999px;
     background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft);
-    font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
   }
-  .room-title { font-size: 14px; font-weight: 900; color: var(--gold); }
+  .room-title { font-size: 13.5px; font-weight: 900; color: var(--gold); flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .room-prog { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .room-progwrap { display: flex; align-items: center; gap: 8px; padding: 0 12px 4px; flex-shrink: 0; }
+  .room-progline { flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .room-progfill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--yes)); box-shadow: 0 0 8px rgba(230,194,122,0.55); transition: width 0.3s ease; }
+  .room-progcnt { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; min-width: 30px; text-align: right; }
 
   /* Collapsible filter drawer */
   .filter-drawer {
@@ -246,7 +251,7 @@
   }
   .filter-drawer.on { display: flex; }
   .chip {
-    min-height: 30px; padding: 0 11px; border-radius: 999px;
+    min-height: 40px; padding: 0 12px; border-radius: 999px;
     font-size: 11.5px; font-weight: 700; color: var(--muted);
     background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft);
   }
@@ -260,7 +265,7 @@
   .filter-drawer .chip.on.chip-cleared { background: var(--gold); border-color: var(--gold); color: #09111f; box-shadow: 0 0 12px rgba(230,194,122,0.42); }
 
   /* Quiet keyboard shortcut guide (? button + minimal popover) */
-  .help-btn { min-width: 30px; min-height: 30px; font-size: 12px; font-weight: 900; color: var(--muted); }
+  .help-btn { min-width: 40px; min-height: 40px; font-size: 12px; font-weight: 900; color: var(--muted); }
   .help-pop {
     display: none; position: absolute; top: 42px; right: 16px; z-index: 30;
     width: 236px; padding: 12px 14px; border-radius: 16px;
@@ -296,6 +301,11 @@
   .card.skin-gold { background: linear-gradient(155deg, #2d2414 0%, #141008 100%); border: 1.5px solid #e6c27a; }
   .card.skin-holo { background: linear-gradient(145deg, #1f1e47 0%, #112a38 50%, #2a183b 100%); border: 1.5px solid #a78bfa; }
   .card.skin-mint { background: linear-gradient(155deg, #0e2e27 0%, #0b1822 100%); border: 1.5px solid #2ee59d; }
+  .card.skin-nordic, .pvcard.skin-nordic { background: linear-gradient(145deg, #0b2a3e 0%, #124a45 48%, #2a1b52 100%); border: 1.5px solid #5eead4; }
+  .card.skin-rosegold, .pvcard.skin-rosegold { background: linear-gradient(150deg, #3a1d2a 0%, #1d0f17 52%, #3a2418 100%); border: 1.5px solid #ff9ec7; }
+  .pvcard.skin-gold { background: linear-gradient(155deg, #2d2414 0%, #141008 100%); border: 1.5px solid #e6c27a; }
+  .pvcard.skin-holo { background: linear-gradient(145deg, #1f1e47 0%, #112a38 50%, #2a183b 100%); border: 1.5px solid #a78bfa; }
+  .pvcard.skin-mint { background: linear-gradient(155deg, #0e2e27 0%, #0b1822 100%); border: 1.5px solid #2ee59d; }
   .card.behind { z-index: 2; transform: scale(0.955) translateY(12px); opacity: 0.58; pointer-events: none; border-color: var(--line-soft); transition: transform 0.14s ease, opacity 0.14s ease; }
   .card.behind2 { z-index: 1; transform: scale(0.91) translateY(24px); opacity: 0.25; pointer-events: none; border-color: var(--line-soft); }
   /* Next card elastic spring pop */
@@ -315,6 +325,8 @@
   .avatar.frame-gold { border-color: #e6c27a; box-shadow: 0 0 12px rgba(230,194,122,0.55); }
   .avatar.frame-mint { border-color: #2ee59d; box-shadow: 0 0 12px rgba(46,229,157,0.55); }
   .avatar.frame-fire { border-color: #ff6b4a; box-shadow: 0 0 12px rgba(255,107,74,0.65); }
+  .avatar.frame-prism { border-color: #c5b3ff; box-shadow: 0 0 0 2px rgba(159,240,255,0.32), 0 0 14px rgba(197,179,255,0.72), 0 0 26px rgba(255,158,199,0.42); }
+  .avatar.frame-stardust { border-color: #9ff0ff; border-style: dotted; background: radial-gradient(circle at 28% 26%, #fff 0 1.3px, transparent 2.2px), radial-gradient(circle at 74% 70%, #ffe6a8 0 1.3px, transparent 2.2px), radial-gradient(circle at 70% 24%, #9ff0ff 0 1.3px, transparent 2.2px), var(--gold-bg); box-shadow: 0 0 14px rgba(159,240,255,0.72), 0 0 26px rgba(230,194,122,0.45); }
 
   .card-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 8px; gap: 8px; flex-shrink: 0; }
   .author { display: flex; align-items: center; gap: 9px; min-width: 0; }
@@ -322,7 +334,7 @@
   .aname { font-size: 13.5px; font-weight: 800; }
   .utitle { font-size: 9.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: rgba(230,194,122,0.16); color: var(--gold); border: 1px solid rgba(230,194,122,0.3); }
   .atime { font-size: 11px; color: var(--muted); }
-  .rep-btn { min-width: 30px; min-height: 30px; border-radius: 999px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.05); }
+  .rep-btn { min-width: 40px; min-height: 40px; border-radius: 999px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.05); }
 
   .card-body { flex: 1; min-height: 0; padding: 8px 22px 12px; display: flex; flex-direction: column; justify-content: center; gap: 15px; overflow: hidden; }
   .card-img { width: 100%; max-height: 42%; object-fit: cover; border-radius: 16px; border: 1px solid var(--line-soft); }
@@ -515,11 +527,13 @@
   .btn-sub { min-height: 46px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); color: var(--text); font-size: 13px; font-weight: 800; padding: 0 12px; }
 
   /* Controls */
-  .controls { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 2px 16px 12px; flex-shrink: 0; }
+  .controls { display: flex; align-items: center; justify-content: center; gap: clamp(5px, 2.2vw, 16px); padding: 2px 8px 12px; flex-shrink: 0; }
   .act { border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 12px 28px rgba(0,0,0,0.45); transition: transform 0.12s ease; }
-  .act-sm { width: 48px; height: 48px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); font-size: 18px; color: var(--muted); }
-  .act-no { width: 68px; height: 68px; background: linear-gradient(145deg, rgba(255,92,108,0.28), rgba(255,92,108,0.09)); border: 2.5px solid var(--no); color: var(--no); font-size: 15px; font-weight: 900; }
-  .act-yes { width: 68px; height: 68px; background: linear-gradient(145deg, rgba(46,229,157,0.28), rgba(46,229,157,0.09)); border: 2.5px solid var(--yes); color: var(--yes); font-size: 15px; font-weight: 900; }
+  .act-sm { width: 44px; height: 44px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); font-size: 17px; color: var(--muted); }
+  .act-no { width: 64px; height: 64px; background: linear-gradient(145deg, rgba(255,92,108,0.28), rgba(255,92,108,0.09)); border: 2.5px solid var(--no); color: var(--no); font-size: 15px; font-weight: 900; }
+  .act-yes { width: 64px; height: 64px; background: linear-gradient(145deg, rgba(46,229,157,0.28), rgba(46,229,157,0.09)); border: 2.5px solid var(--yes); color: var(--yes); font-size: 15px; font-weight: 900; }
+  .act-pass { width: 50px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); color: var(--gold); font-size: 10.5px; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
+  .act-pass:active { transform: scale(0.94); background: rgba(230,194,122,0.16); }
 
   /* Lists (Hot / Shop / Me) */
   .scroll-view { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 18px; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
@@ -532,7 +546,7 @@
   .fbar-no { background: var(--no); } .fbar-yes { background: var(--yes); }
   .ffoot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; }
   .ffoot .yes { color: var(--yes); } .ffoot .no { color: var(--no); }
-  .fbtn { min-height: 32px; padding: 0 10px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); color: var(--text); font-size: 11.5px; font-weight: 800; }
+  .fbtn { min-height: 40px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); color: var(--text); font-size: 11.5px; font-weight: 800; }
   .fbtn.gold { background: var(--gold-bg); border-color: var(--line); color: var(--gold); }
   .fbtn.yes { background: var(--yes-bg); border-color: rgba(46,229,157,0.32); color: var(--yes); }
   .fbtn.no { background: var(--no-bg); border-color: rgba(255,92,108,0.32); color: var(--no); }
@@ -540,7 +554,7 @@
   .hot-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; flex-shrink: 0; }
   .hot-chips::-webkit-scrollbar { display: none; }
   .hchip {
-    flex-shrink: 0; min-height: 34px; padding: 0 12px; border-radius: 999px;
+    flex-shrink: 0; min-height: 40px; padding: 0 14px; border-radius: 999px;
     font-size: 11.5px; font-weight: 800; color: var(--muted);
     background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft);
     display: inline-flex; align-items: center; gap: 5px;
@@ -564,6 +578,20 @@
   .fage-fill { height: 100%; background: var(--yes); border-radius: 99px; }
   .fage-i.me .fage-fill { background: var(--gold); }
   .hot-empty { text-align: center; padding: 26px 16px; font-size: 12.5px; color: var(--muted); border: 1px dashed var(--line-soft); border-radius: 16px; }
+  .fcard.tap-share { cursor: pointer; transition: border-color 0.14s ease, transform 0.12s ease; }
+  .fcard.tap-share:hover { border-color: rgba(230,194,122,0.5); }
+  .fcard.tap-share:active { transform: scale(0.985); border-color: rgba(230,194,122,0.72); }
+  .fpickrow { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+  .ftap { font-size: 10.5px; font-weight: 800; color: var(--gold); opacity: 0.92; }
+  .hsearch { display: flex; align-items: center; gap: 6px; padding: 0 0 0 12px; min-height: 42px; border-radius: 999px; background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft); flex-shrink: 0; }
+  .hsearch:focus-within { border-color: var(--gold); }
+  .hsearch-ico { font-size: 12px; opacity: 0.7; flex-shrink: 0; }
+  .hsearch-inp { flex: 1; min-width: 0; height: 40px; background: none; border: none; outline: none; font-size: 13px; color: var(--text); user-select: text; }
+  .hsearch-inp::placeholder { color: var(--muted); }
+  .hsearch-x { width: 40px; height: 40px; border-radius: 999px; font-size: 18px; font-weight: 900; color: var(--muted); align-items: center; justify-content: center; flex-shrink: 0; }
+  .hsearch-info { font-size: 11px; font-weight: 800; color: var(--muted); padding: 0 2px; }
+  .hsearch-info b { color: var(--gold); }
+  .hcards { display: flex; flex-direction: column; gap: 10px; }
 
   .sec-h { font-size: 13px; font-weight: 900; color: var(--gold); margin: 4px 2px 0; display: flex; justify-content: space-between; align-items: center; }
   .sec-h span { font-size: 11px; color: var(--muted); font-weight: 600; }
@@ -571,6 +599,19 @@
   .sitem { background: rgba(22,34,61,0.92); border: 1px solid var(--line-soft); border-radius: 16px; padding: 11px 10px; display: flex; flex-direction: column; gap: 6px; text-align: center; align-items: center; }
   .sitem.eq { border-color: var(--yes); background: rgba(46,229,157,0.08); }
   .sprev { width: 100%; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; border: 1px solid var(--line-soft); }
+  .shop-live { background: linear-gradient(160deg, rgba(23,37,68,0.9), rgba(13,21,39,0.95)); border: 1px solid var(--line); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .shop-live-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 900; color: var(--gold); }
+  .pvcard { border-radius: 20px; padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(155deg, #172544 0%, #0d1527 100%); border: 1px solid var(--line); box-shadow: 0 12px 26px rgba(0,0,0,0.35); }
+  .pv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pv-author { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .pv-q { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.36; letter-spacing: -0.02em; word-break: keep-all; }
+  .pv-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.07); padding-top: 8px; }
+  .pv-foot b { color: var(--text); }
+  .pv-stamp { display: flex; align-items: center; gap: 10px; }
+  .pv-stamp canvas { width: 112px; height: 58px; flex-shrink: 0; border-radius: 10px; }
+  .pv-stamp-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .pv-stamp-txt b { font-size: 11.5px; color: #ffe6a8; font-weight: 900; }
+  .pv-stamp-txt span { font-size: 10.5px; color: var(--muted); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .stamp-prev {
     width: 100%; height: 68px; border-radius: 12px; display: block;
     background: radial-gradient(120px 64px at 50% 48%, rgba(230,194,122,0.12), rgba(255,255,255,0.02) 72%);
@@ -587,6 +628,20 @@
   .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .sbox { background: rgba(22,34,61,0.9); border: 1px solid var(--line); border-radius: 14px; padding: 10px 4px; text-align: center; }
   .snum { font-size: 18px; font-weight: 900; color: var(--gold); } .slbl { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+  .me-dash { background: linear-gradient(155deg, rgba(22,34,61,0.92), rgba(14,22,40,0.96)); border: 1px solid var(--line); border-radius: 18px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; color: var(--gold); }
+  .dash-head b { color: #ffe6a8; }
+  .trait-row { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 900; }
+  .trait-row .tyes { color: var(--yes); } .trait-row .tno { color: var(--no); }
+  .trait-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.06); }
+  .trait-yes { background: linear-gradient(90deg, #16c982, #46f0ae); transition: width 0.3s ease; }
+  .trait-no { background: linear-gradient(90deg, #ff7a87, #ff4960); transition: width 0.3s ease; }
+  .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .dbox { background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); border-radius: 12px; padding: 8px 4px; text-align: center; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dbox b { font-size: 13.5px; font-weight: 900; color: #ffe6a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dbox b i { font-style: normal; font-size: 10px; color: var(--muted); font-weight: 800; }
+  .dbox span { font-size: 9.5px; color: var(--muted); font-weight: 700; }
+  .dash-note { font-size: 10.5px; color: var(--muted); font-weight: 700; }
   .mvp-note { font-size: 11.5px; line-height: 1.45; color: var(--muted); background: rgba(230,194,122,0.05); border: 1px dashed rgba(230,194,122,0.28); border-radius: 12px; padding: 9px 12px; }
   .empty { text-align: center; padding: 26px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
@@ -707,7 +762,7 @@
   .clear-stat span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
   .clear-card .btn-main, .clear-card .btn-sub { width: 100%; }
   .clear-reset {
-    min-height: 34px; font-size: 11.5px; color: var(--muted); font-weight: 700;
+    min-height: 40px; font-size: 11.5px; color: var(--muted); font-weight: 700;
     text-decoration: underline; text-underline-offset: 2px;
   }
 
@@ -721,7 +776,7 @@
   .demo-line b { color: var(--gold); font-weight: 900; }
   .lobby-foot { margin-top: 2px; padding: 4px 2px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .lobby-foot-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 4px; }
-  .lf-link { min-height: 30px; padding: 4px 3px; font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  .lf-link { min-height: 40px; padding: 4px 5px; font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; }
   .lf-dot { font-size: 10px; color: var(--muted); opacity: 0.55; }
   .lf-note { font-size: 10.5px; color: var(--muted); opacity: 0.85; text-align: center; line-height: 1.4; }
 
@@ -738,19 +793,19 @@
 
   .doc-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; flex-shrink: 0; }
   .doc-tabs::-webkit-scrollbar { display: none; }
-  .dt { flex-shrink: 0; min-height: 34px; padding: 0 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: var(--muted); background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft); }
+  .dt { flex-shrink: 0; min-height: 40px; padding: 0 13px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: var(--muted); background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft); }
   .dt.on { color: #09111f; background: var(--gold); border-color: var(--gold); }
   .doc-body { font-size: 12.5px; line-height: 1.55; color: var(--text); display: flex; flex-direction: column; gap: 8px; padding-bottom: 6px; }
   .doc-body h3 { margin: 6px 0 0; font-size: 13px; font-weight: 900; color: var(--gold); }
   .doc-body p { margin: 0; color: #d7ddea; }
   .doc-body ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; color: #d7ddea; }
   .doc-meta { font-size: 11px; color: var(--muted); }
-  .doc-full { align-self: flex-start; font-size: 12px; font-weight: 800; color: var(--gold); text-decoration: underline; text-underline-offset: 2px; padding: 6px 0; }
+  .doc-full { align-self: flex-start; min-height: 40px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; color: var(--gold); text-decoration: underline; text-underline-offset: 2px; padding: 6px 0; }
   .manage-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); font-size: 12px; }
   .manage-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .manage-empty { font-size: 12px; color: var(--muted); }
   .cm-hr { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
-  .cm-act { min-height: 26px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; color: var(--muted); background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); }
+  .cm-act { min-width: 40px; min-height: 40px; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: var(--muted); background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); }
   .img-cap { margin: -8px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; }
 
   /* ===== 결과 화면 스와이프 전환 + 24시간 진행 중/마감 표기 ===== */
@@ -825,8 +880,12 @@
       <div style="display:flex;align-items:center;gap:6px;">
         <span class="room-prog" id="roomProg">3장</span>
         <button class="icon-btn help-btn" id="btnHelp" type="button" title="키보드 단축키 (?)" aria-label="키보드 단축키" aria-expanded="false">?</button>
-        <button class="icon-btn" id="btnToggleFilter" type="button" style="min-width:32px;min-height:32px;font-size:13px;" title="카테고리 열기/닫기">⚙️</button>
+        <button class="icon-btn" id="btnToggleFilter" type="button" style="min-width:40px;min-height:40px;font-size:13px;" title="카테고리 열기/닫기">⚙️</button>
       </div>
+    </div>
+    <div class="room-progwrap" id="roomProgress" data-done="0" data-total="0" aria-label="방 진행률">
+      <div class="room-progline"><div class="room-progfill" id="roomProgFill" style="width:0%"></div></div>
+      <span class="room-progcnt" id="roomProgCnt">0/0</span>
     </div>
     <div class="filter-drawer" id="filterDrawer"></div>
     <div class="help-pop" id="helpPop" role="dialog" aria-label="키보드 단축키">
@@ -835,6 +894,7 @@
       <div class="help-row"><span>YES로 넘기기</span><span><kbd>→</kbd></span></div>
       <div class="help-row"><span>다음 질문</span><span><kbd>Enter</kbd> <kbd>Space</kbd></span></div>
       <div class="help-row"><span>되돌리기</span><span><kbd>Z</kbd> <kbd>Backspace</kbd></span></div>
+      <div class="help-row"><span>패스 (맨 뒤로)</span><span><kbd>↑</kbd></span></div>
       <div class="help-row"><span>닫기</span><span><kbd>Esc</kbd></span></div>
       <p class="help-note">PC·태블릿 키보드에서 바로 스와이프 · <kbd>?</kbd> 로 열고 닫기</p>
     </div>
@@ -876,7 +936,8 @@
       <button class="act act-sm" id="btnUndo" type="button" title="되돌리기 (Z)">↩</button>
       <button class="act act-no" id="btnNo" type="button" title="NO (←)">NO</button>
       <button class="act act-yes" id="btnYes" type="button" title="YES (→)">YES</button>
-      <button class="act act-sm" id="btnCm" type="button">💬</button>
+      <button class="act act-pass" id="btnPass" type="button" title="패스 — 이 카드를 맨 뒤로 (↑)" aria-label="이 카드 패스하고 맨 뒤로">⤴ 패스</button>
+      <button class="act act-sm" id="btnCm" type="button" title="댓글" aria-label="댓글 열기">💬</button>
     </div>
   </section>
 
@@ -1047,15 +1108,19 @@
     { id: "default", name: "미드나잇 기본", price: 0, bg: "linear-gradient(155deg,#172544,#0d1527)", bd: "#e6c27a55", lbl: "기본" },
     { id: "gold", name: "샴페인 골드 럭스", price: 6, bg: "linear-gradient(155deg,#2d2414,#141008)", bd: "#e6c27a", lbl: "✨ GOLD" },
     { id: "holo", name: "홀로그램 오로라", price: 10, bg: "linear-gradient(145deg,#1f1e47,#112a38,#2a183b)", bd: "#a78bfa", lbl: "🌌 HOLO" },
-    { id: "mint", name: "사이버 에메랄드", price: 8, bg: "linear-gradient(155deg,#0e2e27,#0b1822)", bd: "#2ee59d", lbl: "💚 MINT" }
+    { id: "mint", name: "사이버 에메랄드", price: 8, bg: "linear-gradient(155deg,#0e2e27,#0b1822)", bd: "#2ee59d", lbl: "💚 MINT" },
+    { id: "nordic", name: "노르딕 오로라", price: 14, bg: "linear-gradient(145deg,#0b2a3e,#124a45 48%,#2a1b52)", bd: "#5eead4", lbl: "🌌 NORDIC" },
+    { id: "rosegold", name: "로즈 골드 벨벳", price: 16, bg: "linear-gradient(150deg,#3a1d2a,#1d0f17 52%,#3a2418)", bd: "#ff9ec7", lbl: "🌹 ROSE" }
   ];
   const SHOP_AVATARS = [
     { id: "🙂", name: "기본 스마일", price: 0 }, { id: "🦊", name: "여우 판사", price: 4 },
-    { id: "🦫", name: "힐링 카피바라", price: 6 }, { id: "👑", name: "골든 크라운", price: 9 }
+    { id: "🦫", name: "힐링 카피바라", price: 6 }, { id: "👑", name: "골든 크라운", price: 9 },
+    { id: "🐧", name: "꼬마 펭귄", price: 11 }, { id: "🐼", name: "느긋 판다", price: 12 }
   ];
   const SHOP_FRAMES = [
     { id: "default", name: "기본 링", price: 0, cls: "" }, { id: "gold", name: "골드 아우라", price: 5, cls: "frame-gold" },
-    { id: "mint", name: "민트 네온", price: 5, cls: "frame-mint" }, { id: "fire", name: "불꽃 테두리", price: 7, cls: "frame-fire" }
+    { id: "mint", name: "민트 네온", price: 5, cls: "frame-mint" }, { id: "fire", name: "불꽃 테두리", price: 7, cls: "frame-fire" },
+    { id: "prism", name: "프리즘 링", price: 10, cls: "frame-prism" }, { id: "stardust", name: "스타더스트 링", price: 12, cls: "frame-stardust" }
   ];
   const SHOP_STAMPS = [
     { id: "rect", name: "클래식 사각", price: 0, lbl: "RECT" },
@@ -1074,7 +1139,9 @@
     { id: "combo_master", name: "콤보 장인", ico: "🔥", cond: "5연속 콤보 달성", check: s => s.bestCombo >= 5 },
     { id: "combo_emperor", name: "콤보 황제", ico: "👑", cond: "10연속 콤보 달성", check: s => s.bestCombo >= 10 },
     { id: "rich", name: "쓱코인 부자", ico: "🪙", cond: "누적 보유 15🪙", check: s => s.coins >= 15 },
-    { id: "all_rounder", name: "올라운더", ico: "🌟", cond: "4개 방 올클리어", check: s => s.allClear }
+    { id: "all_rounder", name: "올라운더", ico: "🌟", cond: "4개 방 올클리어", check: s => s.allClear },
+    { id: "shop_master", name: "꾸미기 마스터", ico: "💎", cond: "꾸미기 아이템 5개 보유", check: s => s.owned >= 5 },
+    { id: "chatter", name: "질문 수다쟁이", ico: "💭", cond: "질문 3개 올리기", check: s => s.posts >= 3 }
   ];
 
   const SEED_CARDS = [
@@ -1125,7 +1192,31 @@
     { id: "s45", cat: "일상", age: "30대", icon: "🧺", author: "이사한달차", title: "신입 배심원", ago: "14분 전", q: "이사 온 지 한 달인데 아직 박스 5개가 안 풀림. 이번 주말 다 푼다?", sub: "일요일엔 약속이 있어서 토요일밖에 없음. 안 풀어도 생활은 됨.", noLbl: "다음에", yesLbl: "다 푼다", yes: 519, no: 342, split: { "10대": 59, "20대": 57, "30대": 62, "40대+": 63 }, comments: [{ a: "익명_대전", title: "질문 메이커", side: "yes", t: "한 달이면 박스 속옷은 이미 못 쓰고 있을걸요." }] },
     { id: "s46", cat: "인간관계", age: "40대+", icon: "☎️", author: "보험연락", title: "동네 대법관", ago: "6분 전", q: "20년 지기 친구가 보험 영업을 시작해 '부탁 좀 하자'고 매달 연락함. 솔직히 거절한다?", sub: "지난달에도 돌려 말해 거절했는데 이번 달 또 연락이 옴.", noLbl: "돌려 말한다", yesLbl: "솔직히 거절", yes: 648, no: 287, split: { "10대": 62, "20대": 66, "30대": 69, "40대+": 72 }, comments: [{ a: "익명_분당", title: "촉 신내림", side: "yes", t: "돌려 말하면 매달 반복돼요. 한 번만 분명하게." }] },
     { id: "s47", cat: "직장", age: "40대+", icon: "🗂️", author: "마감하루", title: "열혈 답변왕", ago: "9분 전", q: "후배 실수로 팀 보고서 마감이 하루 밀렸다. 윗선에 후배 실수라고 그대로 보고한다?", sub: "후배는 아직 사과하지 않았고, 그대로 덮으면 책임은 내 몫이 됨.", noLbl: "감싸 준다", yesLbl: "그대로 보고", yes: 459, no: 476, split: { "10대": 46, "20대": 47, "30대": 50, "40대+": 53 }, comments: [{ a: "익명_강남", title: "질문 메이커", side: "yes", t: "원인보다 대응 계획을 같이 보고하면 더 깔끔해요." }] },
-    { id: "s48", cat: "카톡/연애", age: "40대+", icon: "💬", author: "부부다툼", title: "고민 해결사", ago: "12분 전", q: "배우자와 어제 크게 다퉜다. 내 말이 맞았지만 먼저 카톡을 보낸다?", sub: "서로 말을 안 한 지 하루째. 상대는 화가 좀 풀린 기색임.", noLbl: "기다린다", yesLbl: "먼저 보낸다", yes: 671, no: 254, resolved: "yes", split: { "10대": 59, "20대": 67, "30대": 72, "40대+": 74 }, comments: [{ a: "익명_제주", title: "동네 대법관", side: "yes", t: "맞고 틀리고보다 하루가 길어지는 게 더 손해예요." }] }
+    { id: "s48", cat: "카톡/연애", age: "40대+", icon: "💬", author: "부부다툼", title: "고민 해결사", ago: "12분 전", q: "배우자와 어제 크게 다퉜다. 내 말이 맞았지만 먼저 카톡을 보낸다?", sub: "서로 말을 안 한 지 하루째. 상대는 화가 좀 풀린 기색임.", noLbl: "기다린다", yesLbl: "먼저 보낸다", yes: 671, no: 254, resolved: "yes", split: { "10대": 59, "20대": 67, "30대": 72, "40대+": 74 }, comments: [{ a: "익명_제주", title: "동네 대법관", side: "yes", t: "맞고 틀리고보다 하루가 길어지는 게 더 손해예요." }] },
+    { id: "s49", cat: "인간관계", age: "10대", icon: "🎨", author: "축제준비위", title: "신입 배심원", ago: "3분 전", q: "학교 축제 포스터, 같이 하기로 한 친구가 하루 전까지 손도 안 댔다. 선생님께 말한다?", sub: "친구는 '요즘 바빠서'라고만 함. 마감은 내일 아침.", noLbl: "내가 다 한다", yesLbl: "말한다", yes: 438, no: 521, split: { "10대": 45, "20대": 52, "30대": 56, "40대+": 59 }, comments: [{ a: "익명_일산", title: "열혈 답변왕", side: "no", t: "내가 다 하면 다음에도 혼자 해요. 한 번은 말해야 해요." }] },
+    { id: "s50", cat: "일상", age: "10대", icon: "🏃", author: "체육복까먹", title: "신입 배심원", ago: "5분 전", q: "월요일 아침, 체육복을 깜빡했다. 오후 체육 시간, 교복 입고 버틴다?", sub: "집에 갔다 오면 왕복 40분, 지각 확정. 체육은 6교시.", noLbl: "집에 갔다 온다", yesLbl: "교복으로 버틴다", yes: 612, no: 344, resolved: "yes", split: { "10대": 70, "20대": 61, "30대": 52, "40대+": 44 }, comments: [{ a: "익명_송파", title: "질문 메이커", side: "yes", t: "체육복 없어도 뛰는 데 지장 없어요. 교복 입고 해요 ㅋㅋ" }] },
+    { id: "s51", cat: "소비", age: "10대", icon: "🍪", author: "웹툰정주행", title: "질문 메이커", ago: "7분 전", q: "최애 웹툰이 오늘 새 회차를 열었다. 3천 원 쿠키 결제, 지금 한다?", sub: "다음 주까지 기다리면 무료로 볼 수 있는데, 오늘 단톡방에서 다들 본 얘기를 함.", noLbl: "기다린다", yesLbl: "결제한다", yes: 529, no: 418, split: { "10대": 62, "20대": 54, "30대": 47, "40대+": 38 }, comments: [{ a: "익명_대전", title: "고민 해결사", side: "no", t: "하루만 SNS 안 보면 3천 원 아껴요." }] },
+    { id: "s52", cat: "카톡/연애", age: "20대", icon: "💌", author: "소개팅1차", title: "신입 배심원", ago: "4분 전", q: "소개팅 상대가 첫 데이트 후 '오늘 즐거웠어요' 한 줄만 보냈다. 내가 다시 뭐 하자고 보낸다?", sub: "2시간 넘게 웃으면서 얘기했는데 카톡은 이모지도 없이 딱 한 줄.", noLbl: "기다린다", yesLbl: "다시 보낸다", yes: 486, no: 512, split: { "10대": 55, "20대": 48, "30대": 43, "40대+": 37 }, comments: [{ a: "익명_신촌", title: "촉 신내림", side: "yes", t: "'즐거웠어요'에 한 줄 더 보태는 건 부담 없어요." }] },
+    { id: "s53", cat: "직장", age: "20대", icon: "👟", author: "신입사원1주", title: "신입 배심원", ago: "6분 전", q: "회사 단톡방에 '내일 회식 복장 자유'라고만 왔다. 운동화 신고 간다?", sub: "2차는 고기집 예정. 갈 때마다 구두 때문에 발이 아픔.", noLbl: "구두 신고", yesLbl: "운동화 신고", yes: 643, no: 287, resolved: "yes", split: { "10대": 72, "20대": 66, "30대": 58, "40대+": 49 }, comments: [{ a: "익명_역삼", title: "열혈 답변왕", side: "yes", t: "자유라고 썼으면 진짜 자유예요. 운동화 가세요." }] },
+    { id: "s54", cat: "일상", age: "20대", icon: "🚿", author: "자취2년차", title: "질문 메이커", ago: "8분 전", q: "자취방 화장실 물이 조금 샌다. 집주인에게 오늘 바로 연락한다?", sub: "일주일째 수건만 갈아 두는 중. 오늘이 집세 내는 날.", noLbl: "좀 더 지켜본다", yesLbl: "바로 연락한다", yes: 574, no: 381, split: { "10대": 58, "20대": 63, "30대": 61, "40대+": 57 }, comments: [{ a: "익명_마포", title: "동네 대법관", side: "yes", t: "물이 더 번지면 배상은 집주인 몫이에요. 기록 남기세요." }] },
+    { id: "s55", cat: "소비", age: "30대", icon: "🦷", author: "이빨고민", title: "동네 대법관", ago: "5분 전", q: "치과에서 임플란트 80만 원 vs 신경치료 15만 원. 일단 싼 걸로 한다?", sub: "원장님은 임플란트가 오래 간다고 하는데, 이번 달 카드값이 이미 빡셈.", noLbl: "신경치료", yesLbl: "임플란트", yes: 472, no: 495, split: { "10대": 44, "20대": 48, "30대": 51, "40대+": 55 }, comments: [{ a: "익명_강남", title: "고민 해결사", side: "yes", t: "신경치료 하고 나중에 또 아프면 결국 돈 두 번 씁니다." }] },
+    { id: "s56", cat: "인간관계", age: "30대", icon: "🤝", author: "중재자지망", title: "고민 해결사", ago: "9분 전", q: "친구 부부 싸움을 양쪽 다 들어 줬다. 내가 보기엔 친구 쪽 잘못이 더 커 보인다. 솔직히 말한다?", sub: "두 사람 다 내게 '누가 맞냐'고 물어봄. 친구는 10년 지기.", noLbl: "중립 지킨다", yesLbl: "솔직히 말한다", yes: 391, no: 566, split: { "10대": 38, "20대": 42, "30대": 49, "40대+": 56 }, comments: [{ a: "익명_분당", title: "열혈 답변왕", side: "no", t: "부부 싸움에 끼면 둘 다한테 미움받아요. 중립이 답." }] },
+    { id: "s57", cat: "일상", age: "30대", icon: "🧹", author: "주말누움", title: "신입 배심원", ago: "11분 전", q: "토요일 아침, 한 달 밀린 대청소 vs 이불 속 유튜브. 오늘 대청소 한다?", sub: "다음 주에 어머니가 집에 오심. 지금 안 하면 다음 주 평일밖에 없음.", noLbl: "그냥 누운다", yesLbl: "대청소 한다", yes: 418, no: 552, split: { "10대": 39, "20대": 43, "30대": 47, "40대+": 52 }, comments: [{ a: "익명_일산", title: "질문 메이커", side: "yes", t: "어머니 오시기 전날 밤에 하면 두 배로 힘들어요." }] },
+    { id: "s58", cat: "카톡/연애", age: "40대+", icon: "📸", author: "각도고민", title: "꾸미기 장인", ago: "6분 전", q: "배우자가 내 못생긴 각도의 사진을 몰래 SNS에 올렸다. 빼 달라고 한다?", sub: "좋아요는 벌써 30개. 지인들이 '사이 좋다'고 댓글 다는 중.", noLbl: "그냥 둔다", yesLbl: "빼 달라고 한다", yes: 386, no: 571, split: { "10대": 44, "20대": 41, "30대": 38, "40대+": 34 }, comments: [{ a: "익명_제주", title: "촉 신내림", side: "no", t: "사이 좋은 거 티 내는 거예요. 사진쯤 넘어가요 ㅋㅋ" }] },
+    { id: "s59", cat: "직장", age: "40대+", icon: "🍶", author: "회식단골", title: "동네 대법관", ago: "8분 전", q: "회식 자리에서 후배가 내 오래된 흑역사를 다른 팀 앞에서 꺼냈다. 웃고 넘긴다?", sub: "분위기는 최고조. 정색하면 술자리가 싸늘해질 것 같음.", noLbl: "웃고 넘긴다", yesLbl: "자제 요청", yes: 412, no: 538, split: { "10대": 40, "20대": 44, "30대": 48, "40대+": 53 }, comments: [{ a: "익명_판교", title: "열혈 답변왕", side: "no", t: "자리에서 짚으면 더 크게 퍼져요. 다음 날 카톡으로." }] },
+    { id: "s60", cat: "인간관계", age: "40대+", icon: "🚪", author: "착한사람콤플", title: "고민 해결사", ago: "10분 전", q: "동네 후배가 매주 집안일 부탁을 빌미로 찾아온다. 오늘은 '바빠서'라고 선을 긋는다?", sub: "처음엔 작은 부탁이더니 이제는 장 보기까지 부탁함.", noLbl: "오늘도 도와준다", yesLbl: "선을 긋는다", yes: 627, no: 295, resolved: "yes", split: { "10대": 64, "20대": 62, "30대": 59, "40대+": 56 }, comments: [{ a: "익명_대구", title: "질문 메이커", side: "yes", t: "한 번 거절하는 연습이 서로를 오래 봅니다." }] },
+    { id: "s61", cat: "소비", age: "10대", icon: "🎮", author: "스킨고민중", title: "신입 배심원", ago: "3분 전", q: "친구가 같이 게임 스킨 5만 원짜리 사자고 한다. 이번 달 용돈의 절반, 지른다?", sub: "친구는 내가 못 사면 자기가 사 주겠다고 함. 부담스러움.", noLbl: "안 산다", yesLbl: "산다", yes: 391, no: 548, split: { "10대": 43, "20대": 48, "30대": 53, "40대+": 57 }, comments: [{ a: "익명_일산", title: "질문 메이커", side: "no", t: "남 좋은 일 시키지 말고 그 돈으로 갓성비 캐릭 사요." }] },
+    { id: "s62", cat: "카톡/연애", age: "10대", icon: "💘", author: "고백타이밍", title: "신입 배심원", ago: "5분 전", q: "좋아하는 애가 내 친구를 통해 '너 좋아하는 것 같다'는 말이 전해졌다. 내가 먼저 고백한다?", sub: "아직 확실하지는 않고, 친구가 '그런 것 같다'고만 함.", noLbl: "더 지켜본다", yesLbl: "먼저 고백한다", yes: 604, no: 352, resolved: "yes", split: { "10대": 64, "20대": 57, "30대": 47, "40대+": 36 }, comments: [{ a: "익명_송파", title: "촉 신내림", side: "yes", t: "전해 들었다면 상대도 이미 들었어요. 용기 내요!" }] },
+    { id: "s63", cat: "직장", age: "10대", icon: "🍙", author: "알바첫주", title: "신입 배심원", ago: "7분 전", q: "편의점 알바 첫 주, 사장님이 '유통기한 지난 삼각김밥 하나 가져가라'고 한다. 가져간다?", sub: "버려지는 걸 계속 봐 왔고, 오늘은 진짜 배고픔.", noLbl: "안 가져간다", yesLbl: "가져간다", yes: 556, no: 402, split: { "10대": 58, "20대": 52, "30대": 46, "40대+": 40 }, comments: [{ a: "익명_대전", title: "고민 해결사", side: "yes", t: "폐기 처리하는 것보다 나아요. 사장님 허락도 받았으니 OK." }] },
+    { id: "s64", cat: "소비", age: "20대", icon: "🔁", author: "구독정리중", title: "질문 메이커", ago: "4분 전", q: "구독 서비스 5개월째 안 보고 있는데 월 9천 원이 자동결제된다. 오늘 해지한다?", sub: "가끔 볼 때도 있는데, 지난달엔 한 번도 안 봄.", noLbl: "그냥 둔다", yesLbl: "해지한다", yes: 668, no: 281, resolved: "yes", split: { "10대": 69, "20대": 63, "30대": 55, "40대+": 46 }, comments: [{ a: "익명_신촌", title: "열혈 답변왕", side: "yes", t: "한 달 안 봤으면 그냥 해지가 정답이에요." }] },
+    { id: "s65", cat: "카톡/연애", age: "20대", icon: "🎉", author: "썸3주차", title: "신입 배심원", ago: "6분 전", q: "썸 타는 상대가 주말에 '친구들이랑 놀러 가는데 같이 갈래?'라고 했다. 간다?", sub: "친구들 앞에서 우리 관계를 어떻게 소개할지가 걱정됨.", noLbl: "다음에 간다", yesLbl: "같이 간다", yes: 498, no: 463, split: { "10대": 51, "20대": 54, "30대": 48, "40대+": 42 }, comments: [{ a: "익명_역삼", title: "촉 신내림", side: "yes", t: "친구들한테 보여 주는 거 자체가 마음이 있다는 뜻이에요." }] },
+    { id: "s66", cat: "인간관계", age: "20대", icon: "🥡", author: "룸메갈등", title: "고민 해결사", ago: "8분 전", q: "룸메이트가 내 밥을 자꾸 먹는다. 냉장고에 이름 스티커를 붙인다?", sub: "세 번째인데, 미안하다는 카톡은 한 번도 없음.", noLbl: "그냥 참는다", yesLbl: "스티커 붙인다", yes: 512, no: 441, split: { "10대": 56, "20대": 53, "30대": 46, "40대+": 39 }, comments: [{ a: "익명_마포", title: "동네 대법관", side: "yes", t: "스티커 붙이면서 '이건 내 거야' 농담처럼 말하세요." }] },
+    { id: "s67", cat: "소비", age: "30대", icon: "🧥", author: "세일현장", title: "신입 배심원", ago: "10분 전", q: "백화점 세일에서 12만 원 코트를 봤다. 온라인 최저가는 7만 원. 백화점에서 산다?", sub: "인터넷으로 사면 교환·환불이 한 번 귀찮음.", noLbl: "온라인 산다", yesLbl: "백화점 산다", yes: 372, no: 611, split: { "10대": 38, "20대": 43, "30대": 49, "40대+": 54 }, comments: [{ a: "익명_강남", title: "꾸미기 장인", side: "no", t: "5만 원 차이면 인터넷으로 사고 교환은 택배로 해요." }] },
+    { id: "s68", cat: "카톡/연애", age: "30대", icon: "📒", author: "가계부부부", title: "동네 대법관", ago: "5분 전", q: "배우자와 함께 보는 가계부에 내가 모은 비상금 50만 원을 올린다?", sub: "비밀이 아니라 그냥 말 안 한 것. 들키면 더 나쁠 것 같음.", noLbl: "따로 둔다", yesLbl: "가계부에 적는다", yes: 591, no: 308, resolved: "yes", split: { "10대": 62, "20대": 58, "30대": 51, "40대+": 45 }, comments: [{ a: "익명_판교", title: "촉 신내림", side: "yes", t: "먼저 말하면 비상금이 아니라 플랜이 돼요." }] },
+    { id: "s69", cat: "일상", age: "30대", icon: "🛋️", author: "소파체질", title: "신입 배심원", ago: "7분 전", q: "퇴근 후 집에 오자마자 소파에 눕는 습관. 오늘은 바로 씻으러 간다?", sub: "눕는 순간 모든 게 귀찮아짐. 지금 밤 10시.", noLbl: "일단 눕는다", yesLbl: "씻으러 간다", yes: 441, no: 517, split: { "10대": 45, "20대": 48, "30대": 53, "40대+": 57 }, comments: [{ a: "익명_대전", title: "질문 메이커", side: "no", t: "10분만 눕겠다고 하면 아침이 돼요 ㅋㅋ 바로 씻으세요." }] },
+    { id: "s70", cat: "직장", age: "40대+", icon: "📄", author: "정리권고앞", title: "동네 대법관", ago: "9분 전", q: "회사에서 정리 권고를 받았다. 조건은 나쁘지 않다. 다음 주까지 답한다?", sub: "나가면 다시 취업 도전. 남으면 주변이 더 불편해질 것 같음.", noLbl: "더 다닌다", yesLbl: "정리한다", yes: 583, no: 319, resolved: "yes", split: { "10대": 60, "20대": 56, "30대": 52, "40대+": 49 }, comments: [{ a: "익명_일산", title: "열혈 답변왕", side: "yes", t: "조건이 괜찮다면 후배들 볼 낯보다 내 생활이 먼저예요." }] },
+    { id: "s71", cat: "인간관계", age: "40대+", icon: "🏠", author: "자녀외박", title: "고민 해결사", ago: "11분 전", q: "고등학생 자녀가 '친구 집에서 하루 자고 오겠다'고 했다. 허락한다?", sub: "상대가 누군지 안다. 내일은 주말이고 특별한 일정 없음.", noLbl: "안 된다", yesLbl: "허락한다", yes: 405, no: 538, split: { "10대": 41, "20대": 46, "30대": 51, "40대+": 55 }, comments: [{ a: "익명_제주", title: "동네 대법관", side: "yes", t: "누구 집인지 알고 서로 연락처만 주고받아도 반은 해결돼요." }] },
+    { id: "s72", cat: "일상", age: "40대+", icon: "🏃‍♂️", author: "마라톤도전", title: "꾸미기 장인", ago: "13분 전", q: "동네 마라톤 대회 참가 신청이 오늘 마감이다. 5km, 신청한다?", sub: "평소 3km도 안 뛴 지 2년. 친구가 같이 가재 바로 신청함.", noLbl: "안 한다", yesLbl: "신청한다", yes: 692, no: 241, resolved: "yes", split: { "10대": 71, "20대": 66, "30대": 59, "40대+": 52 }, comments: [{ a: "익명_송파", title: "질문 메이커", side: "yes", t: "5km는 걸어도 완주돼요. 신청하고 한 달만 준비해요." }] }
   ];
 
   // 기존 6개 키는 그대로 유지하고, 컴플라이언스용 키 3종을 추가한다.
@@ -1167,11 +1258,14 @@
   let cmTargetId = null;
   let combo = 0, bestCombo = 0;
   let hotFilter = "all";         // feed filter: all | mine | close
+  let hotSearch = "";            // 피드 키워드 검색어 (세션)
+  let passedOrder = [];          // 이번 세션에서 패스한 카드 id (뒤로 미룬 순서 — 덱 맨 뒤로)
+  let _cardsCache = null;        // allCards() 결과 캐시 (글/숨김/차단 변경 시 무효화)
   let pendingConsentAction = null; // 동의 시트에서 "동의하고 계속"을 누르면 실행할 대기 동작
   let reportTarget = null, reportReason = null; // 신고 시트 대상(카드/댓글)
   let policyTab = "terms";
-  const saveHidden = () => { sv(LS_HIDE, hiddenIds); sv(LS_H, hiddenIds); }; // 새 키 + 기존 키 동기화
-  const saveBlocked = () => sv(LS_BLOCK, blockedAuthors);
+  const saveHidden = () => { _cardsCache = null; sv(LS_HIDE, hiddenIds); sv(LS_H, hiddenIds); }; // 새 키 + 기존 키 동기화
+  const saveBlocked = () => { _cardsCache = null; sv(LS_BLOCK, blockedAuthors); };
   let roomBestBonus = 0;          // highest combo milestone already paid in this room streak (blocks undo 4→5 re-farm)
   const roomBonusBest = {};       // session memory per room so leaving & re-entering cannot re-pay the same milestone
   const roomKey = (room = activeRoom, cat = activeCat) => `${room}|${cat}`;
@@ -1457,9 +1551,13 @@
     const h = Math.floor(mins / 60), m = mins % 60;
     return h > 0 ? `${h}시간 ${m}분` : `${m}분`;
   }
-  const allCards = () => [...userPosts, ...SEED_CARDS]
-    .filter(c => !hiddenIds.includes(c.id) && !isBlockedAuthor(c.author))
-    .sort((a, b) => (b.boosted ? 1 : 0) - (a.boosted ? 1 : 0));
+  const allCards = () => {
+    if (_cardsCache) return _cardsCache;
+    _cardsCache = [...userPosts, ...SEED_CARDS]
+      .filter(c => !hiddenIds.includes(c.id) && !isBlockedAuthor(c.author))
+      .sort((a, b) => (b.boosted ? 1 : 0) - (a.boosted ? 1 : 0));
+    return _cardsCache;
+  };
   const getCard = id => allCards().find(c => c.id === id);
   const getCounts = c => ({ yes: (c.yes || 0) + (votes[c.id] === "yes" ? 1 : 0), no: (c.no || 0) + (votes[c.id] === "no" ? 1 : 0) });
   // 댓글마다 안정적인 키를 붙여 숨김·차단을 적용한다. (내 댓글은 id, 시드 댓글은 순번)
@@ -1474,7 +1572,18 @@
     if (cat !== "전체" && c.cat !== cat) return false;
     return true;
   });
-  const getQueue = (room = activeRoom, cat = activeCat) => getScopeCards(room, cat).filter(c => !votes[c.id]);
+  const getQueue = (room = activeRoom, cat = activeCat) => {
+    const base = getScopeCards(room, cat).filter(c => !votes[c.id]);
+    if (!passedOrder.length) return base;
+    const idx = id => passedOrder.indexOf(id);
+    return base.slice().sort((a, b) => {
+      const ia = idx(a.id), ib = idx(b.id);
+      if (ia < 0 && ib < 0) return 0;   // 패스 안 한 카드는 원래 순서 유지
+      if (ia < 0) return -1;            // 패스 안 한 카드가 먼저
+      if (ib < 0) return 1;
+      return ia - ib;                   // 패스한 카드는 패스한 순서대로 맨 뒤에
+    });
+  };
   // 4개 나이대 방 올클리어 챌린지: 원래 카드가 있는 방 기준, 남은 카드 0장이면 완주
   const AGE_ROOMS = ["10대", "20대", "30대", "40대+"];
   function ageRoomStatus() {
@@ -1490,10 +1599,23 @@
 
   function getStats() {
     let resolved = 0, hits = 0;
-    allCards().forEach(c => { if (c.resolved && votes[c.id]) { resolved++; if (votes[c.id] === c.resolved) hits++; } });
+    const votedCards = allCards().filter(c => votes[c.id] && !isClosedPost(c));
+    votedCards.forEach(c => { if (c.resolved) { resolved++; if (votes[c.id] === c.resolved) hits++; } });
     const cms = Object.values(userCms).reduce((a, arr) => a + arr.length, 0);
     const owned = (shop.skins.length - 1) + (shop.avatars.length - 1) + (shop.frames.length - 1) + (shop.stamps.length - 1);
-    return { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear() };
+    // 내 성향/통계 미니 대시보드용 집계 (투표 기록 기반)
+    const yesN = votedCards.filter(c => votes[c.id] === "yes").length;
+    const noN = votedCards.length - yesN;
+    const yesPct = votedCards.length ? Math.round((yesN / votedCards.length) * 100) : 50;
+    const catCount = {};
+    let topCat = "–", topCatN = 0;
+    votedCards.forEach(c => { const k = c.cat || "기타"; catCount[k] = (catCount[k] || 0) + 1; if (catCount[k] > topCatN) { topCatN = catCount[k]; topCat = k; } });
+    let majHits = 0;
+    votedCards.forEach(c => { const cnt = getCounts(c); const maj = cnt.yes >= cnt.no ? "yes" : "no"; if (votes[c.id] === maj) majHits++; });
+    const majPct = votedCards.length ? Math.round((majHits / votedCards.length) * 100) : 0;
+    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear() };
+    const unlocked = TITLE_DEFS.filter(t => t.check(base)).length;
+    return { ...base, votedN: votedCards.length, yesN, noN, yesPct, topCat, topCatN, majPct, unlocked, titleTotal: TITLE_DEFS.length };
   }
 
   function toast(msg) {
@@ -1518,7 +1640,7 @@
 
   function enterRoom(room, cat = "전체") {
     activeRoom = room; activeCat = cat;
-    combo = 0; bestCombo = 0;
+    combo = 0; bestCombo = 0; passedOrder = [];
     roomBestBonus = roomBonusBest[roomKey()] || 0;
     document.getElementById("roomTitle").textContent = (room === "전체" ? "🔥 " : "") + roomLabel(room, cat);
     document.getElementById("filterDrawer").classList.remove("on");
@@ -1632,7 +1754,7 @@
       const cleared = scoped > 0 && left === 0;
       return `<button class="chip ${c === activeCat ? "on" : ""} ${cleared ? "chip-cleared" : ""}" data-dcat="${c}" data-cleared="${cleared ? "1" : "0"}" type="button" aria-label="${c}${cleared ? " 완주" : ` ${left}장 남음`}">${c}${cleared ? " ✓" : ""}</button>`;
     }).join("");
-    el.querySelectorAll("[data-dcat]").forEach(b => b.onclick = () => { activeCat = b.dataset.dcat; roomBestBonus = roomBonusBest[roomKey()] || 0; renderDrawer(); renderDeck(); });
+    el.querySelectorAll("[data-dcat]").forEach(b => b.onclick = () => { activeCat = b.dataset.dcat; roomBestBonus = roomBonusBest[roomKey()] || 0; passedOrder = []; renderDrawer(); renderDeck(); });
   }
 
   function cardHTML(c, cls = "") {
@@ -1670,7 +1792,7 @@
         </div>
         <div class="card-foot">
           <span>참여 <b>${total.toLocaleString()}명</b><span class="demo-tag">예시</span></span>
-          <span>💬 ${getComments(c).length} · 위로 올리면 댓글</span>
+          <span>💬 ${getComments(c).length} · 위로 쓱 = 패스</span>
         </div>
       </article>
     `;
@@ -1730,12 +1852,13 @@
     d.querySelector("#replayRoomBtn").onclick = () => {
       const ids = new Set(scope.map(c => c.id));
       scope.forEach(c => { delete votes[c.id]; });
+      passedOrder = [];
       const keep = history.map((id, i) => ids.has(id) ? -1 : i).filter(i => i >= 0);
       history = keep.map(i => history[i]);
       combo = 0; bestCombo = 0; roomBestBonus = 0; roomBonusBest[roomKey()] = 0;
       sv(LS_V, votes); hideResult(); renderDeck(); toast(`${roomLabel()} 카드 다시 채웠어요!`);
     };
-    d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; combo = 0; bestCombo = 0; roomBestBonus = 0; for (const k in roomBonusBest) delete roomBonusBest[k]; sv(LS_V, votes); renderDeck(); renderLobby(); toast("카드 새로 채웠어요!"); };
+    d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; combo = 0; bestCombo = 0; roomBestBonus = 0; passedOrder = []; for (const k in roomBonusBest) delete roomBonusBest[k]; sv(LS_V, votes); renderDeck(); renderLobby(); toast("카드 새로 채웠어요!"); };
   }
 
   function renderDeck() {
@@ -1743,6 +1866,16 @@
     stage.querySelectorAll(".card, .empty").forEach(el => el.remove());
     const q = getQueue();
     document.getElementById("roomProg").textContent = q.length ? `${q.length}장` : "완주 ✓";
+    // 방 안 진행 바: 현재 방(방+카테고리)에서 넘긴 카드 수 / 전체 카드 수 (예: 3/15)
+    const progScope = getScopeCards();
+    const progDone = progScope.filter(c => votes[c.id]).length;
+    const progWrap = document.getElementById("roomProgress");
+    if (progWrap) {
+      const pf = document.getElementById("roomProgFill"), pc = document.getElementById("roomProgCnt");
+      progWrap.dataset.done = String(progDone); progWrap.dataset.total = String(progScope.length);
+      pf.style.width = progScope.length ? `${Math.round((progDone / progScope.length) * 100)}%` : "0%";
+      pc.textContent = `${progDone}/${progScope.length}`;
+    }
     if (!q.length) {
       currentCardId = null;
       renderClear(stage, rp);
@@ -1763,6 +1896,28 @@
         setTimeout(clearSpring, 420);
       }
       attachSwipe(top, slice[0]);
+    }
+  }
+
+  // 패스(건너뛰기): 투표·콤보·코인 변화 없이 카드만 덱 맨 뒤로 보낸다 (위로 쓱 또는 ⤴ 패스 버튼/↑ 키)
+  function passCard(card) {
+    if (!card || votes[card.id]) return;
+    if (isClosedPost(card)) { toast("마감된 질문이에요 · 투표할 수 없어요"); return; }
+    const q = getQueue();
+    if (q.length <= 1) { toast("마지막 카드라 맨 뒤로 보낼 수 없어요"); return; }
+    const el = document.querySelector(`#stage .card[data-id="${card.id}"]`);
+    passedOrder = passedOrder.filter(id => id !== card.id);
+    passedOrder.push(card.id);
+    currentCardId = null;
+    haptic(10); playTick();
+    toast("⤴ 패스 · 카드를 맨 뒤로 보냈어요");
+    if (el && !reducedMotion()) {
+      el.style.transition = "transform 0.2s ease, opacity 0.2s ease";
+      el.style.transform = "translate3d(0, -46px, 0) scale(0.95) rotate(-2deg)";
+      el.style.opacity = "0";
+      setTimeout(() => { if (document.getElementById("view-swipe").classList.contains("on")) renderDeck(); }, 190);
+    } else {
+      renderDeck();
     }
   }
 
@@ -1839,7 +1994,8 @@
         ys.style.opacity = "0"; ns.style.opacity = "0";
         ys.style.transform = ""; ns.style.transform = "";
         resetBehind();
-        openComments(card.id); return;
+        if (!votes[card.id]) passCard(card); // 위로 쓱 = 패스 (댓글은 💬 버튼)
+        return;
       }
       if (dx > SWIPE_TH || vx > 0.48) commitVote(card, "yes", el);
       else if (dx < -SWIPE_TH || vx < -0.48) commitVote(card, "no", el);
@@ -2057,11 +2213,80 @@
   document.getElementById("btnYes").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "yes"); };
   function undoLastVote() { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.coins = Math.max(0, meta.coins - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요!"); }
   document.getElementById("btnUndo").onclick = undoLastVote;
+  document.getElementById("btnPass").onclick = () => {
+    if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; }
+    const c = getCard(currentCardId);
+    if (c) passCard(c);
+  };
   document.getElementById("btnCm").onclick = () => { const id = document.getElementById("resultPop").classList.contains("on") && lastResult ? lastResult.card.id : currentCardId; if (id) openComments(id); };
 
   // Hot / Shop / Me
   function ageSplitOf(c, yP) {
     return c.split || { "10대": Math.min(95, yP + 8), "20대": yP, "30대": Math.max(5, yP - 7), "40대+": Math.max(5, yP - 14) };
+  }
+  // 피드 카드 → 결과 도장 즉시 미리보기/공유 (투표한 카드만 · 진행 중인 내 24시간 질문은 기존대로 잠금)
+  function openShareFor(id) {
+    const c = getCard(id); if (!c) return;
+    if (isLiveOwnPost(c)) { toast("진행 중엔 도장을 만들 수 없어요 · 마감 후 공개"); return; }
+    const cnt = getCounts(c), total = Math.max(1, cnt.yes + cnt.no), yP = Math.round((cnt.yes / total) * 100);
+    openShareModal({ card: c, side: votes[c.id] || (yP >= 50 ? "yes" : "no"), yesPct: yP, noPct: 100 - yP, total });
+  }
+  const hotEmptyMsg = (kw, f = hotFilter) => kw
+    ? `🔍 '${esc(kw)}' 검색 결과가 없어요 · 다른 키워드로 찾아보세요!`
+    : (f === "mine" ? "아직 투표한 질문이 없어요. 방에서 한 장 넘겨 보세요!" : (f === "close" ? "지금 박빙(40~60%)인 질문이 없어요." : (f === "closed" ? "아직 마감된 질문이 없어요. 질문을 올리면 24시간 뒤 마감 결과가 공개돼요." : "표시할 질문이 없어요.")));
+  function hotShown(cards) {
+    let shown = cards;
+    if (hotFilter === "mine") shown = shown.filter(c => votes[c.id]);
+    else if (hotFilter === "close") shown = shown.filter(c => { const cnt = getCounts(c), total = Math.max(1, cnt.yes + cnt.no); const y = Math.round((cnt.yes / total) * 100); return y >= 40 && y <= 60; });
+    else if (hotFilter === "closed") shown = shown.filter(isClosedPost);
+    const kw = hotSearch.trim().toLowerCase();
+    if (kw) shown = shown.filter(c => [c.q, c.sub, c.author, c.title, c.cat, c.yesLbl, c.noLbl].some(v => String(v || "").toLowerCase().includes(kw)));
+    return shown;
+  }
+  function hotCardHTML(c) {
+    const cnt = getCounts(c), total = Math.max(1, cnt.yes + cnt.no), yP = Math.round((cnt.yes / total) * 100), my = votes[c.id];
+    const yesLbl = c.yesLbl || "YES", noLbl = c.noLbl || "NO";
+    const sp = ageSplitOf(c, yP);
+    const minePost = isOwnPost(c);
+    const closed = minePost && isClosedPost(c);
+    const liveOwn = minePost && !closed;
+    const sharable = !!my && !liveOwn; // 투표한 카드만 카드 영역 탭 → 결과 도장 (진행 중 내 질문은 잠금 유지)
+    const modBtns = minePost ? "" : `<button class="fbtn" data-frep="${esc(c.id)}" type="button" title="신고·숨기기">🚨 신고</button><button class="fbtn" data-fblock="${esc(c.author)}" type="button" title="이 작성자 차단">🚫 차단</button>`;
+    // 진행 중(24시간 이내): 현재 비율(%)만 표시 · 참여 수/나이대 갈림표/최종 결과는 공개하지 않음
+    const headRight = liveOwn
+      ? `${esc(c.age || "전연령")} · 진행 중`
+      : `${esc(c.age || "전연령")} · ${(cnt.yes + cnt.no).toLocaleString()}명 · 예시${closed ? " · 마감됨" : ""}`;
+    const statLine = liveOwn
+      ? `<div class="pstat">⏳ 진행 중 · <span data-ttl-id="${esc(c.id)}">남은 시간 ${remainText(c)}</span> · 마감 후 최종 결과 공개</div>`
+      : (closed ? `<div class="pstat closed">🔒 마감됨 · 24시간 종료 · 기기 시각 기준 자동 마감</div>` : "");
+    const ageBlock = liveOwn
+      ? `<div class="pstat lock">🔒 현재 비율(%)만 공개 · 나이대별 갈림표는 24시간 마감 후 공개돼요</div>`
+      : `<div class="fage">${["10대", "20대", "30대", "40대+"].map(k => { const v = Math.max(0, Math.min(100, Number(sp[k]) || 0)); const me = k === meta.myAge; return `<div class="fage-i ${me ? "me" : ""}"><div class="fage-t"><span>${k}${me ? "★" : ""}</span><b>${v}%</b></div><div class="fage-bar"><div class="fage-fill" style="width:${v}%"></div></div></div>`; }).join("")}</div>`;
+    const finalBtn = closed ? `<button class="fbtn gold" data-final="${esc(c.id)}" type="button">📊 마감 결과</button>` : "";
+    const shareBtn = liveOwn ? "" : `<button class="fbtn gold" data-share="${esc(c.id)}" type="button">🖼️ 도장</button>`;
+    const cardCls = `fcard ${minePost ? "mine" : ""} ${closed ? "isclosed" : ""} ${liveOwn ? "islive" : ""} ${sharable ? "tap-share" : ""}`;
+    const tapAttr = sharable ? ` data-sharecard="${esc(c.id)}" title="카드를 누르면 결과 도장이 열려요"` : "";
+    const pickRow = my ? `<div class="fpickrow"><span class="fpick ${my}">${my === "yes" ? "✓" : "✕"} ${esc(my === "yes" ? yesLbl : noLbl)} · 내 픽</span>${sharable ? `<span class="ftap">👆 카드 탭 → 결과 도장</span>` : ""}</div>` : "";
+    return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr}>
+      <div class="fhead"><span>${esc(c.icon || "🙂")} <b>${esc(c.author)}</b> ${c.title ? `<span class="utitle">${esc(c.title)}</span>` : ""}</span><span>${headRight}</span></div>
+      <p class="fq">${esc(c.q)}</p>
+      ${statLine}
+      ${pickRow}
+      <div class="fbar"><div class="fbar-no" style="width:${100 - yP}%"></div><div class="fbar-yes" style="width:${yP}%"></div></div>
+      ${ageBlock}
+      <div class="ffoot"><span class="no">${esc(noLbl)} ${100 - yP}%</span><span class="yes">${esc(yesLbl)} ${yP}%</span><button class="fbtn" data-cm="${esc(c.id)}" type="button">💬 ${getComments(c).length}</button>${shareBtn}${finalBtn}${modBtns}</div>
+    </div>`;
+  }
+  function bindHotCards(root) {
+    root.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => openComments(b.dataset.cm));
+    root.querySelectorAll("[data-frep]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.frep); if (c) openReport({ kind: "card", cardId: c.id, author: c.author }); });
+    root.querySelectorAll("[data-fblock]").forEach(b => b.onclick = () => blockAuthor(b.dataset.fblock));
+    root.querySelectorAll("[data-final]").forEach(b => b.onclick = () => openFinal(getCard(b.dataset.final)));
+    root.querySelectorAll("[data-share]").forEach(b => b.onclick = () => openShareFor(b.dataset.share));
+    root.querySelectorAll(".fcard[data-sharecard]").forEach(cardEl => cardEl.onclick = e => {
+      if (e.target.closest("button, a")) return; // 안쪽 버튼(댓글·신고·차단·도장)은 기존 동작 유지
+      openShareFor(cardEl.dataset.sharecard);
+    });
   }
   function renderHot() {
     const el = document.getElementById("hotList");
@@ -2071,59 +2296,44 @@
     const mineN = cards.filter(c => votes[c.id]).length;
     const closeN = cards.filter(isClose).length;
     const closedN = cards.filter(isClosedPost).length; // 24시간 지난 내 질문(마감 대상은 userPosts만)
-    let shown = cards;
-    if (hotFilter === "mine") shown = cards.filter(c => votes[c.id]);
-    else if (hotFilter === "close") shown = cards.filter(isClose);
-    else if (hotFilter === "closed") shown = cards.filter(isClosedPost);
     const chips = [
       { id: "all", label: "전체", n: cards.length },
       { id: "mine", label: "내가 투표한", n: mineN },
       { id: "close", label: "박빙 🔥", n: closeN },
       { id: "closed", label: "마감됨 🔒", n: closedN }
     ];
+    const shown = hotShown(cards);
+    const kw = hotSearch.trim();
+    const chipLabel = (chips.find(x => x.id === hotFilter) || {}).label || "";
+    const infoHTML = k => k ? `<div class="hsearch-info" id="hotSearchInfo">🔍 '<b>${esc(k)}</b>' ${hotShown(allCards()).length}건${hotFilter !== "all" ? ` · ${esc(chipLabel)}` : ""}</div>` : "";
     el.innerHTML = `<div class="mvp-note">🚫 <b>완전 무광고!</b> 팝업 없이 부스트·꾸미기·칭호로만 굴러가요.</div>
       <div class="mvp-note">📊 <b>체험용 예시 결과</b>예요 · 참여 수와 YES/NO %는 실시간 집계가 아니라 예시 값이에요. 내가 올린 질문은 기기 시각 기준 24시간 뒤 자동 마감돼요.</div>
       <div class="hot-chips" role="tablist" aria-label="피드 필터">
         ${chips.map(ch => `<button class="hchip ${hotFilter === ch.id ? "on" : ""}" data-hf="${ch.id}" type="button" aria-pressed="${hotFilter === ch.id}">${ch.label} <b>${ch.n}</b></button>`).join("")}
-      </div>` +
-      (shown.length ? shown.map(c => {
-        const cnt = getCounts(c), yP = pctOf(c), my = votes[c.id];
-        const yesLbl = c.yesLbl || "YES", noLbl = c.noLbl || "NO";
-        const sp = ageSplitOf(c, yP);
-        const pick = my ? `<span class="fpick ${my}">${my === "yes" ? "✓" : "✕"} ${esc(my === "yes" ? yesLbl : noLbl)} · 내 픽</span>` : "";
-        const minePost = isOwnPost(c);
-        const closed = minePost && isClosedPost(c);
-        const liveOwn = minePost && !closed;
-        const modBtns = minePost ? "" : `<button class="fbtn" data-frep="${esc(c.id)}" type="button" title="신고·숨기기">🚨 신고</button><button class="fbtn" data-fblock="${esc(c.author)}" type="button" title="이 작성자 차단">🚫 차단</button>`;
-        // 진행 중(24시간 이내): 현재 비율(%)만 표시 · 참여 수/나이대 갈림표/최종 결과는 공개하지 않음
-        const headRight = liveOwn
-          ? `${esc(c.age || "전연령")} · 진행 중`
-          : `${esc(c.age || "전연령")} · ${(cnt.yes + cnt.no).toLocaleString()}명 · 예시${closed ? " · 마감됨" : ""}`;
-        const statLine = liveOwn
-          ? `<div class="pstat">⏳ 진행 중 · <span data-ttl-id="${esc(c.id)}">남은 시간 ${remainText(c)}</span> · 마감 후 최종 결과 공개</div>`
-          : (closed ? `<div class="pstat closed">🔒 마감됨 · 24시간 종료 · 기기 시각 기준 자동 마감</div>` : "");
-        const ageBlock = liveOwn
-          ? `<div class="pstat lock">🔒 현재 비율(%)만 공개 · 나이대별 갈림표는 24시간 마감 후 공개돼요</div>`
-          : `<div class="fage">${["10대", "20대", "30대", "40대+"].map(k => { const v = Math.max(0, Math.min(100, Number(sp[k]) || 0)); const me = k === meta.myAge; return `<div class="fage-i ${me ? "me" : ""}"><div class="fage-t"><span>${k}${me ? "★" : ""}</span><b>${v}%</b></div><div class="fage-bar"><div class="fage-fill" style="width:${v}%"></div></div></div>`; }).join("")}</div>`;
-        const finalBtn = closed ? `<button class="fbtn gold" data-final="${esc(c.id)}" type="button">📊 마감 결과</button>` : "";
-        const shareBtn = liveOwn ? "" : `<button class="fbtn gold" data-share="${esc(c.id)}" type="button">🖼️ 도장</button>`;
-        const cardCls = `fcard ${minePost ? "mine" : ""} ${closed ? "isclosed" : ""} ${liveOwn ? "islive" : ""}`;
-        return `<div class="${cardCls}" data-fid="${esc(c.id)}">
-          <div class="fhead"><span>${esc(c.icon || "🙂")} <b>${esc(c.author)}</b> ${c.title ? `<span class="utitle">${esc(c.title)}</span>` : ""}</span><span>${headRight}</span></div>
-          <p class="fq">${esc(c.q)}</p>
-          ${statLine}
-          ${pick}
-          <div class="fbar"><div class="fbar-no" style="width:${100 - yP}%"></div><div class="fbar-yes" style="width:${yP}%"></div></div>
-          ${ageBlock}
-          <div class="ffoot"><span class="no">${esc(noLbl)} ${100 - yP}%</span><span class="yes">${esc(yesLbl)} ${yP}%</span><button class="fbtn" data-cm="${esc(c.id)}" type="button">💬 ${getComments(c).length}</button>${shareBtn}${finalBtn}${modBtns}</div>
-        </div>`;
-      }).join("") : `<div class="hot-empty">${hotFilter === "mine" ? "아직 투표한 질문이 없어요. 방에서 한 장 넘겨 보세요!" : (hotFilter === "close" ? "지금 박빙(40~60%)인 질문이 없어요." : (hotFilter === "closed" ? "아직 마감된 질문이 없어요. 질문을 올리면 24시간 뒤 마감 결과가 공개돼요." : "표시할 질문이 없어요."))}</div>`);
+      </div>
+      <div class="hsearch" role="search">
+        <span class="hsearch-ico" aria-hidden="true">🔍</span>
+        <input class="hsearch-inp" id="hotSearch" type="text" maxlength="30" placeholder="질문 · 작성자 · 제목 검색" value="${esc(hotSearch)}" aria-label="피드 검색" autocomplete="off" />
+        <button class="hsearch-x" id="hotClear" type="button" aria-label="검색어 지우기" style="display:${kw ? "inline-flex" : "none"};">×</button>
+      </div>
+      ${infoHTML(kw)}
+      <div class="hcards" id="hotCards">${shown.length ? shown.map(hotCardHTML).join("") : `<div class="hot-empty" id="hotEmpty">${hotEmptyMsg(kw)}</div>`}</div>`;
     el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { hotFilter = b.dataset.hf; renderHot(); });
-    el.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => openComments(b.dataset.cm));
-    el.querySelectorAll("[data-frep]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.frep); if (c) openReport({ kind: "card", cardId: c.id, author: c.author }); });
-    el.querySelectorAll("[data-fblock]").forEach(b => b.onclick = () => blockAuthor(b.dataset.fblock));
-    el.querySelectorAll("[data-final]").forEach(b => b.onclick = () => openFinal(getCard(b.dataset.final)));
-    el.querySelectorAll("[data-share]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.share); if (!c) return; if (isLiveOwnPost(c)) { toast("진행 중엔 도장을 만들 수 없어요 · 마감 후 공개"); return; } const cnt = getCounts(c), total = Math.max(1, cnt.yes + cnt.no), yP = Math.round((cnt.yes / total) * 100); openShareModal({ card: c, side: votes[c.id] || (yP >= 50 ? "yes" : "no"), yesPct: yP, noPct: 100 - yP, total }); });
+    bindHotCards(el);
+    const inp = document.getElementById("hotSearch"), clr = document.getElementById("hotClear");
+    if (inp) inp.addEventListener("input", () => {
+      hotSearch = inp.value;
+      const k2 = hotSearch.trim();
+      if (clr) clr.style.display = k2 ? "inline-flex" : "none";
+      const box = document.getElementById("hotCards"), info = document.getElementById("hotSearchInfo");
+      if (info) info.remove();
+      if (!box) return;
+      const list = hotShown(allCards());
+      box.innerHTML = list.length ? list.map(hotCardHTML).join("") : `<div class="hot-empty" id="hotEmpty">${hotEmptyMsg(k2)}</div>`;
+      if (k2) box.insertAdjacentHTML("beforebegin", infoHTML(k2));
+      bindHotCards(box); // 입력 중에는 카드 목록만 부분 갱신(검색창 포커스 유지)
+    });
+    if (clr) clr.onclick = () => { hotSearch = ""; if (inp) { inp.value = ""; inp.focus(); } clr.style.display = "none"; renderHot(); };
   }
   // Mini canvas preview of the 3 equipped stamp styles (reuses the share-card seal renderer)
   function drawStampPreview(cv, style) {
@@ -2143,7 +2353,21 @@
   function renderShop() {
     const el = document.getElementById("shopList");
     const buyBtn = (t, id, p, own, eq) => eq ? `<span class="sprice" style="color:var(--yes);">장착 중 ✅</span>` : (own ? `<button class="fbtn yes" data-eq="${t}:${id}" type="button">장착</button>` : `<button class="fbtn gold" data-buy="${t}:${id}:${p}" type="button">${p}🪙 구매</button>`);
+    const eqSkin = SHOP_SKINS.find(s => s.id === shop.eqSkin) || SHOP_SKINS[0];
+    const eqFrame = SHOP_FRAMES.find(f => f.id === shop.eqFrame) || SHOP_FRAMES[0];
+    const eqStamp = SHOP_STAMPS.find(st => st.id === shop.eqStamp) || SHOP_STAMPS[0];
+    const skinCls = shop.eqSkin !== "default" ? `skin-${shop.eqSkin}` : "";
     el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins}🪙</b> · 내 질문 카드와 결과 공유 도장에 바로 적용!</div>
+      <div class="shop-live" id="shopLive" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
+        <div class="shop-live-head"><span>👀 내 질문 카드가 남들에게 이렇게 보여요!</span><span class="demo-tag">실시간</span></div>
+        <article class="pvcard ${skinCls}" id="shopPvCard">
+          <div class="pv-top"><div class="pv-author"><div class="avatar ${frameCls(shop.eqFrame)}" id="shopPvAvatar">${esc(shop.eqAvatar)}</div><div style="min-width:0;"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle" id="shopPvTitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(meta.myAge)} · ${esc(eqSkin.name)}</div></div></div></div>
+          <p class="pv-q">이 질문, 남들은 YES라고 할까 NO라고 할까?</p>
+          <div class="choice-preview"><div class="cp no">← NO</div><div class="cp yes">YES →</div></div>
+          <div class="pv-foot"><span>참여 <b>128명</b><span class="demo-tag">예시</span></span><span>💬 2 · 위로 쓱 = 패스</span></div>
+        </article>
+        <div class="pv-stamp"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>🖼️ 결과 도장 · ${esc(eqStamp.name)}</b><span>${esc(shop.eqAvatar)} ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></div></div>
+      </div>
       <div class="sec-h">🃏 카드 스킨</div><div class="shop-grid">${SHOP_SKINS.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"><div class="sprev" style="background:${s.bg};border-color:${s.bd};font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
       <div class="sec-h">🙂 캐릭터</div><div class="shop-grid">${SHOP_AVATARS.map(a => `<div class="sitem ${shop.eqAvatar === a.id ? "eq" : ""}"><div class="sprev" style="font-size:26px;">${a.id}</div><div class="sname">${a.name}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), shop.eqAvatar === a.id)}</div>`).join("")}</div>
       <div class="sec-h">⭕ 테두리</div><div class="shop-grid">${SHOP_FRAMES.map(f => `<div class="sitem ${shop.eqFrame === f.id ? "eq" : ""}"><div class="sprev"><div class="avatar ${f.cls}">${shop.eqAvatar}</div></div><div class="sname">${f.name}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), shop.eqFrame === f.id)}</div>`).join("")}</div>
@@ -2156,9 +2380,20 @@
 
   function renderMe() {
     const el = document.getElementById("meList"), st = getStats();
-    el.innerHTML = `<div class="fcard mine" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar ${frameCls(shop.eqFrame)}" style="width:48px;height:48px;font-size:24px;">${shop.eqAvatar}</div><div style="flex:1;"><div style="display:flex;align-items:center;gap:6px;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:5px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-height:26px;font-size:10.5px;">${a}</button>`).join("")}</div></div></div>
+    el.innerHTML = `<div class="fcard mine" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar ${frameCls(shop.eqFrame)}" style="width:48px;height:48px;font-size:24px;">${esc(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>
       <div class="stats-grid"><div class="sbox"><div class="snum">${st.votes}</div><div class="slbl">투표</div></div><div class="sbox"><div class="snum">${st.coins}</div><div class="slbl">코인</div></div><div class="sbox"><div class="snum">${st.hits}</div><div class="slbl">적중</div></div><div class="sbox"><div class="snum">${st.cms}</div><div class="slbl">댓글</div></div></div>
-      <div class="sec-h">🏆 내공 칭호 컬렉션</div><div class="title-grid">${TITLE_DEFS.map(t => { const ok = t.check(st), eq = meta.myTitle === t.name; return `<button class="tbadge ${ok ? "unlocked" : ""} ${eq ? "eq" : ""}" ${ok ? `data-t="${t.name}"` : "disabled"} type="button" style="opacity:${ok ? 1 : 0.45}"><div class="tb-n">${t.ico} ${t.name} ${eq ? "✅" : ""}</div><div class="tb-c">${t.cond}</div></button>`; }).join("")}</div>`;
+      <div class="me-dash" id="meDash" data-yespct="${st.yesPct}" data-topcat="${esc(st.topCat)}" data-majpct="${st.majPct}" data-unlocked="${st.unlocked}" data-totaltitles="${st.titleTotal}" data-combo="${st.bestCombo}">
+        <div class="dash-head"><span>📊 내 성향 대시보드</span><span>해금 칭호 <b id="dashTitles">${st.unlocked}/${st.titleTotal}</b></span></div>
+        <div class="trait-row"><span class="tyes">YES파 <b id="dashYes">${st.yesPct}%</b></span><span class="tno">NO파 <b id="dashNo">${100 - st.yesPct}%</b></span></div>
+        <div class="trait-bar" role="img" aria-label="YES파 ${st.yesPct}% NO파 ${100 - st.yesPct}%"><div class="trait-yes" id="dashYesBar" style="width:${st.yesPct}%"></div><div class="trait-no" id="dashNoBar" style="width:${100 - st.yesPct}%"></div></div>
+        <div class="dash-grid">
+          <div class="dbox"><b id="dashCat">${esc(st.topCat)}${st.topCatN ? ` <i>${st.topCatN}표</i>` : ""}</b><span>최다 투표 카테고리</span></div>
+          <div class="dbox"><b id="dashMaj">${st.majPct}%</b><span>다수파 적중률</span></div>
+          <div class="dbox"><b id="dashCombo">${st.bestCombo}</b><span>최고 콤보</span></div>
+        </div>
+        <div class="dash-note">${st.votedN ? `투표 ${st.votedN}장 기준 · YES ${st.yesN}표 · NO ${st.noN}표` : "아직 투표 기록이 없어요 · 방에서 한 장 넘겨 보세요!"}</div>
+      </div>
+      <div class="sec-h">🏆 내공 칭호 컬렉션 <span>해금 ${st.unlocked}/${st.titleTotal}</span></div><div class="title-grid">${TITLE_DEFS.map(t => { const ok = t.check(st), eq = meta.myTitle === t.name; return `<button class="tbadge ${ok ? "unlocked" : ""} ${eq ? "eq" : ""}" ${ok ? `data-t="${t.name}"` : "disabled"} type="button" style="opacity:${ok ? 1 : 0.45}"><div class="tb-n">${t.ico} ${t.name} ${eq ? "✅" : ""}</div><div class="tb-c">${t.cond}</div></button>`; }).join("")}</div>`;
     el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); });
     el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { meta.myTitle = b.dataset.t; sv(LS_M, meta); renderMe(); toast(`[${meta.myTitle}] 장착!`); });
   }
@@ -2243,7 +2478,7 @@
     ctx.clearRect(0, 0, W, H);
     ctx.textBaseline = "alphabetic";
     // 1) Deep navy gradient + side glow + champagne gold corner glow
-    const skinTop = shop.eqSkin === "gold" ? "#2b2113" : (shop.eqSkin === "holo" ? "#1c1c44" : (shop.eqSkin === "mint" ? "#0c2a24" : "#14213f"));
+    const skinTop = shop.eqSkin === "gold" ? "#2b2113" : (shop.eqSkin === "holo" ? "#1c1c44" : (shop.eqSkin === "mint" ? "#0c2a24" : (shop.eqSkin === "nordic" ? "#0d3245" : (shop.eqSkin === "rosegold" ? "#341a27" : "#14213f"))));
     const grad = ctx.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#0c1427"); grad.addColorStop(1, "#070b16");
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
@@ -2266,9 +2501,10 @@
     ctx.beginPath(); ctx.arc(avX, avY, avR, 0, Math.PI * 2);
     ctx.fillStyle = "rgba(230,194,122,0.14)"; ctx.fill();
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = shop.eqFrame === "gold" ? "#e6c27a" : (shop.eqFrame === "mint" ? "#2ee59d" : (shop.eqFrame === "fire" ? "#ff6b4a" : "rgba(230,194,122,0.55)"));
+    const ringCol = shop.eqFrame === "gold" ? "#e6c27a" : (shop.eqFrame === "mint" ? "#2ee59d" : (shop.eqFrame === "fire" ? "#ff6b4a" : (shop.eqFrame === "prism" ? "#c5b3ff" : (shop.eqFrame === "stardust" ? "#9ff0ff" : "rgba(230,194,122,0.55)"))));
+    ctx.strokeStyle = ringCol;
     ctx.stroke();
-    if (shop.eqFrame === "gold" || shop.eqFrame === "mint" || shop.eqFrame === "fire") { ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 14; ctx.stroke(); }
+    if (shop.eqFrame !== "default") { ctx.shadowColor = ringCol; ctx.shadowBlur = 14; ctx.stroke(); }
     ctx.restore();
     ctx.save();
     ctx.font = `24px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
@@ -2418,7 +2654,11 @@
   document.getElementById("btnSaveShareImg").onclick = () => { try { const a = document.createElement("a"); a.download = "sseuk-stamp.png"; a.href = document.getElementById("shareCanvas").toDataURL("image/png"); a.click(); toast("도장 이미지 저장!"); } catch {} };
 
   // Nav & Modals
-  document.querySelectorAll(".nb[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  document.querySelectorAll(".nb[data-tab]").forEach(b => b.onclick = () => {
+    const t = b.dataset.tab, v = document.getElementById(`view-${t}`);
+    if (v && v.classList.contains("on")) return; // 같은 탭을 다시 눌렀을 때는 불필요한 재렌더 생략
+    showTab(t);
+  });
   const postModal = document.getElementById("postModal");
   document.getElementById("btnOpenPost").onclick = () => postModal.classList.add("on");
   document.getElementById("closePost").onclick = () => postModal.classList.remove("on");
@@ -2461,6 +2701,7 @@
     if (wantBoost) { meta.coins -= 5; sv(LS_M, meta); }
     const age = document.getElementById("pAge").value;
     userPosts.unshift({ id: "u_" + Date.now(), createdAt: Date.now(), cat: document.getElementById("pCat").value, age, icon: shop.eqAvatar, author: "나 (익명)", title: meta.myTitle, ago: "방금", q, sub, noLbl, yesLbl, yes: 0, no: 0, boosted: wantBoost, skin: shop.eqSkin, img: pendingImgData || null, imgCap: pendingImgData ? imgCap : "", comments: [] });
+    _cardsCache = null;
     sv(LS_P, userPosts); document.getElementById("pText").value = ""; document.getElementById("pSub").value = ""; document.getElementById("pBoost").checked = false; resetPostImage();
     postModal.classList.remove("on"); updateHeader(); enterRoom(age, "전체"); toast("질문 올리기 완료!");
   }
@@ -2787,6 +3028,13 @@
       return;
     }
     if (rpOn) return;
+    if (k === "ArrowUp") {
+      const c = getCard(currentCardId);
+      if (!c || votes[c.id]) return;
+      e.preventDefault();
+      passCard(c);
+      return;
+    }
     if (k === "ArrowRight" || k === "ArrowLeft") {
       const c = getCard(currentCardId);
       if (!c || votes[c.id]) return;
