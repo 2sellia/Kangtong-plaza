@@ -50,7 +50,7 @@
   .edge-flash { position: fixed; inset: 0; pointer-events: none; z-index: 95; opacity: 0; }
   .edge-flash.yes { background: linear-gradient(to left, rgba(46,229,157,0.88) 0%, rgba(46,229,157,0.34) 13%, rgba(46,229,157,0) 44%); box-shadow: inset -26px 0 48px -10px rgba(46,229,157,0.95); }
   .edge-flash.no  { background: linear-gradient(to right, rgba(255,92,108,0.88) 0%, rgba(255,92,108,0.34) 13%, rgba(255,92,108,0) 44%); box-shadow: inset 26px 0 48px -10px rgba(255,92,108,0.95); }
-  .edge-flash.fire { animation: edgeFlash 0.22s ease-out forwards; }
+  .edge-flash.fire { animation: edgeFlash 0.36s ease-out forwards; }
   @keyframes edgeFlash { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: 0; } }
 
   .app {
@@ -136,6 +136,25 @@
     background: rgba(46,229,157,0.12); color: var(--yes); border: 1px solid rgba(46,229,157,0.3);
   }
   .room-card.wide .room-cnt { align-self: center; background: var(--gold); color: #09111f; border-color: var(--gold); }
+  /* Cleared room: subtle champagne-gold + emerald stamp */
+  .room-card.cleared {
+    border-color: rgba(230, 194, 122, 0.72);
+    background: linear-gradient(155deg, rgba(230,194,122,0.16) 0%, rgba(13,44,36,0.96) 58%, #0e1c2c 100%);
+    box-shadow: 0 0 0 1px rgba(46,229,157,0.22), 0 12px 30px rgba(0,0,0,0.34), inset 0 0 26px rgba(230,194,122,0.08);
+  }
+  .room-card.cleared::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(130px 86px at 100% 0%, rgba(46,229,157,0.18), transparent 72%);
+  }
+  .room-card.cleared .room-cnt, .room-card.wide.cleared .room-cnt {
+    background: linear-gradient(135deg, #f6dfa8, #e6c27a); color: #09111f;
+    border: 1px solid #f6dfa8; font-weight: 900; letter-spacing: -0.01em;
+    box-shadow: 0 0 14px rgba(230,194,122,0.48);
+  }
+  .room-card.wide.cleared {
+    border-color: rgba(230, 194, 122, 0.85);
+    background: linear-gradient(135deg, rgba(230,194,122,0.26), rgba(13,46,38,0.96) 66%);
+  }
 
   .cat-lobby-row { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .cat-lobby-row::-webkit-scrollbar { display: none; }
@@ -269,7 +288,7 @@
   .spark {
     position: fixed; border-radius: 50%;
     pointer-events: none; z-index: 90; will-change: transform, opacity;
-    animation: burst 0.58s cubic-bezier(.15,.85,.35,1) forwards;
+    animation: burst 0.78s cubic-bezier(.15,.85,.35,1) forwards;
   }
   .spark.streak { border-radius: 999px; }
   @keyframes burst {
@@ -308,12 +327,78 @@
   .rp-badge.win { background: var(--yes-bg); color: var(--yes); border: 1px solid rgba(46,229,157,0.35); }
   .rp-badge.rare { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--line); }
   .rp-badge.coin { background: rgba(230,194,122,0.18); color: var(--gold); }
+  .rp-badge.combobonus {
+    background: linear-gradient(135deg, rgba(255,107,74,0.32), rgba(230,194,122,0.36));
+    color: #ffe6a8; border: 1px solid rgba(230,194,122,0.8);
+    box-shadow: 0 0 16px rgba(230,194,122,0.45);
+  }
+  .rp-badge.combobonus.pop { animation: bonusPop 0.42s cubic-bezier(.2,1.5,.3,1); }
+  @keyframes bonusPop {
+    0% { transform: scale(0.55); opacity: 0; }
+    60% { transform: scale(1.14); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  /* "My choice" stamp: big, unmistakable, slams in with overshoot + color shimmer */
+  .mychoice {
+    --mc: #2ee59d; --mc-glow: rgba(46,229,157,0.5); --mc-glow-strong: rgba(46,229,157,0.9);
+    --mc-in: rgba(46,229,157,0.2); --mc-in-strong: rgba(46,229,157,0.42); --mc-ring: rgba(46,229,157,0.45);
+    align-self: flex-start; position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 18px; border-radius: 16px;
+    font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15;
+    color: #6cf7c4; border: 2.5px solid var(--mc);
+    background: linear-gradient(135deg, rgba(46,229,157,0.28), rgba(46,229,157,0.08));
+    box-shadow: 0 0 22px var(--mc-glow), inset 0 0 18px var(--mc-in);
+    transform: rotate(-1.5deg); transform-origin: left center;
+    text-shadow: 0 0 14px var(--mc-glow);
+  }
+  .mychoice.no {
+    --mc: #ff5c6c; --mc-glow: rgba(255,92,108,0.5); --mc-glow-strong: rgba(255,92,108,0.92);
+    --mc-in: rgba(255,92,108,0.2); --mc-in-strong: rgba(255,92,108,0.44); --mc-ring: rgba(255,92,108,0.45);
+    color: #ff9aa4; border-color: var(--mc);
+    background: linear-gradient(135deg, rgba(255,92,108,0.28), rgba(255,92,108,0.08));
+  }
+  .mychoice::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 46%; left: -60%;
+    transform: skewX(-18deg); pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.62), transparent);
+  }
+  .mychoice.slam { animation: myChoiceSlam 0.46s cubic-bezier(.2,1.3,.35,1) both, myChoicePulse 1.05s ease-out 0.1s both; }
+  .mychoice.slam::after { animation: mcShimmer 0.72s ease-out 0.12s; }
+  @keyframes myChoiceSlam {
+    0% { opacity: 0; transform: scale(1.7) rotate(-4deg); }
+    46% { opacity: 1; transform: scale(0.94) rotate(-1.5deg); }
+    72% { transform: scale(1.04) rotate(-1.5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-1.5deg); }
+  }
+  @keyframes myChoicePulse {
+    0%, 100% { box-shadow: 0 0 22px var(--mc-glow), inset 0 0 18px var(--mc-in); }
+    25% { box-shadow: 0 0 46px var(--mc-glow-strong), 0 0 0 4px var(--mc-ring), inset 0 0 30px var(--mc-in-strong); }
+    50% { box-shadow: 0 0 26px var(--mc-glow), inset 0 0 18px var(--mc-in); }
+    75% { box-shadow: 0 0 40px var(--mc-glow-strong), inset 0 0 24px var(--mc-in-strong); }
+  }
+  @keyframes mcShimmer {
+    0% { left: -60%; opacity: 0.95; }
+    100% { left: 120%; opacity: 0; }
+  }
   .rp-q { font-size: 17px; font-weight: 900; line-height: 1.38; margin: 0; word-break: keep-all; }
   .rp-bar { height: 28px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.06); }
   .rp-fill-no { background: linear-gradient(90deg, #ff4960, #ff7a87); display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 900; color: #fff; transition: width 0.26s cubic-bezier(.2,1.5,.3,1); }
   .rp-fill-yes { background: linear-gradient(90deg, #16c982, #46f0ae); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 12px; font-weight: 900; color: #052216; transition: width 0.26s cubic-bezier(.2,1.5,.3,1); }
-  .rp-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-top: 4px; }
+  .rp-fill-no.mine, .rp-fill-yes.mine { box-shadow: inset 0 0 0 2.5px rgba(255,255,255,0.95), inset 0 0 16px rgba(255,255,255,0.4); }
+  .rp-fill-no.mine { animation: mineGlowNo 0.8s ease-out 1; }
+  .rp-fill-yes.mine { animation: mineGlowYes 0.8s ease-out 1; }
+  @keyframes mineGlowNo { 0% { filter: brightness(1.9); } 100% { filter: brightness(1); } }
+  @keyframes mineGlowYes { 0% { filter: brightness(1.9); } 100% { filter: brightness(1); } }
+  .rp-labels { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; margin-top: 4px; gap: 6px; }
   .rp-labels .no { color: var(--no); } .rp-labels .yes { color: var(--yes); }
+  .rp-labels .no.mine { color: #ff9aa4; text-shadow: 0 0 12px rgba(255,92,108,0.75); }
+  .rp-labels .yes.mine { color: #6cf7c4; text-shadow: 0 0 12px rgba(46,229,157,0.75); }
+  .mypick-tag {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; margin-right: 4px;
+    font-size: 10px; font-weight: 900; background: linear-gradient(135deg, #f6dfa8, #e6c27a); color: #09111f;
+    text-shadow: none; vertical-align: 1px; box-shadow: 0 0 10px rgba(230,194,122,0.5);
+  }
 
   .split-box { background: rgba(255,255,255,0.035); border: 1px solid var(--line-soft); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
   .split-title { font-size: 11px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
@@ -473,9 +558,10 @@
   @media (prefers-reduced-motion: reduce) {
     .app.kick-yes, .app.kick-no, .card.spring-in,
     .stamp.yes.slam, .stamp.no.slam, .result-pop.on { animation: none !important; }
-    .edge-flash.fire { animation: edgeFlash 0.22s linear forwards; }
+    .edge-flash.fire { animation: edgeFlash 0.36s linear forwards; }
     .shock-ring, .speed-line, .spark { display: none !important; }
     .rp-fill-no, .rp-fill-yes { transition-duration: 0.12s; }
+    .mychoice.slam, .mychoice.slam::after, .rp-fill-no.mine, .rp-fill-yes.mine { animation: none !important; }
   }
 </style>
 </head>
@@ -517,9 +603,11 @@
 
     <div class="stage" id="stage">
       <div class="result-pop" id="resultPop">
+        <div class="mychoice yes" id="myChoice">✅ 내 선택: YES</div>
         <div class="rp-badges">
           <span class="rp-badge win" id="rpBadge">다수파 적중 🎯</span>
           <span class="rp-badge coin">+1 쓱코인</span>
+          <span class="rp-badge combobonus" id="rpComboBadge" style="display:none;">+1 콤보 보너스 🔥</span>
         </div>
         <p class="rp-q" id="rpQ"></p>
         <div>
@@ -668,6 +756,7 @@
     { id: "maker", name: "질문 메이커", ico: "✍️", cond: "질문 1개 올리기", check: s => s.posts >= 1 },
     { id: "flexer", name: "꾸미기 장인", ico: "🎨", cond: "아이템 1개 구매", check: s => s.owned > 0 },
     { id: "judge10", name: "동네 대법관", ico: "👑", cond: "투표 10회 달성", check: s => s.votes >= 10 },
+    { id: "combo_master", name: "콤보 장인", ico: "🔥", cond: "5연속 콤보 달성", check: s => s.bestCombo >= 5 },
     { id: "rich", name: "쓱코인 부자", ico: "🪙", cond: "누적 보유 15🪙", check: s => s.coins >= 15 }
   ];
 
@@ -703,7 +792,9 @@
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
   let votes = ld(LS_V, {}), userPosts = ld(LS_P, []), userCms = ld(LS_C, {}), hiddenIds = ld(LS_H, []);
-  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true });
+  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, bestCombo: 0, comboBonus: 0 });
+  if (typeof meta.bestCombo !== "number") meta.bestCombo = 0;
+  if (typeof meta.comboBonus !== "number") meta.comboBonus = 0;
   let shop = ld(LS_S, { skins: ["default"], eqSkin: "default", avatars: ["🙂"], eqAvatar: "🙂", frames: ["default"], eqFrame: "default", stamps: ["rect"], eqStamp: "rect" });
 
   let activeRoom = "전체";
@@ -714,6 +805,9 @@
   let pendingImgData = null;
   let cmTargetId = null;
   let combo = 0, bestCombo = 0;
+  let roomBestBonus = 0;          // highest combo milestone already paid in this room streak (blocks undo 4→5 re-farm)
+  const roomBonusBest = {};       // session memory per room so leaving & re-entering cannot re-pay the same milestone
+  const roomKey = (room = activeRoom, cat = activeCat) => `${room}|${cat}`;
 
   // Juice engine: 3-layer punch audio + double haptic + shockwave ring + edge flash + directional kick + streak particles + speed lines!
   let actx = null, noiseBuf = null;
@@ -816,7 +910,7 @@
   function shockwave(side, cx, cy) {
     if (reducedMotion() || !document.body.animate) return;
     const col = side === "yes" ? "#2ee59d" : "#ff5c6c";
-    [[0, 4, 1.0, 1.0, 420], [55, 2.5, 0.72, 0.75, 380]].forEach(([delay, bw, startScale, alpha, dur]) => {
+    [[0, 4, 1.0, 1.0, 600], [70, 2.5, 0.72, 0.75, 540]].forEach(([delay, bw, startScale, alpha, dur]) => {
       const ring = document.createElement("div");
       ring.className = "shock-ring";
       ring.style.left = cx + "px"; ring.style.top = cy + "px";
@@ -864,17 +958,17 @@
         : `linear-gradient(90deg, #ffffff 0%, ${col} 55%, rgba(255,92,108,0) 100%)`;
       ln.style.boxShadow = `0 0 14px ${col}`;
       document.body.appendChild(ln);
-      const dist = d * (150 + Math.random() * 140);
+      const dist = d * (200 + Math.random() * 180);
       let anim = null;
       try {
         anim = ln.animate([
           { transform: "translateX(0px) scaleX(0.35)", opacity: 0, offset: 0 },
           { transform: `translateX(${dist * 0.35}px) scaleX(1.15)`, opacity: 0.95, offset: 0.3 },
           { transform: `translateX(${dist}px) scaleX(0.25)`, opacity: 0, offset: 1 }
-        ], { duration: 220 + Math.random() * 80, easing: "cubic-bezier(.12,.8,.25,1)", fill: "forwards" });
+        ], { duration: 420 + Math.random() * 120, easing: "cubic-bezier(.12,.8,.25,1)", fill: "forwards" });
       } catch {}
       if (anim) anim.onfinish = () => ln.remove();
-      setTimeout(() => ln.remove(), 380);
+      setTimeout(() => ln.remove(), 620);
     }
   }
   // Directional particle explosion: 28..40 pieces (combo bonus), dot + elongated streak mix, gold sparks on combos
@@ -916,16 +1010,47 @@
             { transform: `translate(0px, 0px) rotate(${rot}deg) scale(1.15)`, opacity: 1, offset: 0, easing: "cubic-bezier(.05,.85,.25,1)" },
             { transform: `translate(${tx * 0.58}px, ${ty * 0.58}px) rotate(${rot}deg) scale(0.95)`, opacity: 0.95, offset: 0.36, easing: "cubic-bezier(.3,.1,.7,1)" },
             { transform: `translate(${tx}px, ${ty + 78}px) rotate(${rot}deg) scale(0.28)`, opacity: 0, offset: 1 }
-          ], { duration: 480 + Math.random() * 260, fill: "forwards" });
+          ], { duration: 640 + Math.random() * 280, fill: "forwards" });
         } catch {}
         if (anim) anim.onfinish = () => sp.remove();
       } else {
         sp.style.setProperty("--tx", tx + "px"); sp.style.setProperty("--ty", (ty + 78) + "px");
       }
-      setTimeout(() => sp.remove(), 820);
+      setTimeout(() => sp.remove(), 1020);
     }
   }
 
+  // Extra champagne-gold spark ring for the 5-streak combo bonus
+  function goldBurst(cx, cy) {
+    if (reducedMotion()) return;
+    const n = 16;
+    for (let i = 0; i < n; i++) {
+      const sp = document.createElement("div");
+      sp.className = "spark gold-pop";
+      const w = 6 + Math.random() * 6;
+      const col = i % 2 ? "#ffe6a8" : "#e6c27a";
+      sp.style.width = w + "px"; sp.style.height = w + "px";
+      sp.style.background = col; sp.style.boxShadow = `0 0 14px ${col}`;
+      sp.style.left = cx + "px"; sp.style.top = cy + "px";
+      sp.style.marginLeft = (-w / 2) + "px"; sp.style.marginTop = (-w / 2) + "px";
+      document.body.appendChild(sp);
+      const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.5;
+      const dist = 70 + Math.random() * 110;
+      const tx = Math.cos(ang) * dist, ty = Math.sin(ang) * dist - 18;
+      if (sp.animate) {
+        let anim = null;
+        try {
+          anim = sp.animate([
+            { transform: "translate(0px, 0px) scale(1.5)", opacity: 1, offset: 0, easing: "cubic-bezier(.1,.8,.3,1)" },
+            { transform: `translate(${tx}px, ${ty}px) scale(1)`, opacity: 0.95, offset: 0.55, easing: "cubic-bezier(.3,.1,.7,1)" },
+            { transform: `translate(${tx * 1.1}px, ${ty + 46}px) scale(0.2)`, opacity: 0, offset: 1 }
+          ], { duration: 640 + Math.random() * 220, fill: "forwards" });
+        } catch {}
+        if (anim) anim.onfinish = () => sp.remove();
+      }
+      setTimeout(() => sp.remove(), 960);
+    }
+  }
   const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
   const allCards = () => [...userPosts, ...SEED_CARDS].filter(c => !hiddenIds.includes(c.id)).sort((a, b) => (b.boosted ? 1 : 0) - (a.boosted ? 1 : 0));
   const getCard = id => allCards().find(c => c.id === id);
@@ -945,7 +1070,7 @@
     allCards().forEach(c => { if (c.resolved && votes[c.id]) { resolved++; if (votes[c.id] === c.resolved) hits++; } });
     const cms = Object.values(userCms).reduce((a, arr) => a + arr.length, 0);
     const owned = (shop.skins.length - 1) + (shop.avatars.length - 1) + (shop.frames.length - 1) + (shop.stamps.length - 1);
-    return { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, owned };
+    return { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0 };
   }
 
   function toast(msg) {
@@ -971,18 +1096,20 @@
   function enterRoom(room, cat = "전체") {
     activeRoom = room; activeCat = cat;
     combo = 0; bestCombo = 0;
+    roomBestBonus = roomBonusBest[roomKey()] || 0;
     document.getElementById("roomTitle").textContent = (room === "전체" ? "🔥 " : "") + roomLabel(room, cat);
     document.getElementById("filterDrawer").classList.remove("on");
     hideResult();
     showTab("swipe");
   }
 
-  function showComboBadge(n) {
+  function showComboBadge(n, bonus = false) {
     const el = document.getElementById("comboBadge");
     let txt, cls;
     if (n >= 10) { txt = `👑 ${n}연속!`; cls = "crown"; }
     else if (n >= 5) { txt = `⚡ ${n}연속!`; cls = "hot"; }
     else { txt = `🔥 ${n}연속!`; cls = "fire"; }
+    if (bonus) txt += " +1🪙";
     el.textContent = txt;
     el.className = "combo-badge " + cls;
     void el.offsetWidth;
@@ -1003,9 +1130,11 @@
       </div>
       <div class="room-grid">
         ${ROOMS.map(r => {
+          const scoped = getScopeCards(r.id, "전체").length;
           const n = getQueue(r.id, "전체").length;
+          const cleared = scoped > 0 && n === 0;
           return `
-            <button class="room-card ${r.wide ? "wide" : ""}" data-room="${r.id}" type="button">
+            <button class="room-card ${r.wide ? "wide" : ""} ${cleared ? "cleared" : ""}" data-room="${r.id}" data-cleared="${cleared ? "1" : "0"}" type="button">
               <div style="display:flex;align-items:center;gap:12px;">
                 <span class="room-ico">${r.ico}</span>
                 <div>
@@ -1013,7 +1142,7 @@
                   <div class="room-desc">${r.desc}</div>
                 </div>
               </div>
-              <span class="room-cnt">${n}장 남음 →</span>
+              ${cleared ? `<span class="room-cnt room-stamp">✓ 완주</span>` : `<span class="room-cnt">${n}장 남음 →</span>`}
             </button>
           `;
         }).join("")}
@@ -1030,7 +1159,7 @@
   function renderDrawer() {
     const el = document.getElementById("filterDrawer");
     el.innerHTML = CATS.map(c => `<button class="chip ${c === activeCat ? "on" : ""}" data-dcat="${c}" type="button">${c}</button>`).join("");
-    el.querySelectorAll("[data-dcat]").forEach(b => b.onclick = () => { activeCat = b.dataset.dcat; renderDrawer(); renderDeck(); });
+    el.querySelectorAll("[data-dcat]").forEach(b => b.onclick = () => { activeCat = b.dataset.dcat; roomBestBonus = roomBonusBest[roomKey()] || 0; renderDrawer(); renderDeck(); });
   }
 
   function cardHTML(c, cls = "") {
@@ -1114,6 +1243,7 @@
         ${showCombo ? `<div class="clear-stat"><b>${bestCombo}</b><span>최고 콤보</span></div>` : ""}
       </div>
       ${rec ? `<button class="btn-main" id="nextRoomBtn" type="button" data-room="${esc(rec.room)}" data-cat="${esc(rec.cat)}">→ 다음 추천 방: ${esc(rec.label)}</button>` : ""}
+      <button class="btn-sub" id="replayRoomBtn" type="button">🔁 이 방만 다시 보기</button>
       <button class="btn-sub" id="clearLobbyBtn" type="button">← 방 목록</button>
       <button class="clear-reset" id="resetAllBtn" type="button">전체 투표 초기화하고 처음부터</button>
     `;
@@ -1121,7 +1251,16 @@
     d.querySelector("#clearLobbyBtn").onclick = () => showTab("lobby");
     const nb = d.querySelector("#nextRoomBtn");
     if (nb) nb.onclick = () => enterRoom(nb.dataset.room, nb.dataset.cat);
-    d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; combo = 0; bestCombo = 0; sv(LS_V, votes); renderDeck(); renderLobby(); toast("카드 새로 채웠어요!"); };
+    // Replay only this room/scope: wipe just these cards' votes, keep every other room's votes
+    d.querySelector("#replayRoomBtn").onclick = () => {
+      const ids = new Set(scope.map(c => c.id));
+      scope.forEach(c => { delete votes[c.id]; });
+      const keep = history.map((id, i) => ids.has(id) ? -1 : i).filter(i => i >= 0);
+      history = keep.map(i => history[i]);
+      combo = 0; bestCombo = 0; roomBestBonus = 0; roomBonusBest[roomKey()] = 0;
+      sv(LS_V, votes); hideResult(); renderDeck(); toast(`${roomLabel()} 카드 다시 채웠어요!`);
+    };
+    d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; combo = 0; bestCombo = 0; roomBestBonus = 0; for (const k in roomBonusBest) delete roomBonusBest[k]; sv(LS_V, votes); renderDeck(); renderLobby(); toast("카드 새로 채웠어요!"); };
   }
 
   function renderDeck() {
@@ -1242,7 +1381,14 @@
   function commitVote(card, side, el) {
     if (!card || votes[card.id]) return;
     if (!el) el = document.querySelector(`#stage .card[data-id="${card.id}"]`);
+    const prevBest = meta.bestCombo || 0;
     combo += 1; if (combo > bestCombo) bestCombo = combo;
+    if (combo > prevBest) meta.bestCombo = combo;
+    // Combo reward loop: every 5th consecutive swipe (5, 10, 15…) pays +1 coin once per milestone per room streak.
+    // roomBestBonus is never lowered by undo, and meta.bestCombo keeps the record — so undo 4→5 can never re-pay.
+    const milestone = Math.floor(combo / 5) * 5;
+    const comboBonus = combo >= 5 && combo % 5 === 0 && milestone > roomBestBonus;
+    const titleUnlock = prevBest < 5 && (meta.bestCombo || 0) >= 5;
     const rect = el ? el.getBoundingClientRect() : document.getElementById("stage").getBoundingClientRect();
     const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
     // "쾅!" commit: slam stamp -> 3-layer audio -> double haptic -> shockwave + edge flash + directional kick + speed lines + streak burst
@@ -1256,9 +1402,11 @@
     edgeFlash(side);
     kick(side, cx, cy, rect.height);
     burst(side, combo, cx, cy);
-    if (combo >= 3) showComboBadge(combo);
+    if (combo >= 3) showComboBadge(combo, comboBonus);
+    if (comboBonus) goldBurst(cx, cy);
     if (el) {
-      el.style.transition = "transform 0.27s cubic-bezier(.22,.8,.28,1), opacity 0.25s ease";
+      // Slower, readable flight: bang at the threshold → smooth 480ms glide so the slam stamp can be seen
+      el.style.transition = "transform 0.48s cubic-bezier(.22,.61,.36,1), opacity 0.42s ease";
       const d = side === "yes" ? 1 : -1;
       el.style.transform = `translate3d(${d * 560}px, -20px, 0) rotate(${d * 28}deg)`; el.style.opacity = "0";
     }
@@ -1266,12 +1414,22 @@
     meta.coins += 1; meta.dailyDone += 1;
     let bonus = false;
     if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.dailyClaimed = true; bonus = true; }
+    if (comboBonus) {
+      roomBestBonus = milestone; roomBonusBest[roomKey()] = milestone;
+      meta.coins += 1; meta.comboBonus = (meta.comboBonus || 0) + 1;
+    }
     sv(LS_V, votes); sv(LS_M, meta); updateHeader();
-    if (Object.keys(votes).length === 5) toast("🎉 [열혈 답변왕] 칭호 해금!");
-    setTimeout(() => showResult(card, side, bonus), 150);
+    const gotAnswerKing = Object.keys(votes).length === 5;
+    if (gotAnswerKing) toast("🎉 [열혈 답변왕] 칭호 해금!");
+    if (comboBonus) {
+      if (titleUnlock && gotAnswerKing) toast("🎉 [열혈 답변왕] · 🔥 [콤보 장인] 칭호 해금! +1🪙");
+      else if (titleUnlock) toast("🔥 5연속! +1🪙 · [콤보 장인] 칭호 해금!");
+      else toast(`🔥 ${combo}연속 콤보 보너스 +1🪙!`);
+    }
+    setTimeout(() => showResult(card, side, bonus, comboBonus), 400);
   }
 
-  function showResult(card, side, bonus) {
+  function showResult(card, side, bonus, comboBonus = false) {
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
     const myPct = side === "yes" ? yesPct : noPct;
@@ -1287,11 +1445,31 @@
     nb.style.transition = ""; yb.style.transition = "";
     requestAnimationFrame(() => { nb.style.width = `${noPct}%`; yb.style.width = `${yesPct}%`; });
     document.getElementById("rpNoBar").textContent = noPct >= 14 ? `${noPct}%` : ""; document.getElementById("rpYesBar").textContent = yesPct >= 14 ? `${yesPct}%` : "";
-    document.getElementById("rpNoLbl").textContent = `${card.noLbl || "NO"} ${cnt.no.toLocaleString()}표`;
-    document.getElementById("rpYesLbl").textContent = `${card.yesLbl || "YES"} ${cnt.yes.toLocaleString()}표`;
+    const nlb = document.getElementById("rpNoLbl"), ylb = document.getElementById("rpYesLbl");
+    nlb.className = "no" + (side === "no" ? " mine" : "");
+    ylb.className = "yes" + (side === "yes" ? " mine" : "");
+    const noTxt = `${card.noLbl || "NO"} ${cnt.no.toLocaleString()}표`, yesTxt = `${card.yesLbl || "YES"} ${cnt.yes.toLocaleString()}표`;
+    nlb.innerHTML = (side === "no" ? `<span class="mypick-tag">내 픽</span>` : "") + esc(noTxt);
+    ylb.innerHTML = (side === "yes" ? `<span class="mypick-tag">내 픽</span>` : "") + esc(yesTxt);
+    nb.classList.toggle("mine", side === "no"); yb.classList.toggle("mine", side === "yes");
+    // Big "my choice" stamp at the top of the result overlay
+    const mc = document.getElementById("myChoice");
+    if (mc) {
+      const cLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
+      mc.className = "mychoice " + side;
+      mc.textContent = `${side === "yes" ? "✅" : "❌"} 내 선택: ${cLbl}`;
+      void mc.offsetWidth;
+      if (!reducedMotion()) mc.classList.add("slam");
+    }
     const sp = card.split || { "10대": Math.min(95, yesPct + 8), "20대": yesPct, "30대": Math.max(5, yesPct - 7), "40대+": Math.max(5, yesPct - 14) };
     document.getElementById("rpSplit").innerHTML = `<div class="split-title"><span>👥 나이대별 갈림표 (YES %)</span><span>내 나이: ${meta.myAge}</span></div>` +
       Object.entries(sp).map(([k, v]) => `<div class="split-row"><span style="${k === meta.myAge ? "color:var(--gold);font-weight:900;" : ""}">${k}${k === meta.myAge ? "★" : ""}</span><div class="split-bar"><div class="split-fill ${k === meta.myAge ? "me" : ""}" style="width:${v}%"></div></div><span style="text-align:right;color:${k === meta.myAge ? "var(--gold)" : "var(--yes)"};">${v}%</span></div>`).join("");
+    const cb = document.getElementById("rpComboBadge");
+    if (cb) {
+      cb.style.display = comboBonus ? "inline-block" : "none";
+      cb.classList.remove("pop");
+      if (comboBonus) { void cb.offsetWidth; cb.classList.add("pop"); }
+    }
     document.getElementById("rpNextBtn").textContent = getQueue().length === 0 ? "완주 결과 보기 🎉" : "다음 질문 →";
     document.getElementById("resultPop").classList.add("on");
     if (bonus) toast("오늘의 5문제 완료! 보너스 +5🪙!");
