@@ -2462,6 +2462,217 @@
   .qv-btn.no:active { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(251,113,133,0.18); }
   .qv-btn.yes:active { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(52,211,153,0.18); }
   @keyframes qvCardGlow { 0% { box-shadow: 0 0 0 0 rgba(34,211,238,0.30); } 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.30); } }
+
+  /* ===== r34: Vivid Dark Neon · 네온 발광감·채도·글로우를 한 단계 끌어올린 네온사인 (r33 Subtle Dark Neon 계승) ===== */
+  :root {
+    --bg: #07070c;
+    --bg-2: #0a0c18;
+    --neon-cyan: #22d3ee;
+    --neon-violet: #a78bfa;
+    --neon-pink: #f472b6;
+    --neon-glow-cyan: 0 0 18px rgba(34,211,238,0.28);
+    --neon-glow-violet: 0 0 34px rgba(168,85,247,0.20);
+  }
+
+  /* 순검정 #07070c 바탕 + 상·하·모서리 앰비언트 네온 오라 (바이올렛 18% · 일렉트릭 시안 14% · 핫핑크 9%) */
+  html, body { background: #07070c; }
+  .glow-bg {
+    background:
+      radial-gradient(96% 42% at 50% -10%, rgba(139, 92, 246, 0.18) 0%, rgba(139, 92, 246, 0) 64%),
+      radial-gradient(72% 38% at 100% -2%, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 64%),
+      radial-gradient(64% 36% at 0% 2%, rgba(34, 211, 238, 0.10) 0%, rgba(34, 211, 238, 0) 66%),
+      radial-gradient(88% 42% at 96% 104%, rgba(236, 72, 153, 0.09) 0%, rgba(236, 72, 153, 0) 64%),
+      radial-gradient(80% 40% at 2% 102%, rgba(139, 92, 246, 0.12) 0%, rgba(139, 92, 246, 0) 66%),
+      linear-gradient(180deg, #0b0c1a 0%, #07070c 46%);
+    background-color: #07070c;
+  }
+  .glow-yes { background: radial-gradient(circle at 95% 50%, rgba(52, 211, 153, 0.26), transparent 60%); }
+  .glow-no  { background: radial-gradient(circle at 5% 50%,  rgba(251, 113, 133, 0.26), transparent 60%); }
+  .edge-flash.yes { background: linear-gradient(to left, rgba(52,211,153,0.56) 0%, rgba(52,211,153,0.18) 13%, rgba(52,211,153,0) 44%); box-shadow: inset -26px 0 48px -12px rgba(52,211,153,0.60); }
+  .edge-flash.no  { background: linear-gradient(to right, rgba(251,113,133,0.56) 0%, rgba(251,113,133,0.18) 13%, rgba(251,113,133,0) 44%); box-shadow: inset 26px 0 48px -12px rgba(251,113,133,0.60); }
+
+  /* 로고 — 쓱 은은한 화이트-시안 광채 · SSEUK 시안 네온 text-shadow */
+  .brand-k { color: #f8fafc; text-shadow: 0 0 12px rgba(224, 242, 254, 0.55), 0 0 26px rgba(34, 211, 238, 0.35); }
+  .brand-e { color: #22d3ee; text-shadow: 0 0 10px rgba(34, 211, 238, 0.80), 0 0 22px rgba(34, 211, 238, 0.45); }
+  .pill { box-shadow: 0 0 16px rgba(251, 191, 36, 0.22); }
+
+  /* ===== 로비 — 전체 핫방: 시안→바이올렛→핑크 1.5px 네온 링 + 이중 글로우 + neonPulse 호흡 ===== */
+  .room-card.wide {
+    border: 1.5px solid transparent;
+    background:
+      radial-gradient(120% 160% at 0% 0%, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 54%),
+      radial-gradient(110% 150% at 100% 100%, rgba(139, 92, 246, 0.14) 0%, rgba(139, 92, 246, 0) 56%),
+      #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.40), 0 0 18px rgba(34, 211, 238, 0.28), 0 0 34px rgba(168, 85, 247, 0.20);
+    animation: neonPulse 3.8s ease-in-out infinite;
+  }
+  .room-card.wide::before {
+    padding: 1.5px;
+    background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 50%, #f472b6 100%);
+  }
+  .room-card.wide:hover::before { background: linear-gradient(135deg, #67e8f9 0%, #c4b5fd 50%, #f9a8d4 100%); }
+  .room-card.wide .room-ico { box-shadow: 0 0 14px rgba(34, 211, 238, 0.35), inset 0 0 10px rgba(34, 211, 238, 0.18); }
+  @keyframes neonPulse {
+    0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.40), 0 0 18px rgba(34, 211, 238, 0.28), 0 0 34px rgba(168, 85, 247, 0.20); }
+    50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.40), 0 0 24px rgba(34, 211, 238, 0.42), 0 0 46px rgba(168, 85, 247, 0.32); }
+  }
+
+  /* 로비 나이대 방 카드 — 카드별 네온 엣지 틴트 (10대 시안 · 20대 바이올렛 · 30대 민트 · 40대+ 코랄/핑크) · 숫자 배지 0건 유지 */
+  .room-card[data-room="10대"]:not(.wide):not(.cleared) {
+    border-color: rgba(34, 211, 238, 0.48);
+    background: radial-gradient(120% 140% at 100% 0%, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0) 58%), #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(34, 211, 238, 0.18);
+  }
+  .room-card[data-room="20대"]:not(.wide):not(.cleared) {
+    border-color: rgba(167, 139, 250, 0.52);
+    background: radial-gradient(120% 140% at 100% 0%, rgba(139, 92, 246, 0.14) 0%, rgba(139, 92, 246, 0) 58%), #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(139, 92, 246, 0.22);
+  }
+  .room-card[data-room="30대"]:not(.wide):not(.cleared) {
+    border-color: rgba(52, 211, 153, 0.48);
+    background: radial-gradient(120% 140% at 100% 0%, rgba(52, 211, 153, 0.12) 0%, rgba(52, 211, 153, 0) 58%), #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(52, 211, 153, 0.18);
+  }
+  .room-card[data-room="40대+"]:not(.wide):not(.cleared) {
+    border-color: rgba(251, 113, 133, 0.52);
+    background: radial-gradient(120% 140% at 100% 0%, rgba(244, 63, 94, 0.14) 0%, rgba(244, 63, 94, 0) 58%), #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(251, 113, 133, 0.20);
+  }
+
+  /* ===== 덱 — 메인 투표 카드: 시안-바이올렛 네온 헤어라인 링 + 외곽 0 0 28px rgba(99,102,241,.22) ===== */
+  .card {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px rgba(0, 0, 0, 0.58), 0 0 28px rgba(99, 102, 241, 0.22);
+  }
+  .card[data-skin="default"]:not(.behind):not(.behind2)::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.85) 0%, rgba(129, 140, 248, 0.45) 46%, rgba(167, 139, 250, 0.80) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .room-progfill { background: linear-gradient(90deg, #0891b2 0%, #22d3ee 46%, #a78bfa 88%, #f0f9ff 100%); }
+
+  /* 스와이프 선택지 버튼(← 아껴 / 결제해 →) — 네온 튜브 테두리 + 글로우 + 미세 inset 광택 */
+  .cp.no {
+    border: 1.5px solid #fb7185;
+    box-shadow: 0 0 14px rgba(251, 113, 133, 0.36), 0 0 26px rgba(251, 113, 133, 0.16), inset 0 0 10px rgba(251, 113, 133, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  .cp.yes {
+    border: 1.5px solid #34d399;
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.36), 0 0 26px rgba(52, 211, 153, 0.16), inset 0 0 10px rgba(52, 211, 153, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  /* 하단 원형 NO / YES 버튼 — 네온 튜브 밝은 테두리(#fb7185 / #34d399) + 0 0 16~30px 글로우 + inset 광택 */
+  .act-no {
+    border: 2px solid #fb7185;
+    box-shadow: 0 0 16px rgba(251, 113, 133, 0.50), 0 0 30px rgba(251, 113, 133, 0.22), inset 0 0 12px rgba(251, 113, 133, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .act-yes {
+    border: 2px solid #34d399;
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.50), 0 0 30px rgba(52, 211, 153, 0.22), inset 0 0 12px rgba(52, 211, 153, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .act-sm { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.40), 0 0 14px rgba(99, 102, 241, 0.14); }
+
+  /* 결과 카드 — 네온 외곽 글로우 */
+  .result-pop {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 44px rgba(0, 0, 0, 0.62), 0 0 30px rgba(99, 102, 241, 0.24);
+  }
+  .btn-main {
+    box-shadow: 0 4px 18px rgba(34, 211, 238, 0.32), 0 0 28px rgba(129, 140, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  }
+  .mypick-tag { box-shadow: 0 0 12px rgba(34, 211, 238, 0.45), 0 0 20px rgba(34, 211, 238, 0.20); }
+  .rp-fill-no { box-shadow: 0 0 16px rgba(251, 113, 133, 0.42); }
+  .rp-fill-yes { box-shadow: 0 0 16px rgba(52, 211, 153, 0.42); }
+
+  /* 피드 카드 · 퀵 투표 — 네온 튜브 테두리 + 글로우 + 미세 inset 광택 */
+  .fcard {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px rgba(0, 0, 0, 0.34), 0 0 18px rgba(99, 102, 241, 0.12);
+  }
+  .qv-btn.no {
+    background: rgba(251, 113, 133, 0.12); border: 1.5px solid #fb7185; color: #fda4af;
+    box-shadow: 0 0 14px rgba(251, 113, 133, 0.32), 0 0 24px rgba(251, 113, 133, 0.14), inset 0 0 10px rgba(251, 113, 133, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  .qv-btn.yes {
+    background: rgba(52, 211, 153, 0.12); border: 1.5px solid #34d399; color: #6ee7b7;
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.32), 0 0 24px rgba(52, 211, 153, 0.14), inset 0 0 10px rgba(52, 211, 153, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  .fbar-no { box-shadow: 0 0 8px rgba(251, 113, 133, 0.55); }
+  .fbar-yes { box-shadow: 0 0 8px rgba(52, 211, 153, 0.55); }
+  .fpick.yes { box-shadow: 0 0 14px rgba(52, 211, 153, 0.50); }
+  .fpick.no { box-shadow: 0 0 14px rgba(251, 113, 133, 0.50); }
+
+  /* 하단 독 — 시안 헤어라인 + (+) 일렉트릭 시안→바이올렛→핑크 2중 네온 오라 · 활성 탭 아이콘/4px 도트 선명 시안 글로우 */
+  .nav {
+    background: rgba(13, 16, 26, 0.78);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
+    backdrop-filter: blur(22px) saturate(130%);
+    border-top: 1px solid rgba(34, 211, 238, 0.20);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.40), 0 -1px 16px rgba(34, 211, 238, 0.12);
+  }
+  .nb.on .ni { color: #22d3ee; filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.85)) drop-shadow(0 0 11px rgba(34, 211, 238, 0.45)); }
+  .nb.on::after {
+    background: #22d3ee;
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.95), 0 0 16px rgba(34, 211, 238, 0.60);
+  }
+  .nb.post-btn .ni {
+    background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 52%, #f472b6 100%);
+    color: #06111c;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.50), 0 0 28px rgba(168, 85, 247, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  /* 진행률 바(오늘의 5문제 · 덱 진행률 · 성향 대시보드 · 칭호 진행률) — 끝이 빛나는 네온 튜브 그라데이션 + glow */
+  .daily-track, .room-progline, .title-prog-track, .jury-bar, .cc-track, .trait-bar { overflow: visible; }
+  .daily-fill, .room-progfill, .title-prog-fill, .jury-fill, .cc-fill {
+    background: linear-gradient(90deg, #0891b2 0%, #22d3ee 46%, #a78bfa 88%, #f0f9ff 100%);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.60), 0 0 18px rgba(129, 140, 248, 0.34);
+  }
+  .daily-fill[style="width:0%"], .room-progfill[style="width:0%"] { box-shadow: none; }
+  .trait-yes { background: linear-gradient(90deg, #059669 0%, #34d399 80%, #d1fae5 100%); box-shadow: 0 0 10px rgba(52, 211, 153, 0.55); }
+  .trait-no  { background: linear-gradient(90deg, #be123c 0%, #fb7185 80%, #ffe4e6 100%); box-shadow: 0 0 10px rgba(251, 113, 133, 0.55); }
+  .split-fill { box-shadow: 0 0 8px rgba(52, 211, 153, 0.55); }
+  .split-fill.me { box-shadow: 0 0 8px rgba(34, 211, 238, 0.65); }
+  .fage-fill { box-shadow: 0 0 6px rgba(52, 211, 153, 0.45); }
+  .fage-i.me .fage-fill { box-shadow: 0 0 6px rgba(34, 211, 238, 0.55); }
+
+  /* 소리·진동 슬라이더 — 끝이 빛나는 시안 네온 튜브 트랙 + 글로우 썸 */
+  .av-range { filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.45)); }
+  .av-range::-webkit-slider-runnable-track {
+    background: linear-gradient(90deg, #0891b2 0%, #22d3ee calc(var(--avp, 100%) - 10%), #e0f2fe var(--avp, 100%), rgba(255, 255, 255, 0.12) var(--avp, 100%));
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.50);
+  }
+  .av-range::-webkit-slider-thumb { box-shadow: 0 0 10px rgba(34, 211, 238, 0.85), 0 0 20px rgba(34, 211, 238, 0.45); }
+  .av-range::-moz-range-progress { background: linear-gradient(90deg, #0891b2, #22d3ee); box-shadow: 0 0 10px rgba(34, 211, 238, 0.50); }
+  .av-range::-moz-range-thumb { box-shadow: 0 0 10px rgba(34, 211, 238, 0.85); }
+
+  /* 활성 칩(20대 · 100% 프리셋 · 진동 피드백 ON · 점프 탭 · 빌더 칩) — 선명한 시안 네온 box-shadow 글로우 */
+  .chip.on, .hchip.on, .dt.on {
+    color: #06111c; background: #22d3ee; border-color: #22d3ee; font-weight: 800;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.52), 0 0 26px rgba(34, 211, 238, 0.24);
+  }
+  .av-chip.on {
+    background: #22d3ee; border-color: #22d3ee; color: #06111c; font-weight: 900;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.56), 0 0 26px rgba(34, 211, 238, 0.26);
+  }
+  .sjt.on {
+    background: #22d3ee; border-color: #22d3ee; color: #06111c; font-weight: 900;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.52), 0 0 24px rgba(34, 211, 238, 0.24);
+  }
+  .haptic-toggle.on .ht-track {
+    background: #22d3ee;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.68), 0 0 22px rgba(34, 211, 238, 0.32);
+  }
+  .passbox-btn.on { box-shadow: 0 0 14px rgba(34, 211, 238, 0.45), 0 0 24px rgba(34, 211, 238, 0.20); }
+  .rep-r.on { box-shadow: 0 0 14px rgba(34, 211, 238, 0.45); }
+  .jb-k { box-shadow: 0 0 12px rgba(34, 211, 238, 0.50); }
+  .sitem.eq { box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 0 22px rgba(34, 211, 238, 0.22); }
+  .sprice.equipped { box-shadow: 0 0 14px rgba(34, 211, 238, 0.34); }
+
+  /* prefers-reduced-motion: neonPulse 호흡 정지 */
+  @media (prefers-reduced-motion: reduce) {
+    .room-card.wide { animation: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -5220,20 +5431,34 @@
     const myLbl = side === "yes" ? yesLbl : noLbl;
     ctx.clearRect(0, 0, W, H);
     ctx.textBaseline = "alphabetic";
-    // 1) r33: Midnight surface + side glow + violet ambient glow
+    // 1) r34: Vivid Midnight surface + side glow + violet/pink ambient glow
     const skinTop = shop.eqSkin === "gold" ? "#1c1812" : (shop.eqSkin === "holo" ? "#141a2e" : (shop.eqSkin === "mint" ? "#0f1f1c" : (shop.eqSkin === "nordic" ? "#0e1a2b" : (shop.eqSkin === "rosegold" ? "#21131c" : (shop.eqSkin === "royal" ? "#101736" : "#131622")))));
     const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#131622"); grad.addColorStop(1, "#0a0b12");
+    grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#131622"); grad.addColorStop(1, "#07070c");
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-    let rg = ctx.createRadialGradient(650, 30, 0, 650, 30, 310);
-    rg.addColorStop(0, side === "yes" ? "rgba(52,211,153,0.16)" : "rgba(251,113,133,0.16)");
+    let rg = ctx.createRadialGradient(650, 30, 0, 650, 30, 320);
+    rg.addColorStop(0, side === "yes" ? "rgba(52,211,153,0.24)" : "rgba(251,113,133,0.24)");
     rg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-    rg = ctx.createRadialGradient(20, 710, 0, 20, 710, 340);
-    rg.addColorStop(0, "rgba(129,140,248,0.14)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+    rg = ctx.createRadialGradient(20, 710, 0, 20, 710, 350);
+    rg.addColorStop(0, "rgba(129,140,248,0.22)"); rg.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-    // 2) r33: neon hairline double frame
-    ctx.strokeStyle = "rgba(34,211,238,0.30)"; ctx.lineWidth = 2; rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke();
-    ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1; rrPath(ctx, 29, 29, W - 58, H - 58, 26); ctx.stroke();
+    rg = ctx.createRadialGradient(700, 700, 0, 700, 700, 260);
+    rg.addColorStop(0, "rgba(236,72,153,0.16)"); rg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    // 2) r34: vivid double cyan→violet neon frame + shadowBlur glow
+    const frg = ctx.createLinearGradient(18, 18, W - 18, H - 18);
+    frg.addColorStop(0, "#22d3ee"); frg.addColorStop(0.5, "#818cf8"); frg.addColorStop(1, "#a78bfa");
+    ctx.save();
+    ctx.strokeStyle = frg; ctx.lineWidth = 2.5;
+    ctx.shadowColor = "rgba(34,211,238,0.65)"; ctx.shadowBlur = 16;
+    rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke();
+    ctx.shadowColor = "rgba(167,139,250,0.55)"; ctx.shadowBlur = 12;
+    rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = "rgba(167,139,250,0.42)"; ctx.lineWidth = 1.4;
+    ctx.shadowColor = "rgba(139,92,246,0.45)"; ctx.shadowBlur = 8;
+    rrPath(ctx, 29, 29, W - 58, H - 58, 26); ctx.stroke();
+    ctx.restore();
     // 3) Brand
     ctx.textAlign = "left"; ctx.fillStyle = "#f8fafc";
     ctx.font = `900 30px ${CV_FONT}`; ctx.fillText("쓱", CX0, 76);
