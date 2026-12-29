@@ -163,6 +163,13 @@
     background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft);
     font-size: 12.5px; font-weight: 800; color: var(--text);
   }
+  /* Cleared lobby category chip: champagne-gold + emerald "✓ 완주" tone */
+  .chip-cleared, .cat-tile.chip-cleared {
+    background: linear-gradient(135deg, rgba(230,194,122,0.24), rgba(46,229,157,0.16));
+    border-color: rgba(230,194,122,0.78);
+    color: #ffe6a8; font-weight: 900;
+    box-shadow: 0 0 0 1px rgba(46,229,157,0.22), 0 0 14px rgba(230,194,122,0.24);
+  }
 
   .daily-mini {
     background: rgba(255,255,255,0.035); border: 1px solid var(--line-soft);
@@ -631,9 +638,9 @@
     </div>
 
     <div class="controls">
-      <button class="act act-sm" id="btnUndo" type="button">↩</button>
-      <button class="act act-no" id="btnNo" type="button">NO</button>
-      <button class="act act-yes" id="btnYes" type="button">YES</button>
+      <button class="act act-sm" id="btnUndo" type="button" title="되돌리기 (Z)">↩</button>
+      <button class="act act-no" id="btnNo" type="button" title="NO (←)">NO</button>
+      <button class="act act-yes" id="btnYes" type="button" title="YES (→)">YES</button>
       <button class="act act-sm" id="btnCm" type="button">💬</button>
     </div>
   </section>
@@ -1149,7 +1156,12 @@
       </div>
       <div class="sec-h" style="margin-top:4px;">주제별 바로 입장 <span>클릭 한 번!</span></div>
       <div class="cat-lobby-row">
-        ${CATS.slice(1).map(c => `<button class="cat-tile" data-catroom="${c}" type="button">${c} (${getQueue("전체", c).length})</button>`).join("")}
+        ${CATS.slice(1).map(c => {
+          const scoped = getScopeCards("전체", c).length;
+          const n = getQueue("전체", c).length;
+          const cleared = scoped > 0 && n === 0;
+          return `<button class="cat-tile ${cleared ? "chip-cleared" : ""}" data-catroom="${c}" data-cleared="${cleared ? "1" : "0"}" type="button" aria-label="${c}${cleared ? " 완주" : ` ${n}장 남음`}">${c}${cleared ? " ✓" : ` (${n})`}</button>`;
+        }).join("")}
       </div>
     `;
     document.querySelectorAll("[data-room]").forEach(b => b.onclick = () => enterRoom(b.dataset.room, "전체"));
@@ -1484,7 +1496,8 @@
   document.getElementById("btnSound").onclick = () => { meta.sound = meta.sound === false; sv(LS_M, meta); updateHeader(); toast(meta.sound ? "효과음 ON 🔊" : "효과음 OFF 🔇"); };
   document.getElementById("btnNo").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "no"); };
   document.getElementById("btnYes").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "yes"); };
-  document.getElementById("btnUndo").onclick = () => { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.coins = Math.max(0, meta.coins - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요!"); };
+  function undoLastVote() { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.coins = Math.max(0, meta.coins - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요!"); }
+  document.getElementById("btnUndo").onclick = undoLastVote;
   document.getElementById("btnCm").onclick = () => { const id = document.getElementById("resultPop").classList.contains("on") && lastResult ? lastResult.card.id : currentCardId; if (id) openComments(id); };
 
   // Hot / Shop / Me
@@ -1521,30 +1534,253 @@
     el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { meta.myTitle = b.dataset.t; sv(LS_M, meta); renderMe(); toast(`[${meta.myTitle}] 장착!`); });
   }
 
-  // Share Canvas
+  // Share Canvas — "결과 도장" card: question title + 내 선택 badge + YES/NO gauge (mine highlighted)
+  // + age split mini bar chart + equipped stamp style (rect / circle / gold), avatar & title.
   const shareModal = document.getElementById("shareModal"); let shareTxt = "";
+  const CV_FONT = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  function rrPath(ctx, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y); ctx.lineTo(x + w - rr, y); ctx.arcTo(x + w, y, x + w, y + rr, rr);
+    ctx.lineTo(x + w, y + h - rr); ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+    ctx.lineTo(x + rr, y + h); ctx.arcTo(x, y + h, x, y + h - rr, rr);
+    ctx.lineTo(x, y + rr); ctx.arcTo(x, y, x + rr, y, rr); ctx.closePath();
+  }
+  // Word-wrap into lines at the given width; shrink trailing text with an ellipsis past maxLines.
+  function wrapCanvasLines(ctx, text, maxW, maxLines) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const lines = []; let line = "";
+    for (const w of words) {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+      if (line) { lines.push(line); line = ""; }
+      if (ctx.measureText(w).width <= maxW) { line = w; continue; }
+      let chunk = "";
+      for (const ch of w) {
+        if (ctx.measureText(chunk + ch).width > maxW && chunk) { lines.push(chunk); chunk = ch; }
+        else chunk += ch;
+      }
+      line = chunk;
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) {
+      const out = lines.slice(0, maxLines);
+      let last = out[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+      out[maxLines - 1] = last.trimEnd() + "…";
+      return out;
+    }
+    return lines;
+  }
+  // Equipped stamp style seal: rect(클래식 사각) / circle(인감 원형) / gold(골드 엠블럼)
+  function drawShareSeal(ctx, x, y, style, side, rot) {
+    const col = style === "gold" ? "#e6c27a" : (side === "yes" ? "#2ee59d" : "#ff5c6c");
+    const word = side === "yes" ? "YES" : "NO";
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(rot);
+    ctx.shadowColor = col; ctx.shadowBlur = 20;
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (style === "circle") {
+      ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, 35, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = `900 23px ${CV_FONT}`; ctx.fillText(word, 0, -5);
+      ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.font = `800 10px ${CV_FONT}`; ctx.fillText("쓱 도장", 0, 17);
+    } else if (style === "gold") {
+      ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i < 12; i++) { const a = (Math.PI * 2 * i) / 12; ctx.moveTo(Math.cos(a) * 49, Math.sin(a) * 49); ctx.lineTo(Math.cos(a) * 56, Math.sin(a) * 56); }
+      ctx.stroke();
+      ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 43, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(230,194,122,0.18)"; ctx.beginPath(); ctx.arc(0, 0, 41, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = col;
+      ctx.font = `900 13px ${CV_FONT}`; ctx.fillText("★", 0, -23);
+      ctx.font = `900 22px ${CV_FONT}`; ctx.fillText(word, 0, 1);
+      ctx.font = `800 9px ${CV_FONT}`; ctx.fillText("GOLD SEAL", 0, 21);
+    } else {
+      ctx.lineWidth = 4.5; rrPath(ctx, -58, -34, 116, 68, 12); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.6; rrPath(ctx, -50, -26, 100, 52, 8); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = `900 24px ${CV_FONT}`; ctx.fillText(word, 0, -5);
+      ctx.font = `800 9px ${CV_FONT}`; ctx.fillText("SSEUK SEAL", 0, 16);
+    }
+    ctx.restore();
+  }
+  function drawShareCanvas(res) {
+    const { card, side, yesPct, noPct, total } = res;
+    const cv = document.getElementById("shareCanvas"), ctx = cv.getContext("2d");
+    const W = 720, H = 720, CX0 = 56, CW = 608;
+    const yesCol = "#2ee59d", noCol = "#ff5c6c";
+    const yesLbl = card.yesLbl || "YES", noLbl = card.noLbl || "NO";
+    const myLbl = side === "yes" ? yesLbl : noLbl;
+    ctx.clearRect(0, 0, W, H);
+    ctx.textBaseline = "alphabetic";
+    // 1) Deep navy gradient + side glow + champagne gold corner glow
+    const skinTop = shop.eqSkin === "gold" ? "#2b2113" : (shop.eqSkin === "holo" ? "#1c1c44" : (shop.eqSkin === "mint" ? "#0c2a24" : "#14213f"));
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#0c1427"); grad.addColorStop(1, "#070b16");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    let rg = ctx.createRadialGradient(650, 30, 0, 650, 30, 310);
+    rg.addColorStop(0, side === "yes" ? "rgba(46,229,157,0.24)" : "rgba(255,92,108,0.22)");
+    rg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    rg = ctx.createRadialGradient(20, 710, 0, 20, 710, 340);
+    rg.addColorStop(0, "rgba(230,194,122,0.17)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    // 2) Champagne-gold double frame
+    ctx.strokeStyle = "rgba(230,194,122,0.74)"; ctx.lineWidth = 3; rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke();
+    ctx.strokeStyle = "rgba(230,194,122,0.22)"; ctx.lineWidth = 1.5; rrPath(ctx, 29, 29, W - 58, H - 58, 26); ctx.stroke();
+    // 3) Brand
+    ctx.textAlign = "left"; ctx.fillStyle = "#e6c27a";
+    ctx.font = `900 30px ${CV_FONT}`; ctx.fillText("쓱", CX0, 76);
+    ctx.font = `800 15px ${CV_FONT}`; ctx.fillText("S S E U K  ·  Y E S / N O", CX0 + 38, 74);
+    // 4) Equipped avatar ring + author + title pill + meta line
+    const avX = CX0 + 22, avY = 116, avR = 22;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(avX, avY, avR, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(230,194,122,0.14)"; ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = shop.eqFrame === "gold" ? "#e6c27a" : (shop.eqFrame === "mint" ? "#2ee59d" : (shop.eqFrame === "fire" ? "#ff6b4a" : "rgba(230,194,122,0.55)"));
+    ctx.stroke();
+    if (shop.eqFrame === "gold" || shop.eqFrame === "mint" || shop.eqFrame === "fire") { ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 14; ctx.stroke(); }
+    ctx.restore();
+    ctx.save();
+    ctx.font = `24px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#f5f3ed";
+    ctx.fillText(shop.eqAvatar || "🙂", avX, avY + 1);
+    ctx.restore();
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    const authorName = card.author || "익명";
+    ctx.fillStyle = "#f5f3ed"; ctx.font = `800 18px ${CV_FONT}`; ctx.fillText(authorName, CX0 + 56, 112);
+    {
+      const nameW = ctx.measureText(authorName).width;
+      const titleTxt = meta.myTitle || "신입 배심원";
+      ctx.font = `800 12px ${CV_FONT}`;
+      const tw = ctx.measureText(titleTxt).width + 22;
+      const px = CX0 + 56 + nameW + 10, py = 91;
+      ctx.fillStyle = "rgba(230,194,122,0.18)"; ctx.strokeStyle = "rgba(230,194,122,0.5)"; ctx.lineWidth = 1;
+      rrPath(ctx, px, py, tw, 23, 11.5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#e6c27a"; ctx.fillText(titleTxt, px + 11, py + 16);
+    }
+    ctx.fillStyle = "#9aa7bd"; ctx.font = `700 13px ${CV_FONT}`;
+    ctx.fillText(`${card.age || "전연령"} 방 · ${card.cat || "전체"} · ${total.toLocaleString()}명 참여`, CX0 + 56, 135);
+    // 5) Equipped stamp seal (top-right)
+    drawShareSeal(ctx, 606, 118, shop.eqStamp || "rect", side, 0.14);
+    // 6) Question title (auto-fit, centered in its zone)
+    let qSize = 34, qLines, qLineH;
+    for (;;) {
+      ctx.font = `900 ${qSize}px ${CV_FONT}`;
+      qLines = wrapCanvasLines(ctx, card.q, CW, qSize >= 34 ? 3 : 3);
+      qLineH = Math.round(qSize * 1.34);
+      if (qLines.length <= 3 || qSize <= 26) break;
+      qSize -= 4;
+    }
+    ctx.fillStyle = "#f5f3ed"; ctx.font = `900 ${qSize}px ${CV_FONT}`; ctx.textAlign = "left";
+    const qTop = 148, qZoneH = 142;
+    const qBlockH = qLines.length * qLineH;
+    const qStart = qTop + (qZoneH - qBlockH) / 2 + qSize * 0.86;
+    qLines.forEach((ln, i) => ctx.fillText(ln, CX0, qStart + i * qLineH));
+    // 7) Big 내 선택 badge — emerald (YES) / coral (NO)
+    {
+      ctx.save();
+      ctx.translate(CX0 + 4, 302); ctx.rotate(-1.5 * Math.PI / 180);
+      const badgeTxt = `내 선택: ${myLbl}`;
+      const ico = side === "yes" ? "✓" : "✕";
+      ctx.font = `900 28px ${CV_FONT}`;
+      const bTxtW = ctx.measureText(badgeTxt).width + 30;
+      const bW = Math.min(CW - 8, bTxtW + 46), bH = 60;
+      const bg = ctx.createLinearGradient(0, 0, bW, 0);
+      if (side === "yes") { bg.addColorStop(0, "#16c982"); bg.addColorStop(1, "#46f0ae"); ctx.shadowColor = "rgba(46,229,157,0.6)"; }
+      else { bg.addColorStop(0, "#ff3d55"); bg.addColorStop(1, "#ff6f7d"); ctx.shadowColor = "rgba(255,92,108,0.6)"; }
+      ctx.fillStyle = bg; ctx.shadowBlur = 24; rrPath(ctx, 0, 0, bW, bH, 18); ctx.fill();
+      ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(255,255,255,0.86)"; ctx.lineWidth = 2.5; rrPath(ctx, 4.5, 4.5, bW - 9, bH - 9, 14); ctx.stroke();
+      ctx.fillStyle = side === "yes" ? "#052216" : "#240307"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.font = `900 28px ${CV_FONT}`;
+      ctx.fillText(ico, 22, bH / 2);
+      ctx.fillText(badgeTxt, 22 + 30, bH / 2 + 1);
+      ctx.restore();
+    }
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    // 8) YES / NO % gauge bar with picked side highlighted
+    const gy = 382, gh = 54, gw = CW, gx = CX0;
+    const nw = Math.round(gw * (noPct / 100));
+    ctx.save();
+    rrPath(ctx, gx, gy, gw, gh, 16); ctx.clip();
+    ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fillRect(gx, gy, gw, gh);
+    let g1 = ctx.createLinearGradient(gx, 0, gx + Math.max(1, nw), 0); g1.addColorStop(0, "#ff3d55"); g1.addColorStop(1, "#ff7a87");
+    ctx.fillStyle = g1; ctx.fillRect(gx, gy, nw, gh);
+    let g2 = ctx.createLinearGradient(gx + nw, 0, gx + gw, 0); g2.addColorStop(0, "#14c07b"); g2.addColorStop(1, "#4af3b1");
+    ctx.fillStyle = g2; ctx.fillRect(gx + nw, gy, gw - nw, gh);
+    ctx.fillStyle = "rgba(5,8,16,0.26)";
+    if (side === "yes") ctx.fillRect(gx, gy, nw, gh); else ctx.fillRect(gx + nw, gy, gw - nw, gh);
+    ctx.restore();
+    ctx.save();
+    ctx.shadowColor = side === "yes" ? "rgba(46,229,157,0.95)" : "rgba(255,92,108,0.95)"; ctx.shadowBlur = 16;
+    ctx.strokeStyle = "rgba(255,255,255,0.96)"; ctx.lineWidth = 3.5;
+    if (side === "yes") rrPath(ctx, gx + nw + 2.5, gy + 2.5, Math.max(6, gw - nw - 5), gh - 5, 13);
+    else rrPath(ctx, gx + 2.5, gy + 2.5, Math.max(6, nw - 5), gh - 5, 13);
+    ctx.stroke(); ctx.restore();
+    ctx.textBaseline = "middle";
+    if (noPct >= 18) { ctx.textAlign = "left"; ctx.fillStyle = "#ffffff"; ctx.font = `900 24px ${CV_FONT}`; ctx.fillText(`${noPct}%`, gx + 16, gy + gh / 2 + 1); }
+    else { ctx.textAlign = "left"; ctx.fillStyle = "#ffb3ba"; ctx.font = `900 15px ${CV_FONT}`; ctx.fillText(`${noPct}%`, gx + 14, gy + gh / 2 + 1); }
+    if (yesPct >= 18) { ctx.textAlign = "right"; ctx.fillStyle = "#052216"; ctx.font = `900 24px ${CV_FONT}`; ctx.fillText(`${yesPct}%`, gx + gw - 16, gy + gh / 2 + 1); }
+    else { ctx.textAlign = "right"; ctx.fillStyle = "#8ff5cf"; ctx.font = `900 15px ${CV_FONT}`; ctx.fillText(`${yesPct}%`, gx + gw - 14, gy + gh / 2 + 1); }
+    ctx.textBaseline = "alphabetic";
+    // labels + 내 픽 gold pill beside the picked label
+    const drawPickPill = (px, py) => {
+      ctx.save();
+      const w = 46, h = 22;
+      const pg = ctx.createLinearGradient(px, 0, px + w, 0); pg.addColorStop(0, "#f6dfa8"); pg.addColorStop(1, "#e6c27a");
+      ctx.fillStyle = pg; rrPath(ctx, px, py, w, h, 11); ctx.fill();
+      ctx.fillStyle = "#09111f"; ctx.font = `900 12px ${CV_FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("내 픽", px + w / 2, py + h / 2 + 1);
+      ctx.restore();
+    };
+    ctx.font = `800 20px ${CV_FONT}`;
+    ctx.textAlign = "left"; ctx.fillStyle = side === "no" ? "#ffe6a8" : "#ff9aa4";
+    const noLine = `← ${noLbl} ${noPct}%`;
+    ctx.fillText(noLine, CX0, 464);
+    if (side === "no") drawPickPill(CX0 + ctx.measureText(noLine).width + 10, 442);
+    ctx.font = `800 20px ${CV_FONT}`; ctx.textAlign = "right"; ctx.fillStyle = side === "yes" ? "#ffe6a8" : "#6cf7c4";
+    const yesLine = `${yesPct}% ${yesLbl} →`;
+    ctx.fillText(yesLine, CX0 + CW, 464);
+    if (side === "yes") drawPickPill(CX0 + CW - ctx.measureText(yesLine).width - 56, 442);
+    // 9) Age split mini bar chart (10대 / 20대 / 30대 / 40대+, YES %)
+    const sp = card.split || { "10대": Math.min(95, yesPct + 8), "20대": yesPct, "30대": Math.max(5, yesPct - 7), "40대+": Math.max(5, yesPct - 14) };
+    const sx = CX0, sy = 484, sw = CW, sh = 158;
+    ctx.fillStyle = "rgba(255,255,255,0.04)"; ctx.strokeStyle = "rgba(148,163,184,0.2)"; ctx.lineWidth = 1;
+    rrPath(ctx, sx, sy, sw, sh, 18); ctx.fill(); ctx.stroke();
+    ctx.textAlign = "left"; ctx.fillStyle = "#9aa7bd"; ctx.font = `800 13px ${CV_FONT}`;
+    ctx.fillText("나이대별 갈림표 · YES %", sx + 16, sy + 26);
+    ctx.textAlign = "right"; ctx.fillStyle = "#e6c27a"; ctx.font = `800 12px ${CV_FONT}`;
+    ctx.fillText(`내 나이 ${meta.myAge} ★`, sx + sw - 16, sy + 26);
+    const ages = ["10대", "20대", "30대", "40대+"];
+    const colW = (sw - 32) / 4;
+    const baseY = sy + sh - 29, barMaxH = 72, bw3 = 44;
+    ages.forEach((k, i) => {
+      const v = Math.max(0, Math.min(100, Number(sp[k]) || 0));
+      const cx = sx + 16 + colW * i + colW / 2;
+      const isMe = k === meta.myAge;
+      ctx.fillStyle = "rgba(255,255,255,0.07)"; rrPath(ctx, cx - bw3 / 2, baseY - barMaxH, bw3, barMaxH, 10); ctx.fill();
+      const fh = Math.max(7, (barMaxH * v) / 100);
+      const gf = ctx.createLinearGradient(0, baseY - fh, 0, baseY);
+      if (isMe) { gf.addColorStop(0, "#ffe6a8"); gf.addColorStop(1, "#e6c27a"); }
+      else { gf.addColorStop(0, "#46f0ae"); gf.addColorStop(1, "#16c982"); }
+      ctx.fillStyle = gf; rrPath(ctx, cx - bw3 / 2, baseY - fh, bw3, fh, 10); ctx.fill();
+      ctx.textAlign = "center"; ctx.fillStyle = isMe ? "#ffe6a8" : "#f5f3ed"; ctx.font = `900 17px ${CV_FONT}`;
+      ctx.fillText(`${v}%`, cx, baseY - barMaxH - 8);
+      ctx.fillStyle = isMe ? "#e6c27a" : "#9aa7bd"; ctx.font = `800 13px ${CV_FONT}`;
+      ctx.fillText(k + (isMe ? " ★" : ""), cx, baseY + 19);
+    });
+    // 10) Footer
+    ctx.textAlign = "left"; ctx.fillStyle = "#9aa7bd"; ctx.font = `700 12.5px ${CV_FONT}`;
+    ctx.fillText("쓱 · SSEUK  |  무광고 1초 YES / NO 스와이프", CX0, 678);
+    ctx.textAlign = "right"; ctx.fillStyle = "#e6c27a"; ctx.font = `800 12.5px ${CV_FONT}`;
+    ctx.fillText("#쓱 #SSEUK", CX0 + CW, 678);
+  }
   function openShareModal(res) {
     const { card, side, yesPct, noPct, total } = res;
-    shareTxt = `[쓱 YES/NO] "${card.q}"\n→ ${card.yesLbl} ${yesPct}% vs ${card.noLbl} ${noPct}% (${total.toLocaleString()}명)`;
-    const cv = document.getElementById("shareCanvas"), ctx = cv.getContext("2d");
-    const grad = ctx.createLinearGradient(0, 0, 720, 720);
-    grad.addColorStop(0, shop.eqSkin === "gold" ? "#2c2212" : (shop.eqSkin === "holo" ? "#1e1e44" : (shop.eqSkin === "mint" ? "#0d2b25" : "#101b33")));
-    grad.addColorStop(1, "#070c16");
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, 720, 720);
-    ctx.strokeStyle = "rgba(230,194,122,0.65)"; ctx.lineWidth = 4; ctx.strokeRect(28, 28, 664, 664);
-    ctx.fillStyle = "#e6c27a"; ctx.font = "900 26px sans-serif"; ctx.fillText("쓱  SSEUK · YES / NO", 60, 86);
-    ctx.fillStyle = "#9aa7bd"; ctx.font = "700 20px sans-serif"; ctx.fillText(`${card.age || "전연령"} 방 · ${total.toLocaleString()}명 · [${meta.myTitle}]`, 60, 122);
-    ctx.fillStyle = "#f5f3ed"; ctx.font = "900 38px sans-serif";
-    let line = "", y = 230; for (const w of card.q.split(" ")) { const test = line ? line + " " + w : w; if (ctx.measureText(test).width > 590) { ctx.fillText(line, 60, y); line = w; y += 54; } else line = test; } if (line) ctx.fillText(line, 60, y);
-    const by = 456, bw = 600, bh = 60, nw = Math.round(bw * (noPct / 100));
-    ctx.fillStyle = "#ff5c6c"; ctx.fillRect(60, by, nw, bh); ctx.fillStyle = "#2ee59d"; ctx.fillRect(60 + nw, by, bw - nw, bh);
-    ctx.fillStyle = "#fff"; ctx.font = "900 25px sans-serif"; if (noPct >= 18) ctx.fillText(`${noPct}%`, 78, by + 39);
-    ctx.fillStyle = "#052216"; if (yesPct >= 18) ctx.fillText(`${yesPct}%`, 60 + bw - 86, by + 39);
-    const col = shop.eqStamp === "gold" ? "#e6c27a" : (side === "yes" ? "#2ee59d" : "#ff5c6c");
-    ctx.save(); ctx.translate(558, 162); ctx.rotate(0.16); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 6;
-    if (shop.eqStamp === "circle") { ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.stroke(); ctx.font = "900 24px sans-serif"; ctx.textAlign = "center"; ctx.fillText(side.toUpperCase() + "!", 0, 8); }
-    else { ctx.strokeRect(-88, -32, 176, 64); ctx.font = "900 25px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`내 픽 ${side.toUpperCase()}`, 0, 9); }
-    ctx.restore();
+    const myLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
+    const yesLbl = card.yesLbl || "YES", noLbl = card.noLbl || "NO";
+    shareTxt = `[쓱 YES/NO] "${card.q}"\n→ 내 선택: ${myLbl} (${yesLbl} ${yesPct}% vs ${noLbl} ${noPct}% · ${total.toLocaleString()}명)`;
+    drawShareCanvas(res);
     shareModal.classList.add("on");
   }
   document.getElementById("closeShare").onclick = () => shareModal.classList.remove("on");
@@ -1586,6 +1822,55 @@
     userCms[cmTargetId].unshift({ a: "나 (익명)", title: meta.myTitle, side: votes[cmTargetId] || null, t: txt });
     sv(LS_C, userCms); document.getElementById("cmInput").value = ""; renderCmList(c); toast("댓글 등록!");
   };
+
+  // Desktop keyboard shortcuts: ← NO / → YES swipe, Enter·Space next on result, Esc close modal/drawer, Z·Backspace undo.
+  // Never intercepts while an input / textarea / select / contenteditable is focused.
+  const isTypingEl = el => {
+    if (!el) return false;
+    const tag = (el.tagName || "").toLowerCase();
+    return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable === true;
+  };
+  function closeOpenOverlay() {
+    let closed = false;
+    ["shareModal", "cmModal", "postModal"].forEach(id => {
+      const m = document.getElementById(id);
+      if (m && m.classList.contains("on")) { m.classList.remove("on"); closed = true; }
+    });
+    const drawer = document.getElementById("filterDrawer");
+    if (drawer && drawer.classList.contains("on")) { drawer.classList.remove("on"); closed = true; }
+    return closed;
+  }
+  document.addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    const ae = document.activeElement;
+    if (isTypingEl(e.target) || isTypingEl(ae)) return;
+    const k = e.key;
+    if (k === "Escape" || k === "Esc") {
+      if (closeOpenOverlay()) e.preventDefault();
+      return;
+    }
+    if (!document.getElementById("view-swipe").classList.contains("on")) return;
+    if (document.querySelector(".backdrop.on")) return;
+    const rpOn = document.getElementById("resultPop").classList.contains("on");
+    if (rpOn && (k === "Enter" || k === " " || k === "Spacebar")) {
+      if (ae && (ae.tagName === "BUTTON" || ae.tagName === "A")) return; // focused button handles its own Enter/Space click
+      e.preventDefault();
+      hideResult(); renderDeck();
+      return;
+    }
+    if (k === "z" || k === "Z" || k === "Backspace") {
+      e.preventDefault();
+      undoLastVote();
+      return;
+    }
+    if (rpOn) return;
+    if (k === "ArrowRight" || k === "ArrowLeft") {
+      const c = getCard(currentCardId);
+      if (!c || votes[c.id]) return;
+      e.preventDefault();
+      commitVote(c, k === "ArrowRight" ? "yes" : "no");
+    }
+  });
 
   updateHeader(); renderLobby();
 })();
