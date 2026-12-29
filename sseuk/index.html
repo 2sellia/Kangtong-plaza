@@ -362,8 +362,9 @@
     border: 4px solid; opacity: 0; pointer-events: none; z-index: 6;
     background: rgba(255,255,255,0.92); box-shadow: 0 10px 28px rgba(15,23,42,0.10);
   }
-  .stamp.yes { left: 18px; color: var(--yes); border-color: var(--yes); transform: rotate(-14deg) scale(0.85); }
-  .stamp.no  { right: 18px; color: var(--no);  border-color: var(--no);  transform: rotate(14deg) scale(0.85); }
+  /* r36 fix: 스와이프 방향 = 선택지 방향 100% 통일 — ← 왼쪽 NO(stamp.no) · → 오른쪽 YES(stamp.yes) · ↑ 패스 */
+  .stamp.yes { right: 18px; color: var(--yes); border-color: var(--yes); transform: rotate(14deg) scale(0.85); }
+  .stamp.no  { left: 18px; color: var(--no);  border-color: var(--no);  transform: rotate(-14deg) scale(0.85); }
   /* Threshold tick: stamp pops to 1.18 with a bounced transition and strong glow */
   .stamp.armed { transition: transform 0.1s cubic-bezier(.2,1.7,.4,1), box-shadow 0.09s ease; }
   .stamp.yes.armed { box-shadow: 0 0 0 3px rgba(16,185,129,0.5), 0 0 38px rgba(16,185,129,0.9), 0 10px 28px rgba(15,23,42,0.10); border-color: #8affcf; }
@@ -373,16 +374,16 @@
   .stamp.yes.slam { animation: stampSlamYes 0.26s cubic-bezier(.2,1.45,.35,1) forwards; box-shadow: 0 0 0 3px rgba(16,185,129,0.5), 0 0 42px rgba(16,185,129,0.95), 0 10px 28px rgba(15,23,42,0.10); }
   .stamp.no.slam  { animation: stampSlamNo 0.26s cubic-bezier(.2,1.45,.35,1) forwards; box-shadow: 0 0 0 3px rgba(244,63,94,0.5), 0 0 42px rgba(244,63,94,0.95), 0 10px 28px rgba(15,23,42,0.10); }
   @keyframes stampSlamYes {
-    0% { transform: rotate(-14deg) scale(2.15); opacity: 0; }
-    50% { transform: rotate(-14deg) scale(0.9); opacity: 1; }
-    72% { transform: rotate(-14deg) scale(1.12); opacity: 1; }
-    100% { transform: rotate(-14deg) scale(1); opacity: 1; }
-  }
-  @keyframes stampSlamNo {
     0% { transform: rotate(14deg) scale(2.15); opacity: 0; }
     50% { transform: rotate(14deg) scale(0.9); opacity: 1; }
     72% { transform: rotate(14deg) scale(1.12); opacity: 1; }
     100% { transform: rotate(14deg) scale(1); opacity: 1; }
+  }
+  @keyframes stampSlamNo {
+    0% { transform: rotate(-14deg) scale(2.15); opacity: 0; }
+    50% { transform: rotate(-14deg) scale(0.9); opacity: 1; }
+    72% { transform: rotate(-14deg) scale(1.12); opacity: 1; }
+    100% { transform: rotate(-14deg) scale(1); opacity: 1; }
   }
 
   /* Particle Burst (dots + elongated streaks) */
@@ -2828,6 +2829,256 @@
   .ac-chip[data-ac-neon="20"]:not(.done) { border-color: rgba(167, 139, 250, 0.46); background: rgba(167, 139, 250, 0.08); color: #ddd6fe; }
   .ac-chip[data-ac-neon="30"]:not(.done) { border-color: rgba(52, 211, 153, 0.44); background: rgba(52, 211, 153, 0.07); color: #a7f3d0; }
   .ac-chip[data-ac-neon="40"]:not(.done) { border-color: rgba(251, 113, 133, 0.46); background: rgba(251, 113, 133, 0.08); color: #fecdd3; }
+
+  /* =====================================================================================
+     r36: 꾸미기 대확장 — 캐릭터 16종(하이엔드 리디자인) · 카드 스킨 18종 · 테두리 16종 · 도장 14종
+     (r35 Vivid Dark Neon 위에 얹는 최종 레이어 — 기존 1~35회차 규칙 100% 보존)
+     ===================================================================================== */
+  /* ===== r36 캐릭터 16종 — 아바타별 딥 글래스 라디얼 스포트라이트 배경 (기존 6종 ID 보존 + 신규 10종) ===== */
+  .avatar.av-smile { background: radial-gradient(circle at 50% 30%, #1b2440 0%, #0d1122 58%, #06070f 100%); }
+  .avatar.av-fox { background: radial-gradient(circle at 50% 26%, #3a1f14 0%, #20101a 58%, #0d0710 100%); }
+  .avatar.av-capy { background: radial-gradient(circle at 50% 28%, #11443a 0%, #0a2622 58%, #04100e 100%); }
+  .avatar.av-crown { background: radial-gradient(circle at 50% 28%, #33260f 0%, #1c140b 58%, #0c0805 100%); }
+  .avatar.av-penguin { background: radial-gradient(circle at 50% 30%, #10243d 0%, #0a1628 58%, #030813 100%); }
+  .avatar.av-panda { background: radial-gradient(circle at 50% 30%, #262b38 0%, #141822 58%, #080a10 100%); }
+  .avatar.av-wolf { background: radial-gradient(circle at 50% 28%, #0e3a4e 0%, #082030 58%, #030c14 100%); }
+  .avatar.av-panther { background: radial-gradient(circle at 50% 28%, #2c1e5c 0%, #170f33 58%, #07040f 100%); }
+  .avatar.av-phoenix { background: radial-gradient(circle at 50% 28%, #3c1230 0%, #200b24 58%, #0b0410 100%); }
+  .avatar.av-dragon { background: radial-gradient(circle at 50% 28%, #0c3b2e 0%, #07241d 58%, #02100c 100%); }
+  .avatar.av-knight { background: radial-gradient(circle at 50% 28%, #2a2468 0%, #161440 58%, #070716 100%); }
+  .avatar.av-owl { background: radial-gradient(circle at 50% 28%, #132a6b 0%, #0b1640 58%, #040818 100%); }
+  .avatar.av-ronin { background: radial-gradient(circle at 50% 28%, #3f0d22 0%, #200813 58%, #0b0307 100%); }
+  .avatar.av-swan { background: radial-gradient(circle at 50% 30%, #2c2150 0%, #181233 58%, #08061a 100%); }
+  .avatar.av-tiger { background: radial-gradient(circle at 50% 28%, #3a2508 0%, #1f1408 58%, #0c0704 100%); }
+  .avatar.av-monarch { background: radial-gradient(circle at 50% 28%, #221a52 0%, #120f33 58%, #06061a 100%); }
+
+  /* ===== r36 상점 캐릭터·테두리 미리보기 패드 — 다크 글래스 라디얼 스포트라이트 ===== */
+  .shop-grid .sprev.sprev-av {
+    background:
+      radial-gradient(120% 92% at 50% 36%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.032) 46%, rgba(255, 255, 255, 0.012) 100%),
+      rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -10px 16px rgba(0, 0, 0, 0.24);
+  }
+  .sitem.eq .sprev.sprev-av {
+    background:
+      radial-gradient(120% 92% at 50% 36%, rgba(34, 211, 238, 0.17) 0%, rgba(34, 211, 238, 0.05) 48%, rgba(34, 211, 238, 0.015) 100%),
+      rgba(255, 255, 255, 0.02);
+    border-color: rgba(34, 211, 238, 0.34);
+  }
+  .shop-grid .sprev.sprev-av .avatar { box-shadow: 0 5px 14px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(255, 255, 255, 0.04); }
+
+  /* ===== r36 신규 테두리 10종 — 네온/프리즘/메탈릭 링 (기존 6종 보존 → 16종) ===== */
+  .avatar.frame-cyan { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.30), 0 0 14px rgba(34, 211, 238, 0.62), inset 0 0 8px rgba(34, 211, 238, 0.24); }
+  .avatar.frame-violet { border-color: #a78bfa; box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.30), 0 0 16px rgba(167, 139, 250, 0.66), 0 0 28px rgba(139, 92, 246, 0.36), inset 0 0 8px rgba(167, 139, 250, 0.22); }
+  .avatar.frame-rose { border-color: #fb7185; box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.30), 0 0 14px rgba(251, 113, 133, 0.62), inset 0 0 8px rgba(251, 113, 133, 0.22); }
+  .avatar.frame-laser { border-color: #34d399; box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.32), 0 0 14px rgba(52, 211, 153, 0.66), 0 0 26px rgba(52, 211, 153, 0.28), inset 0 0 8px rgba(52, 211, 153, 0.22); }
+  .avatar.frame-duo { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.60), 0 0 0 4px rgba(244, 114, 182, 0.42), 0 0 16px rgba(244, 114, 182, 0.44), inset 0 0 8px rgba(34, 211, 238, 0.20); }
+  .avatar.frame-aurora { border-color: #22d3ee; box-shadow: 0 0 0 1.6px rgba(34, 211, 238, 0.72), 0 0 0 3.2px rgba(167, 139, 250, 0.55), 0 0 0 4.8px rgba(52, 211, 153, 0.42), 0 0 18px rgba(167, 139, 250, 0.44), inset 0 0 8px rgba(34, 211, 238, 0.18); }
+  .avatar.frame-chrome { border-color: #e2e8f0; box-shadow: 0 0 0 2px rgba(226, 232, 240, 0.36), 0 0 0 3.6px rgba(100, 116, 139, 0.42), 0 0 14px rgba(226, 232, 240, 0.44), inset 0 0 8px rgba(226, 232, 240, 0.20); }
+  .avatar.frame-geo { border-color: #c4b5fd; box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.58), 0 0 0 4.4px rgba(34, 211, 238, 0.36), 0 0 14px rgba(167, 139, 250, 0.42), inset 0 0 8px rgba(167, 139, 250, 0.20); }
+  .avatar.frame-amber { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.30), 0 0 14px rgba(251, 191, 36, 0.58), 0 0 24px rgba(245, 158, 11, 0.30), inset 0 0 8px rgba(251, 191, 36, 0.22); }
+  .avatar.frame-carbon { border-color: #94a3b8; box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.24), 0 0 0 3.6px rgba(2, 6, 23, 0.88), 0 0 12px rgba(148, 163, 184, 0.20), inset 0 0 8px rgba(0, 0, 0, 0.45); }
+
+  /* ===== r36 신규 카드 스킨 10종 (기존 8종 보존 → 18종) — 고급 다크 네온/에디토리얼 ===== */
+  .card.skin-cyan, .pvcard.skin-cyan, .fcard.skin-cyan, .result-pop.skin-cyan, .post-me.skin-cyan {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(34, 211, 238, 0.22) 0%, rgba(34, 211, 238, 0) 58%),
+      radial-gradient(90% 80% at 0% 100%, rgba(14, 116, 144, 0.20) 0%, rgba(14, 116, 144, 0) 62%),
+      linear-gradient(156deg, #08202c 0%, #0a1a2c 50%, #06101c 100%);
+    border: 1.5px solid rgba(34, 211, 238, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 20px rgba(34, 211, 238, 0.24), 0 0 40px rgba(34, 211, 238, 0.12);
+  }
+  .card.skin-violet, .pvcard.skin-violet, .fcard.skin-violet, .result-pop.skin-violet, .post-me.skin-violet {
+    background:
+      radial-gradient(110% 100% at 15% 0%, rgba(167, 139, 250, 0.26) 0%, rgba(167, 139, 250, 0) 60%),
+      radial-gradient(90% 90% at 100% 100%, rgba(91, 33, 182, 0.24) 0%, rgba(91, 33, 182, 0) 62%),
+      linear-gradient(150deg, #1a1235 0%, #130f2a 52%, #0b0919 100%);
+    border: 1.5px solid rgba(167, 139, 250, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 20px rgba(167, 139, 250, 0.26), 0 0 42px rgba(139, 92, 246, 0.14);
+  }
+  .card.skin-crimson, .pvcard.skin-crimson, .fcard.skin-crimson, .result-pop.skin-crimson, .post-me.skin-crimson {
+    background:
+      repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.028) 0 1px, rgba(255, 255, 255, 0) 1px 4px),
+      radial-gradient(120% 90% at 92% 0%, rgba(244, 63, 94, 0.24) 0%, rgba(244, 63, 94, 0) 58%),
+      radial-gradient(90% 90% at 0% 100%, rgba(159, 18, 57, 0.22) 0%, rgba(159, 18, 57, 0) 62%),
+      linear-gradient(152deg, #2b0b16 0%, #1c0810 52%, #0e0509 100%);
+    border: 1.5px solid rgba(251, 113, 133, 0.50);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 20px rgba(244, 63, 94, 0.24), 0 0 40px rgba(190, 18, 60, 0.14);
+  }
+  .card.skin-emerald, .pvcard.skin-emerald, .fcard.skin-emerald, .result-pop.skin-emerald, .post-me.skin-emerald {
+    background:
+      radial-gradient(110% 90% at 100% 0%, rgba(52, 211, 153, 0.22) 0%, rgba(52, 211, 153, 0) 58%),
+      radial-gradient(90% 80% at 0% 100%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 62%),
+      linear-gradient(155deg, #0a241f 0%, #0b1b1c 52%, #07120f 100%);
+    border: 1.5px solid rgba(52, 211, 153, 0.50);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 20px rgba(52, 211, 153, 0.22), 0 0 40px rgba(16, 185, 129, 0.12);
+  }
+  .card.skin-arctic, .pvcard.skin-arctic, .fcard.skin-arctic, .result-pop.skin-arctic, .post-me.skin-arctic {
+    background:
+      radial-gradient(110% 90% at 20% 0%, rgba(186, 230, 253, 0.18) 0%, rgba(186, 230, 253, 0) 60%),
+      linear-gradient(155deg, #12202e 0%, #0d1826 52%, #0a1018 100%);
+    border: 1.5px solid rgba(186, 230, 253, 0.50);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 20px rgba(186, 230, 253, 0.22), 0 0 38px rgba(148, 163, 184, 0.14);
+  }
+  .card.skin-amber, .pvcard.skin-amber, .fcard.skin-amber, .result-pop.skin-amber, .post-me.skin-amber {
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(251, 191, 36, 0.24) 0%, rgba(251, 191, 36, 0) 58%),
+      radial-gradient(90% 90% at 0% 100%, rgba(180, 83, 9, 0.22) 0%, rgba(180, 83, 9, 0) 62%),
+      linear-gradient(155deg, #281a08 0%, #1c1208 52%, #0f0a06 100%);
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 20px rgba(251, 191, 36, 0.24), 0 0 40px rgba(245, 158, 11, 0.14);
+  }
+  .card.skin-indigo, .pvcard.skin-indigo, .fcard.skin-indigo, .result-pop.skin-indigo, .post-me.skin-indigo {
+    background:
+      radial-gradient(1.2px 1.2px at 18% 22%, rgba(255, 255, 255, 0.75), transparent 100%),
+      radial-gradient(1px 1px at 72% 16%, rgba(199, 210, 254, 0.70), transparent 100%),
+      radial-gradient(1.4px 1.4px at 84% 62%, rgba(255, 255, 255, 0.55), transparent 100%),
+      radial-gradient(1px 1px at 32% 78%, rgba(165, 180, 252, 0.65), transparent 100%),
+      radial-gradient(110% 100% at 50% 0%, rgba(99, 102, 241, 0.26) 0%, rgba(99, 102, 241, 0) 60%),
+      linear-gradient(155deg, #0d1230 0%, #0a0c22 52%, #06060f 100%);
+    border: 1.5px solid rgba(129, 140, 248, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 22px rgba(99, 102, 241, 0.28), 0 0 44px rgba(168, 85, 247, 0.16);
+  }
+  .card.skin-sakura, .pvcard.skin-sakura, .fcard.skin-sakura, .result-pop.skin-sakura, .post-me.skin-sakura {
+    background:
+      radial-gradient(110% 90% at 100% 0%, rgba(244, 114, 182, 0.24) 0%, rgba(244, 114, 182, 0) 58%),
+      radial-gradient(90% 80% at 0% 100%, rgba(192, 132, 252, 0.16) 0%, rgba(192, 132, 252, 0) 62%),
+      linear-gradient(152deg, #26101f 0%, #1a0c18 52%, #100810 100%);
+    border: 1.5px solid rgba(244, 114, 182, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 20px rgba(244, 114, 182, 0.24), 0 0 40px rgba(192, 132, 252, 0.14);
+  }
+  .card.skin-carbon, .pvcard.skin-carbon, .fcard.skin-carbon, .result-pop.skin-carbon, .post-me.skin-carbon {
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, rgba(255, 255, 255, 0) 2px 6px),
+      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 2px, rgba(255, 255, 255, 0) 2px 6px),
+      linear-gradient(155deg, #111318 0%, #0c0d11 52%, #07080a 100%);
+    border: 1.5px solid rgba(148, 163, 184, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 30px rgba(0, 0, 0, 0.50), 0 0 18px rgba(148, 163, 184, 0.14);
+  }
+  .card.skin-prism, .pvcard.skin-prism, .fcard.skin-prism, .result-pop.skin-prism, .post-me.skin-prism {
+    border: none;
+    background:
+      repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(255, 255, 255, 0) 1px 9px),
+      radial-gradient(120% 100% at 100% 0%, rgba(34, 211, 238, 0.20) 0%, rgba(34, 211, 238, 0) 56%),
+      radial-gradient(100% 100% at 0% 100%, rgba(244, 114, 182, 0.18) 0%, rgba(244, 114, 182, 0) 58%),
+      radial-gradient(80% 80% at 50% 50%, rgba(167, 139, 250, 0.14) 0%, rgba(167, 139, 250, 0) 70%),
+      linear-gradient(155deg, #10102a 0%, #12112e 50%, #0b0b1c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 12px 30px rgba(0, 0, 0, 0.48),
+      0 0 18px rgba(34, 211, 238, 0.30), 0 0 34px rgba(167, 139, 250, 0.24), 0 0 48px rgba(244, 114, 182, 0.16);
+  }
+  .pvcard.skin-prism, .fcard.skin-prism, .post-me.skin-prism { position: relative; }
+  .card.skin-prism::after, .pvcard.skin-prism::after, .fcard.skin-prism::after, .result-pop.skin-prism::after, .post-me.skin-prism::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 34%, #f472b6 66%, #fde68a 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .fcard.mine.skin-cyan { border-color: rgba(34, 211, 238, 0.70); }
+  .fcard.mine.skin-violet { border-color: rgba(167, 139, 250, 0.70); }
+  .fcard.mine.skin-crimson { border-color: rgba(251, 113, 133, 0.68); }
+  .fcard.mine.skin-emerald { border-color: rgba(52, 211, 153, 0.68); }
+  .fcard.mine.skin-arctic { border-color: rgba(186, 230, 253, 0.68); }
+  .fcard.mine.skin-amber { border-color: rgba(251, 191, 36, 0.70); }
+  .fcard.mine.skin-indigo { border-color: rgba(129, 140, 248, 0.70); }
+  .fcard.mine.skin-sakura { border-color: rgba(244, 114, 182, 0.70); }
+  .fcard.mine.skin-carbon { border-color: rgba(148, 163, 184, 0.55); }
+  .fcard.mine.skin-prism { border-color: rgba(196, 181, 253, 0.70); }
+
+
+  /* ===== r36: 칭호·나 — 배심원 등급 티어표 하이엔드 리뉴얼 (히어로 엠블럼 + 5단계 로드맵 그리드) ===== */
+  /* 티어 팔레트 — 브론즈 코퍼 #d97706 · 실버 #cbd5e1 · 골드 #fbbf24 · 플래티넘 시안 #22d3ee · 다이아 바이올렛-핑크 #a78bfa/#f472b6 */
+  .jury-card[data-tier="bronze"], .jury-step[data-jtier="bronze"] { --tc: #d97706; --tc2: #f59e0b; --tcr: 217, 119, 6; --tci: #fdba74; }
+  .jury-card[data-tier="silver"], .jury-step[data-jtier="silver"] { --tc: #cbd5e1; --tc2: #94a3b8; --tcr: 203, 213, 225; --tci: #e2e8f0; }
+  .jury-card[data-tier="gold"], .jury-step[data-jtier="gold"] { --tc: #fbbf24; --tc2: #f59e0b; --tcr: 251, 191, 36; --tci: #fde68a; }
+  .jury-card[data-tier="platinum"], .jury-step[data-jtier="platinum"] { --tc: #22d3ee; --tc2: #38bdf8; --tcr: 34, 211, 238; --tci: #67e8f9; }
+  .jury-card[data-tier="diamond"], .jury-step[data-jtier="diamond"] { --tc: #a78bfa; --tc2: #f472b6; --tcr: 167, 139, 250; --tci: #e9d5ff; }
+
+  .jury-card {
+    background-color: #131622;
+    background-image:
+      radial-gradient(120% 92% at 100% 0%, rgba(var(--tcr), 0.17) 0%, rgba(var(--tcr), 0) 56%),
+      radial-gradient(90% 76% at 0% 100%, rgba(139, 92, 246, 0.13) 0%, rgba(139, 92, 246, 0) 62%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 22px rgba(var(--tcr), 0.14);
+    padding: 14px 14px 13px;
+    gap: 10px;
+  }
+
+  /* 상단 히어로 — 현재 등급 네온 엠블럼(현재 티어 컬러 링 + 아이콘) + 등급명 + N표 / 다음 등급 M표 + 네온 진행률 바 */
+  .jury-hero { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .jury-emblem {
+    position: relative; width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--tc) 0%, var(--tc2) 100%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 18px rgba(var(--tcr), 0.50), 0 0 36px rgba(var(--tcr), 0.22);
+  }
+  .jury-emblem::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: radial-gradient(circle at 50% 28%, #1d2238 0%, #0c0f1c 62%, #06070f 100%); box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65); }
+  .jury-emblem::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid rgba(var(--tcr), 0.30); }
+  .jury-emblem .je-ico { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; color: var(--tci); filter: drop-shadow(0 0 6px rgba(var(--tcr), 0.80)); }
+  .jury-emblem .je-ico .ico { width: 27px; height: 27px; stroke-width: 1.9; }
+  .jury-hero-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .jury-hero .jury-head { font-size: 11px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.01em; }
+  .jury-hero .jury-head .ico { width: 13px; height: 13px; color: var(--tci); }
+  .jury-grade-row { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; row-gap: 1px; min-width: 0; }
+  .jury-grade { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; color: #f8fafc; }
+  .jury-count { font-size: 10.5px; font-weight: 700; color: #cbd5e1; white-space: nowrap; }
+  .jury-count b { font-weight: 900; color: #f8fafc; }
+  .jury-hero .jury-bar { height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+  .jury-hero .jury-next { font-size: 10.5px; font-weight: 700; color: #cbd5e1; }
+  .jury-hero .jury-next b { font-weight: 900; color: #f8fafc; }
+
+  /* 다음 등급 혜택 — 1줄 팩트 카드 */
+  .jury-card .jury-benefit {
+    display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 12px; min-width: 0;
+    background: rgba(var(--tcr), 0.08);
+    border: 1px solid rgba(var(--tcr), 0.30);
+    font-size: 11px; font-weight: 800; line-height: 1.35; color: #e2e8f0;
+  }
+  .jury-card .jb-k { flex-shrink: 0; font-size: 9px; font-weight: 900; letter-spacing: 0.02em; padding: 3px 7px; border-radius: 999px; background: rgba(var(--tcr), 0.16); border: 1px solid rgba(var(--tcr), 0.45); color: var(--tci); box-shadow: none; }
+  .jury-card .jb-v { min-width: 0; color: #f8fafc; font-weight: 800; }
+
+  /* 티어 로드맵 — 5단계 그리드: 달성(done) · 현재(now) · 잠금(기본) 3상태 구분 */
+  .jury-road { min-width: 0; }
+  .jury-road .jury-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+  .jury-road .jury-step {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px;
+    padding: 8px 2px 7px; border-radius: 14px; min-width: 0; min-height: 86px;
+    background: rgba(255, 255, 255, 0.022);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: none;
+    color: #9aa5b8; font-size: 10px; font-weight: 800; white-space: nowrap; text-align: center;
+  }
+  .jury-step .js-emblem { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; margin-bottom: 2px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.10); }
+  .jury-step .js-emblem .tier-mark { width: 10px; height: 10px; margin: 0; }
+  .jury-step .js-name { font-size: 10.5px; font-weight: 900; letter-spacing: -0.02em; color: #9aa5b8; line-height: 1.15; }
+  .jury-step .js-min { font-size: 9px; font-weight: 700; color: #9aa5b8; letter-spacing: 0.01em; line-height: 1.2; }
+  .jury-step .js-st { display: inline-flex; align-items: center; gap: 2px; font-size: 8.5px; font-weight: 900; letter-spacing: 0.01em; color: #9aa5b8; line-height: 1.2; }
+  .jury-step .js-st .ico { width: 9px; height: 9px; stroke-width: 2.2; }
+  .jury-step .js-dot { width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; background: var(--tc); box-shadow: 0 0 7px rgba(var(--tcr), 0.95); display: inline-block; }
+  .jury-step:not(.on) .js-emblem .tier-mark { opacity: 0.55; }
+  /* 달성됨 — 티어 컬러 틴트 + 체크 */
+  .jury-step.done { background: rgba(var(--tcr), 0.085); border-color: rgba(var(--tcr), 0.36); }
+  .jury-step.done .js-emblem { background: rgba(var(--tcr), 0.16); border-color: rgba(var(--tcr), 0.46); }
+  .jury-step.done .js-name { color: #f8fafc; }
+  .jury-step.done .js-min { color: #cbd5e1; }
+  .jury-step.done .js-st { color: var(--tci); }
+  /* 현재 등급 — 네온 보더 + 글로우 + 강조 */
+  .jury-step.now {
+    background: linear-gradient(180deg, rgba(var(--tcr), 0.22) 0%, rgba(var(--tcr), 0.07) 100%);
+    border-color: var(--tc);
+    box-shadow: 0 0 0 1px rgba(var(--tcr), 0.55), 0 0 18px rgba(var(--tcr), 0.42), inset 0 0 14px rgba(var(--tcr), 0.10);
+  }
+  .jury-step.now .js-emblem { background: linear-gradient(135deg, var(--tc) 0%, var(--tc2) 100%); border-color: rgba(255, 255, 255, 0.40); box-shadow: 0 0 10px rgba(var(--tcr), 0.72); }
+  .jury-step.now .js-emblem .tier-mark { background: #0b1120; box-shadow: none; }
+  .jury-step.now .js-name { color: #ffffff; }
+  .jury-step.now .js-min { color: #e2e8f0; }
+  .jury-step.now .js-st { color: var(--tci); }
+  .jury-card .jury-note { font-size: 10px; font-weight: 700; color: #9aa5b8; }
+  .jury-card .jury-note b { color: #fcd34d; }
+
 </style>
 </head>
 <body>
@@ -3160,79 +3411,366 @@
   function hydrateIcons(root = document) {
     root.querySelectorAll("[data-ico]").forEach(el => { el.innerHTML = ico(el.dataset.ico); });
   }
-  // ===== r28: 코헤시브 커스텀 벡터 아바타 (SVG·Canvas 동일 도형 — 앱·헤더·미리보기·피드·720 도장) =====
+  // ===== r28→r36: 하이엔드 럭셔리 벡터 엠블럼 아바타 16종 (기존 6종 ID·LEGACY 이관 100% 보존 + 신규 10종) — SVG·Canvas 동일 도형·동일 그라데이션 =====
   const LEGACY_AVATAR = { "\uD83D\uDE42": "smile", "\uD83E\uDD8A": "fox", "\uD83E\uDDAB": "capy", "\uD83D\uDC51": "crown", "\uD83D\uDC27": "penguin", "\uD83D\uDC3C": "panda" };
   const AVATAR_DEFS = {
-    smile: { name: "기본 스마일", price: 0, shapes: [
-      { t: "c", cx: 32, cy: 32, r: 25, f: "#16233d" },
-      { t: "c", cx: 32, cy: 32, r: 24, s: "#e5c990", w: 1.3 },
-      { t: "c", cx: 24, cy: 28, r: 2.6, f: "#f5efe2" },
-      { t: "c", cx: 40, cy: 28, r: 2.6, f: "#f5efe2" },
-      { d: "M22.5 36.5c2.6 4.2 6.1 6.3 9.5 6.3s6.9-2.1 9.5-6.3", s: "#e5c990", w: 2.6 }
-    ] },
-    fox: { name: "여우 판사", price: 4, shapes: [
-      { d: "M11 21 13.5 7.5 26 14Z", f: "#d99a5b" },
-      { d: "M14.5 18.2 15.4 11.4 21.6 14.8Z", f: "#f5efe2" },
-      { d: "M53 21 50.5 7.5 38 14Z", f: "#d99a5b" },
-      { d: "M49.5 18.2 48.6 11.4 42.4 14.8Z", f: "#f5efe2" },
-      { d: "M32 11c9.6 0 17.5 5.6 17.5 15 0 10.6-8 19.4-17.5 25-9.5-5.6-17.5-14.4-17.5-25 0-9.4 7.9-15 17.5-15Z", f: "#d99a5b" },
-      { d: "M32 30.5c5.8 0 11 3.4 10.4 9.2-.6 6.4-5.6 10.6-10.4 12.8-4.8-2.2-9.8-6.4-10.4-12.8C21 33.9 26.2 30.5 32 30.5Z", f: "#f5efe2" },
-      { t: "c", cx: 24.5, cy: 27, r: 2.1, f: "#16233d" },
-      { t: "c", cx: 39.5, cy: 27, r: 2.1, f: "#16233d" },
-      { t: "c", cx: 25.2, cy: 26.3, r: 0.7, f: "#f5efe2" },
-      { t: "c", cx: 40.2, cy: 26.3, r: 0.7, f: "#f5efe2" },
-      { d: "M29.3 37.8h5.4c.9 0 1.4.9.9 1.6-.9 1.4-2.2 2.2-3.6 2.2s-2.7-.8-3.6-2.2c-.5-.7 0-1.6.9-1.6Z", f: "#16233d" }
-    ] },
-    capy: { name: "힐링 카피바라", price: 6, shapes: [
-      { t: "c", cx: 15.5, cy: 17, r: 4.6, f: "#b87742" },
-      { t: "c", cx: 48.5, cy: 17, r: 4.6, f: "#b87742" },
-      { t: "c", cx: 15.8, cy: 17.2, r: 2, f: "#8f5a30" },
-      { t: "c", cx: 48.2, cy: 17.2, r: 2, f: "#8f5a30" },
-      { d: "M12 27c0-11 8.6-17 20-17s20 6 20 17v7.5c0 11.4-8.8 19.5-20 19.5S12 45.9 12 34.5V27Z", f: "#c98f5a" },
-      { d: "M19.5 34.5c0-4.2 5.3-6.8 12.5-6.8s12.5 2.6 12.5 6.8v5.6c0 6.4-5.4 10.9-12.5 10.9S19.5 46.5 19.5 40.1v-5.6Z", f: "#e3b98a" },
-      { t: "c", cx: 18.5, cy: 37.5, r: 2.4, f: "#e49a7c" },
-      { t: "c", cx: 45.5, cy: 37.5, r: 2.4, f: "#e49a7c" },
-      { d: "M28.3 34.6h7.4c1.2 0 1.8 1.1 1.1 2-.9 1.3-2.5 2.1-4.8 2.1s-3.9-.8-4.8-2.1c-.7-.9-.1-2 1.1-2Z", f: "#3a2614" },
-      { d: "M19.5 27.5c2.6 2 5.4 2 8 0", s: "#3a2614", w: 2.2 },
-      { d: "M36.5 27.5c2.6 2 5.4 2 8 0", s: "#3a2614", w: 2.2 },
-      { d: "M32 38.8v2.2", s: "#3a2614", w: 1.6 }
-    ] },
-    crown: { name: "골든 크라운", price: 9, shapes: [
-      { d: "M10 42 8 20l13 10L32 14l11 16 13-10-2 22Z", f: "#f2e4c8" },
-      { d: "M32 14l11 16 13-10-2 22H32Z", f: "#e2b86e" },
-      { d: "M11 42h42c1.7 0 3 1.3 3 3v4c0 1.7-1.3 3-3 3H11c-1.7 0-3-1.3-3-3v-4c0-1.7 1.3-3 3-3Z", f: "#e5c990" },
-      { d: "M13 46h38", s: "#f8f0df", w: 1.4 },
-      { t: "c", cx: 8, cy: 20, r: 2.4, f: "#2fc796" },
-      { t: "c", cx: 56, cy: 20, r: 2.4, f: "#2fc796" },
-      { t: "c", cx: 32, cy: 14, r: 3, f: "#2fc796" },
-      { t: "c", cx: 22, cy: 49, r: 1.3, f: "#16233d" },
-      { t: "c", cx: 32, cy: 49, r: 1.3, f: "#16233d" },
-      { t: "c", cx: 42, cy: 49, r: 1.3, f: "#16233d" }
-    ] },
-    penguin: { name: "꼬마 펭귄", price: 11, shapes: [
-      { d: "M32 8c11 0 18 9 18 21 0 13-8 25-18 27-10-2-18-14-18-27 0-12 7-21 18-21Z", f: "#16233d" },
-      { d: "M32 20c8 0 13 6 13 14 0 10-6 17-13 19-7-2-13-9-13-19 0-8 5-14 13-14Z", f: "#f5efe2" },
-      { t: "c", cx: 26.5, cy: 29, r: 2.3, f: "#16233d" },
-      { t: "c", cx: 37.5, cy: 29, r: 2.3, f: "#16233d" },
-      { t: "c", cx: 27.2, cy: 28.3, r: 0.7, f: "#f5efe2" },
-      { t: "c", cx: 38.2, cy: 28.3, r: 0.7, f: "#f5efe2" },
-      { d: "M32 32.2 36.6 35.6 32 39.2 27.4 35.6Z", f: "#e8a04a" },
-      { t: "c", cx: 22, cy: 35.5, r: 2.2, f: "#f4c4b4" },
-      { t: "c", cx: 42, cy: 35.5, r: 2.2, f: "#f4c4b4" }
-    ] },
-    panda: { name: "느긋 판다", price: 12, shapes: [
-      { t: "c", cx: 17, cy: 16, r: 6, f: "#16233d" },
-      { t: "c", cx: 47, cy: 16, r: 6, f: "#16233d" },
-      { t: "c", cx: 32, cy: 32, r: 25, f: "#f5efe2" },
-      { d: "M18.2 26.4c1.2-5 7.4-5.8 9.8-2.2 2 3 1 8.4-2.8 10-3.8 1.6-8.2-2.4-7-7.8Z", f: "#16233d" },
-      { d: "M45.8 26.4c-1.2-5-7.4-5.8-9.8-2.2-2 3-1 8.4 2.8 10 3.8 1.6 8.2-2.4 7-7.8Z", f: "#16233d" },
-      { t: "c", cx: 24.5, cy: 30.2, r: 1.7, f: "#f5efe2" },
-      { t: "c", cx: 39.5, cy: 30.2, r: 1.7, f: "#f5efe2" },
-      { t: "c", cx: 24.8, cy: 30.4, r: 0.8, f: "#16233d" },
-      { t: "c", cx: 39.2, cy: 30.4, r: 0.8, f: "#16233d" },
-      { d: "M29.4 38.4h5.2c1.1 0 1.8 1.1 1.1 2-.9 1.2-2.2 1.9-3.7 1.9s-2.8-.7-3.7-1.9c-.7-.9 0-2 1.1-2Z", f: "#16233d" },
-      { d: "M32 42.3v1.6M32 43.9c-.8 1.3-2.2 1.8-3.8 1.5M32 43.9c.8 1.3 2.2 1.8 3.8 1.5", s: "#16233d", w: 1.5 }
-    ] }
+    smile: { name: "기본 스마일", price: 0,
+      g: {
+        orb: { t: "r", cx: 32, cy: 25, r: 34, st: [[0, "#2f3b66"], [0.55, "#141a33"], [1, "#05060e"]] },
+        rim: { t: "l", x1: 12, y1: 9, x2: 52, y2: 56, st: [[0, "#f8fafc"], [0.42, "#94a3b8"], [0.75, "#38bdf8"], [1, "#0ea5e9"]] },
+        moon: { t: "l", x1: 18, y1: 12, x2: 30, y2: 28, st: [[0, "#ffffff"], [1, "#cbd5e1"]] },
+        arc: { t: "l", x1: 20, y1: 40, x2: 44, y2: 40, st: [[0, "#67e8f9"], [1, "#38bdf8"]] }
+      },
+      shapes: [
+        { t: "c", cx: 32, cy: 32, r: 22, f: "orb", s: "rim", w: 1.3 },
+        { t: "c", cx: 32, cy: 32, r: 18.5, s: "#ffffff", w: 0.7, o: 0.16 },
+        { t: "d", d: "M22 13.9a5.4 5.4 0 0 0 8.1 8.1 8.1 8.1 0 1 1-8.1-8.1Z", f: "moon" },
+        { t: "d", d: "M21.5 40.5c2.9 3.9 6.4 5.8 10.5 5.8s7.6-1.9 10.5-5.8", s: "arc", w: 1.9, gl: "#22d3ee" },
+        { t: "d", d: "M42.5 15.4l1.3 3.5 3.5 1.3-3.5 1.3-1.3 3.5-1.3-3.5-3.5-1.3 3.5-1.3Z", f: "#e2e8f0" },
+        { t: "d", d: "M50 28.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z", f: "#94a3b8", o: 0.85 }
+      ] },
+    fox: { name: "여우 판사", price: 4,
+      g: {
+        head: { t: "l", x1: 12, y1: 12, x2: 52, y2: 56, st: [[0, "#3b1d10"], [1, "#140a12"]] },
+        earL: { t: "l", x1: 10, y1: 5, x2: 27, y2: 21, st: [[0, "#fcd34d"], [0.5, "#f59e0b"], [1, "#7c2d12"]] },
+        earR: { t: "l", x1: 54, y1: 5, x2: 37, y2: 21, st: [[0, "#fbbf24"], [0.5, "#d97706"], [1, "#4a1d0a"]] },
+        lit: { t: "l", x1: 9, y1: 19, x2: 32, y2: 52, st: [[0, "#fcd34d"], [0.45, "#f59e0b"], [1, "#9a3412"]] },
+        mid: { t: "l", x1: 32, y1: 12, x2: 55, y2: 48, st: [[0, "#b45309"], [1, "#2a0f0c"]] },
+        snout: { t: "l", x1: 32, y1: 33, x2: 32, y2: 58, st: [[0, "#fff7ed"], [0.6, "#fde68a"], [1, "#f59e0b"]] }
+      },
+      shapes: [
+        { t: "d", d: "M9.5 21L15.5 5L27 15.5Z", f: "earL" },
+        { t: "d", d: "M13.3 17.4L16.2 9L22.4 14.8Z", f: "#1a1024" },
+        { t: "d", d: "M54.5 21L48.5 5L37 15.5Z", f: "earR" },
+        { t: "d", d: "M50.7 17.4L47.8 9L41.6 14.8Z", f: "#150c1c" },
+        { t: "d", d: "M32 12L51 19.5L55 33L45.5 47L32 58L18.5 47L9 33L13 19.5Z", f: "head" },
+        { t: "d", d: "M32 12L13 19.5L9 33L18.5 47L32 51Z", f: "lit" },
+        { t: "d", d: "M32 12L51 19.5L55 33L45.5 47L32 51Z", f: "mid" },
+        { t: "d", d: "M32 51L18.5 47L22.5 42L32 46Z", f: "#fbbf24", o: 0.35 },
+        { t: "d", d: "M32 51L45.5 47L41.5 42L32 46Z", f: "#f59e0b", o: 0.22 },
+        { t: "d", d: "M32 33L41.5 42L32 58L22.5 42Z", f: "snout" },
+        { t: "d", d: "M32 31L36 35L32 40L28 35Z", f: "#160c14" },
+        { t: "d", d: "M17.5 28.5L27.5 30.5L18.5 33Z", f: "#67e8f9", gl: "#22d3ee" },
+        { t: "d", d: "M46.5 28.5L36.5 30.5L45.5 33Z", f: "#67e8f9", gl: "#22d3ee" },
+        { t: "d", d: "M32 12L27.5 20L32 26L36.5 20Z", f: "#ffffff", o: 0.10 },
+        { t: "d", d: "M13 19.5L32 12L51 19.5", s: "#fef3c7", w: 0.9, o: 0.55 }
+      ] },
+    capy: { name: "힐링 카피바라", price: 6,
+      g: {
+        orb: { t: "r", cx: 32, cy: 24, r: 34, st: [[0, "#134e3f"], [0.55, "#0a2a24"], [1, "#051210"]] },
+        rim: { t: "l", x1: 10, y1: 10, x2: 54, y2: 56, st: [[0, "#d1fae5"], [0.5, "#34d399"], [1, "#047857"]] },
+        leafA: { t: "l", x1: 20, y1: 6, x2: 32, y2: 20, st: [[0, "#d1fae5"], [0.5, "#6ee7b7"], [1, "#10b981"]] },
+        leafB: { t: "l", x1: 44, y1: 6, x2: 32, y2: 20, st: [[0, "#34d399"], [1, "#065f46"]] },
+        body: { t: "l", x1: 16, y1: 23, x2: 48, y2: 54, st: [[0, "#a7f3d0"], [0.4, "#34d399"], [0.75, "#059669"], [1, "#064e3b"]] },
+        snout: { t: "l", x1: 34, y1: 32, x2: 48, y2: 50, st: [[0, "#f0fdf4"], [1, "#6ee7b7"]] }
+      },
+      shapes: [
+        { t: "c", cx: 32, cy: 32, r: 22, f: "orb", s: "rim", w: 1.2 },
+        { t: "d", d: "M32 21C24 19 19 13 20 6.5C27.5 7.5 32 13 32 21Z", f: "leafA" },
+        { t: "d", d: "M32 21C40 19 45 13 44 6.5C36.5 7.5 32 13 32 21Z", f: "leafB" },
+        { t: "d", d: "M32 20V9M32 16L24 11M32 16L40 11", s: "#064e3b", w: 0.8, o: 0.55 },
+        { t: "c", cx: 17.5, cy: 25.5, r: 3.1, f: "#34d399" },
+        { t: "c", cx: 46.5, cy: 25.5, r: 3.1, f: "#10b981" },
+        { t: "d", d: "M15 36C15 27 20.5 22.5 32 22.5C43.5 22.5 49 27 49 36V40C49 48.5 42.8 54 32 54C21.2 54 15 48.5 15 40Z", f: "body" },
+        { t: "e", cx: 39.5, cy: 41.5, rx: 8.2, ry: 7.6, f: "snout", o: 0.55 },
+        { t: "d", d: "M21.5 34.5c2.4 2.1 5.1 2.1 7.5 0", s: "#04211a", w: 1.7 },
+        { t: "e", cx: 46.2, cy: 37.4, rx: 1.1, ry: 1.5, f: "#04211a", o: 0.85 },
+        { t: "d", d: "M14 58.2c5 2.2 11.2 3 18 3s13-.8 18-3", s: "#34d399", w: 1.4, gl: "#10b981", o: 0.9 }
+      ] },
+    crown: { name: "골든 크라운", price: 9,
+      g: {
+        au: { t: "l", x1: 8, y1: 10, x2: 54, y2: 56, st: [[0, "#fff7d6"], [0.3, "#fcd34d"], [0.62, "#f59e0b"], [1, "#92400e"]] },
+        au2: { t: "l", x1: 30, y1: 12, x2: 58, y2: 50, st: [[0, "#fbbf24"], [1, "#78350f"]] },
+        band: { t: "l", x1: 10, y1: 46, x2: 54, y2: 56, st: [[0, "#fde68a"], [0.5, "#f59e0b"], [1, "#7c2d12"]] },
+        gemC: { t: "l", x1: 28, y1: 10, x2: 36, y2: 18, st: [[0, "#cffafe"], [1, "#06b6d4"]] },
+        gemP: { t: "l", x1: 56, y1: 14, x2: 62, y2: 22, st: [[0, "#fce7f3"], [1, "#ec4899"]] },
+        gemV: { t: "l", x1: 4, y1: 14, x2: 12, y2: 22, st: [[0, "#ede9fe"], [1, "#7c3aed"]] }
+      },
+      shapes: [
+        { t: "d", d: "M10 46L6 17L20 29L32 9L44 29L58 17L54 46Z", f: "au" },
+        { t: "d", d: "M32 9L44 29L58 17L54 46L32 46Z", f: "au2", o: 0.85 },
+        { t: "d", d: "M10 46H54L52.5 56.5H11.5Z", f: "band" },
+        { t: "d", d: "M11.2 48.6H52.8", s: "#fffbeb", w: 0.9, o: 0.65 },
+        { t: "d", d: "M8.5 17.5l2.2 2.2-2.2 2.2-2.2-2.2Z", f: "gemV", gl: "#a78bfa" },
+        { t: "d", d: "M32 11.5l2.5 2.5-2.5 2.5-2.5-2.5Z", f: "gemC", gl: "#22d3ee" },
+        { t: "d", d: "M55.5 17.5l2.2 2.2-2.2 2.2-2.2-2.2Z", f: "gemP", gl: "#f472b6" },
+        { t: "d", d: "M22 49.5l2 2-2 2-2-2Z", f: "#67e8f9" },
+        { t: "d", d: "M32 49.5l2 2-2 2-2-2Z", f: "#fde68a" },
+        { t: "d", d: "M42 49.5l2 2-2 2-2-2Z", f: "#f472b6" },
+        { t: "d", d: "M10 46L6 17L20 29L32 9L44 29L58 17L54 46", s: "#fff7d6", w: 0.8, o: 0.55 }
+      ] },
+    penguin: { name: "꼬마 펭귄", price: 11,
+      g: {
+        ice: { t: "l", x1: 12, y1: 4, x2: 52, y2: 60, st: [[0, "#f0f9ff"], [0.35, "#7dd3fc"], [0.7, "#0284c7"], [1, "#0c4a6e"]] },
+        ice2: { t: "r", cx: 32, cy: 30, r: 28, st: [[0, "#0c1a2e"], [1, "#050a14"]] },
+        body: { t: "l", x1: 18, y1: 14, x2: 46, y2: 52, st: [[0, "#1e293b"], [0.6, "#0b1220"], [1, "#020409"]] },
+        belly: { t: "l", x1: 24, y1: 26, x2: 42, y2: 50, st: [[0, "#ffffff"], [0.55, "#e0f2fe"], [1, "#7dd3fc"]] },
+        beak: { t: "l", x1: 28, y1: 30, x2: 36, y2: 38, st: [[0, "#fde68a"], [1, "#f59e0b"]] }
+      },
+      shapes: [
+        { t: "d", d: "M32 4L52 15L52 49L32 60L12 49L12 15Z", f: "ice" },
+        { t: "d", d: "M32 8.5L48 16.8L48 47.2L32 55.5L16 47.2L16 16.8Z", f: "ice2" },
+        { t: "d", d: "M32 8.5L48 16.8L32 26Z", f: "#ffffff", o: 0.18 },
+        { t: "d", d: "M16 16.8L32 8.5L32 26Z", f: "#ffffff", o: 0.10 },
+        { t: "d", d: "M32 13C41.5 13 46.5 20.5 46.5 32C46.5 43.5 40 51.5 32 51.5C24 51.5 17.5 43.5 17.5 32C17.5 20.5 22.5 13 32 13Z", f: "body" },
+        { t: "d", d: "M32 26.5C38.5 26.5 41.5 32 41.5 38C41.5 44.5 37.5 48.5 32 48.5C26.5 48.5 22.5 44.5 22.5 38C22.5 32 25.5 26.5 32 26.5Z", f: "belly" },
+        { t: "d", d: "M32 30L37.2 34.4L32 38.8L26.8 34.4Z", f: "beak" },
+        { t: "d", d: "M22.5 22.6l3.2 1.9-3.2 1.9-3.2-1.9Z", f: "#67e8f9", gl: "#22d3ee" },
+        { t: "d", d: "M41.5 22.6l3.2 1.9-3.2 1.9-3.2-1.9Z", f: "#67e8f9", gl: "#22d3ee" },
+        { t: "d", d: "M32 4L52 15L52 49L32 60L12 49L12 15Z", s: "#bae6fd", w: 1.1, o: 0.8 }
+      ] },
+    panda: { name: "느긋 판다", price: 12,
+      g: {
+        silver: { t: "l", x1: 12, y1: 8, x2: 54, y2: 58, st: [[0, "#ffffff"], [0.35, "#e2e8f0"], [0.7, "#94a3b8"], [1, "#334155"]] },
+        silver2: { t: "l", x1: 32, y1: 10, x2: 56, y2: 52, st: [[0, "#cbd5e1"], [1, "#1e293b"]] },
+        ink: { t: "l", x1: 12, y1: 22, x2: 52, y2: 48, st: [[0, "#1e293b"], [1, "#020617"]] },
+        ear: { t: "l", x1: 8, y1: 8, x2: 22, y2: 22, st: [[0, "#64748b"], [1, "#0f172a"]] }
+      },
+      shapes: [
+        { t: "c", cx: 14.5, cy: 16.5, r: 6.8, f: "ear" },
+        { t: "c", cx: 49.5, cy: 16.5, r: 6.8, f: "ear" },
+        { t: "c", cx: 14.5, cy: 16.5, r: 3.2, f: "#cbd5e1", o: 0.55 },
+        { t: "c", cx: 49.5, cy: 16.5, r: 3.2, f: "#cbd5e1", o: 0.55 },
+        { t: "d", d: "M32 9.5C46 9.5 54 19.5 54 33.5C54 47.5 44 58 32 58C20 58 10 47.5 10 33.5C10 19.5 18 9.5 32 9.5Z", f: "silver" },
+        { t: "d", d: "M32 9.5C46 9.5 54 19.5 54 33.5C54 47.5 44 58 32 58Z", f: "silver2", o: 0.55 },
+        { t: "d", d: "M14 28L28.5 23.5L31 36.5L19 42Z", f: "ink" },
+        { t: "d", d: "M50 28L35.5 23.5L33 36.5L45 42Z", f: "ink" },
+        { t: "d", d: "M22 29.5l2.3 2.4-2.3 2.4-2.3-2.4Z", f: "#67e8f9", gl: "#22d3ee" },
+        { t: "d", d: "M42 29.5l2.3 2.4-2.3 2.4-2.3-2.4Z", f: "#67e8f9", gl: "#22d3ee" },
+        { t: "d", d: "M32 42L36.2 46.2L32 51L27.8 46.2Z", f: "#0b1120" },
+        { t: "d", d: "M26.5 53.2c2 1.4 3.4 1.4 5.5 0 2.1 1.4 3.5 1.4 5.5 0", s: "#0b1120", w: 1.2, o: 0.8 },
+        { t: "d", d: "M10 33.5C10 19.5 18 9.5 32 9.5C46 9.5 54 19.5 54 33.5", s: "#f8fafc", w: 0.9, o: 0.4 }
+      ] },
+    wolf: { name: "사이버 울프", price: 36,
+      g: {
+        navy: { t: "l", x1: 12, y1: 8, x2: 52, y2: 58, st: [[0, "#0e7490"], [0.4, "#0c4a6e"], [1, "#020617"]] },
+        cyan: { t: "l", x1: 8, y1: 10, x2: 32, y2: 50, st: [[0, "#a5f3fc"], [0.45, "#22d3ee"], [1, "#0e7490"]] },
+        dark: { t: "l", x1: 32, y1: 12, x2: 56, y2: 52, st: [[0, "#164e63"], [1, "#020617"]] },
+        snout: { t: "l", x1: 32, y1: 32, x2: 32, y2: 60, st: [[0, "#ecfeff"], [0.55, "#67e8f9"], [1, "#0891b2"]] },
+        ear: { t: "l", x1: 9, y1: 4, x2: 24, y2: 22, st: [[0, "#67e8f9"], [1, "#0e7490"]] },
+        earR: { t: "l", x1: 56, y1: 4, x2: 39, y2: 24, st: [[0, "#22d3ee"], [0.6, "#0e7490"], [1, "#083344"]] }
+      },
+      shapes: [
+        { t: "d", d: "M8 4L24.5 12.5L13 24Z", f: "ear" },
+        { t: "d", d: "M11.6 8.6L20 13.4L14.4 19.6Z", f: "#031624" },
+        { t: "d", d: "M56 4L39.5 12.5L51 24Z", f: "earR" },
+        { t: "d", d: "M52.4 8.6L44 13.4L49.6 19.6Z", f: "#031624" },
+        { t: "d", d: "M32 10L52 24L48.5 45L32 60L15.5 45L12 24Z", f: "navy" },
+        { t: "d", d: "M32 10L12 24L15.5 45L32 52Z", f: "cyan" },
+        { t: "d", d: "M32 10L52 24L48.5 45L32 52Z", f: "dark", o: 0.85 },
+        { t: "d", d: "M32 31L41.5 43L32 60L22.5 43Z", f: "snout" },
+        { t: "d", d: "M32 36.5L35.8 40.3L32 45.5L28.2 40.3Z", f: "#031624" },
+        { t: "d", d: "M17 28.5L27.6 31.5L18.2 34Z", f: "#a5f3fc", gl: "#22d3ee" },
+        { t: "d", d: "M47 28.5L36.4 31.5L45.8 34Z", f: "#a5f3fc", gl: "#22d3ee" },
+        { t: "d", d: "M32 10L27 19L32 24L37 19Z", f: "#ffffff", o: 0.09 },
+        { t: "d", d: "M12 24L32 10L52 24", s: "#cffafe", w: 0.8, o: 0.5 }
+      ] },
+    panther: { name: "블랙 팬서", price: 40,
+      g: {
+        ob: { t: "r", cx: 32, cy: 26, r: 36, st: [[0, "#42307a"], [0.45, "#1b1338"], [1, "#05030c"]] },
+        ob2: { t: "l", x1: 10, y1: 8, x2: 54, y2: 58, st: [[0, "#5b21b6"], [0.5, "#221a52"], [1, "#08060f"]] },
+        rim: { t: "l", x1: 10, y1: 10, x2: 32, y2: 56, st: [[0, "#ddd6fe"], [0.5, "#a78bfa"], [1, "#6d28d9"]] },
+        eye: { t: "l", x1: 14, y1: 28, x2: 30, y2: 36, st: [[0, "#f5f3ff"], [0.5, "#c4b5fd"], [1, "#8b5cf6"]] },
+        tuft: { t: "l", x1: 8, y1: 30, x2: 18, y2: 50, st: [[0, "#4c1d95"], [1, "#120a26"]] }
+      },
+      shapes: [
+        { t: "d", d: "M12.5 21C10.5 11 18 5.5 24.5 10.5L21.5 22Z", f: "ob2", s: "rim", w: 0.7, o: 0.95 },
+        { t: "d", d: "M51.5 21C53.5 11 46 5.5 39.5 10.5L42.5 22Z", f: "ob2", s: "rim", w: 0.7, o: 0.45 },
+        { t: "d", d: "M8.5 33L16 36.5L12.5 43.5Z", f: "tuft" },
+        { t: "d", d: "M55.5 33L48 36.5L51.5 43.5Z", f: "tuft" },
+        { t: "d", d: "M11.5 42L17.5 43.5L16 49.5Z", f: "tuft", o: 0.8 },
+        { t: "d", d: "M52.5 42L46.5 43.5L48 49.5Z", f: "tuft", o: 0.55 },
+        { t: "d", d: "M32 8C46.5 8 54.5 18.5 54.5 32.5C54.5 46.5 44.5 58.5 32 58.5C19.5 58.5 9.5 46.5 9.5 32.5C9.5 18.5 17.5 8 32 8Z", f: "ob" },
+        { t: "d", d: "M32 8C19 8 11 17 10 30.5", s: "rim", w: 1.6, gl: "#a78bfa", o: 0.95 },
+        { t: "d", d: "M32 8C45 8 53 17 54 30.5", s: "rim", w: 1.2, o: 0.35 },
+        { t: "d", d: "M16.5 31.2Q23 26.8 29.5 32Q23 34.2 16.5 32.6Z", f: "eye", gl: "#a78bfa" },
+        { t: "d", d: "M47.5 31.2Q41 26.8 34.5 32Q41 34.2 47.5 32.6Z", f: "eye", gl: "#a78bfa" },
+        { t: "e", cx: 23.5, cy: 31.2, rx: 1, ry: 2.9, f: "#0b0716" },
+        { t: "e", cx: 40.5, cy: 31.2, rx: 1, ry: 2.9, f: "#0b0716" },
+        { t: "d", d: "M27.5 42L32 45.5L32 50L25.5 45.5Z", f: "#c4b5fd", o: 0.24 },
+        { t: "d", d: "M36.5 42L32 45.5L32 50L38.5 45.5Z", f: "#c4b5fd", o: 0.16 },
+        { t: "d", d: "M28.5 41.5H35.5L32 45.5Z", f: "#a78bfa", o: 0.5 },
+        { t: "d", d: "M17.5 24.5C20.5 21.8 24.5 20.8 28.5 21.8", s: "#a78bfa", w: 0.9, o: 0.7 },
+        { t: "d", d: "M46.5 24.5C43.5 21.8 39.5 20.8 35.5 21.8", s: "#a78bfa", w: 0.9, o: 0.7 }
+      ] },
+    phoenix: { name: "네온 피닉스", price: 48,
+      g: {
+        wingO: { t: "l", x1: 6, y1: 8, x2: 44, y2: 50, st: [[0, "#fda4af"], [0.4, "#fb7185"], [0.75, "#c026d3"], [1, "#7c3aed"]] },
+        wingI: { t: "l", x1: 20, y1: 10, x2: 36, y2: 44, st: [[0, "#fef3c7"], [0.4, "#fdba74"], [0.75, "#fb7185"], [1, "#a858f5"]] },
+        body: { t: "l", x1: 32, y1: 28, x2: 32, y2: 60, st: [[0, "#fbcfe8"], [0.4, "#f472b6"], [1, "#7c3aed"]] },
+        head: { t: "l", x1: 28, y1: 4, x2: 36, y2: 16, st: [[0, "#fff7ed"], [1, "#fb923c"]] }
+      },
+      shapes: [
+        { t: "d", d: "M30.5 47C16 42 8 27 7.5 9.5C19 19 27 28 32 41Z", f: "wingO" },
+        { t: "d", d: "M33.5 47C48 42 56 27 56.5 9.5C45 19 37 28 32 41Z", f: "wingO" },
+        { t: "d", d: "M31 45C22 37 17.5 25 19.5 12.5C26.5 22 31 31 32 41Z", f: "wingI" },
+        { t: "d", d: "M33 45C42 37 46.5 25 44.5 12.5C37.5 22 33 31 32 41Z", f: "wingI" },
+        { t: "d", d: "M32 28L37.5 46L32 60L26.5 46Z", f: "body" },
+        { t: "d", d: "M32 3.5L36.2 10L32 16.5L27.8 10Z", f: "head", gl: "#fdba74" },
+        { t: "d", d: "M32 17L34.2 22L32 26L29.8 22Z", f: "#fef3c7", o: 0.9 },
+        { t: "d", d: "M32 44L33.4 51L32 57L30.6 51Z", f: "#ffffff", o: 0.28 },
+        { t: "d", d: "M7.5 9.5C14 16 20 22 25 29", s: "#fecdd3", w: 0.8, o: 0.55 },
+        { t: "d", d: "M56.5 9.5C50 16 44 22 39 29", s: "#fecdd3", w: 0.8, o: 0.35 }
+      ] },
+    dragon: { name: "오닉스 드래곤", price: 56,
+      g: {
+        em: { t: "l", x1: 12, y1: 8, x2: 52, y2: 58, st: [[0, "#6ee7b7"], [0.35, "#10b981"], [0.7, "#047857"], [1, "#022c22"]] },
+        emL: { t: "l", x1: 12, y1: 14, x2: 32, y2: 50, st: [[0, "#d1fae5"], [0.5, "#34d399"], [1, "#059669"]] },
+        emD: { t: "l", x1: 32, y1: 12, x2: 54, y2: 52, st: [[0, "#059669"], [1, "#022c22"]] },
+        snout: { t: "l", x1: 32, y1: 34, x2: 32, y2: 60, st: [[0, "#ecfdf5"], [0.55, "#6ee7b7"], [1, "#047857"]] },
+        horn: { t: "l", x1: 14, y1: 4, x2: 26, y2: 20, st: [[0, "#a7f3d0"], [1, "#065f46"]] }
+      },
+      shapes: [
+        { t: "d", d: "M20 21C13 16 10.5 9.5 12.5 4.5C19 8.5 24 13.5 26.5 19.5Z", f: "horn" },
+        { t: "d", d: "M44 21C51 16 53.5 9.5 51.5 4.5C45 8.5 40 13.5 37.5 19.5Z", f: "emD" },
+        { t: "d", d: "M32 9L51 20L48.5 38L40.5 52L32 60L23.5 52L15.5 38L13 20Z", f: "em" },
+        { t: "d", d: "M32 9L13 20L15.5 38L32 48.5Z", f: "emL" },
+        { t: "d", d: "M32 9L51 20L48.5 38L32 48.5Z", f: "emD", o: 0.88 },
+        { t: "d", d: "M32 34L39.5 42.5L32 58.5L24.5 42.5Z", f: "snout" },
+        { t: "d", d: "M17 27L27 30L18.5 32.5Z", f: "#d1fae5", gl: "#34d399" },
+        { t: "d", d: "M47 27L37 30L45.5 32.5Z", f: "#d1fae5", gl: "#34d399" },
+        { t: "d", d: "M32 13L28 20L32 24.5L36 20Z", f: "#ffffff", o: 0.14 },
+        { t: "d", d: "M26 21.5L32 25.5L38 21.5M27.5 25L32 28.5L36.5 25", s: "#d1fae5", w: 0.8, o: 0.45 },
+        { t: "d", d: "M29.5 49.5L27.5 55L30.5 53ZM34.5 49.5L36.5 55L33.5 53Z", f: "#ecfdf5", o: 0.8 },
+        { t: "d", d: "M13 20L32 9L51 20", s: "#a7f3d0", w: 0.8, o: 0.5 }
+      ] },
+    knight: { name: "프리즘 나이트", price: 44,
+      g: {
+        holo: { t: "l", x1: 10, y1: 6, x2: 54, y2: 58, st: [[0, "#67e8f9"], [0.35, "#a78bfa"], [0.65, "#f472b6"], [1, "#fde68a"]] },
+        steel: { t: "l", x1: 16, y1: 12, x2: 48, y2: 54, st: [[0, "#312e81"], [0.5, "#141338"], [1, "#07081a"]] },
+        visor: { t: "l", x1: 26, y1: 18, x2: 38, y2: 40, st: [[0, "#e0f2fe"], [0.4, "#a78bfa"], [1, "#f472b6"]] }
+      },
+      shapes: [
+        { t: "d", d: "M32 5L54 13L54 32C54 46 44 55 32 60C20 55 10 46 10 32L10 13Z", f: "holo" },
+        { t: "d", d: "M32 10.5L48.5 16.5L48.5 31.5C48.5 42.5 40.5 49.5 32 54C23.5 49.5 15.5 42.5 15.5 31.5L15.5 16.5Z", f: "steel" },
+        { t: "d", d: "M29.3 19H34.7L33.7 31H38.5V36.5H25.5V31H30.3Z", f: "visor", gl: "#a78bfa" },
+        { t: "d", d: "M15.5 16.5L48.5 16.5L48.5 21L15.5 21Z", f: "#ffffff", o: 0.06 },
+        { t: "d", d: "M32 5L54 13L54 26", s: "#ffffff", w: 1, o: 0.55 },
+        { t: "d", d: "M32 5L10 13L10 26", s: "#ffffff", w: 1, o: 0.45 },
+        { t: "d", d: "M32 54L40.5 49.5L38.5 38.5L32 41Z", f: "#ffffff", o: 0.07 },
+        { t: "d", d: "M32 29L34.3 31.3L32 33.6L29.7 31.3Z", f: "#f0f9ff" },
+        { t: "d", d: "M32 5L24 12.5L32 9.2L40 12.5Z", f: "#fde68a", o: 0.9 }
+      ] },
+    owl: { name: "아스트로 오울", price: 38,
+      g: {
+        sky: { t: "l", x1: 12, y1: 8, x2: 52, y2: 56, st: [[0, "#38bdf8"], [0.35, "#1d4ed8"], [0.75, "#1e1b5e"], [1, "#070a26"]] },
+        skyL: { t: "l", x1: 12, y1: 14, x2: 32, y2: 48, st: [[0, "#7dd3fc"], [1, "#1e40af"]] },
+        skyD: { t: "l", x1: 32, y1: 12, x2: 52, y2: 52, st: [[0, "#1d4ed8"], [1, "#0a0f38"]] },
+        eye: { t: "r", cx: 24, cy: 30, r: 9, st: [[0, "#ffffff"], [0.45, "#7dd3fc"], [1, "#1d4ed8"]] },
+        eye2: { t: "r", cx: 40, cy: 30, r: 9, st: [[0, "#e0f2fe"], [0.45, "#38bdf8"], [1, "#1e3a8a"]] },
+        beak: { t: "l", x1: 28, y1: 36, x2: 36, y2: 48, st: [[0, "#f8fafc"], [1, "#94a3b8"]] }
+      },
+      shapes: [
+        { t: "d", d: "M12 9L22.5 16L14 22Z", f: "skyL" },
+        { t: "d", d: "M52 9L41.5 16L50 22Z", f: "skyD" },
+        { t: "d", d: "M32 8L52 17.5L52 39L40.5 55.5L23.5 55.5L12 39L12 17.5Z", f: "sky" },
+        { t: "d", d: "M32 8L12 17.5L12 39L23.5 55.5L32 50Z", f: "skyL", o: 0.8 },
+        { t: "d", d: "M32 8L52 17.5L52 39L40.5 55.5L32 50Z", f: "skyD", o: 0.7 },
+        { t: "d", d: "M23 22.2L29.6 26.1V34.5L23 38.4L16.4 34.5V26.1Z", f: "eye", s: "#e0f2fe", w: 0.7 },
+        { t: "d", d: "M41 22.2L47.6 26.1V34.5L41 38.4L34.4 34.5V26.1Z", f: "eye2", s: "#e0f2fe", w: 0.7 },
+        { t: "d", d: "M23 25.2L27.4 27.7V32.9L23 35.4L18.6 32.9V27.7Z", s: "#e0f2fe", w: 0.5, o: 0.55 },
+        { t: "d", d: "M41 25.2L45.4 27.7V32.9L41 35.4L36.6 32.9V27.7Z", s: "#e0f2fe", w: 0.5, o: 0.55 },
+        { t: "d", d: "M23 26.6L25.7 30.3L23 34L20.3 30.3Z", f: "#050b22" },
+        { t: "d", d: "M41 26.6L43.7 30.3L41 34L38.3 30.3Z", f: "#050b22" },
+        { t: "d", d: "M22.2 28.6l1.2 1.4-1.2 1.4-1.2-1.4Z", f: "#ffffff" },
+        { t: "d", d: "M40.2 28.6l1.2 1.4-1.2 1.4-1.2-1.4Z", f: "#ffffff" },
+        { t: "d", d: "M32 33.5L36.2 41.5L32 47.5L27.8 41.5Z", f: "beak" },
+        { t: "d", d: "M12.5 21.5L32 27.8L51.5 21.5", s: "#7dd3fc", w: 1, gl: "#38bdf8", o: 0.9 },
+        { t: "d", d: "M23.5 55.5L32 51L40.5 55.5", s: "#7dd3fc", w: 0.8, o: 0.5 }
+      ] },
+    ronin: { name: "크림슨 로닌", price: 50,
+      g: {
+        dome: { t: "l", x1: 14, y1: 8, x2: 50, y2: 36, st: [[0, "#9f1239"], [0.45, "#4c0519"], [1, "#14060c"]] },
+        rose: { t: "l", x1: 8, y1: 6, x2: 56, y2: 34, st: [[0, "#fecdd3"], [0.4, "#fb7185"], [1, "#be123c"]] },
+        mask: { t: "l", x1: 18, y1: 34, x2: 46, y2: 56, st: [[0, "#3b0a1c"], [0.55, "#1c0710"], [1, "#0a0407"]] },
+        slit: { t: "l", x1: 20, y1: 38, x2: 44, y2: 44, st: [[0, "#ffe4e6"], [0.5, "#fb7185"], [1, "#e11d48"]] }
+      },
+      shapes: [
+        { t: "d", d: "M32 20C25.5 16.5 20.5 10.5 17.5 4C25 7 30.5 12 33.2 18.5Z", f: "rose", gl: "#fb7185" },
+        { t: "d", d: "M32 20C38.5 16.5 43.5 10.5 46.5 4C39 7 33.5 12 30.8 18.5Z", f: "rose", gl: "#fb7185" },
+        { t: "d", d: "M32 11l2.6 2.7-2.6 2.7-2.6-2.7Z", f: "#fecdd3", gl: "#fb7185" },
+        { t: "d", d: "M13.5 27C13.5 15 21.5 10 32 10C42.5 10 50.5 15 50.5 27L46 34.5H18Z", f: "dome" },
+        { t: "d", d: "M32 10.5V34", s: "#fda4af", w: 0.8, o: 0.35 },
+        { t: "d", d: "M13.5 27L5.5 22L7.5 34.5L17 34.5Z", f: "rose" },
+        { t: "d", d: "M50.5 27L58.5 22L56.5 34.5L47 34.5Z", f: "rose" },
+        { t: "d", d: "M18 34.5H46L42 48C38.5 56 25.5 56 22 48Z", f: "mask" },
+        { t: "d", d: "M20.5 38.5L30 40.5L21.5 42.5Z", f: "slit", gl: "#fb7185" },
+        { t: "d", d: "M43.5 38.5L34 40.5L42.5 42.5Z", f: "slit", gl: "#fb7185" },
+        { t: "d", d: "M32 36.5V52", s: "#fb7185", w: 0.9, o: 0.6 },
+        { t: "d", d: "M25 52.5L27.5 48L29 53ZM39 52.5L36.5 48L35 53Z", f: "#fda4af", o: 0.75 },
+        { t: "d", d: "M14.5 18.5C18 13.5 24 11 32 11", s: "#fecdd3", w: 1, o: 0.55 },
+        { t: "d", d: "M32 10C42.5 10 50.5 15 50.5 27", s: "#fda4af", w: 0.8, o: 0.35 },
+        { t: "d", d: "M18 34.5H46", s: "#fb7185", w: 1, o: 0.5 }
+      ] },
+    swan: { name: "세레스트 스완", price: 42,
+      g: {
+        pearl: { t: "l", x1: 12, y1: 26, x2: 56, y2: 56, st: [[0, "#ffffff"], [0.45, "#e9d5ff"], [1, "#a78bfa"]] },
+        wing: { t: "l", x1: 20, y1: 30, x2: 52, y2: 46, st: [[0, "#faf5ff"], [0.5, "#ddd6fe"], [1, "#a78bfa"]] },
+        neck: { t: "l", x1: 38, y1: 12, x2: 50, y2: 44, st: [[0, "#ffffff"], [0.6, "#e9d5ff"], [1, "#c4b5fd"]] },
+        beak: { t: "l", x1: 46, y1: 12, x2: 56, y2: 18, st: [[0, "#fbcfe8"], [1, "#f472b6"]] }
+      },
+      shapes: [
+        { t: "d", d: "M8 45C14 52.5 29 57 43 53.5C51 51.5 56 46.5 55.5 41C47 45.5 35 44 28.5 39.5C23.5 36 16.5 37.5 13 41.5Z", f: "pearl" },
+        { t: "d", d: "M20 44.5C25 34.5 37.5 28 52.5 27.5C49 38.5 38 47 20 44.5Z", f: "wing" },
+        { t: "d", d: "M22.5 43.8C29 36.5 39 31.5 49.5 29.5", s: "#a78bfa", w: 0.9, o: 0.55 },
+        { t: "d", d: "M37.5 42.5C42 35 46.5 31 44.5 24.5C42.8 19 46.5 14.5 51.5 15.5", s: "neck", w: 4.2, l: "r", gl: "#c4b5fd" },
+        { t: "d", d: "M48.5 11.8L57.5 14.5L49.5 18.5Z", f: "beak" },
+        { t: "e", cx: 50, cy: 15.5, rx: 2.4, ry: 2.9, f: "#ffffff" },
+        { t: "c", cx: 51.2, cy: 14.6, r: 0.8, f: "#4c1d95" },
+        { t: "d", d: "M50 27.5C36 29.5 26 35 20 43.5", s: "#f5f3ff", w: 0.8, o: 0.55 },
+        { t: "d", d: "M11 48.5C18 54 30 56.5 41 54", s: "#f5f3ff", w: 0.8, o: 0.35 },
+        { t: "d", d: "M13.5 13l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2Z", f: "#ede9fe", o: 0.9 }
+      ] },
+    tiger: { name: "볼트 타이거", price: 52,
+      g: {
+        amber: { t: "l", x1: 12, y1: 8, x2: 52, y2: 58, st: [[0, "#fef3c7"], [0.3, "#fcd34d"], [0.65, "#f59e0b"], [1, "#7c2d12"]] },
+        amberD: { t: "l", x1: 32, y1: 12, x2: 56, y2: 52, st: [[0, "#f59e0b"], [0.6, "#b45309"], [1, "#431407"]] },
+        muzzle: { t: "l", x1: 32, y1: 38, x2: 32, y2: 56, st: [[0, "#fffbeb"], [0.6, "#fde68a"], [1, "#f59e0b"]] },
+        eye: { t: "l", x1: 18, y1: 30, x2: 30, y2: 36, st: [[0, "#ffffff"], [0.6, "#fef08a"], [1, "#f59e0b"]] }
+      },
+      shapes: [
+        { t: "d", d: "M9 9L24 14.5L13.5 25Z", f: "amber" },
+        { t: "d", d: "M12.5 12.5L20 15.2L14.2 20.5Z", f: "#140c08" },
+        { t: "d", d: "M55 9L40 14.5L50.5 25Z", f: "amberD" },
+        { t: "d", d: "M51.5 12.5L44 15.2L49.8 20.5Z", f: "#140c08" },
+        { t: "d", d: "M32 11L52 19.5L54.5 37L45 52.5L32 59L19 52.5L9.5 37L12 19.5Z", f: "amber" },
+        { t: "d", d: "M32 11L52 19.5L54.5 37L45 52.5L32 59Z", f: "amberD", o: 0.75 },
+        { t: "d", d: "M32 12L36 22.5L32 20.5L28 22.5Z", f: "#140c08" },
+        { t: "d", d: "M12 26.5L22 28.5L14 32Z", f: "#140c08" },
+        { t: "d", d: "M52 26.5L42 28.5L50 32Z", f: "#140c08" },
+        { t: "d", d: "M10.5 38L19.5 39L14.5 44Z", f: "#140c08" },
+        { t: "d", d: "M53.5 38L44.5 39L49.5 44Z", f: "#140c08" },
+        { t: "d", d: "M19 31.5L28.5 32.8L20 35.2Z", f: "eye", gl: "#fbbf24" },
+        { t: "d", d: "M45 31.5L35.5 32.8L44 35.2Z", f: "eye", gl: "#fbbf24" },
+        { t: "d", d: "M32 39L40.5 46L32 55L23.5 46Z", f: "muzzle" },
+        { t: "d", d: "M32 40.5L36 44.5L32 49.5L28 44.5Z", f: "#160c08" },
+        { t: "d", d: "M32 11L12 19.5", s: "#fffbeb", w: 0.8, o: 0.55 },
+        { t: "d", d: "M32 11L52 19.5", s: "#fffbeb", w: 0.8, o: 0.25 }
+      ] },
+    monarch: { name: "아우라 모나크", price: 80,
+      g: {
+        c: { t: "l", x1: 10, y1: 6, x2: 30, y2: 22, st: [[0, "#cffafe"], [0.5, "#22d3ee"], [1, "#0e7490"]] },
+        v: { t: "l", x1: 22, y1: 4, x2: 42, y2: 22, st: [[0, "#ede9fe"], [0.5, "#a78bfa"], [1, "#6d28d9"]] },
+        p: { t: "l", x1: 36, y1: 6, x2: 54, y2: 22, st: [[0, "#fce7f3"], [0.5, "#f472b6"], [1, "#be185d"]] },
+        gem: { t: "l", x1: 14, y1: 18, x2: 50, y2: 58, st: [[0, "#a5f3fc"], [0.36, "#818cf8"], [0.68, "#c084fc"], [1, "#f472b6"]] },
+        aura: { t: "l", x1: 12, y1: 50, x2: 52, y2: 58, st: [[0, "#22d3ee"], [0.5, "#a78bfa"], [1, "#f472b6"]] }
+      },
+      shapes: [
+        { t: "d", d: "M12 20L18 7L24.5 17Z", f: "c", gl: "#22d3ee" },
+        { t: "d", d: "M23.5 16.5L32 4L40.5 16.5Z", f: "v", gl: "#a78bfa" },
+        { t: "d", d: "M39.5 17L46 7L52 20Z", f: "p", gl: "#f472b6" },
+        { t: "d", d: "M20 21H44L52.5 33L32 58.5L11.5 33Z", f: "gem", s: "#e0e7ff", w: 0.8 },
+        { t: "d", d: "M20 21H44L46 33H18Z", f: "#ffffff", o: 0.26 },
+        { t: "d", d: "M20 21L28 21L24.5 33L11.5 33Z", f: "#22d3ee", o: 0.45 },
+        { t: "d", d: "M36 21H44L52.5 33H39.5Z", f: "#f472b6", o: 0.42 },
+        { t: "d", d: "M11.5 33H24.5L32 58.5Z", f: "#0ea5e9", o: 0.32 },
+        { t: "d", d: "M52.5 33H39.5L32 58.5Z", f: "#db2777", o: 0.32 },
+        { t: "d", d: "M24.5 33H39.5L32 58.5Z", f: "#c4b5fd", o: 0.35 },
+        { t: "d", d: "M20 21H44L52.5 33L32 58.5L11.5 33Z", s: "#f5f3ff", w: 0.8, o: 0.55 },
+        { t: "d", d: "M13 53.5C20 60 44 60 51 53.5", s: "aura", w: 1.8, gl: "#a78bfa" },
+        { t: "d", d: "M32 4L32 15", s: "#ede9fe", w: 0.8, o: 0.6 },
+        { t: "d", d: "M28.5 26.5L32 23.5L35.5 26.5L32 30Z", f: "#ffffff", o: 0.55 }
+      ] }
   };
   function normAvatarKey(v) {
     if (v && AVATAR_DEFS[v]) return v;
@@ -3250,29 +3788,56 @@
     return SEED_AVATAR_KEYS[h % SEED_AVATAR_KEYS.length];
   }
   function avatarSVG(key) {
-    const def = AVATAR_DEFS[normAvatarKey(key)];
-    const body = def.shapes.map(sh => {
-      if (sh.t === "c") return `<circle cx="${sh.cx}" cy="${sh.cy}" r="${sh.r}" fill="${sh.f || "none"}"${sh.s ? ` stroke="${sh.s}" stroke-width="${sh.w || 2}"` : ""}/>`;
-      return `<path d="${sh.d}" fill="${sh.f || "none"}"${sh.s ? ` stroke="${sh.s}" stroke-width="${sh.w || 2}" stroke-linecap="round" stroke-linejoin="round"` : ""}/>`;
-    }).join("");
-    return `<svg class="av-svg" viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
+    const k = normAvatarKey(key), def = AVATAR_DEFS[k], G = def.g || {};
+    let defs = "";
+    for (const gid of Object.keys(G)) {
+      const g = G[gid], id = `av-${k}-${gid}`;
+      const stops = g.st.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("");
+      defs += g.t === "r"
+        ? `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${g.cx}" cy="${g.cy}" r="${g.r}">${stops}</radialGradient>`
+        : `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${g.x1}" y1="${g.y1}" x2="${g.x2}" y2="${g.y2}">${stops}</linearGradient>`;
+    }
+    const R = v => (v && G[v]) ? `url(#av-${k}-${v})` : v;
+    const one = (sh, halo) => {
+      const f = halo ? (sh.s ? "none" : R(sh.f)) : R(sh.f);
+      const s = halo ? sh.gl : R(sh.s);
+      const w = halo ? (sh.w || 1.6) * 2.6 : (sh.w || 1.6);
+      const o = halo ? 0.28 : (sh.o != null ? sh.o : 1);
+      const cap = sh.l === "m" ? "butt" : "round", join = sh.l === "m" ? "miter" : "round";
+      const attrs = `fill="${f || "none"}"${s ? ` stroke="${s}" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="${join}"` : ""}${o !== 1 ? ` opacity="${o}"` : ""}`;
+      if (sh.t === "c") return `<circle cx="${sh.cx}" cy="${sh.cy}" r="${sh.r}" ${attrs}/>`;
+      if (sh.t === "e") return `<ellipse cx="${sh.cx}" cy="${sh.cy}" rx="${sh.rx}" ry="${sh.ry}" ${attrs}/>`;
+      return `<path d="${sh.d}" ${attrs}/>`;
+    };
+    const body = def.shapes.map(sh => (sh.gl ? one(sh, true) : "") + one(sh, false)).join("");
+    return `<svg class="av-svg" viewBox="0 0 64 64" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
   }
   function avatarHTML(key, extra = "") { const k = normAvatarKey(key); return `<span class="avatar av-${k} ${extra}">${avatarSVG(k)}</span>`; }
   function drawAvatar(ctx, key, cx, cy, r) {
-    const def = AVATAR_DEFS[normAvatarKey(key)];
-    const sc = (r * 2) / 64;
+    const k = normAvatarKey(key), def = AVATAR_DEFS[k], G = def.g || {};
+    const sc = (r * 2) / 64, gm = {};
+    for (const gid of Object.keys(G)) {
+      const g = G[gid];
+      const gr = g.t === "r" ? ctx.createRadialGradient(g.cx, g.cy, 0, g.cx, g.cy, g.r) : ctx.createLinearGradient(g.x1, g.y1, g.x2, g.y2);
+      g.st.forEach(([o, c]) => gr.addColorStop(o, c));
+      gm[gid] = gr;
+    }
     ctx.save(); ctx.translate(cx - r, cy - r); ctx.scale(sc, sc);
-    def.shapes.forEach(sh => {
-      if (sh.t === "c") {
-        ctx.beginPath(); ctx.arc(sh.cx, sh.cy, sh.r, 0, Math.PI * 2);
-        if (sh.f) { ctx.fillStyle = sh.f; ctx.fill(); }
-        if (sh.s) { ctx.strokeStyle = sh.s; ctx.lineWidth = sh.w || 2; ctx.stroke(); }
-      } else {
-        const p = new Path2D(sh.d);
-        if (sh.f) { ctx.fillStyle = sh.f; ctx.fill(p); }
-        if (sh.s) { ctx.strokeStyle = sh.s; ctx.lineWidth = sh.w || 2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(p); }
-      }
-    });
+    const R = v => (v && G[v]) ? gm[v] : v;
+    const one = (sh, halo) => {
+      const f = halo ? (sh.s ? "none" : R(sh.f)) : R(sh.f);
+      const s = halo ? sh.gl : R(sh.s);
+      const w = halo ? (sh.w || 1.6) * 2.6 : (sh.w || 1.6);
+      ctx.save();
+      ctx.globalAlpha = halo ? 0.28 : (sh.o != null ? sh.o : 1);
+      if (halo) { ctx.shadowColor = sh.gl; ctx.shadowBlur = 5; }
+      const p = sh.t === "d" ? new Path2D(sh.d) : null;
+      if (!p) { ctx.beginPath(); if (sh.t === "c") ctx.arc(sh.cx, sh.cy, sh.r, 0, Math.PI * 2); else ctx.ellipse(sh.cx, sh.cy, sh.rx, sh.ry, 0, 0, Math.PI * 2); }
+      if (f && f !== "none") { ctx.fillStyle = f; if (p) ctx.fill(p); else ctx.fill(); }
+      if (s) { ctx.strokeStyle = s; ctx.lineWidth = w; ctx.lineCap = sh.l === "m" ? "butt" : "round"; ctx.lineJoin = sh.l === "m" ? "miter" : "round"; if (p) ctx.stroke(p); else ctx.stroke(); }
+      ctx.restore();
+    };
+    def.shapes.forEach(sh => { if (sh.gl) one(sh, true); one(sh, false); });
     ctx.restore();
   }
   const CAT_ICON = { "소비": "bag", "카톡/연애": "heart", "직장": "briefcase", "인간관계": "users", "일상": "coffee" };
@@ -3284,7 +3849,7 @@
     { id: "10대", neon: "10", ico: "zap", name: "10대 방", desc: "학교 · 썸 · 야식" },
     { id: "20대", neon: "20", ico: "sparkles", name: "20대 방", desc: "연애 · 소비 · 자취" },
     { id: "30대", neon: "30", ico: "target", name: "30대 방", desc: "직장 · 결혼 · 현실" },
-    { id: "40대+", neon: "40", ico: "crown", name: "40대+ 방", desc: "인간관계 · 가족 · 투자" }
+    { id: "40대+", neon: "40", ico: "crown", name: "40대+ 방", desc: "관계 · 가족 · 투자" }
   ];
 
 
@@ -3296,20 +3861,63 @@
     { id: "nordic", name: "아이스 오로라", price: 14, bg: "linear-gradient(145deg,#10203a,#0e2530 48%,#161b3a)", bd: "#38bdf8", lbl: "NORDIC" },
     { id: "rosegold", name: "로즈 네온", price: 16, bg: "linear-gradient(150deg,#2a1620,#1f141c 52%,#211716)", bd: "#fb7185", lbl: "ROSE" },
     { id: "royal", name: "사파이어 바이올렛", price: 20, bg: "repeating-linear-gradient(112deg, rgba(196,181,253,0.06) 0 1px, rgba(196,181,253,0) 1px 5px), radial-gradient(120% 82% at 88% 0%, rgba(129,140,248,0.28), transparent 58%), linear-gradient(152deg,#151d44,#121a3a 46%,#181540 72%,#0e1226)", bd: "#a5b4fc", lbl: "ROYAL" },
-    { id: "pulse", name: "네온 펄스", price: 25, bg: "linear-gradient(135deg,#0c1a26 0%,#141238 52%,#2a1024 100%)", bd: "#a78bfa", lbl: "PULSE" }
+    { id: "pulse", name: "네온 펄스", price: 25, bg: "linear-gradient(135deg,#0c1a26 0%,#141238 52%,#2a1024 100%)", bd: "#a78bfa", lbl: "PULSE" },
+    { id: "cyan", name: "일렉트릭 시안", price: 18, bg: "linear-gradient(155deg,#08202c,#0a1a2c 52%,#06101c)", bd: "#22d3ee", lbl: "CYAN", sw: "0 0 14px rgba(34,211,238,0.45), inset 0 0 12px rgba(34,211,238,0.18)" },
+    { id: "violet", name: "바이올렛 미스트", price: 22, bg: "linear-gradient(150deg,#1a1235,#130f2a 52%,#0b0919)", bd: "#a78bfa", lbl: "VIOLET", sw: "0 0 14px rgba(167,139,250,0.45), inset 0 0 12px rgba(167,139,250,0.18)" },
+    { id: "crimson", name: "크림슨 벨벳", price: 30, bg: "linear-gradient(152deg,#2b0b16,#1c0810 52%,#0e0509)", bd: "#fb7185", lbl: "CRIMSON", sw: "0 0 14px rgba(244,63,94,0.45), inset 0 0 12px rgba(244,63,94,0.18)" },
+    { id: "emerald", name: "에메랄드 글래스", price: 20, bg: "linear-gradient(155deg,#0a241f,#0b1b1c 52%,#07120f)", bd: "#34d399", lbl: "EMERALD", sw: "0 0 14px rgba(52,211,153,0.45), inset 0 0 12px rgba(52,211,153,0.16)" },
+    { id: "arctic", name: "아틱 실버", price: 26, bg: "linear-gradient(155deg,#12202e,#0d1826 52%,#0a1018)", bd: "#bae6fd", lbl: "ARCTIC", sw: "0 0 14px rgba(186,230,253,0.40), inset 0 0 12px rgba(186,230,253,0.14)" },
+    { id: "amber", name: "앰버 노바", price: 32, bg: "linear-gradient(155deg,#281a08,#1c1208 52%,#0f0a06)", bd: "#fbbf24", lbl: "AMBER", sw: "0 0 14px rgba(251,191,36,0.45), inset 0 0 12px rgba(251,191,36,0.18)" },
+    { id: "indigo", name: "코스믹 인디고", price: 36, bg: "radial-gradient(110% 100% at 50% 0%, rgba(99,102,241,0.34), transparent 62%), linear-gradient(155deg,#0d1230,#0a0c22 52%,#06060f)", bd: "#818cf8", lbl: "COSMIC", sw: "0 0 14px rgba(99,102,241,0.50), inset 0 0 12px rgba(129,140,248,0.18)" },
+    { id: "sakura", name: "사쿠라 네온", price: 28, bg: "linear-gradient(152deg,#26101f,#1a0c18 52%,#100810)", bd: "#f472b6", lbl: "SAKURA", sw: "0 0 14px rgba(244,114,182,0.45), inset 0 0 12px rgba(244,114,182,0.18)" },
+    { id: "carbon", name: "카본 매트", price: 40, bg: "repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px), linear-gradient(155deg,#111318,#0c0d11 52%,#07080a)", bd: "#94a3b8", lbl: "CARBON", sw: "0 0 12px rgba(148,163,184,0.26), inset 0 0 12px rgba(148,163,184,0.10)" },
+    { id: "prism", name: "프리즘 아우라", price: 60, bg: "linear-gradient(135deg,#10102a 0%,#1a1240 40%,#2a1030 72%,#0b0b1c 100%)", bd: "#c4b5fd", lbl: "PRISM", sw: "0 0 14px rgba(34,211,238,0.42), 0 0 22px rgba(167,139,250,0.28), 0 0 30px rgba(244,114,182,0.18), inset 0 0 12px rgba(244,114,182,0.16)" }
   ];
   const SHOP_AVATARS = AVATAR_KEYS.map(id => ({ id, name: AVATAR_DEFS[id].name, price: AVATAR_DEFS[id].price }));
   const SHOP_FRAMES = [
     { id: "default", name: "기본 링", price: 0, cls: "" }, { id: "gold", name: "골드 아우라", price: 5, cls: "frame-gold" },
     { id: "mint", name: "민트 링", price: 5, cls: "frame-mint" }, { id: "fire", name: "불꽃 테두리", price: 7, cls: "frame-fire" },
-    { id: "prism", name: "프리즘 링", price: 10, cls: "frame-prism" }, { id: "stardust", name: "스타더스트 링", price: 12, cls: "frame-stardust" }
+    { id: "prism", name: "프리즘 링", price: 10, cls: "frame-prism" }, { id: "stardust", name: "스타더스트 링", price: 12, cls: "frame-stardust" },
+    { id: "cyan", name: "시안 튜브", price: 10, cls: "frame-cyan" }, { id: "violet", name: "바이올렛 헤일로", price: 12, cls: "frame-violet" },
+    { id: "rose", name: "로즈 네온 링", price: 12, cls: "frame-rose" }, { id: "laser", name: "민트 레이저", price: 14, cls: "frame-laser" },
+    { id: "chrome", name: "크롬 실버 링", price: 16, cls: "frame-chrome" }, { id: "duo", name: "듀얼 시안-핑크", price: 18, cls: "frame-duo" },
+    { id: "geo", name: "더블 기하학 링", price: 20, cls: "frame-geo" }, { id: "aurora", name: "트리플 오로라", price: 22, cls: "frame-aurora" },
+    { id: "amber", name: "앰버 스파크", price: 24, cls: "frame-amber" }, { id: "carbon", name: "스텔스 카본", price: 30, cls: "frame-carbon" }
   ];
   const SHOP_STAMPS = [
     { id: "rect", name: "클래식 사각", price: 0, lbl: "RECT" },
     { id: "circle", name: "인감 원형", price: 5, lbl: "CIRCLE" },
     { id: "gold", name: "골드 엠블럼", price: 8, lbl: "★ VIP" },
-    { id: "crown", name: "크라운 쉴드", price: 10, lbl: "CROWN" }
+    { id: "crown", name: "크라운 쉴드", price: 10, lbl: "CROWN" },
+    { id: "hex", name: "헥사곤 씰", price: 10, lbl: "HEX" },
+    { id: "burst", name: "스타버스트", price: 12, lbl: "BURST" },
+    { id: "twin", name: "더블 링 마크", price: 12, lbl: "TWIN" },
+    { id: "gem", name: "다이아몬드 크레스트", price: 14, lbl: "GEM" },
+    { id: "laurel", name: "로렐 리스", price: 16, lbl: "LAUREL" },
+    { id: "inf", name: "인피니티 인장", price: 16, lbl: "INFINITY" },
+    { id: "shield", name: "네온 쉴드", price: 18, lbl: "SHIELD" },
+    { id: "orbit", name: "오비탈 링", price: 20, lbl: "ORBIT" },
+    { id: "tri", name: "트리니티 마크", price: 22, lbl: "TRINITY" },
+    { id: "prismst", name: "프리즘 스탬프", price: 26, lbl: "PRISM" }
   ];
+  // r36: 도장 미리보기 라디얼 틴트 (신규 10종) — drawStampPreview 전용
+  const SEAL_TINT = { hex: "rgba(34,211,238,0.14)", gem: "rgba(103,232,249,0.16)", burst: "rgba(251,191,36,0.16)", laurel: "rgba(52,211,153,0.14)", twin: "rgba(167,139,250,0.16)", shield: "rgba(34,211,238,0.16)", inf: "rgba(244,114,182,0.16)", orbit: "rgba(56,189,248,0.16)", tri: "rgba(167,139,250,0.18)", prismst: "rgba(196,181,253,0.20)" };
+  // r36: 720×720 결과 도장 Canvas — 신규 스킨 10종 팔레트(상단·중단·프레임 3색·글로우 3겹·안쪽 라인)
+  const SKIN_FX = {
+    cyan: { top: "#081c26", mid: "#0a1a2c", c1: "#22d3ee", c2: "#0ea5e9", c3: "#67e8f9", g1: "rgba(34,211,238,0.65)", g2: "rgba(14,165,233,0.55)", g3: "rgba(103,232,249,0.50)", inn: "rgba(103,232,249,0.42)" },
+    violet: { top: "#150f2e", mid: "#12102a", c1: "#a78bfa", c2: "#8b5cf6", c3: "#c4b5fd", g1: "rgba(167,139,250,0.65)", g2: "rgba(139,92,246,0.55)", g3: "rgba(196,181,253,0.48)", inn: "rgba(196,181,253,0.42)" },
+    crimson: { top: "#260a14", mid: "#1c0810", c1: "#fb7185", c2: "#e11d48", c3: "#fda4af", g1: "rgba(251,113,133,0.65)", g2: "rgba(225,29,72,0.55)", g3: "rgba(253,164,175,0.46)", inn: "rgba(253,164,175,0.42)" },
+    emerald: { top: "#08201c", mid: "#0b1b1c", c1: "#34d399", c2: "#10b981", c3: "#6ee7b7", g1: "rgba(52,211,153,0.65)", g2: "rgba(16,185,129,0.55)", g3: "rgba(110,231,183,0.46)", inn: "rgba(110,231,183,0.42)" },
+    arctic: { top: "#101f2c", mid: "#0d1826", c1: "#e0f2fe", c2: "#94a3b8", c3: "#bae6fd", g1: "rgba(224,242,254,0.60)", g2: "rgba(148,163,184,0.55)", g3: "rgba(186,230,253,0.50)", inn: "rgba(186,230,253,0.42)" },
+    amber: { top: "#221605", mid: "#1c1208", c1: "#fbbf24", c2: "#f59e0b", c3: "#fde68a", g1: "rgba(251,191,36,0.65)", g2: "rgba(245,158,11,0.55)", g3: "rgba(253,230,138,0.50)", inn: "rgba(253,230,138,0.42)" },
+    indigo: { top: "#0c1030", mid: "#0a0c22", c1: "#818cf8", c2: "#6366f1", c3: "#c7d2fe", g1: "rgba(129,140,248,0.65)", g2: "rgba(99,102,241,0.55)", g3: "rgba(199,210,254,0.46)", inn: "rgba(199,210,254,0.42)" },
+    sakura: { top: "#230e1c", mid: "#1a0c18", c1: "#f472b6", c2: "#ec4899", c3: "#fbcfe8", g1: "rgba(244,114,182,0.65)", g2: "rgba(236,72,153,0.55)", g3: "rgba(251,207,232,0.46)", inn: "rgba(251,207,232,0.42)" },
+    carbon: { top: "#0d0e12", mid: "#0c0d11", c1: "#94a3b8", c2: "#64748b", c3: "#cbd5e1", g1: "rgba(148,163,184,0.50)", g2: "rgba(100,116,139,0.45)", g3: "rgba(203,213,225,0.35)", inn: "rgba(203,213,225,0.35)" },
+    prism: { top: "#10102a", mid: "#12112e", c1: "#22d3ee", c2: "#a78bfa", c3: "#f472b6", g1: "rgba(34,211,238,0.65)", g2: "rgba(167,139,250,0.58)", g3: "rgba(244,114,182,0.55)", inn: "rgba(244,114,182,0.46)" }
+  };
+  // r36: 720 도장 아바타 링 — 테두리 16종 링 색(FRAME_RING) + 2차 링(FRAME_RING2)
+  const FRAME_RING = { gold: "#fbbf24", mint: "#34d399", fire: "#fb923c", prism: "#a78bfa", stardust: "#38bdf8", cyan: "#22d3ee", violet: "#a78bfa", rose: "#fb7185", laser: "#34d399", duo: "#22d3ee", aurora: "#a78bfa", chrome: "#e2e8f0", geo: "#c4b5fd", amber: "#fbbf24", carbon: "#94a3b8" };
+  const FRAME_RING2 = { duo: "#f472b6", aurora: "#34d399", geo: "#22d3ee", chrome: "#94a3b8", carbon: "#334155" };
 
   const TITLE_DEFS = [
     { id: "rookie", name: "신입 배심원", icon: "sprout", cond: "기본 지급", check: () => true },
@@ -4016,11 +4624,11 @@
   const isCatAllClear = () => { const st = catRoomStatus(); return st.length > 0 && st.every(x => x.cleared); };
   // r19: v2.0 배심원 등급 (총 투표 수 기준 5단계) — r26: 다음 등급 혜택(실제 해금 칭호 기준·정직 표기)
   const JURY_TIERS = [
-    { id: "bronze", name: "브론즈", min: 0, benefit: "기본 배심원 배지" },
-    { id: "silver", name: "실버", min: 10, benefit: "칭호 '동네 대법관' 해금" },
-    { id: "gold", name: "골드", min: 30, benefit: "칭호 '성실 투표러' 해금" },
-    { id: "platinum", name: "플래티넘", min: 50, benefit: "칭호 '반백의 배심원' 해금" },
-    { id: "diamond", name: "다이아", min: 100, benefit: "칭호 '백전 배심원' 완주 배지" }
+    { id: "bronze", name: "브론즈", min: 0, icon: "medal", benefit: "기본 배심원 배지" },
+    { id: "silver", name: "실버", min: 10, icon: "award", benefit: "칭호 '동네 대법관' 해금" },
+    { id: "gold", name: "골드", min: 30, icon: "trophy", benefit: "칭호 '성실 투표러' 해금" },
+    { id: "platinum", name: "플래티넘", min: 50, icon: "badge-check", benefit: "칭호 '반백의 배심원' 해금" },
+    { id: "diamond", name: "다이아", min: 100, icon: "gem", benefit: "칭호 '백전 배심원' 완주 배지" }
   ];
   function juryTierOf(n) {
     let idx = 0;
@@ -4466,9 +5074,9 @@
       const sScale = (wantSide === "yes" && armed) ? 1.18 : tension;
       const nScale = (wantSide === "no" && armed) ? 1.18 : tension;
       ys.style.opacity = dx > 0 ? String(Math.min(1, p * 1.08)) : "0";
-      ys.style.transform = `rotate(-14deg) scale(${wantSide === "yes" ? sScale : 0.85})`;
+      ys.style.transform = `rotate(14deg) scale(${wantSide === "yes" ? sScale : 0.85})`; // r36 fix: YES 스탬프 = 카드 오른쪽(→) · 오른쪽 기울기
       ns.style.opacity = dx < 0 ? String(Math.min(1, p * 1.08)) : "0";
-      ns.style.transform = `rotate(14deg) scale(${wantSide === "no" ? nScale : 0.85})`;
+      ns.style.transform = `rotate(-14deg) scale(${wantSide === "no" ? nScale : 0.85})`; // r36 fix: NO 스탬프 = 카드 왼쪽(←) · 왼쪽 기울기
       gy.style.opacity = dx > 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
       gn.style.opacity = dx < 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
       // Live scrub: the waiting cards grow & rise in real time with drag progress (0 -> 1)
@@ -4782,7 +5390,7 @@
     resultShownAt = Date.now(); // 결과 직후 스치플릭 무시 가드 기준 시각
     const rpBox = document.getElementById("resultPop");
     // r25: 장착 스킨을 결과 카드(#resultPop)에도 즉시 적용 + 우상단 장착 도장 미리보기
-    ["gold", "holo", "mint", "nordic", "rosegold", "royal", "pulse"].forEach(k => rpBox.classList.remove(`skin-${k}`));
+    ["gold", "holo", "mint", "nordic", "rosegold", "royal", "pulse", "cyan", "violet", "crimson", "emerald", "arctic", "amber", "indigo", "sakura", "carbon", "prism"].forEach(k => rpBox.classList.remove(`skin-${k}`));
     if (shop.eqSkin && shop.eqSkin !== "default") rpBox.classList.add(`skin-${shop.eqSkin}`);
     rpBox.dataset.skin = shop.eqSkin || "default";
     drawResultSeal();
@@ -5357,7 +5965,7 @@
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
     const bg = ctx.createRadialGradient(W / 2, H * 0.5, 4, W / 2, H * 0.5, W * 0.46);
-    bg.addColorStop(0, style === "gold" ? "rgba(251,191,36,0.16)" : (style === "crown" ? "rgba(139,92,246,0.20)" : "rgba(34,211,238,0.12)"));
+    bg.addColorStop(0, style === "gold" ? "rgba(251,191,36,0.16)" : (style === "crown" ? "rgba(139,92,246,0.20)" : (SEAL_TINT[style] || "rgba(34,211,238,0.12)")));
     bg.addColorStop(1, "rgba(19,22,34,0)");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     ctx.save();
@@ -5414,7 +6022,7 @@
     const eqAv = SHOP_AVATARS.find(a => a.id === shop.eqAvatar) || SHOP_AVATARS[0];
     const eqAvKey = normAvatarKey(shop.eqAvatar);
     const skinCls = shop.eqSkin !== "default" ? `skin-${shop.eqSkin}` : "";
-    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins} 코인</b> · <b>v2.0 기념</b> — <b>사파이어 바이올렛</b>·<b>네온 펄스</b> 스킨과 <b>크라운 쉴드</b> 도장이 추가됐어요. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>
+    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins} 코인</b> · <b>꾸미기 대확장</b> — 캐릭터 <b>16종</b> 하이엔드 리디자인 · 스킨 <b>18종</b>(<b>사파이어 바이올렛</b>·<b>네온 펄스</b>·<b>프리즘 아우라</b>) · 테두리 <b>16종</b> · 도장 <b>14종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>
       <div class="shop-live" id="shopLive" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
         <div class="shop-live-head"><span>v2.0 풀세트 미리보기</span><span class="demo-tag">실시간</span></div>
         <div class="shop-live-sub">내 질문 카드 · 투표 카드 · 결과 화면에 이렇게 적용돼요</div>
@@ -5427,7 +6035,7 @@
         <div class="pv-stamp"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}${esc(eqAv.name)} ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></div></div>
       </div>
       <div class="shop-jump" id="shopJump" role="tablist" aria-label="꾸미기 카테고리 바로 가기" data-active="all">${[["all", "전체"], ["skins", "스킨"], ["chars", "캐릭터"], ["frames", "테두리"], ["stamps", "도장"]].map(([k, lb], i) => `<button class="sjt ${i === 0 ? "on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}">${lb}</button>`).join("")}</div>
-      <div class="sec-h shop-sec" id="shopSecSkins" data-shop-sec="skins"><b class="sec-t">${ico("layers")}카드 스킨</b></div><div class="shop-grid">${SHOP_SKINS.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"><div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
+      <div class="sec-h shop-sec" id="shopSecSkins" data-shop-sec="skins"><b class="sec-t">${ico("layers")}카드 스킨</b></div><div class="shop-grid">${SHOP_SKINS.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"><div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};${s.sw ? `box-shadow:${s.sw};` : ""}font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
       <div class="sec-h shop-sec" id="shopSecChars" data-shop-sec="chars"><b class="sec-t">${ico("smile")}캐릭터</b></div><div class="shop-grid">${SHOP_AVATARS.map(a => `<div class="sitem ${shop.eqAvatar === a.id ? "eq" : ""}"><div class="sprev sprev-av"><div class="avatar av-${a.id}">${avatarSVG(a.id)}</div></div><div class="sname">${a.name}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), shop.eqAvatar === a.id)}</div>`).join("")}</div>
       <div class="sec-h shop-sec" id="shopSecFrames" data-shop-sec="frames"><b class="sec-t">${ico("circle")}테두리</b></div><div class="shop-grid">${SHOP_FRAMES.map(f => `<div class="sitem ${shop.eqFrame === f.id ? "eq" : ""}"><div class="sprev sprev-av"><div class="avatar av-${eqAvKey} ${f.cls}">${avatarSVG(eqAvKey)}</div></div><div class="sname">${f.name}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), shop.eqFrame === f.id)}</div>`).join("")}</div>
       <div class="sec-h shop-sec" id="shopSecStamps" data-shop-sec="stamps"><b class="sec-t">${ico("stamp")}도장</b><span>${SHOP_STAMPS.length}종 실시간 미리보기</span></div><div class="shop-grid">${SHOP_STAMPS.map(st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}"><canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${st.name}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`).join("")}</div>`;
@@ -5503,12 +6111,20 @@
         </div>
         <div class="dash-note">${st.votedN ? `투표 ${st.votedN}장 기준 · YES ${st.yesN}표 · NO ${st.noN}표` : "아직 투표 기록이 없어요 · 방에서 한 장 넘겨 보세요"}</div>
       </div>
-      <div class="jury-card" id="juryCard" data-tier="${jt.tier.id}" data-votes="${st.votes}" data-next-remain="${jt.remain}" data-coins-total="${st.coinsTotal}">
-        <div class="jury-head"><span>${ico("scale")}v2.0 배심원 등급</span><span class="jury-badge" id="juryBadge">${tierMark(jt.tier.id)}${jt.tier.name}</span></div>
-        <div class="jury-bar" role="img" aria-label="배심원 등급 ${jt.tier.name} · 진행률 ${jt.pct}%"><div class="jury-fill" id="juryFill" style="width:${jt.pct}%"></div></div>
-        <div class="jury-next" id="juryNext">${jt.next ? `<b>${jt.next.name}</b>까지 <b>${jt.remain}표</b> 남음 · 현재 ${st.votes}표` : `최고 등급 다이아 달성 · ${st.votes}표`}</div>
+      <div class="jury-card" id="juryCard" data-tier="${jt.tier.id}" data-votes="${st.votes}" data-next-remain="${jt.remain}" data-coins-total="${st.coinsTotal}" data-tier-idx="${jt.idx}" data-tier-pct="${jt.pct}">
+        <div class="jury-hero" data-hero-tier="${jt.tier.id}">
+          <div class="jury-emblem" aria-hidden="true"><span class="je-ico">${ico(jt.tier.icon)}</span></div>
+          <div class="jury-hero-main">
+            <div class="jury-head"><span>${ico("scale")}배심원 등급</span><span class="jury-badge" id="juryBadge">${tierMark(jt.tier.id)}${jt.tier.name}</span></div>
+            <div class="jury-grade-row"><b class="jury-grade" id="juryGrade">${esc(jt.tier.name)}</b><span class="jury-count" id="juryCount"><b>${st.votes}</b>표${jt.next ? ` / 다음 등급 <b>${jt.next.min}</b>표` : " · 최고 등급"}</span></div>
+            <div class="jury-bar" role="img" aria-label="배심원 등급 ${jt.tier.name} · 진행률 ${jt.pct}%"><div class="jury-fill" id="juryFill" style="width:${jt.pct}%"></div></div>
+            <div class="jury-next" id="juryNext">${jt.next ? `<b>${jt.next.name}</b>까지 <b>${jt.remain}표</b> 남음 · 현재 ${st.votes}표` : `최고 등급 다이아 달성 · ${st.votes}표`}</div>
+          </div>
+        </div>
         ${(() => { const jb = jt.next || jt.tier; return `<div class="jury-benefit" id="juryBenefit" data-benefit-tier="${jb.id}"><span class="jb-k">${jt.next ? "다음 등급 혜택" : "최고 등급 혜택"}</span><span class="jb-v">${tierMark(jb.id)}${esc(jb.name)} ${jb.min}+ → ${esc(jb.benefit)}</span></div>`; })()}
-        <div class="jury-steps">${JURY_TIERS.map((t, i) => `<span class="jury-step ${i <= jt.idx ? "on" : ""} ${i === jt.idx ? "now" : ""}" data-jtier="${t.id}">${tierMark(t.id)}${t.name}${t.min ? ` ${t.min}+` : ""}</span>`).join("")}</div>
+        <div class="jury-road" aria-label="배심원 등급 로드맵">
+          <div class="jury-steps">${JURY_TIERS.map((t, i) => { const done = i < jt.idx, now = i === jt.idx; const state = now ? "now" : (done ? "done" : "locked"); return `<div class="jury-step ${i <= jt.idx ? "on" : ""} ${now ? "now" : ""} ${done ? "done" : ""}" data-jtier="${t.id}" data-state="${state}" aria-label="${esc(t.name)} ${t.min ? t.min + "표 이상" : "기본 등급"} · ${now ? "현재 등급" : (done ? "달성" : "잠금")}"><span class="js-emblem" aria-hidden="true">${tierMark(t.id)}</span><span class="js-name">${esc(t.name)}</span><span class="js-min">${t.min ? `${t.min}표+` : "기본"}</span><span class="js-st">${done ? `${ico("check", "js-ic-check")}달성` : (now ? `<i class="js-dot" aria-hidden="true"></i>현재` : `${ico("lock", "js-ic-lock")}잠금`)}</span></div>`; }).join("")}</div>
+        </div>
         <div class="jury-note">누적 적립 <b>${st.coinsTotal} 코인</b> · 보유 ${st.coins} 코인</div>
       </div>
       <div class="sec-h"><b class="sec-t">${ico("award")}칭호 컬렉션</b><span>해금 ${st.unlocked}/${st.titleTotal}</span></div>
@@ -5629,6 +6245,165 @@
       ctx.font = `900 13px ${CV_FONT}`; ctx.fillText("★", 0, -23);
       ctx.font = `900 22px ${CV_FONT}`; ctx.fillText(word, 0, 1);
       ctx.font = `800 9px ${CV_FONT}`; ctx.fillText("GOLD SEAL", 0, 21);
+    } else if (style === "hex") {
+      // r36: 헥사곤 씰 — 일렉트릭 시안 더블 헥사곤
+      const ac = "#22d3ee";
+      ctx.save();
+      const hex = r => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; const x2 = Math.cos(a) * r, y2 = Math.sin(a) * r; if (i === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2); } ctx.closePath(); };
+      ctx.fillStyle = "rgba(34,211,238,0.12)"; ctx.strokeStyle = ac; ctx.lineWidth = 4.2;
+      ctx.shadowColor = ac; ctx.shadowBlur = 10; hex(46); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(165,243,252,0.62)"; hex(38); ctx.stroke();
+      ctx.strokeStyle = "rgba(165,243,252,0.30)"; ctx.lineWidth = 1; hex(50.5); ctx.stroke();
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.moveTo(0, -33); ctx.lineTo(4, -28); ctx.lineTo(0, -23); ctx.lineTo(-4, -28); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = col; ctx.font = `900 21px ${CV_FONT}`; ctx.fillText(word, 0, 2);
+      ctx.fillStyle = "#a5f3fc"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("HEX SEAL", 0, 21);
+      ctx.restore();
+    } else if (style === "gem") {
+      // r36: 다이아몬드 크레스트 — 아이스 시안 다이아몬드 + 파셋
+      const ac = "#67e8f9";
+      ctx.save();
+      const dia = r => { ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * 0.86, 0); ctx.lineTo(0, r); ctx.lineTo(-r * 0.86, 0); ctx.closePath(); };
+      ctx.fillStyle = "rgba(103,232,249,0.14)"; ctx.strokeStyle = ac; ctx.lineWidth = 4.2;
+      ctx.shadowColor = ac; ctx.shadowBlur = 10; dia(50); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(224,242,254,0.60)"; dia(40.5); ctx.stroke();
+      ctx.strokeStyle = "rgba(165,243,252,0.5)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(-15.5, -29.5); ctx.lineTo(0, -50); ctx.lineTo(15.5, -29.5); ctx.moveTo(-15.5, -29.5); ctx.lineTo(15.5, -29.5); ctx.stroke();
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.moveTo(0, -33); ctx.lineTo(4.4, -27.4); ctx.lineTo(0, -21.8); ctx.lineTo(-4.4, -27.4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = col; ctx.font = `900 21px ${CV_FONT}`; ctx.fillText(word, 0, 3);
+      ctx.fillStyle = "#cffafe"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("CREST", 0, 22);
+      ctx.restore();
+    } else if (style === "burst") {
+      // r36: 스타버스트 — 16갈래 앰버 스파이크 + 코어 링
+      const ac = "#fbbf24";
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i < 32; i++) { const a = -Math.PI / 2 + i * Math.PI / 16; const r = i % 2 === 0 ? 52 : (i % 4 === 2 ? 42 : 46.5); const x2 = Math.cos(a) * r, y2 = Math.sin(a) * r; if (i === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2); }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(251,191,36,0.14)"; ctx.strokeStyle = ac; ctx.lineWidth = 2.8; ctx.lineJoin = "miter";
+      ctx.shadowColor = ac; ctx.shadowBlur = 10; ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(253,230,138,0.60)";
+      ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = `900 21px ${CV_FONT}`; ctx.fillText(word, 0, 1);
+      ctx.fillStyle = "#fde68a"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("STARBURST", 0, 20);
+      ctx.restore();
+    } else if (style === "laurel") {
+      // r36: 로렐 리스 — 에메랄드 월계수 잎 가지 좌우 대칭 + 미드 링
+      const ac = "#34d399";
+      ctx.save();
+      ctx.strokeStyle = ac; ctx.lineWidth = 3.2; ctx.shadowColor = ac; ctx.shadowBlur = 9;
+      ctx.fillStyle = "rgba(52,211,153,0.12)";
+      ctx.beginPath(); ctx.arc(0, 0, 47, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      for (const sgn of [-1, 1]) {
+        for (let i = 0; i < 7; i++) {
+          const t = 1.32 - i * 0.36;
+          const a = sgn > 0 ? t : Math.PI - t;
+          const cx2 = Math.cos(a) * 37, cy2 = Math.sin(a) * 37;
+          ctx.save(); ctx.translate(cx2, cy2); ctx.rotate(a + (sgn > 0 ? Math.PI / 2 : -Math.PI / 2));
+          ctx.beginPath(); ctx.ellipse(0, 0, 6.4, 2.3, 0, 0, Math.PI * 2);
+          ctx.fillStyle = i % 2 ? "rgba(110,231,183,0.85)" : "rgba(52,211,153,0.80)"; ctx.fill();
+          ctx.restore();
+        }
+      }
+      ctx.strokeStyle = "rgba(167,243,208,0.6)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#052e22"; ctx.strokeStyle = ac; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, 42); ctx.lineTo(5, 47); ctx.lineTo(0, 52); ctx.lineTo(-5, 47); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = `900 20px ${CV_FONT}`; ctx.fillText(word, 0, 0);
+      ctx.fillStyle = "#6ee7b7"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("LAUREL", 0, 19);
+      ctx.restore();
+    } else if (style === "twin") {
+      // r36: 더블 링 마크 — 인터로킹 바이올렛 × 핑크 두 링
+      ctx.save();
+      ctx.lineWidth = 3.4;
+      ctx.fillStyle = "rgba(139,92,246,0.10)";
+      ctx.shadowColor = "#a78bfa"; ctx.shadowBlur = 9; ctx.strokeStyle = "#a78bfa";
+      ctx.beginPath(); ctx.arc(-13, 0, 38, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowColor = "#f472b6"; ctx.strokeStyle = "#f472b6";
+      ctx.beginPath(); ctx.arc(13, 0, 38, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(237,233,254,0.5)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(-13, 0, 31.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(13, 0, 31.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = `900 22px ${CV_FONT}`; ctx.fillText(word, 0, 0);
+      ctx.fillStyle = "#c4b5fd"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("TWIN RING", 0, 20);
+      ctx.restore();
+    } else if (style === "shield") {
+      // r36: 네온 쉴드 — 샤프 앵귤러 실드 + 시안 쉐브론
+      const ac = "#22d3ee";
+      ctx.save();
+      const shp = k => { ctx.beginPath(); ctx.moveTo(-42 * k, -42 * k); ctx.lineTo(42 * k, -42 * k); ctx.lineTo(42 * k, -2 * k); ctx.quadraticCurveTo(42 * k, 28 * k, 0, 48 * k); ctx.quadraticCurveTo(-42 * k, 28 * k, -42 * k, -2 * k); ctx.closePath(); };
+      shp(1); ctx.fillStyle = "rgba(34,211,238,0.12)"; ctx.strokeStyle = ac; ctx.lineWidth = 4.2;
+      ctx.shadowColor = ac; ctx.shadowBlur = 10; ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; shp(0.84); ctx.lineWidth = 1.4; ctx.strokeStyle = "rgba(165,243,252,0.60)"; ctx.stroke();
+      ctx.strokeStyle = ac; ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(-10, -27); ctx.lineTo(0, -33); ctx.lineTo(10, -27); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = `900 21px ${CV_FONT}`; ctx.fillText(word, 0, 2);
+      ctx.fillStyle = "#a5f3fc"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("NEON SHIELD", 0, 22);
+      ctx.restore();
+    } else if (style === "inf") {
+      // r36: 인피니티 인장 — 핑크 네온 인피니티 루프 + 더블 링
+      const ac = "#f472b6";
+      ctx.save();
+      ctx.fillStyle = "rgba(244,114,182,0.10)"; ctx.strokeStyle = ac; ctx.lineWidth = 3.6;
+      ctx.shadowColor = ac; ctx.shadowBlur = 9;
+      ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.4; ctx.strokeStyle = "rgba(251,207,232,0.55)";
+      ctx.beginPath(); ctx.arc(0, 0, 39, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = ac; ctx.lineWidth = 3.2; ctx.lineCap = "round"; ctx.shadowColor = ac; ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(0, 16);
+      ctx.bezierCurveTo(-8, 2, -30, 2, -30, 16);
+      ctx.bezierCurveTo(-30, 30, -8, 30, 0, 16);
+      ctx.bezierCurveTo(8, 2, 30, 2, 30, 16);
+      ctx.bezierCurveTo(30, 30, 8, 30, 0, 16);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = col; ctx.font = `900 20px ${CV_FONT}`; ctx.fillText(word, 0, -12);
+      ctx.restore();
+    } else if (style === "orbit") {
+      // r36: 오비탈 링 — 기울어진 궤도 타원 + 행성 도트 + 스카이 링
+      const ac = "#38bdf8";
+      ctx.save();
+      ctx.fillStyle = "rgba(56,189,248,0.10)"; ctx.strokeStyle = ac; ctx.lineWidth = 3.6;
+      ctx.shadowColor = ac; ctx.shadowBlur = 9;
+      ctx.beginPath(); ctx.arc(0, 0, 45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.4; ctx.strokeStyle = "rgba(186,230,253,0.55)";
+      ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(125,211,252,0.90)"; ctx.lineWidth = 2.4; ctx.shadowColor = ac; ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.ellipse(0, 0, 50, 17, -0.38, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#e0f2fe"; ctx.beginPath(); ctx.arc(24, -24, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = col; ctx.font = `900 21px ${CV_FONT}`; ctx.fillText(word, 0, 1);
+      ctx.fillStyle = "#bae6fd"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("ORBIT", 0, 21);
+      ctx.restore();
+    } else if (style === "tri") {
+      // r36: 트리니티 마크 — 시안·바이올렛·핑크 삼중 링
+      ctx.save();
+      ctx.fillStyle = "rgba(167,139,250,0.08)"; ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 3.2;
+      ctx.shadowColor = "#a78bfa"; ctx.shadowBlur = 9;
+      ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 2.8;
+      for (const [rx2, ry2, cc] of [[-11, 7, "#22d3ee"], [11, 7, "#f472b6"], [0, -11, "#a78bfa"]]) { ctx.strokeStyle = cc; ctx.shadowColor = cc; ctx.shadowBlur = 6; ctx.beginPath(); ctx.arc(rx2, ry2, 14, 0, Math.PI * 2); ctx.stroke(); }
+      ctx.shadowColor = "rgba(0,0,0,0.80)"; ctx.shadowBlur = 6; ctx.fillStyle = col; ctx.font = `900 20px ${CV_FONT}`; ctx.fillText(word, 0, 0);
+      ctx.shadowBlur = 0; ctx.fillStyle = "#e9d5ff"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("TRINITY", 0, 23);
+      ctx.restore();
+    } else if (style === "prismst") {
+      // r36: 프리즘 스탬프 — 라벤더 링 + 삼각 프리즘 + 5색 스펙트럼
+      const ac = "#c4b5fd";
+      ctx.save();
+      ctx.fillStyle = "rgba(196,181,253,0.10)"; ctx.strokeStyle = ac; ctx.lineWidth = 3.6;
+      ctx.shadowColor = ac; ctx.shadowBlur = 9;
+      ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.4; ctx.strokeStyle = "rgba(237,233,254,0.55)";
+      ctx.beginPath(); ctx.arc(0, 0, 39.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "#ede9fe"; ctx.lineWidth = 2.2; ctx.lineJoin = "round";
+      ctx.fillStyle = "rgba(237,233,254,0.16)";
+      ctx.beginPath(); ctx.moveTo(0, -35); ctx.lineTo(13.5, -12.5); ctx.lineTo(-13.5, -12.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ["#22d3ee", "#818cf8", "#a78bfa", "#f472b6", "#fbbf24"].forEach((c5, i) => { ctx.fillStyle = c5; ctx.fillRect(-26 + i * 10.8, 25, 8.6, 4); });
+      ctx.fillStyle = col; ctx.font = `900 21px ${CV_FONT}`; ctx.fillText(word, 0, 2);
+      ctx.fillStyle = "#ede9fe"; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("PRISM", 0, 18);
+      ctx.restore();
     } else {
       ctx.lineWidth = 4.5; rrPath(ctx, -58, -34, 116, 68, 12); ctx.stroke();
       ctx.shadowBlur = 0; ctx.lineWidth = 1.6; rrPath(ctx, -50, -26, 100, 52, 8); ctx.stroke();
@@ -5646,10 +6421,12 @@
     ctx.clearRect(0, 0, W, H);
     ctx.textBaseline = "alphabetic";
     // 1) r34: Vivid Midnight surface + side glow + violet/pink ambient glow
-    const skinTop = shop.eqSkin === "gold" ? "#1c1812" : (shop.eqSkin === "holo" ? "#141a2e" : (shop.eqSkin === "mint" ? "#0f1f1c" : (shop.eqSkin === "nordic" ? "#0e1a2b" : (shop.eqSkin === "rosegold" ? "#21131c" : (shop.eqSkin === "royal" ? "#101736" : (shop.eqSkin === "pulse" ? "#0b0d1b" : "#131622"))))));
+    const skinTop = ({ gold: "#1c1812", holo: "#141a2e", mint: "#0f1f1c", nordic: "#0e1a2b", rosegold: "#21131c", royal: "#101736", pulse: "#0b0d1b" })[shop.eqSkin] || (SKIN_FX[shop.eqSkin] ? SKIN_FX[shop.eqSkin].top : "#131622"); // r36: 기존 7종 + 신규 10종(SKIN_FX) 팔레트
     const isPulse = shop.eqSkin === "pulse"; // r35: 네온 펄스 — 딥 옵시디언 글래스 + 대각 프리즘 광택 + 시안→바이올렛→핑크 네온 튜브 프레임
+    const fx = SKIN_FX[shop.eqSkin] || null; // r36: 신규 스킨 10종 프레임 3색·글로우 팔레트
     const grad = ctx.createLinearGradient(0, 0, W, H);
     if (isPulse) { grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#0e1122"); grad.addColorStop(1, "#07070c"); }
+    else if (fx) { grad.addColorStop(0, skinTop); grad.addColorStop(0.56, fx.mid); grad.addColorStop(1, "#07070c"); }
     else { grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#131622"); grad.addColorStop(1, "#07070c"); }
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
     if (isPulse) { // r35: 아주 미세한 대각 프리즘 광택
@@ -5669,17 +6446,20 @@
     // 2) r34: vivid double cyan→violet neon frame + shadowBlur glow
     const frg = ctx.createLinearGradient(18, 18, W - 18, H - 18);
     if (isPulse) { frg.addColorStop(0, "#22d3ee"); frg.addColorStop(0.5, "#a78bfa"); frg.addColorStop(1, "#f472b6"); }
+    else if (fx) { frg.addColorStop(0, fx.c1); frg.addColorStop(0.5, fx.c2); frg.addColorStop(1, fx.c3); }
     else { frg.addColorStop(0, "#22d3ee"); frg.addColorStop(0.5, "#818cf8"); frg.addColorStop(1, "#a78bfa"); }
     ctx.save();
     ctx.strokeStyle = frg; ctx.lineWidth = 2.5;
-    ctx.shadowColor = "rgba(34,211,238,0.65)"; ctx.shadowBlur = 16;
+    ctx.shadowColor = fx ? fx.g1 : "rgba(34,211,238,0.65)"; ctx.shadowBlur = 16;
     rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke();
-    ctx.shadowColor = "rgba(167,139,250,0.55)"; ctx.shadowBlur = 12;
+    ctx.shadowColor = fx ? fx.g2 : "rgba(167,139,250,0.55)"; ctx.shadowBlur = 12;
     rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke();
     if (isPulse) { ctx.shadowColor = "rgba(244,114,182,0.50)"; ctx.shadowBlur = 12; rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke(); }
+    else if (fx) { ctx.shadowColor = fx.g3; ctx.shadowBlur = 12; rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke(); }
     ctx.restore();
     ctx.save();
     if (isPulse) { ctx.strokeStyle = "rgba(244,114,182,0.42)"; ctx.lineWidth = 1.4; ctx.shadowColor = "rgba(244,114,182,0.45)"; ctx.shadowBlur = 8; }
+    else if (fx) { ctx.strokeStyle = fx.inn; ctx.lineWidth = 1.4; ctx.shadowColor = fx.g3; ctx.shadowBlur = 8; }
     else { ctx.strokeStyle = "rgba(167,139,250,0.42)"; ctx.lineWidth = 1.4; ctx.shadowColor = "rgba(139,92,246,0.45)"; ctx.shadowBlur = 8; }
     rrPath(ctx, 29, 29, W - 58, H - 58, 26); ctx.stroke();
     ctx.restore();
@@ -5694,10 +6474,12 @@
     ctx.beginPath(); ctx.arc(avX, avY, avR, 0, Math.PI * 2);
     ctx.fillStyle = "#1a1e2e"; ctx.fill();
     ctx.lineWidth = 2.5;
-    const ringCol = shop.eqFrame === "gold" ? "#fbbf24" : (shop.eqFrame === "mint" ? "#34d399" : (shop.eqFrame === "fire" ? "#fb923c" : (shop.eqFrame === "prism" ? "#a78bfa" : (shop.eqFrame === "stardust" ? "#38bdf8" : "rgba(255,255,255,0.18)"))));
+    const ringCol = FRAME_RING[shop.eqFrame] || "rgba(255,255,255,0.18)"; // r36: 기존 5종 + 신규 10종 링 색
     ctx.strokeStyle = ringCol;
     ctx.stroke();
     if (shop.eqFrame !== "default") { ctx.shadowColor = ringCol; ctx.shadowBlur = 10; ctx.stroke(); }
+    const ring2 = FRAME_RING2[shop.eqFrame]; // r36: 듀얼/트리플/크롬/카본 2차 링
+    if (ring2) { ctx.beginPath(); ctx.arc(avX, avY, avR + 3.2, 0, Math.PI * 2); ctx.strokeStyle = ring2; ctx.lineWidth = 1.8; ctx.shadowColor = ring2; ctx.shadowBlur = 8; ctx.stroke(); }
     ctx.restore();
     ctx.save();
     drawAvatar(ctx, shop.eqAvatar, avX, avY, avR - 3.5);
