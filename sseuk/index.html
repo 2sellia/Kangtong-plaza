@@ -833,9 +833,10 @@
   /* r21 핫픽스: 실시간 드래그 추적(손가락 따라 카드 이동) + 임계값 골드 글로우/반짝 + 오프스크린 비행 + 터치 폴백 */
   .result-pop { touch-action: pan-y; will-change: transform, opacity; cursor: grab; }
   .result-pop.rp-dragging { cursor: grabbing; }
-  /* 드래그·복귀 중에는 popIn 재생을 끊는다. out-* 규칙이 바로 뒤(같은 특이도·뒤쪽)라 비행 애니메이션은 그대로 동작 */
+  /* 드래그·복귀 중에는 popIn 재생을 끊는다(.card와 같은 transform/opacity만 사용) */
   .result-pop.rp-dragging, .result-pop.rp-nopop { animation: none; }
-  .result-pop.rp-snap { transition: transform 0.34s cubic-bezier(.22,1,.36,1), opacity 0.22s ease, box-shadow 0.2s ease; }
+  /* 복귀 스프링 = .card와 동일: transform 0.28s cubic-bezier(.18,1.35,.32,1) */
+  .result-pop.rp-snap { transition: transform 0.28s cubic-bezier(.18,1.35,.32,1), box-shadow 0.2s ease; }
   .result-pop.rp-thresh {
     border-color: rgba(230,194,122,0.92);
     box-shadow: 0 0 0 1.5px rgba(230,194,122,0.85), 0 0 26px rgba(230,194,122,0.42), 0 0 48px rgba(46,229,157,0.16);
@@ -846,22 +847,6 @@
   @keyframes rpNextPulse {
     from { box-shadow: 0 0 0 rgba(230,194,122,0); filter: brightness(1); }
     to { box-shadow: 0 0 20px rgba(230,194,122,0.85), 0 0 36px rgba(46,229,157,0.32); filter: brightness(1.14); }
-  }
-  .result-pop.out-left { animation: rpOutLeft 0.19s cubic-bezier(.35,0,.72,.26) forwards; }
-  .result-pop.out-right { animation: rpOutRight 0.19s cubic-bezier(.35,0,.72,.26) forwards; }
-  .result-pop.out-up { animation: rpOutUp 0.19s cubic-bezier(.35,0,.72,.26) forwards; }
-  /* 시작값은 JS가 --rp-x0/y0/r0/s0/o0로 넘겨 드래그 중 위치에서 끊김 없이 화면 밖으로 이어서 날아간다 */
-  @keyframes rpOutLeft {
-    0% { opacity: var(--rp-o0, 1); transform: translate3d(var(--rp-x0, 0px), var(--rp-y0, 0px), 0) rotate(var(--rp-r0, 0deg)) scale(var(--rp-s0, 1)); }
-    100% { opacity: 0; transform: translate3d(calc(-100% - 96px), -14px, 0) rotate(-9deg) scale(0.94); }
-  }
-  @keyframes rpOutRight {
-    0% { opacity: var(--rp-o0, 1); transform: translate3d(var(--rp-x0, 0px), var(--rp-y0, 0px), 0) rotate(var(--rp-r0, 0deg)) scale(var(--rp-s0, 1)); }
-    100% { opacity: 0; transform: translate3d(calc(100% + 96px), -14px, 0) rotate(9deg) scale(0.94); }
-  }
-  @keyframes rpOutUp {
-    0% { opacity: var(--rp-o0, 1); transform: translate3d(var(--rp-x0, 0px), var(--rp-y0, 0px), 0) rotate(var(--rp-r0, 0deg)) scale(var(--rp-s0, 1)); }
-    100% { opacity: 0; transform: translate3d(var(--rp-x0, 0px), calc(-100% - 96px), 0) rotate(0deg) scale(0.94); }
   }
   .rp-hint { text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
   .rp-badge.live { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--line); }
@@ -890,7 +875,6 @@
     .mychoice.slam, .mychoice.slam::after, .rp-fill-no.mine, .rp-fill-yes.mine { animation: none !important; }
     .daily-mini.done::after { display: none !important; animation: none !important; }
     .help-pop.on { animation: none !important; }
-    .result-pop.out-left, .result-pop.out-right, .result-pop.out-up { animation: none !important; }
     .result-pop.rp-thresh .rp-hint, .result-pop.rp-thresh #rpNextBtn { animation: none !important; }
   }
   /* ===== r13~r16: pass hold box · recent searches · feed sort · title filter · category clear tracker ===== */
@@ -2198,7 +2182,17 @@
     }
   }
 
-  const SWIPE_TH = 72;
+  // ── 공용 스와이프 물리 (투표 카드 .card · 결과 카드 #resultPop 100% 동일) ──
+  // 드래그: translate3d(dx, dy * SWIPE_Y_K, 0) rotate(dx * SWIPE_ROT_K deg) · 엣지 글로우: p * SWIPE_GLOW_K
+  // 커밋: |dx| >= SWIPE_TH(72px) 또는 플릭 |vx| >= SWIPE_FLICK_V(0.48px/ms, vx = dx/dt) · 위로 쓱: dy < -SWIPE_UP_TH(80px) && |dx| < 60
+  // 비행: transform 0.48s cubic-bezier(.22,.61,.36,1) → ±560px, -20px, ±28deg · opacity 0.42s ease
+  // 복귀: transform 0.28s cubic-bezier(.18,1.35,.32,1) · 임계점 통과 틱: haptic(8) + playTick()
+  const SWIPE_TH = 72, SWIPE_FLICK_V = 0.48, SWIPE_UP_TH = 80;
+  const SWIPE_ROT_K = 0.06, SWIPE_Y_K = 0.32, SWIPE_GLOW_K = 1.05;
+  const SWIPE_SPRING_MS = 280, SWIPE_SPRING = "transform 0.28s cubic-bezier(.18,1.35,.32,1)";
+  const SWIPE_FLIGHT_MS = 480, SWIPE_FLIGHT = "transform 0.48s cubic-bezier(.22,.61,.36,1), opacity 0.42s ease";
+  const swipeDragTf = (dx, dy) => `translate3d(${dx}px, ${dy * SWIPE_Y_K}px, 0) rotate(${dx * SWIPE_ROT_K}deg)`;
+  const swipeFlightTf = d => `translate3d(${d * 560}px, -20px, 0) rotate(${d * 28}deg)`;
   function attachSwipe(el, card) {
     let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, drag = false, armed = false, armedSide = null;
     const ys = el.querySelector(".stamp.yes"), ns = el.querySelector(".stamp.no");
@@ -2226,13 +2220,13 @@
     el.addEventListener("pointerdown", e => {
       if (document.getElementById("resultPop").classList.contains("on") || e.target.closest("[data-rep]")) return;
       drag = true; sx = e.clientX; sy = e.clientY; dx = 0; dy = 0; t0 = Date.now();
-      el.style.transition = "none"; el.classList.remove("spring-in"); el.setPointerCapture?.(e.pointerId);
+      el.style.transition = "none"; el.classList.remove("spring-in"); try { el.setPointerCapture?.(e.pointerId); } catch (_) {}
       if (meta.sound !== false) ensureAudio();
     });
     el.addEventListener("pointermove", e => {
       if (!drag) return;
       dx = e.clientX - sx; dy = e.clientY - sy;
-      el.style.transform = `translate3d(${dx}px, ${dy * 0.32}px, 0) rotate(${dx * 0.06}deg)`;
+      el.style.transform = swipeDragTf(dx, dy);
       const p = Math.min(1, Math.abs(dx) / SWIPE_TH);
       const wantSide = dx > 0 ? "yes" : (dx < 0 ? "no" : null);
       const over = Math.abs(dx) >= SWIPE_TH;
@@ -2246,8 +2240,8 @@
       ys.style.transform = `rotate(-14deg) scale(${wantSide === "yes" ? sScale : 0.85})`;
       ns.style.opacity = dx < 0 ? String(Math.min(1, p * 1.08)) : "0";
       ns.style.transform = `rotate(14deg) scale(${wantSide === "no" ? nScale : 0.85})`;
-      gy.style.opacity = dx > 0 ? String(Math.min(1, p * 1.05)) : "0";
-      gn.style.opacity = dx < 0 ? String(Math.min(1, p * 1.05)) : "0";
+      gy.style.opacity = dx > 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
+      gn.style.opacity = dx < 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
       // Live scrub: the waiting cards grow & rise in real time with drag progress (0 -> 1)
       if (behind) {
         behind.style.transition = "none";
@@ -2266,7 +2260,7 @@
       disarm();
       const dt = Math.max(1, Date.now() - t0);
       const vx = dx / dt; // flick velocity!
-      if (dy < -80 && Math.abs(dx) < 60) {
+      if (dy < -SWIPE_UP_TH && Math.abs(dx) < 60) {
         el.style.transition = "transform 0.22s ease"; el.style.transform = "";
         ys.style.opacity = "0"; ns.style.opacity = "0";
         ys.style.transform = ""; ns.style.transform = "";
@@ -2274,10 +2268,10 @@
         if (!votes[card.id]) passCard(card); // 위로 쓱 = 패스 (댓글은 💬 버튼)
         return;
       }
-      if (dx > SWIPE_TH || vx > 0.48) commitVote(card, "yes", el);
-      else if (dx < -SWIPE_TH || vx < -0.48) commitVote(card, "no", el);
+      if (dx > SWIPE_TH || vx > SWIPE_FLICK_V) commitVote(card, "yes", el);
+      else if (dx < -SWIPE_TH || vx < -SWIPE_FLICK_V) commitVote(card, "no", el);
       else {
-        el.style.transition = "transform 0.28s cubic-bezier(.18,1.35,.32,1)"; el.style.transform = "";
+        el.style.transition = SWIPE_SPRING; el.style.transform = "";
         ys.style.opacity = "0"; ns.style.opacity = "0";
         ys.style.transform = ""; ns.style.transform = "";
         resetBehind();
@@ -2323,9 +2317,9 @@
     if (comboBonus) goldBurst(cx, cy, isEmperorStep, isLegendStep);
     if (el) {
       // Slower, readable flight: bang at the threshold → smooth 480ms glide so the slam stamp can be seen
-      el.style.transition = "transform 0.48s cubic-bezier(.22,.61,.36,1), opacity 0.42s ease";
+      el.style.transition = SWIPE_FLIGHT;
       const d = side === "yes" ? 1 : -1;
-      el.style.transform = `translate3d(${d * 560}px, -20px, 0) rotate(${d * 28}deg)`; el.style.opacity = "0";
+      el.style.transform = swipeFlightTf(d); el.style.opacity = "0";
     }
     votes[card.id] = side; history.push(card.id);
     meta.coins += 1; meta.dailyDone += 1;
@@ -2446,52 +2440,69 @@
   const hideResult = () => {
     clearTimeout(rpSnapTimer);
     rpDrag = null; rpAdvancing = false;
-    resultPopEl.classList.remove("on", "out-left", "out-right", "out-up", "rp-dragging", "rp-snap", "rp-thresh", "rp-nopop");
-    resultPopEl.style.transform = ""; resultPopEl.style.opacity = "";
-    rpClearVars();
+    resultPopEl.classList.remove("on", "rp-dragging", "rp-snap", "rp-thresh", "rp-nopop");
+    resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; resultPopEl.style.transition = "";
+    rpClearGlow();
   };
   document.getElementById("rpNextBtn").onclick = () => { hideResult(); renderDeck(); };
   document.getElementById("rpCommentBtn").onclick = () => lastResult && openComments(lastResult.card.id);
   document.getElementById("rpShareImgBtn").onclick = () => lastResult && openShareModal(lastResult);
 
-  // 결과 오버레이 스와이프 (r21 핫픽스)
-  // · 손가락을 따라 #resultPop 전체가 실시간 translate3d(dx, dy*0.1, 0) rotate(deg)로 움직이고,
-  //   임계값(42px 또는 빠른 플릭 vx ≥ 0.45px/ms)을 넘으면 골드 글로우 + '다음 →/완주 🎉' 반짝 후 화면 밖으로 비행 → 다음 질문.
-  // · 임계값 미만에서 놓으면 스프링(cubic-bezier(.22,1,.36,1))으로 제자리 복귀.
-  // · 결과가 막 뜬 직후 200ms 안의 스치플릭은 무시(RP_GUARD_MS). 세로 스크롤이 필요한 작은 화면에선 위 스와이프 넘김 잠금(좌우는 항상 허용).
-  // · Android WebView의 pointercancel 먹통 대비: 터치는 touchstart/move/end(non-passive, 가로 판정 즉시 preventDefault)로 직접 처리하고,
-  //   마우스·펜은 pointer 이벤트로 처리한다(터치 포인터는 중복 무시).
-  const RP_SWIPE_TH = 42, RP_FLICK_V = 0.45, RP_GUARD_MS = 200;
-  const RP_LOCK_PX = 10, RP_AXIS_RATIO = 0.8, RP_FLICK_MIN_PX = 16;
+  // 결과 오버레이 스와이프 (r22 — 투표 카드 .card 스와이프와 100% 동일한 손맛)
+  // · 드래그: .card와 같은 swipeDragTf(dx, dy) = translate3d(dx, dy*0.32, 0) rotate(dx*0.06deg) · 엣지 글로우 #glowYes/#glowNo = min(1, p*1.05)
+  // · 임계값: |dx| ≥ 72px(.card SWIPE_TH) 통과 시 rp-thresh 골드 글로우 + 틱(vibrate(8) + playTick), 빠른 플릭은 놓을 때 vx = dx/dt ≥ 0.48px/ms
+  // · 커밋: .card와 같은 3-layer punch 사운드 + 햅틱 + 충격파·엣지 플래시·킥·파티클, 480ms cubic-bezier(.22,.61,.36,1) 비행(±560px, -20px, ±28deg · opacity 0.42s)
+  // · 미달: transform 0.28s cubic-bezier(.18,1.35,.32,1) 스프링 복귀
+  // · 결과 직후 200ms 안의 스치플릭은 무시(RP_GUARD_MS). 세로 스크롤이 필요한 작은 화면에선 위 스와이프 넘김 잠금(좌우는 항상 허용).
+  // · Android WebView 터치 안정성: 터치는 touchstart/move/end(non-passive)로 직접 처리, 마우스·펜은 pointer 이벤트(터치 포인터는 중복 무시).
+  const RP_GUARD_MS = 200;
+  const RP_LOCK_PX = 10, RP_AXIS_RATIO = 0.8;
   let resultShownAt = 0, rpDrag = null, rpAdvancing = false, rpSnapTimer = 0, rpSnapPend = false;
-  let rpVis = { dx: 0, dy: 0, rot: 0, scale: 1, opacity: 1 };
+  let rpVis = { dx: 0, dy: 0 };
   const resultPopEl = document.getElementById("resultPop");
-  const rpClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rpGlowYes = document.getElementById("glowYes"), rpGlowNo = document.getElementById("glowNo");
   const rpScrollableNow = () => resultPopEl.scrollHeight > resultPopEl.clientHeight + 2;
   const rpInteractive = t => !!(t && t.closest && t.closest("button, a, input, textarea, select"));
-  const RP_VARS = ["--rp-x0", "--rp-y0", "--rp-r0", "--rp-s0", "--rp-o0"];
-  const rpClearVars = () => RP_VARS.forEach(k => resultPopEl.style.removeProperty(k));
+  function rpClearGlow() {
+    if (rpGlowYes) rpGlowYes.style.opacity = "0";
+    if (rpGlowNo) rpGlowNo.style.opacity = "0";
+  }
   function rpResetVisual() {
     clearTimeout(rpSnapTimer);
-    resultPopEl.classList.remove("rp-dragging", "rp-snap", "rp-thresh", "rp-nopop", "out-left", "out-right", "out-up");
-    resultPopEl.style.transform = ""; resultPopEl.style.opacity = "";
-    rpClearVars();
+    resultPopEl.classList.remove("rp-dragging", "rp-snap", "rp-thresh", "rp-nopop");
+    resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; resultPopEl.style.transition = "";
+    rpClearGlow();
   }
 
   function advanceFromResult(dir) {
     if (rpAdvancing || !resultPopEl.classList.contains("on")) return;
     rpAdvancing = true;
+    rpClearGlow();
+    const rect = resultPopEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    const d = dir === "right" ? 1 : (dir === "left" ? -1 : 0);
+    /* .card 커밋과 같은 피드백 (playPop + haptic[16,14,28] + shockwave + edgeFlash + kick + burst) */
+    if (dir === "up") { haptic(10); playTick(); } // .card 위로 쓱(패스)과 같은 가벼운 틱
+    else {
+      const side = d > 0 ? "yes" : "no";
+      playPop(side, combo);
+      haptic([16, 14, 28]);
+      shockwave(side, cx, cy);
+      edgeFlash(side);
+      kick(side, cx, cy, rect.height);
+      burst(side, combo, cx, cy);
+    }
     const finish = () => { rpAdvancing = false; hideResult(); renderDeck(); };
-    if (reducedMotion()) { finish(); return; }
-    // 지금 손가락 밑 위치에서 끊김 없이 화면 밖으로 이어서 날아가도록 시작값을 CSS 변수로 넘긴다
-    resultPopEl.style.setProperty("--rp-x0", `${Math.round(rpVis.dx)}px`);
-    resultPopEl.style.setProperty("--rp-y0", `${Math.round(rpVis.dy)}px`);
-    resultPopEl.style.setProperty("--rp-r0", `${rpVis.rot.toFixed(2)}deg`);
-    resultPopEl.style.setProperty("--rp-s0", rpVis.scale.toFixed(3));
-    resultPopEl.style.setProperty("--rp-o0", rpVis.opacity.toFixed(3));
     resultPopEl.classList.remove("rp-dragging", "rp-snap", "rp-thresh");
-    resultPopEl.classList.add("rp-nopop", dir === "left" ? "out-left" : (dir === "right" ? "out-right" : "out-up"));
-    setTimeout(finish, 190);
+    resultPopEl.classList.add("rp-nopop");
+    // .card 비행과 완전 동일: 480ms cubic-bezier(.22,.61,.36,1) → ±560px, -20px, ±28deg · opacity 0.42s ease
+    resultPopEl.style.transition = SWIPE_FLIGHT;
+    resultPopEl.style.transform = dir === "up"
+      ? `translate3d(0px, -${Math.round(window.innerHeight + 96)}px, 0) rotate(0deg)`
+      : swipeFlightTf(d);
+    resultPopEl.style.opacity = "0";
+    clearTimeout(rpSnapTimer);
+    rpSnapTimer = setTimeout(finish, SWIPE_FLIGHT_MS);
   }
 
   function rpBegin(src, id, x, y) {
@@ -2501,11 +2512,10 @@
     if (rpSnapPend) { resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; rpSnapPend = false; }
     const now = Date.now();
     rpDrag = {
-      src, id, x0: x, y0: y, lx: x, ly: y, t0: now,
-      samples: [{ t: now, x }], vx: 0, axis: null,
+      src, id, x0: x, y0: y, lx: x, ly: y, t0: now, axis: null,
       skip: (now - resultShownAt) < RP_GUARD_MS, scrollable: rpScrollableNow(), over: false
     };
-    rpVis = { dx: 0, dy: 0, rot: 0, scale: 1, opacity: 1 };
+    rpVis = { dx: 0, dy: 0 };
   }
 
   function rpFindTouch(list, id) {
@@ -2513,34 +2523,17 @@
     return null;
   }
 
-  // 실시간 드래그 비주얼: 가로는 translate3d(dx, dy*0.1, 0) rotate(deg), 세로(위 스와이프)는 손가락을 그대로 따라온다
+  // 실시간 드래그 비주얼: .card와 완전히 같은 공식(swipeDragTf) — translate3d(dx, dy*0.32, 0) rotate(dx*0.06deg)
   function rpApply(dx, dy) {
-    if (reducedMotion()) return;
-    const d = rpDrag;
-    if (d && d.axis === "y") {
-      const effDy = dy < 0 ? dy : Math.min(dy * 0.15, 12); // 아래로 당기면 고무줄 저항
-      const p = Math.min(1, Math.abs(effDy) / RP_SWIPE_TH);
-      rpVis = { dx: dx * 0.08, dy: effDy, rot: rpClamp(dx * 0.02, -4, 4), scale: 1 - p * 0.02, opacity: 1 - p * 0.12 };
-    } else {
-      const adx = Math.abs(dx);
-      const p = Math.min(1, adx / RP_SWIPE_TH);
-      const rot = (dx >= 0 ? 1 : -1) * rpClamp(adx * 0.05, 0, 9);
-      rpVis = { dx, dy: dy * 0.1, rot, scale: 1 - p * 0.025, opacity: 1 - p * 0.14 };
-    }
-    resultPopEl.style.transform = `translate3d(${rpVis.dx.toFixed(2)}px, ${rpVis.dy.toFixed(2)}px, 0) rotate(${rpVis.rot.toFixed(2)}deg) scale(${rpVis.scale.toFixed(3)})`;
-    resultPopEl.style.opacity = rpVis.opacity.toFixed(3);
+    rpVis = { dx, dy };
+    resultPopEl.style.transform = swipeDragTf(dx, dy);
   }
 
   function rpMove(x, y, ev) {
     if (!rpDrag) return;
-    const d = rpDrag, now = Date.now();
+    const d = rpDrag;
     const dx = x - d.x0, dy = y - d.y0;
     d.lx = x; d.ly = y;
-    // 최근 90ms 창 기준 플릭 속도(px/ms)
-    d.samples.push({ t: now, x });
-    while (d.samples.length > 2 && now - d.samples[0].t > 90) d.samples.shift();
-    const s0 = d.samples[0];
-    d.vx = (x - s0.x) / Math.max(1, now - s0.t);
 
     if (!d.axis) {
       const adx = Math.abs(dx), ady = Math.abs(dy);
@@ -2555,50 +2548,57 @@
     if (ev && ev.cancelable) ev.preventDefault(); // WebView 스크롤·pointercancel 가로채기 방지
     rpApply(dx, dy);
 
-    // 임계값 판정: 42px 이상 또는 빠른 플릭(가로 vx ≥ 0.45px/ms · 최소 16px 이동)
+    // 엣지 글로우 = .card와 동일: p = min(1, |dx|/72) · opacity = min(1, p*1.05)
     const adx = Math.abs(dx);
-    const over = d.axis === "x"
-      ? (adx >= RP_SWIPE_TH || (adx >= RP_FLICK_MIN_PX && Math.abs(d.vx) >= RP_FLICK_V)) && adx >= Math.abs(dy) * 0.6
-      : (dy <= -RP_SWIPE_TH && adx < 60);
+    const p = Math.min(1, adx / SWIPE_TH);
+    if (rpGlowYes) rpGlowYes.style.opacity = dx > 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
+    if (rpGlowNo) rpGlowNo.style.opacity = dx < 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
+
+    // 임계값 통과 = .card와 동일: |dx| ≥ 72px (위로 쓱은 dy < -80px && |dx| < 60)
+    const over = d.axis === "x" ? adx >= SWIPE_TH : (dy < -SWIPE_UP_TH && adx < 60);
     if (over !== d.over) {
       d.over = over;
       resultPopEl.classList.toggle("rp-thresh", over);
-      if (over) { haptic(8); playTick(); }
+      if (over) { haptic(8); playTick(); } // .card arm()과 같은 틱
     }
   }
 
   function rpSnapBack() {
     resultPopEl.classList.remove("rp-dragging", "rp-thresh");
+    rpClearGlow();
     if (!resultPopEl.classList.contains("on")) { rpResetVisual(); return; }
+    if (!resultPopEl.style.transform) { rpResetVisual(); return; } // 스크롤 등 이동 없음 → 스프링 생략
     resultPopEl.classList.add("rp-snap");
     resultPopEl.style.transform = ""; resultPopEl.style.opacity = "";
     rpSnapPend = true;
     clearTimeout(rpSnapTimer);
-    rpSnapTimer = setTimeout(() => { // 스프링 복귀가 끝나면 잔여 인라인 스타일 정리
+    rpSnapTimer = setTimeout(() => { // 스프링(280ms)이 끝나면 잔여 인라인 스타일 정리
       resultPopEl.classList.remove("rp-snap");
       if (!rpDrag && !rpAdvancing) { resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; }
       rpSnapPend = false;
-    }, 360);
+    }, SWIPE_SPRING_MS + 20);
   }
 
   function rpEnd() {
     if (!rpDrag) return;
     const d = rpDrag; rpDrag = null;
     resultPopEl.classList.remove("rp-dragging");
+    rpClearGlow();
     if (!resultPopEl.classList.contains("on") || rpAdvancing) { rpResetVisual(); return; }
     const now = Date.now();
     const dx = d.lx - d.x0, dy = d.ly - d.y0;
     const adx = Math.abs(dx);
     const guard = d.skip || (now - resultShownAt) < RP_GUARD_MS; // 결과 직후 스치플릭 무시
-    // 손을 멈춘 뒤 놓았다면(마지막 이동이 90ms 넘게 전) 플릭 속도는 0으로 본다
-    const lastS = d.samples[d.samples.length - 1];
-    const vEnd = lastS && (now - lastS.t) <= 90 ? d.vx : 0;
+    const dt = Math.max(1, now - d.t0);
+    const vx = dx / dt; // .card와 동일한 플릭 속도(px/ms)
     // 세로 스크롤이 필요한 상태(내용 > 컨테이너)면 위 스와이프 넘김은 잠근다(스크롤 충돌 방지) · 좌우 스와이프는 그대로
     const scrollable = rpScrollableNow();
-    const hOver = !guard && d.axis === "x" &&
-      (adx >= RP_SWIPE_TH || (adx >= RP_FLICK_MIN_PX && Math.abs(vEnd) >= RP_FLICK_V)) && adx >= Math.abs(dy) * 0.6;
-    const uOver = !guard && !scrollable && d.axis === "y" && dy <= -RP_SWIPE_TH && adx < 60;
-    if (hOver) advanceFromResult(dx > 0 ? "right" : "left");
+    // .card와 동일한 커밋 판정: dx > 72 || vx > 0.48(우) · dx < -72 || vx < -0.48(좌) · 위로 쓱: dy < -80 && |dx| < 60
+    const side = (dx > 0 && (dx > SWIPE_TH || vx > SWIPE_FLICK_V)) ? "right"
+               : (dx < 0 && (dx < -SWIPE_TH || vx < -SWIPE_FLICK_V)) ? "left" : null;
+    const hOver = !guard && d.axis === "x" && !!side && adx >= Math.abs(dy) * 0.6;
+    const uOver = !guard && !scrollable && d.axis === "y" && dy < -SWIPE_UP_TH && adx < 60;
+    if (hOver) advanceFromResult(side);
     else if (uOver) advanceFromResult("up");
     else rpSnapBack();
   }
