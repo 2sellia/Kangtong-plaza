@@ -303,6 +303,7 @@
   .card.skin-mint { background: linear-gradient(155deg, #0e2e27 0%, #0b1822 100%); border: 1.5px solid #2ee59d; }
   .card.skin-nordic, .pvcard.skin-nordic { background: linear-gradient(145deg, #0b2a3e 0%, #124a45 48%, #2a1b52 100%); border: 1.5px solid #5eead4; }
   .card.skin-rosegold, .pvcard.skin-rosegold { background: linear-gradient(150deg, #3a1d2a 0%, #1d0f17 52%, #3a2418 100%); border: 1.5px solid #ff9ec7; }
+  .card.skin-royal, .pvcard.skin-royal { background: linear-gradient(140deg, #3d2b10 0%, #1d1509 46%, #4a3514 72%, #120f09 100%); border: 1.5px solid #f3d48a; box-shadow: 0 0 0 1px rgba(243,212,138,0.25), 0 14px 30px rgba(0,0,0,0.45), inset 0 0 24px rgba(243,212,138,0.10); }
   .pvcard.skin-gold { background: linear-gradient(155deg, #2d2414 0%, #141008 100%); border: 1.5px solid #e6c27a; }
   .pvcard.skin-holo { background: linear-gradient(145deg, #1f1e47 0%, #112a38 50%, #2a183b 100%); border: 1.5px solid #a78bfa; }
   .pvcard.skin-mint { background: linear-gradient(155deg, #0e2e27 0%, #0b1822 100%); border: 1.5px solid #2ee59d; }
@@ -442,6 +443,11 @@
     border: 1px solid #fff3d0; box-shadow: 0 0 18px rgba(230,194,122,0.6), 0 0 34px rgba(159,240,255,0.35);
   }
   .rp-badge.allclearwon.pop { animation: bonusPop 0.42s cubic-bezier(.2,1.5,.3,1); }
+  .rp-badge.catclearwon {
+    background: linear-gradient(135deg, #d9ffe9, #9ff0ff 48%, #e6c27a); color: #09111f; font-weight: 900;
+    border: 1px solid #eafff4; box-shadow: 0 0 18px rgba(120,240,210,0.55), 0 0 34px rgba(230,194,122,0.35);
+  }
+  .rp-badge.catclearwon.pop { animation: bonusPop 0.42s cubic-bezier(.2,1.5,.3,1); }
   .rp-badge.dailywon {
     background: linear-gradient(135deg, #f6dfa8, #e6c27a); color: #09111f; font-weight: 900;
     border: 1px solid #fff3d0; box-shadow: 0 0 16px rgba(230,194,122,0.5);
@@ -601,6 +607,7 @@
   .sprev { width: 100%; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; border: 1px solid var(--line-soft); }
   .shop-live { background: linear-gradient(160deg, rgba(23,37,68,0.9), rgba(13,21,39,0.95)); border: 1px solid var(--line); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
   .shop-live-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 900; color: var(--gold); }
+  .shop-live-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; }
   .pvcard { border-radius: 20px; padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(155deg, #172544 0%, #0d1527 100%); border: 1px solid var(--line); box-shadow: 0 12px 26px rgba(0,0,0,0.35); }
   .pv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .pv-author { display: flex; align-items: center; gap: 9px; min-width: 0; }
@@ -620,6 +627,20 @@
   .sitem.eq .stamp-prev { border-color: rgba(46,229,157,0.55); }
   .sname { font-size: 12.5px; font-weight: 800; }
   .sprice { font-size: 11px; color: var(--gold); font-weight: 800; }
+  /* ===== r19: v2.0 배심원 등급 카드 ===== */
+  .jury-card { background: linear-gradient(155deg, rgba(24,36,66,0.95), rgba(13,20,38,0.97)); border: 1px solid rgba(230,194,122,0.45); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 0 0 1px rgba(230,194,122,0.08), 0 10px 24px rgba(0,0,0,0.28); }
+  .jury-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; color: var(--gold); }
+  .jury-badge { font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, rgba(230,194,122,0.24), rgba(46,229,157,0.14)); border: 1px solid rgba(230,194,122,0.55); color: #ffe6a8; white-space: nowrap; }
+  .jury-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .jury-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #e6c27a, #ffe6a8 55%, #2ee59d); box-shadow: 0 0 10px rgba(230,194,122,0.5); transition: width 0.3s ease; }
+  .jury-next { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .jury-next b { color: #ffe6a8; }
+  .jury-steps { display: flex; flex-wrap: wrap; gap: 4px; }
+  .jury-step { font-size: 9.5px; font-weight: 800; padding: 3px 6px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); color: var(--muted); white-space: nowrap; }
+  .jury-step.on { background: linear-gradient(135deg, rgba(230,194,122,0.26), rgba(46,229,157,0.16)); border-color: rgba(230,194,122,0.7); color: #ffe6a8; font-weight: 900; }
+  .jury-step.now { box-shadow: 0 0 10px rgba(230,194,122,0.42); }
+  .jury-note { font-size: 10px; font-weight: 700; color: var(--muted); }
+  .jury-note b { color: var(--gold); }
   .title-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .tbadge { border-radius: 14px; padding: 10px; border: 1px solid var(--line-soft); background: rgba(255,255,255,0.03); display: flex; flex-direction: column; gap: 3px; text-align: left; }
   .tbadge.unlocked { border-color: var(--line); background: var(--gold-bg); }
@@ -865,6 +886,7 @@
   }
   .hrec-t { min-width: 40px; min-height: 40px; padding: 0 4px 0 12px; font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
   .hrec-x { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: var(--muted); }
+  .hrec-all { flex-shrink: 0; min-height: 40px; padding: 0 11px; border-radius: 999px; font-size: 11px; font-weight: 800; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px dashed var(--line-soft); white-space: nowrap; }
   .hs-lbl { flex-shrink: 0; align-self: center; font-size: 10.5px; font-weight: 800; color: var(--muted); }
   .title-prog-row { display: flex; align-items: center; gap: 8px; }
   .title-prog-track { flex: 1; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
@@ -877,6 +899,8 @@
   }
   .cc-lbl { flex-shrink: 0; font-size: 10.5px; font-weight: 900; color: var(--muted); white-space: nowrap; }
   .cc-lbl b { color: var(--gold); }
+  .cc-rew { flex-shrink: 0; font-size: 10px; font-weight: 900; color: var(--gold); white-space: nowrap; }
+  .cat-clear.complete .cc-rew { color: #ffe6a8; }
   .cc-track { flex: 1; min-width: 24px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
   .cc-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--yes)); transition: width 0.3s ease; }
   .cc-dots { flex-shrink: 0; display: inline-flex; gap: 4px; }
@@ -901,6 +925,8 @@
   /* 공간이 남으면 가운데 정렬, 내용이 넘치면 위부터 시작해 세로 스크롤(위쪽 '내 선택' 배지가 절대 잘리지 않음) */
   .result-pop > :first-child { margin-top: auto; }
   .result-pop > :last-child { margin-bottom: auto; }
+  /* r20: 320×568처럼 내용이 넘칠 때 flex 자식이 눌려 찌그러지지 않고 그대로 세로 스크롤되게 */
+  .result-pop > * { flex-shrink: 0; }
   .result-pop .mychoice { padding: 8px 15px; font-size: 18px; border-radius: 14px; }
   .result-pop .rp-badges { gap: 5px; }
   .result-pop .rp-badge { padding: 3px 9px; font-size: 11px; }
@@ -1007,6 +1033,7 @@
           <span class="rp-badge combobonus" id="rpComboBadge" style="display:none;">+1 콤보 보너스 🔥</span>
           <span class="rp-badge dailywon" id="rpDailyBadge" style="display:none;">🎉 오늘의 5문제 완주 +5🪙</span>
           <span class="rp-badge allclearwon" id="rpAllClearBadge" style="display:none;">🌟 4방 올클리어 +5🪙</span>
+          <span class="rp-badge catclearwon" id="rpCatClearBadge" style="display:none;">🧩 전 주제 마스터 +5🪙</span>
         </div>
         <p class="rp-q" id="rpQ"></p>
         <div>
@@ -1209,7 +1236,8 @@
     { id: "holo", name: "홀로그램 오로라", price: 10, bg: "linear-gradient(145deg,#1f1e47,#112a38,#2a183b)", bd: "#a78bfa", lbl: "🌌 HOLO" },
     { id: "mint", name: "사이버 에메랄드", price: 8, bg: "linear-gradient(155deg,#0e2e27,#0b1822)", bd: "#2ee59d", lbl: "💚 MINT" },
     { id: "nordic", name: "노르딕 오로라", price: 14, bg: "linear-gradient(145deg,#0b2a3e,#124a45 48%,#2a1b52)", bd: "#5eead4", lbl: "🌌 NORDIC" },
-    { id: "rosegold", name: "로즈 골드 벨벳", price: 16, bg: "linear-gradient(150deg,#3a1d2a,#1d0f17 52%,#3a2418)", bd: "#ff9ec7", lbl: "🌹 ROSE" }
+    { id: "rosegold", name: "로즈 골드 벨벳", price: 16, bg: "linear-gradient(150deg,#3a1d2a,#1d0f17 52%,#3a2418)", bd: "#ff9ec7", lbl: "🌹 ROSE" },
+    { id: "royal", name: "로열 샴페인 v2.0", price: 20, bg: "linear-gradient(140deg,#3d2b10,#1d1509 46%,#4a3514 72%,#120f09)", bd: "#f3d48a", lbl: "👑 ROYAL" }
   ];
   const SHOP_AVATARS = [
     { id: "🙂", name: "기본 스마일", price: 0 }, { id: "🦊", name: "여우 판사", price: 4 },
@@ -1224,7 +1252,8 @@
   const SHOP_STAMPS = [
     { id: "rect", name: "클래식 사각", price: 0, lbl: "RECT" },
     { id: "circle", name: "인감 원형", price: 5, lbl: "인감 ●" },
-    { id: "gold", name: "골드 엠블럼", price: 8, lbl: "★ VIP" }
+    { id: "gold", name: "골드 엠블럼", price: 8, lbl: "★ VIP" },
+    { id: "crown", name: "크라운 쉴드", price: 10, lbl: "👑 크라운" }
   ];
 
   const TITLE_DEFS = [
@@ -1242,7 +1271,10 @@
     { id: "shop_master", name: "꾸미기 마스터", ico: "💎", cond: "꾸미기 아이템 5개 보유", check: s => s.owned >= 5 },
     { id: "chatter", name: "질문 수다쟁이", ico: "💭", cond: "질문 3개 올리기", check: s => s.posts >= 3 },
     { id: "voter30", name: "성실 투표러", ico: "⚡", cond: "투표 30회 달성", check: s => s.votes >= 30 },
-    { id: "voter50", name: "반백의 배심원", ico: "🏆", cond: "투표 50회 달성", check: s => s.votes >= 50 }
+    { id: "voter50", name: "반백의 배심원", ico: "🏆", cond: "투표 50회 달성", check: s => s.votes >= 50 },
+    { id: "voter100", name: "백전 배심원", ico: "👑", cond: "투표 100회 달성", check: s => s.votes >= 100 },
+    { id: "coin_king", name: "전설의 코인왕", ico: "💎", cond: "누적 100🪙 적립", check: s => s.coinsTotal >= 100 },
+    { id: "topic_master", name: "토픽 마스터", ico: "🧩", cond: "5개 주제 전부 완주", check: s => s.catAll }
   ];
 
   const SEED_CARDS = [
@@ -1341,7 +1373,31 @@
     { id: "s93", cat: "인간관계", age: "30대", icon: "📝", author: "추천서고민", title: "고민 해결사", ago: "9분 전", q: "친구가 우리 회사에 지원했다. 추천서를 써 준다?", sub: "친구는 실력이 있음. 내가 추천인으로 이름을 올리면 책임이 생김.", noLbl: "못 써 준다", yesLbl: "써 준다", yes: 526, no: 344, split: { "10대": 56, "20대": 58, "30대": 53, "40대+": 47 }, comments: [{ a: "익명_분당", title: "열혈 답변왕", side: "yes", t: "친구가 붙으면 나도 좋고, 결과는 면접 몫이에요." }] },
     { id: "s94", cat: "일상", age: "40대+", icon: "📺", author: "부모님TV", title: "신입 배심원", ago: "5분 전", q: "부모님 댁 TV를 20년 만에 바꿔 드린다. 150만 원 대형 vs 70만 원 중형?", sub: "부모님은 '지금 거 좋다'고 하심. 거실은 20평대.", noLbl: "70만 원", yesLbl: "150만 원", yes: 498, no: 439, split: { "10대": 54, "20대": 50, "30대": 46, "40대+": 43 }, comments: [{ a: "익명_대구", title: "질문 메이커", side: "yes", t: "크게 보시는 게 눈에도 좋아요. 한 번 사면 10년 씁니다." }] },
     { id: "s95", cat: "직장", age: "40대+", icon: "🏥", author: "검진예약3개월", title: "동네 대법관", ago: "7분 전", q: "3개월 기다린 건강검진 날이다. 팀이 바쁜 걸 아는데 그래도 간다?", sub: "이번 주 마감이 몰려 있음. 연차를 반나절 써야 함.", noLbl: "다음 주로", yesLbl: "다녀온다", yes: 618, no: 297, resolved: "yes", split: { "10대": 65, "20대": 63, "30대": 58, "40대+": 54 }, comments: [{ a: "익명_판교", title: "촉 신내림", side: "yes", t: "검진은 미룰수록 비싸집니다. 팀엔 미리 말씀드리고 다녀오세요." }] },
-    { id: "s96", cat: "일상", age: "40대+", icon: "🥾", author: "등산약속", title: "꾸미기 장인", ago: "9분 전", q: "자녀가 '같이 등산 가자'고 한다. 내 무릎이 좋지 않다. 그래도 간다?", sub: "왕복 4시간 코스. 자녀는 오랜만에 시간이 났음.", noLbl: "다음에", yesLbl: "간다", yes: 654, no: 289, resolved: "yes", split: { "10대": 62, "20대": 60, "30대": 55, "40대+": 50 }, comments: [{ a: "익명_제주", title: "고민 해결사", side: "yes", t: "짧은 코스로 바꾸자고 해요. 같이 걷는 시간이 목적이니까요." }] }
+    { id: "s96", cat: "일상", age: "40대+", icon: "🥾", author: "등산약속", title: "꾸미기 장인", ago: "9분 전", q: "자녀가 '같이 등산 가자'고 한다. 내 무릎이 좋지 않다. 그래도 간다?", sub: "왕복 4시간 코스. 자녀는 오랜만에 시간이 났음.", noLbl: "다음에", yesLbl: "간다", yes: 654, no: 289, resolved: "yes", split: { "10대": 62, "20대": 60, "30대": 55, "40대+": 50 }, comments: [{ a: "익명_제주", title: "고민 해결사", side: "yes", t: "짧은 코스로 바꾸자고 해요. 같이 걷는 시간이 목적이니까요." }] },
+    { id: "s97", cat: "소비", age: "10대", icon: "🎮", author: "오락실앞", title: "신입 배심원", ago: "3분 전", q: "친구가 '신상 게임 스킨 반값 세일'이라며 같이 사자고 한다. 2만 원, 지른다?", sub: "이번 주 용돈이 3만 원 남음. 다음 주까지 학교 매점은 참아야 함.", noLbl: "안 산다", yesLbl: "산다", yes: 487, no: 505, split: { "10대": 56, "20대": 51, "30대": 44, "40대+": 37 }, comments: [{ a: "익명_일산", title: "열혈 답변왕", side: "no", t: "반값이어도 안 쓰면 0원! 다음 시즌에 또 나와요." }] },
+    { id: "s98", cat: "카톡/연애", age: "10대", icon: "📚", author: "숙제핑계", title: "신입 배심원", ago: "5분 전", q: "좋아하는 애가 밤 10시에 '내일 숙제 뭐야?'라고 카톡했다. '같이 하자'고 보낸다?", sub: "숙제는 진짜 궁금한 것 같고, 내일 발표 준비도 같이 해야 함.", noLbl: "그냥 알려준다", yesLbl: "같이 하자고", yes: 512, no: 438, split: { "10대": 60, "20대": 53, "30대": 42, "40대+": 33 }, comments: [{ a: "익명_송파", title: "촉 신내림", side: "yes", t: "숙제 핑계일 수도 있어요! 자연스럽게 같이 할 이유가 생겼네요." }] },
+    { id: "s99", cat: "직장", age: "10대", icon: "🏪", author: "편의점야간", title: "질문 메이커", ago: "7분 전", q: "야간 알바 중 친구가 와서 '야식 하나만 계산해 줘'라고 농담한다. 그냥 계산해 준다?", sub: "사장님은 CCTV로 볼 수 있고, 시급은 1만 원. 친구는 진짜 배고파 보임.", noLbl: "안 된다", yesLbl: "계산해 준다", yes: 318, no: 671, resolved: "no", split: { "10대": 30, "20대": 33, "30대": 27, "40대+": 20 }, comments: [{ a: "익명_대전", title: "동네 대법관", side: "no", t: "CCTV 앞이면 더 안 돼요. 내 돈으로 사 주세요." }] },
+    { id: "s100", cat: "소비", age: "20대", icon: "🪑", author: "자취첫달", title: "신입 배심원", ago: "4분 전", q: "자취방에 쓸 의자 8만 원짜리 vs 3만 원짜리. 허리 아픈 게 고민돼서 8만 원 지른다?", sub: "하루 6시간은 앉아 있음. 지금은 책상 의자 대신 수납함에 앉아 있음.", noLbl: "3만 원", yesLbl: "8만 원", yes: 561, no: 438, split: { "10대": 44, "20대": 53, "30대": 57, "40대+": 61 }, comments: [{ a: "익명_마포", title: "열혈 답변왕", side: "yes", t: "허리값은 나중에 병원비로 두 배 나와요. 지금 쓰세요." }] },
+    { id: "s101", cat: "카톡/연애", age: "20대", icon: "💬", author: "단체방모임", title: "신입 배심원", ago: "6분 전", q: "썸 타는 상대가 '주말에 친구들 모임 오라'고 한다. 아직 안 사귀었는데 간다?", sub: "상대 친구들을 다 처음 봄. '애인이냐'고 물어볼까 봐 부담스러움.", noLbl: "다음에", yesLbl: "간다", yes: 502, no: 461, split: { "10대": 55, "20대": 49, "30대": 42, "40대+": 35 }, comments: [{ a: "익명_신촌", title: "고민 해결사", side: "no", t: "둘만 보는 자리부터 하나 만드는 게 낫지 않을까요." }] },
+    { id: "s102", cat: "직장", age: "20대", icon: "📅", author: "인턴마감주", title: "질문 메이커", ago: "8분 전", q: "금요일 밤 10시, 사수가 '주말에 급하게 도와줄 수 있어?'라고 한다. 나간다?", sub: "입사 2개월 차. 주말 약속은 잡혀 있지만 눈치 보임.", noLbl: "못 나간다", yesLbl: "나간다", yes: 341, no: 628, resolved: "no", split: { "10대": 37, "20대": 32, "30대": 29, "40대+": 23 }, comments: [{ a: "익명_역삼", title: "열혈 답변왕", side: "no", t: "한 번 나가면 계속 불려요. 사정 말하고 정중히 거절하세요." }] },
+    { id: "s103", cat: "소비", age: "30대", icon: "☕", author: "커피구독", title: "꾸미기 장인", ago: "5분 전", q: "매일 사 먹던 카페 커피값 월 9만 원. 집에 커피머신 25만 원 들여서 끊는다?", sub: "출근길 5분 여유가 필요하고, 설거지 귀찮음. 3개월이면 본전.", noLbl: "계속 산다", yesLbl: "머신 산다", yes: 519, no: 477, split: { "10대": 41, "20대": 48, "30대": 54, "40대+": 57 }, comments: [{ a: "익명_강남", title: "동네 대법관", side: "yes", t: "3개월이면 본전이면 사세요. 대신 설거지는 미리 각오." }] },
+    { id: "s104", cat: "인간관계", age: "30대", icon: "🎁", author: "동기결혼식", title: "고민 해결사", ago: "7분 전", q: "10년 지기 친구가 '내 결혼식 사회 봐 줄래?'라고 한다. 떨려도 맡는다?", sub: "사람 많은 자리는 익숙하지 않음. 친구는 나 아니면 안 된다고 함.", noLbl: "정중히 거절", yesLbl: "맡는다", yes: 583, no: 412, split: { "10대": 47, "20대": 54, "30대": 58, "40대+": 55 }, comments: [{ a: "익명_분당", title: "촉 신내림", side: "yes", t: "연습 한 번이면 충분해요. 친구 평생 추억이 됩니다." }] },
+    { id: "s105", cat: "직장", age: "30대", icon: "📋", author: "팀장오전", title: "동네 대법관", ago: "9분 전", q: "내가 만든 기획안이 팀 회의에서 좋은 반응을 얻었다. 내 이름을 따로 말한다?", sub: "회의 중 팀장이 '우리 팀 아이디어'라고 소개함. 상사가 내 이름을 깜빡함.", noLbl: "그냥 넘긴다", yesLbl: "농담처럼 말한다", yes: 612, no: 389, split: { "10대": 56, "20대": 58, "30대": 51, "40대+": 49 }, comments: [{ a: "익명_판교", title: "열혈 답변왕", side: "yes", t: "'제가 밤새 짠 건데요 ㅋㅋ' 한마디면 분위기 좋게 끝나요." }] },
+    { id: "s106", cat: "카톡/연애", age: "40대+", icon: "💐", author: "결혼기념일", title: "신입 배심원", ago: "6분 전", q: "배우자가 올해 결혼기념일을 깜빡한 것 같다. 내가 먼저 예약해 둔다?", sub: "지는 꼴이 아깝지만 저녁은 평소보다 좀 화려하게 먹고 싶음.", noLbl: "그냥 넘긴다", yesLbl: "내가 예약", yes: 497, no: 462, split: { "10대": 52, "20대": 55, "30대": 51, "40대+": 44 }, comments: [{ a: "익명_제주", title: "촉 신내림", side: "yes", t: "기념일은 이기고 지는 게 아니에요. 웃으면서 예약하는 게 정답." }] },
+    { id: "s107", cat: "인간관계", age: "40대+", icon: "📱", author: "학부모단톡", title: "고민 해결사", ago: "8분 전", q: "학부모 단톡방에 매일 아침 인사·생일 축하가 올라온다. 똑같이 답장한다?", sub: "나만 안 보내면 어색할 것 같음. 50명 넘는 단톡방.", noLbl: "조용히 지킨다", yesLbl: "같이 보낸다", yes: 442, no: 521, split: { "10대": 34, "20대": 39, "30대": 47, "40대+": 56 }, comments: [{ a: "익명_일산", title: "열혈 답변왕", side: "no", t: "생일 축하만 챙겨도 충분해요. 매일 인사는 지치기 마련." }] },
+    { id: "s108", cat: "일상", age: "40대+", icon: "🚗", author: "장보러가는길", title: "꾸미기 장인", ago: "10분 전", q: "동네 마트 고기 할인 날인데 주차장이 만차다. 20분 걸려도 주차장에서 기다린다?", sub: "걸어서 15분 거리, 장바구니 무게 있음. 할인은 오늘 하루만.", noLbl: "그냥 걷는다", yesLbl: "기다린다", yes: 458, no: 511, split: { "10대": 45, "20대": 48, "30대": 52, "40대+": 55 }, comments: [{ a: "익명_대구", title: "질문 메이커", side: "no", t: "20분 기다릴 바엔 걸어서 가는 게 뼈에 좋아요." }] },
+    { id: "s109", cat: "일상", age: "10대", icon: "🛏️", author: "아침전투", title: "신입 배심원", ago: "3분 전", q: "알람을 10분마다 5개 맞춰 놨다. 한 번만 더 자고 싶은 아침, 또 눕는다?", sub: "첫 차는 이미 놓쳤고, 지각하면 벌점 1점. 부모님은 아직 주무심.", noLbl: "바로 일어난다", yesLbl: "한 번만 더", yes: 512, no: 461, split: { "10대": 55, "20대": 50, "30대": 42, "40대+": 35 }, comments: [{ a: "익명_일산", title: "열혈 답변왕", side: "no", t: "한 번만 더 자면 10분이 아니라 30분이 돼요 ㅋㅋ" }] },
+    { id: "s110", cat: "인간관계", age: "10대", icon: "🎒", author: "짝꿍체인지", title: "신입 배심원", ago: "5분 전", q: "새 학기 자리 바꾸기에서 친한 친구랑 떨어졌다. 선생님께 자리 바꿈을 부탁한다?", sub: "옆자리 애는 아직 말 한마디 안 섞어 봄. 친구는 '한 번 말해 보자'고 함.", noLbl: "그냥 앉는다", yesLbl: "부탁해 본다", yes: 438, no: 489, split: { "10대": 52, "20대": 45, "30대": 37, "40대+": 29 }, comments: [{ a: "익명_송파", title: "고민 해결사", side: "no", t: "옆자리 애랑 친해지면 일석이조예요. 한 달만 견뎌 보세요." }] },
+    { id: "s111", cat: "소비", age: "10대", icon: "🍰", author: "생일파티준비", title: "질문 메이커", ago: "7분 전", q: "친구 생일 케이크를 3만 원짜리로 살지, 1만 5천 원짜리로 살지 고민된다. 비싼 걸 산다?", sub: "친구 다섯이서 3천 원씩 모았고, 내가 나머지를 보태야 함.", noLbl: "가성비 케이크", yesLbl: "3만 원 케이크", yes: 469, no: 501, split: { "10대": 42, "20대": 47, "30대": 52, "40대+": 56 }, comments: [{ a: "익명_대전", title: "열혈 답변왕", side: "no", t: "케이크보다 같이 찍는 사진이 더 기억에 남아요." }] },
+    { id: "s112", cat: "일상", age: "20대", icon: "🌀", author: "세탁기앞", title: "신입 배심원", ago: "4분 전", q: "빨래를 돌려 놨는데 깜빡하고 밖에 못 널었다. 3일째 그대로 둔다 vs 빨래방 간다?", sub: "이미 퀴퀴한 냄새. 오늘은 약속이 있어서 시간이 2시간밖에 없음.", noLbl: "빨래방 간다", yesLbl: "그냥 쓴다", yes: 431, no: 502, split: { "10대": 48, "20대": 41, "30대": 44, "40대+": 47 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "냄새는 안 빠져요. 2시간이면 빨래방 한 번 다녀오기 충분." }] },
+    { id: "s113", cat: "인간관계", age: "20대", icon: "🧾", author: "회식정산", title: "동네 대법관", ago: "6분 전", q: "회식 1/N 정산에서 친구가 '나 술 안 마셨으니 빼 줘'라고 한다. 빼 준다?", sub: "8명이 나눠 1인당 4만 원. 친구는 콜라 두 잔 마시고 먼저 갔음.", noLbl: "똑같이 낸다", yesLbl: "빼 준다", yes: 398, no: 553, split: { "10대": 52, "20대": 47, "30대": 41, "40대+": 36 }, comments: [{ a: "익명_신촌", title: "열혈 답변왕", side: "no", t: "안 마신 만큼 계산서에서 빼 달라고 하면 돼요. 1/N은 보통 다 냄." }] },
+    { id: "s114", cat: "카톡/연애", age: "20대", icon: "📞", author: "첫통화전", title: "신입 배심원", ago: "8분 전", q: "소개팅 상대가 문자로만 대화하다 '오늘 전화해도 돼?'라고 한다. 받는다?", sub: "만난 지 3일. 문자는 잘 통하는데 목소리로는 한 번도 안 해 봄.", noLbl: "문자로 하자", yesLbl: "받는다", yes: 601, no: 372, resolved: "yes", split: { "10대": 58, "20대": 63, "30대": 51, "40대+": 43 }, comments: [{ a: "익명_신촌", title: "촉 신내림", side: "yes", t: "전화 한 번이면 훨씬 빨리 친해져요. 5분만 해도 돼요." }] },
+    { id: "s115", cat: "일상", age: "30대", icon: "🧊", author: "냉장고정리", title: "신입 배심원", ago: "5분 전", q: "냉장고에 유통기한 3일 지난 반찬이 보인다. 냄새는 안 나는데 버린다?", sub: "어제까지 먹던 건데 조금 남음. 버리기 아깝고 배탈 나면 병원비.", noLbl: "버린다", yesLbl: "데워 먹는다", yes: 372, no: 604, resolved: "no", split: { "10대": 40, "20대": 44, "30대": 38, "40대+": 33 }, comments: [{ a: "익명_강남", title: "열혈 답변왕", side: "no", t: "병원비가 반찬값의 100배예요. 버리세요." }] },
+    { id: "s116", cat: "직장", age: "30대", icon: "🖥️", author: "재택협상중", title: "질문 메이커", ago: "7분 전", q: "회사가 주 2회 출근을 주 4회로 바꿨다. 이 조건 그대로 다니기로 한다?", sub: "집이 편하지만 이직할 자신도 있음. 사람들이 다들 불만을 얘기 중.", noLbl: "이직 준비한다", yesLbl: "그대로 다닌다", yes: 449, no: 518, split: { "10대": 36, "20대": 44, "30대": 47, "40대+": 52 }, comments: [{ a: "익명_판교", title: "동네 대법관", side: "no", t: "불만 있으면 말해 보세요. 그냥 나가면 손해 보는 건 나예요." }] },
+    { id: "s117", cat: "인간관계", age: "30대", icon: "🍼", author: "육아맞춤", title: "고민 해결사", ago: "9분 전", q: "친구 부부가 '주말에 우리 애 좀 봐 줄래?'라고 한다. 토요일 저녁 약속이 있다. 봐 준다?", sub: "한 번 봐 주면 계속 부탁할 것 같음. 친구는 정말 급한 사정.", noLbl: "약속 있다", yesLbl: "봐 준다", yes: 483, no: 476, split: { "10대": 44, "20대": 50, "30대": 53, "40대+": 49 }, comments: [{ a: "익명_분당", title: "열혈 답변왕", side: "no", t: "한 번은 괜찮아도 습관이 되면 힘들어요. 대신 대안을 알려 주세요." }] },
+    { id: "s118", cat: "소비", age: "40대+", icon: "🛠️", author: "보일러교체", title: "동네 대법관", ago: "6분 전", q: "20년 쓴 보일러에서 소음이 난다. 수리 15만 원 vs 교체 120만 원. 일단 수리한다?", sub: "수리 기사는 '2년 더 가면 다행'이라고 함. 이번 겨울은 버텨야 함.", noLbl: "일단 수리", yesLbl: "바로 교체", yes: 512, no: 461, resolved: "yes", split: { "10대": 48, "20대": 51, "30대": 54, "40대+": 57 }, comments: [{ a: "익명_대구", title: "질문 메이커", side: "yes", t: "수리비 15만 원이면 교체하는 게 낫습니다. 겨울에 고장 나면 더 비싸요." }] },
+    { id: "s119", cat: "직장", age: "40대+", icon: "📊", author: "연말평가앞", title: "열혈 답변왕", ago: "8분 전", q: "후배가 실적을 내 이름으로 올려도 된다고 했지만, 내가 짠 게 80%다. 이름을 밝힌다?", sub: "팀 성과는 잘 나옴. 조용히 있으면 윗선은 후배가 한 줄 안다.", noLbl: "조용히 지킨다", yesLbl: "이름을 밝힌다", yes: 447, no: 508, split: { "10대": 45, "20대": 48, "30대": 52, "40대+": 55 }, comments: [{ a: "익명_일산", title: "촉 신내림", side: "yes", t: "'같이 한 거라 잘됐다'고 한마디만 해도 충분히 전달돼요." }] },
+    { id: "s120", cat: "카톡/연애", age: "40대+", icon: "🎤", author: "부부노래방", title: "신입 배심원", ago: "10분 전", q: "배우자가 '오늘 끝나고 2차 가자'고 한다. 내일 아침 일찍 일어나야 하는데 따라간다?", sub: "친구 부부도 같이 감. 분위기 좋아서 혼자 빠지면 어색함.", noLbl: "먼저 귀가", yesLbl: "같이 간다", yes: 489, no: 472, split: { "10대": 47, "20대": 51, "30대": 49, "40대+": 45 }, comments: [{ a: "익명_제주", title: "열혈 답변왕", side: "no", t: "'내일 일찍 나가야 해서' 한마디면 돼요. 배우자도 이해해요." }] }
   ];
 
   // 기존 6개 키는 그대로 유지하고, 컴플라이언스용 키 3종을 추가한다.
@@ -1373,6 +1429,9 @@
   if (typeof meta.comboBonus !== "number") meta.comboBonus = 0;
   if (typeof meta.allClearClaimed !== "boolean") meta.allClearClaimed = false;
   if (!Array.isArray(meta.recentSearch)) meta.recentSearch = []; // r14 최근 검색어 최대 4개 — 기존 sseuk3_meta 안에만 저장(새 키 없음)
+  if (typeof meta.allCatClaimed !== "boolean") meta.allCatClaimed = false; // r17 주제 5/5 올클리어 보상 1회 지급
+  if (["default", "popular", "close"].indexOf(meta.feedSort) < 0) meta.feedSort = "default"; // r18 피드 정렬 선택 기억
+  if (typeof meta.coinsEarned !== "number") meta.coinsEarned = Math.max(0, Number(meta.coins) || 0); // r19 누적 적립 코인(전설의 코인왕)
   let shop = ld(LS_S, { skins: ["default"], eqSkin: "default", avatars: ["🙂"], eqAvatar: "🙂", frames: ["default"], eqFrame: "default", stamps: ["rect"], eqStamp: "rect" });
 
   let activeRoom = "전체";
@@ -1385,7 +1444,7 @@
   let combo = 0, bestCombo = 0;
   let hotFilter = "all";         // feed filter: all | mine | close
   let hotSearch = "";            // 피드 키워드 검색어 (세션)
-  let hotSort = "default";       // r16 피드 정렬: default | popular | close (세션)
+  let hotSort = meta.feedSort;   // r16~18 피드 정렬: default | popular | close (meta.feedSort에 기억)
   let titleFilter = "all";       // r15 칭호 필터: all | unlocked | locked (세션)
   let holdMode = false;          // r14 패스한 카드 보류함 모드 (세션)
   let recentTimer = null;        // r14 최근 검색어 저장 디바운스
@@ -1733,6 +1792,32 @@
     });
   }
   const isAllClear = () => { const st = ageRoomStatus(); return st.length > 0 && st.every(r => r.cleared); };
+  // r17: 5개 주제(카테고리) 전부 완주 — 패스/보류함과 무관하게 '전체 방' 기준 남은 카드 0장
+  function catRoomStatus() {
+    return CATS.slice(1).map(c => {
+      const scoped = getScopeCards("전체", c);
+      const left = scoped.filter(x => !votes[x.id]).length;
+      return { c, scoped: scoped.length, left, cleared: scoped.length > 0 && left === 0 };
+    });
+  }
+  const isCatAllClear = () => { const st = catRoomStatus(); return st.length > 0 && st.every(x => x.cleared); };
+  // r19: v2.0 배심원 등급 (총 투표 수 기준 5단계)
+  const JURY_TIERS = [
+    { id: "bronze", name: "브론즈", ico: "🥉", min: 0 },
+    { id: "silver", name: "실버", ico: "🥈", min: 10 },
+    { id: "gold", name: "골드", ico: "🥇", min: 30 },
+    { id: "platinum", name: "플래티넘", ico: "💠", min: 50 },
+    { id: "diamond", name: "다이아", ico: "💎", min: 100 }
+  ];
+  function juryTierOf(n) {
+    let idx = 0;
+    for (let i = 0; i < JURY_TIERS.length; i++) if (n >= JURY_TIERS[i].min) idx = i;
+    const tier = JURY_TIERS[idx], next = JURY_TIERS[idx + 1] || null;
+    const remain = next ? Math.max(0, next.min - n) : 0;
+    const span = next ? (next.min - tier.min) : 1;
+    const pct = next ? Math.max(0, Math.min(100, Math.round(((n - tier.min) / span) * 100))) : 100;
+    return { idx, tier, next, remain, pct };
+  }
   const roomLabel = (room = activeRoom, cat = activeCat) => room === "전체" ? (cat === "전체" ? "전체 핫방" : `${cat} 방`) : `${room} 방`;
   const frameCls = id => (SHOP_FRAMES.find(x => x.id === id) || {}).cls || "";
 
@@ -1752,7 +1837,7 @@
     let majHits = 0;
     votedCards.forEach(c => { const cnt = getCounts(c); const maj = cnt.yes >= cnt.no ? "yes" : "no"; if (votes[c.id] === maj) majHits++; });
     const majPct = votedCards.length ? Math.round((majHits / votedCards.length) * 100) : 0;
-    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear() };
+    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear() };
     const unlocked = TITLE_DEFS.filter(t => t.check(base)).length;
     return { ...base, votedN: votedCards.length, yesN, noN, yesPct, topCat, topCatN, majPct, unlocked, titleTotal: TITLE_DEFS.length };
   }
@@ -1807,21 +1892,22 @@
   function renderLobby() {
     // 이미 4방이 다 완주된 상태로 로비에 들어온 경우(숨김/차단 등 투표 외 경로 포함)도 1회만 지급
     if (!meta.allClearClaimed && isAllClear()) {
-      meta.allClearClaimed = true; meta.coins += 5; sv(LS_M, meta); updateHeader();
+      meta.allClearClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; sv(LS_M, meta); updateHeader();
       setTimeout(() => toast("🌟 4방 올클리어! +5🪙 · 🌟 [올라운더] 칭호 해금!"), 80);
     }
     const acSt = ageRoomStatus();
     const acDone = acSt.filter(r => r.cleared).length;
     const acAll = acDone === AGE_ROOMS.length;
     const acClaimed = !!meta.allClearClaimed;
-    // r16: 카테고리별 올클리어 미니 트래커 (전체 방 기준 주제 5개 완주 N/5)
-    const catSt = CATS.slice(1).map(c => {
-      const scoped = getScopeCards("전체", c).length;
-      const left = getQueue("전체", c).length;
-      return { c, scoped, left, cleared: scoped > 0 && left === 0 };
-    });
+    // r16~17: 카테고리별 올클리어 미니 트래커 (전체 방 기준 주제 5개 완주 N/5) + 5/5 보상 1회 지급
+    const catSt = catRoomStatus();
     const catDone = catSt.filter(x => x.cleared).length;
-    const catAll = catDone === catSt.length;
+    const catAll = catSt.length > 0 && catDone === catSt.length;
+    if (!meta.allCatClaimed && catAll) {
+      meta.allCatClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; sv(LS_M, meta); updateHeader();
+      setTimeout(() => toast("🧩 전 주제 마스터! +5🪙 · 🧩 [토픽 마스터] 칭호 해금!"), 80);
+    }
+    const catClaimed = !!meta.allCatClaimed;
     const d = Math.min(5, meta.dailyDone);
     const dailyDone = !!meta.dailyClaimed || d >= 5;
     const pips = Array.from({ length: 5 }, (_, i) => `<i class="daily-pip ${i < d ? "on" : ""}"></i>`).join("");
@@ -1871,9 +1957,10 @@
         }).join("")}
       </div>
       <div class="sec-h" style="margin-top:4px;">주제별 바로 입장 <span>클릭 한 번!</span></div>
-      <div class="cat-clear ${catAll ? "complete" : ""}" id="catClearTracker" data-done="${catDone}" data-total="${catSt.length}" aria-label="주제 완주 ${catDone}/${catSt.length}">
+      <div class="cat-clear ${catAll ? "complete" : ""}" id="catClearTracker" data-done="${catDone}" data-total="${catSt.length}" data-claimed="${catClaimed ? "1" : "0"}" aria-label="주제 완주 ${catDone}/${catSt.length}">
         <span class="cc-lbl">🧩 주제 완주 <b>${catDone}/${catSt.length}</b></span>
         <div class="cc-track"><div class="cc-fill" style="width:${Math.round((catDone / catSt.length) * 100)}%"></div></div>
+        <span class="cc-rew" id="catRew">${catClaimed ? "보상 완료 ✓" : "+5🪙"}</span>
         <span class="cc-dots" aria-hidden="true">${catSt.map(x => `<i class="cc-dot ${x.cleared ? "done" : ""}" data-cat-clear="${esc(x.c)}">${x.cleared ? "✓" : ""}</i>`).join("")}</span>
       </div>
       <div class="cat-lobby-row">
@@ -2215,16 +2302,20 @@
     }
     votes[card.id] = side; history.push(card.id);
     meta.coins += 1; meta.dailyDone += 1;
+    meta.coinsEarned = (meta.coinsEarned || 0) + 1; // r19 누적 적립 코인
     let bonus = false;
-    if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.dailyClaimed = true; bonus = true; }
+    if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; meta.dailyClaimed = true; bonus = true; }
     // 4방 올클리어 챌린지: 4개 나이대 방이 모두 완주되면 1회만 +5🪙 + 🌟 올라운더 칭호(되돌리기·재입장·다시보기 재수급 차단)
     let allClearPay = 0;
-    if (!meta.allClearClaimed && isAllClear()) { meta.allClearClaimed = true; meta.coins += 5; allClearPay = 5; }
-    if (allClearPay) goldBurst(cx, cy, true);
+    if (!meta.allClearClaimed && isAllClear()) { meta.allClearClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; allClearPay = 5; }
+    // r17: 주제 5/5 올클리어(전 주제 마스터) — 1회만 +5🪙 + 🧩 토픽 마스터
+    let catClearPay = 0;
+    if (!meta.allCatClaimed && isCatAllClear()) { meta.allCatClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; catClearPay = 5; }
+    if (allClearPay || catClearPay) goldBurst(cx, cy, true);
     else if (bonus && !comboBonus) goldBurst(cx, cy, false);
     if (comboBonus) {
       roomBestBonus = milestone; roomBonusBest[roomKey()] = milestone;
-      meta.coins += comboPay; meta.comboBonus = (meta.comboBonus || 0) + 1;
+      meta.coins += comboPay; meta.coinsEarned = (meta.coinsEarned || 0) + comboPay; meta.comboBonus = (meta.comboBonus || 0) + 1;
     }
     sv(LS_V, votes); sv(LS_M, meta); updateHeader();
     const gotAnswerKing = Object.keys(votes).length === 5;
@@ -2237,10 +2328,11 @@
       else toast(`${head} 콤보 보너스 +${comboPay}🪙!`);
     }
     if (allClearPay) toast(`🌟 4방 올클리어! +5🪙 · 🌟 [올라운더] 칭호 해금!`);
-    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier), 400);
+    if (catClearPay) toast(`🧩 전 주제 마스터! +5🪙 · 🧩 [토픽 마스터] 칭호 해금!`);
+    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay), 400);
   }
 
-  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "") {
+  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0) {
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
     const myPct = side === "yes" ? yesPct : noPct;
@@ -2308,6 +2400,12 @@
       ab.classList.remove("pop");
       if (allClearPay) { void ab.offsetWidth; ab.classList.add("pop"); }
     }
+    const cbz = document.getElementById("rpCatClearBadge");
+    if (cbz) {
+      cbz.style.display = catClearPay ? "inline-block" : "none";
+      cbz.classList.remove("pop");
+      if (catClearPay) { void cbz.offsetWidth; cbz.classList.add("pop"); }
+    }
     document.getElementById("rpNextBtn").textContent = getQueue().length === 0 ? "완주 결과 보기 🎉" : "다음 질문 →";
     const hint = document.getElementById("rpSwipeHint");
     if (hint) hint.textContent = getQueue().length === 0 ? "← → 스와이프로 완주 결과 보기" : "← → 스와이프로 다음 질문";
@@ -2315,7 +2413,7 @@
     const rpBox = document.getElementById("resultPop");
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
-    if (bonus && !allClearPay) toast("🎉 오늘의 5문제 완주! 보너스 +5🪙!");
+    if (bonus && !allClearPay && !catClearPay) toast("🎉 오늘의 5문제 완주! 보너스 +5🪙!");
   }
   const hideResult = () => { document.getElementById("resultPop").classList.remove("on", "out-left", "out-right", "out-up"); };
   document.getElementById("rpNextBtn").onclick = () => { hideResult(); renderDeck(); };
@@ -2378,7 +2476,7 @@
   document.getElementById("btnSound").onclick = () => { meta.sound = meta.sound === false; sv(LS_M, meta); updateHeader(); toast(meta.sound ? "효과음 ON 🔊" : "효과음 OFF 🔇"); };
   document.getElementById("btnNo").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "no"); };
   document.getElementById("btnYes").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "yes"); };
-  function undoLastVote() { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.coins = Math.max(0, meta.coins - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요!"); }
+  function undoLastVote() { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.coins = Math.max(0, meta.coins - 1); meta.coinsEarned = Math.max(0, (meta.coinsEarned || 0) - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요!"); }
   document.getElementById("btnUndo").onclick = undoLastVote;
   document.getElementById("btnPass").onclick = () => {
     if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; }
@@ -2443,7 +2541,7 @@
   function recentChipsHTML() {
     const rec = (meta.recentSearch || []).slice(0, 4);
     if (!rec.length) return "";
-    return `<div class="hrecent" id="hotRecent" role="group" aria-label="최근 검색어"><span class="hrecent-lbl">최근 검색</span>${rec.map(t => `<span class="hrec-chip"><button class="hrec-t" data-recent-go="${esc(t)}" type="button" title="'${esc(t)}' 다시 검색">${esc(t)}</button><button class="hrec-x" data-recent-del="${esc(t)}" type="button" aria-label="'${esc(t)}' 최근 검색어 지우기">×</button></span>`).join("")}</div>`;
+    return `<div class="hrecent" id="hotRecent" role="group" aria-label="최근 검색어"><span class="hrecent-lbl">최근 검색</span>${rec.map(t => `<span class="hrec-chip"><button class="hrec-t" data-recent-go="${esc(t)}" type="button" title="'${esc(t)}' 다시 검색">${esc(t)}</button><button class="hrec-x" data-recent-del="${esc(t)}" type="button" aria-label="'${esc(t)}' 최근 검색어 지우기">×</button></span>`).join("")}<button class="hrec-all" id="hotRecentClear" data-recent-clear="1" type="button" aria-label="최근 검색어 전체 지우기">전체 지우기</button></div>`;
   }
   function bindRecentRow(root) {
     root.querySelectorAll("[data-recent-go]").forEach(b => b.onclick = () => { hotSearch = b.dataset.recentGo; commitRecentSearch(hotSearch); renderHot(); });
@@ -2451,6 +2549,10 @@
       const term = b.dataset.recentDel;
       meta.recentSearch = (meta.recentSearch || []).filter(x => x !== term);
       sv(LS_M, meta); renderHot();
+    });
+    root.querySelectorAll("[data-recent-clear]").forEach(b => b.onclick = () => {
+      meta.recentSearch = []; sv(LS_M, meta); renderHot();
+      toast("최근 검색어 전체 지우기 완료!");
     });
   }
   function refreshRecentRow() {
@@ -2545,7 +2647,7 @@
       ${infoHTML(kw)}
       <div class="hcards" id="hotCards">${shown.length ? shown.map(hotCardHTML).join("") : `<div class="hot-empty" id="hotEmpty">${hotEmptyMsg(kw)}</div>`}</div>`;
     el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotFilter = b.dataset.hf; renderHot(); });
-    el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; renderHot(); });
+    el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; meta.feedSort = hotSort; sv(LS_M, meta); renderHot(); });
     bindHotCards(el);
     bindRecentRow(el);
     const inp = document.getElementById("hotSearch"), clr = document.getElementById("hotClear");
@@ -2576,7 +2678,7 @@
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
     const bg = ctx.createRadialGradient(W / 2, H * 0.5, 4, W / 2, H * 0.5, W * 0.46);
-    bg.addColorStop(0, style === "gold" ? "rgba(230,194,122,0.22)" : "rgba(46,229,157,0.12)");
+    bg.addColorStop(0, style === "gold" ? "rgba(230,194,122,0.22)" : (style === "crown" ? "rgba(243,212,138,0.26)" : "rgba(46,229,157,0.12)"));
     bg.addColorStop(1, "rgba(255,255,255,0.015)");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     ctx.save();
@@ -2592,9 +2694,10 @@
     const eqFrame = SHOP_FRAMES.find(f => f.id === shop.eqFrame) || SHOP_FRAMES[0];
     const eqStamp = SHOP_STAMPS.find(st => st.id === shop.eqStamp) || SHOP_STAMPS[0];
     const skinCls = shop.eqSkin !== "default" ? `skin-${shop.eqSkin}` : "";
-    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins}🪙</b> · 내 질문 카드와 결과 공유 도장에 바로 적용!</div>
+    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins}🪙</b> · 👑 <b>v2.0 기념</b> — <b>로열 샴페인 v2.0</b> 스킨 + <b>크라운 쉴드</b> 도장 출시! 내 질문 카드와 결과 공유 도장에 바로 적용돼요.</div>
       <div class="shop-live" id="shopLive" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
-        <div class="shop-live-head"><span>👀 내 질문 카드가 남들에게 이렇게 보여요!</span><span class="demo-tag">실시간</span></div>
+        <div class="shop-live-head"><span>✨ v2.0 풀세트 미리보기</span><span class="demo-tag">실시간</span></div>
+        <div class="shop-live-sub">👀 내 질문 카드가 남들에게 이렇게 보여요!</div>
         <article class="pvcard ${skinCls}" id="shopPvCard">
           <div class="pv-top"><div class="pv-author"><div class="avatar ${frameCls(shop.eqFrame)}" id="shopPvAvatar">${esc(shop.eqAvatar)}</div><div style="min-width:0;"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle" id="shopPvTitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(meta.myAge)} · ${esc(eqSkin.name)}</div></div></div></div>
           <p class="pv-q">이 질문, 남들은 YES라고 할까 NO라고 할까?</p>
@@ -2606,7 +2709,7 @@
       <div class="sec-h">🃏 카드 스킨</div><div class="shop-grid">${SHOP_SKINS.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"><div class="sprev" style="background:${s.bg};border-color:${s.bd};font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
       <div class="sec-h">🙂 캐릭터</div><div class="shop-grid">${SHOP_AVATARS.map(a => `<div class="sitem ${shop.eqAvatar === a.id ? "eq" : ""}"><div class="sprev" style="font-size:26px;">${a.id}</div><div class="sname">${a.name}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), shop.eqAvatar === a.id)}</div>`).join("")}</div>
       <div class="sec-h">⭕ 테두리</div><div class="shop-grid">${SHOP_FRAMES.map(f => `<div class="sitem ${shop.eqFrame === f.id ? "eq" : ""}"><div class="sprev"><div class="avatar ${f.cls}">${shop.eqAvatar}</div></div><div class="sname">${f.name}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), shop.eqFrame === f.id)}</div>`).join("")}</div>
-      <div class="sec-h">🔖 도장 <span>3종 실시간 미리보기</span></div><div class="shop-grid">${SHOP_STAMPS.map(st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}"><canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${st.name}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`).join("")}</div>`;
+      <div class="sec-h">🔖 도장 <span>${SHOP_STAMPS.length}종 실시간 미리보기</span></div><div class="shop-grid">${SHOP_STAMPS.map(st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}"><canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${st.name}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`).join("")}</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
     const m = { skins: "eqSkin", avatars: "eqAvatar", frames: "eqFrame", stamps: "eqStamp" };
     el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => { const [t, id, p] = b.dataset.buy.split(":"); if (meta.coins < +p) { toast("코인이 부족해요!"); return; } meta.coins -= +p; shop[t].push(id); shop[m[t]] = id; sv(LS_M, meta); sv(LS_S, shop); updateHeader(); renderShop(); toast("구매 & 장착 완료! 🎨"); });
@@ -2615,6 +2718,7 @@
 
   function renderMe() {
     const el = document.getElementById("meList"), st = getStats();
+    const jt = juryTierOf(st.votes); // r19: v2.0 배심원 등급
     // r15: 칭호 정렬/필터(전체/해금/미해금) + 해금 진행률 바 — 칭호 15종
     const titleTotal = TITLE_DEFS.length;
     const titleRows = TITLE_DEFS.map(t => ({ t, ok: t.check(st) }));
@@ -2635,6 +2739,13 @@
         </div>
         <div class="dash-note">${st.votedN ? `투표 ${st.votedN}장 기준 · YES ${st.yesN}표 · NO ${st.noN}표` : "아직 투표 기록이 없어요 · 방에서 한 장 넘겨 보세요!"}</div>
       </div>
+      <div class="jury-card" id="juryCard" data-tier="${jt.tier.id}" data-votes="${st.votes}" data-next-remain="${jt.remain}" data-coins-total="${st.coinsTotal}">
+        <div class="jury-head"><span>⚖️ v2.0 배심원 등급</span><span class="jury-badge" id="juryBadge">${jt.tier.ico} ${jt.tier.name}</span></div>
+        <div class="jury-bar" role="img" aria-label="배심원 등급 ${jt.tier.name} · 진행률 ${jt.pct}%"><div class="jury-fill" id="juryFill" style="width:${jt.pct}%"></div></div>
+        <div class="jury-next" id="juryNext">${jt.next ? `${jt.next.ico} <b>${jt.next.name}</b>까지 <b>${jt.remain}표</b> 남음 · 현재 ${st.votes}표` : `🏆 최고 등급 다이아 달성! · ${st.votes}표`}</div>
+        <div class="jury-steps">${JURY_TIERS.map((t, i) => `<span class="jury-step ${i <= jt.idx ? "on" : ""} ${i === jt.idx ? "now" : ""}" data-jtier="${t.id}">${t.ico} ${t.name}${t.min ? ` ${t.min}+` : ""}</span>`).join("")}</div>
+        <div class="jury-note">누적 적립 <b>${st.coinsTotal}🪙</b> · 보유 ${st.coins}🪙</div>
+      </div>
       <div class="sec-h">🏆 내공 칭호 컬렉션 <span>해금 ${st.unlocked}/${st.titleTotal}</span></div>
       <div class="title-prog-row" id="titleProgress" data-unlocked="${st.unlocked}" data-total="${st.titleTotal}" aria-label="칭호 해금 진행률 ${titlePct}%">
         <div class="title-prog-track"><div class="title-prog-fill" id="titleProgFill" style="width:${titlePct}%"></div></div>
@@ -2653,7 +2764,8 @@
   // + age split mini bar chart + equipped stamp style (rect / circle / gold), avatar & title.
   const shareModal = document.getElementById("shareModal"); let shareTxt = "";
   const CV_FONT = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
-  const CV_FONT_E = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+  // r18: 숫자·라틴 글리프를 먼저 잡는 폰트 스택 — 이모지·한글은 뒤 폰트로 자연스럽게 폴백(🔥 12연속 자간 정돈)
+  const CV_FONT_E = '"Barlow Condensed", "Barlow", "Helvetica Neue", Arial, "Liberation Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
   function rrPath(ctx, x, y, w, h, r) {
     const rr = Math.max(0, Math.min(r, w / 2, h / 2));
     ctx.beginPath();
@@ -2696,7 +2808,23 @@
     ctx.translate(x, y); ctx.rotate(rot);
     ctx.shadowColor = col; ctx.shadowBlur = 20;
     ctx.strokeStyle = col; ctx.fillStyle = col; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    if (style === "circle") {
+    if (style === "crown") {
+      // r20: 크라운 쉴드 — 샴페인 골드 방패 + 왕관 + 선택 색 YES/NO
+      const gcol = "#f3d48a";
+      ctx.strokeStyle = gcol; ctx.fillStyle = "rgba(243,212,138,0.15)"; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(-44, -34); ctx.lineTo(44, -34); ctx.lineTo(44, -4);
+      ctx.quadraticCurveTo(44, 22, 0, 42); ctx.quadraticCurveTo(-44, 22, -44, -4); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.6; ctx.strokeStyle = "rgba(243,212,138,0.72)";
+      ctx.beginPath(); ctx.moveTo(-36, -27); ctx.lineTo(36, -27); ctx.lineTo(36, -6);
+      ctx.quadraticCurveTo(36, 16, 0, 33); ctx.quadraticCurveTo(-36, 16, -36, -6); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = gcol;
+      ctx.beginPath(); ctx.moveTo(-17, -12); ctx.lineTo(-11, -21); ctx.lineTo(-6, -15); ctx.lineTo(0, -25);
+      ctx.lineTo(6, -15); ctx.lineTo(11, -21); ctx.lineTo(17, -12); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = side === "yes" ? "#2ee59d" : "#ff5c6c"; ctx.font = `900 20px ${CV_FONT}`;
+      ctx.fillText(word, 0, 6);
+      ctx.fillStyle = gcol; ctx.font = `800 8px ${CV_FONT}`; ctx.fillText("CROWN SHIELD", 0, 25);
+    } else if (style === "circle") {
       ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
       ctx.shadowBlur = 0; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, 35, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = col; ctx.font = `900 23px ${CV_FONT}`; ctx.fillText(word, 0, -5);
@@ -2730,7 +2858,7 @@
     ctx.clearRect(0, 0, W, H);
     ctx.textBaseline = "alphabetic";
     // 1) Deep navy gradient + side glow + champagne gold corner glow
-    const skinTop = shop.eqSkin === "gold" ? "#2b2113" : (shop.eqSkin === "holo" ? "#1c1c44" : (shop.eqSkin === "mint" ? "#0c2a24" : (shop.eqSkin === "nordic" ? "#0d3245" : (shop.eqSkin === "rosegold" ? "#341a27" : "#14213f"))));
+    const skinTop = shop.eqSkin === "gold" ? "#2b2113" : (shop.eqSkin === "holo" ? "#1c1c44" : (shop.eqSkin === "mint" ? "#0c2a24" : (shop.eqSkin === "nordic" ? "#0d3245" : (shop.eqSkin === "rosegold" ? "#341a27" : (shop.eqSkin === "royal" ? "#3a2a10" : "#14213f")))));
     const grad = ctx.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#0c1427"); grad.addColorStop(1, "#070b16");
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
@@ -2903,16 +3031,16 @@
       ctx.fillText(dateTxt, CX0 + 14, pillY + pillH / 2 + 1);
       if (bestC >= 5) {
         const comboTxt = `🔥 ${bestC}연속`;
-        ctx.font = `900 13px ${CV_FONT_E}`;
-        const cw = ctx.measureText(comboTxt).width + 26;
+        ctx.font = `900 14px ${CV_FONT_E}`;
+        const cw = ctx.measureText(comboTxt).width + 28;
         const cxs = CX0 + CW - cw;
         const cg = ctx.createLinearGradient(cxs, 0, cxs + cw, 0);
         cg.addColorStop(0, "#ff8a5c"); cg.addColorStop(1, "#e6c27a");
         ctx.fillStyle = cg; ctx.shadowColor = "rgba(255,138,92,0.45)"; ctx.shadowBlur = 12;
         rrPath(ctx, cxs, pillY, cw, pillH, 13); ctx.fill();
         ctx.shadowBlur = 0;
-        ctx.fillStyle = "#1c0d05"; ctx.textAlign = "center";
-        ctx.fillText(comboTxt, cxs + cw / 2, pillY + pillH / 2 + 1);
+        ctx.fillStyle = "#1c0d05"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(comboTxt, cxs + cw / 2, pillY + pillH / 2 + 1); // 한 번의 fillText로 자연스럽게
       }
       ctx.restore();
     }
@@ -2926,7 +3054,10 @@
     const { card, side, yesPct, noPct, total } = res;
     const myLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
     const yesLbl = card.yesLbl || "YES", noLbl = card.noLbl || "NO";
-    shareTxt = `[쓱 YES/NO] "${card.q}"\n→ 내 선택: ${myLbl} (${yesLbl} ${yesPct}% vs ${noLbl} ${noPct}% · ${total.toLocaleString()}명 참여·예시)`;
+    const nowD = new Date(), p2 = n => String(n).padStart(2, "0");
+    const dateTxt = `${nowD.getFullYear()}.${p2(nowD.getMonth() + 1)}.${p2(nowD.getDate())}`;
+    const bestC = Math.max(meta.bestCombo || 0, bestCombo || 0);
+    shareTxt = `[쓱 YES/NO] "${card.q}"\n→ 내 선택: ${myLbl} (${yesLbl} ${yesPct}% vs ${noLbl} ${noPct}% · ${total.toLocaleString()}명 참여·예시)\n📅 ${dateTxt}${bestC >= 5 ? ` · 🔥 ${bestC}연속` : ""}`;
     drawShareCanvas(res);
     shareModal.classList.add("on");
   }
