@@ -832,6 +832,8 @@
   /* ===== 결과 화면 스와이프 전환 + 24시간 진행 중/마감 표기 ===== */
   /* r21 핫픽스: 실시간 드래그 추적(손가락 따라 카드 이동) + 임계값 골드 글로우/반짝 + 오프스크린 비행 + 터치 폴백 */
   .result-pop { touch-action: pan-y; will-change: transform, opacity; cursor: grab; }
+  /* r24: 한 화면(스크롤 불필요) 상태에선 touch-action: none — Android WebView가 제스처를 가로채지 못하게 차단 */
+  .result-pop.rp-noscroll { touch-action: none; }
   .result-pop.rp-dragging { cursor: grabbing; }
   /* 드래그·복귀 중에는 popIn 재생을 끊는다(.card와 같은 transform/opacity만 사용) */
   .result-pop.rp-dragging, .result-pop.rp-nopop { animation: none; }
@@ -2182,10 +2184,11 @@
 
   // ── 공용 스와이프 물리 (투표 카드 .card · 결과 카드 #resultPop 100% 동일) ──
   // 드래그: translate3d(dx, dy * SWIPE_Y_K, 0) rotate(dx * SWIPE_ROT_K deg) · 엣지 글로우: p * SWIPE_GLOW_K
-  // 커밋: |dx| >= SWIPE_TH(72px) 또는 플릭 |vx| >= SWIPE_FLICK_V(0.48px/ms, vx = dx/dt) · 위로 쓱: dy < -SWIPE_UP_TH(80px) && |dx| < 60
+  // 커밋: |dx| >= SWIPE_TH(60px) 또는 플릭 |vx| >= SWIPE_FLICK_V(0.38px/ms, vx = dx/dt) · 위로 쓱: dy < -SWIPE_UP_TH(80px) && |dx| < 60
+  // r24: 한 손 엄지 관용도 상향 — SWIPE_TH 72→60, SWIPE_FLICK_V 0.48→0.38 (.card · #resultPop 공용)
   // 비행(r23): transform 0.72s cubic-bezier(.22,.61,.36,1) → ±560px, -20px, ±28deg · opacity 0.62s ease
   // 복귀: transform 0.28s cubic-bezier(.18,1.35,.32,1) · 임계점 통과 틱: haptic(8) + playTick()
-  const SWIPE_TH = 72, SWIPE_FLICK_V = 0.48, SWIPE_UP_TH = 80;
+  const SWIPE_TH = 60, SWIPE_FLICK_V = 0.38, SWIPE_UP_TH = 80;
   const SWIPE_ROT_K = 0.06, SWIPE_Y_K = 0.32, SWIPE_GLOW_K = 1.05;
   const SWIPE_SPRING_MS = 280, SWIPE_SPRING = "transform 0.28s cubic-bezier(.18,1.35,.32,1)";
   const SWIPE_FLIGHT_MS = 720, SWIPE_FLIGHT = "transform 0.72s cubic-bezier(.22,.61,.36,1), opacity 0.62s ease";
@@ -2444,34 +2447,40 @@
     rpResetVisual(); // 이전 드래그·비행 잔여 스타일/클래스 정리
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
+    rpSyncNoscroll(); // r24: 한 화면이면 .rp-noscroll(touch-action: none) 부착, 스크롤 필요하면 pan-y 유지
     if (bonus && !allClearPay && !catClearPay) toast("🎉 오늘의 5문제 완주! 보너스 +5🪙!");
   }
   const hideResult = () => {
     clearTimeout(rpSnapTimer);
     rpDrag = null; rpAdvancing = false;
-    resultPopEl.classList.remove("on", "rp-dragging", "rp-snap", "rp-thresh", "rp-nopop");
+    resultPopEl.classList.remove("on", "rp-dragging", "rp-snap", "rp-thresh", "rp-nopop", "rp-noscroll");
     resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; resultPopEl.style.transition = "";
     rpClearGlow();
+    rpClearClickBlock();
   };
   document.getElementById("rpNextBtn").onclick = () => { hideResult(); renderDeck(); };
   document.getElementById("rpCommentBtn").onclick = () => lastResult && openComments(lastResult.card.id);
   document.getElementById("rpShareImgBtn").onclick = () => lastResult && openShareModal(lastResult);
 
-  // 결과 오버레이 스와이프 (r22 — 투표 카드 .card 스와이프와 100% 동일한 손맛)
+  // 결과 오버레이 스와이프 (r24 — 버튼 위에서도 스와이프 100% 동작 · 투표 카드 .card 스와이프와 100% 동일한 손맛)
   // · 드래그: .card와 같은 swipeDragTf(dx, dy) = translate3d(dx, dy*0.32, 0) rotate(dx*0.06deg) · 엣지 글로우 #glowYes/#glowNo = min(1, p*1.05)
-  // · 임계값: |dx| ≥ 72px(.card SWIPE_TH) 통과 시 rp-thresh 골드 글로우 + 틱(vibrate(8) + playTick), 빠른 플릭은 놓을 때 vx = dx/dt ≥ 0.48px/ms
+  // · r24: button 위에서도 드래그 추적(입력·링크만 제외) — maxMove < 10px 탭이면 버튼 클릭 그대로, ≥10px 드래그로 전환되면 놓을 때 합성 click을 캡처 단계에서 1회 차단
+  // · r24: 한 화면(스크롤 불필요)이면 #resultPop.rp-noscroll(touch-action: none) 동적 토글 · 스크롤 상태에선 pan-y 유지 + 가로 |dx|>8 && |dx|>|dy|*0.65 즉시 잠금(preventDefault)
+  // · 임계값: |dx| ≥ 60px(.card SWIPE_TH 공용) 통과 시 rp-thresh 골드 글로우 + 틱(vibrate(8) + playTick), 빠른 플릭은 놓을 때 vx = dx/dt ≥ 0.38px/ms(.card 공용)
   // · 커밋: .card와 같은 3-layer punch 사운드 + 햅틱 + 충격파·엣지 플래시·킥·파티클(모두 덱 정중앙 고정 좌표), 720ms cubic-bezier(.22,.61,.36,1) 비행(±560px, -20px, ±28deg · opacity 0.62s)
   // · 미달: transform 0.28s cubic-bezier(.18,1.35,.32,1) 스프링 복귀
   // · 결과 직후 200ms 안의 스치플릭은 무시(RP_GUARD_MS). 세로 스크롤이 필요한 작은 화면에선 위 스와이프 넘김 잠금(좌우는 항상 허용).
   // · Android WebView 터치 안정성: 터치는 touchstart/move/end(non-passive)로 직접 처리, 마우스·펜은 pointer 이벤트(터치 포인터는 중복 무시).
   const RP_GUARD_MS = 200;
-  const RP_LOCK_PX = 10, RP_AXIS_RATIO = 0.8;
+  const RP_LOCK_PX = 10; // 세로 판정 임계(px)
+  const RP_TAP_PX = 10, RP_X_LOCK_PX = 8, RP_X_AXIS_RATIO = 0.65; // r24: 탭 허용(10px 미만) · 가로 즉시 잠금(8px·기울기 0.65)
   let resultShownAt = 0, rpDrag = null, rpAdvancing = false, rpSnapTimer = 0, rpSnapPend = false;
   let rpVis = { dx: 0, dy: 0 };
   const resultPopEl = document.getElementById("resultPop");
   const rpGlowYes = document.getElementById("glowYes"), rpGlowNo = document.getElementById("glowNo");
   const rpScrollableNow = () => resultPopEl.scrollHeight > resultPopEl.clientHeight + 2;
-  const rpInteractive = t => !!(t && t.closest && t.closest("button, a, input, textarea, select"));
+  // r24: button은 스와이프 추적 대상에 포함(탭=maxMove<10px만 클릭) · 입력·링크만 제외
+  const rpInteractive = t => !!(t && t.closest && t.closest("a, input, textarea, select"));
   function rpClearGlow() {
     if (rpGlowYes) rpGlowYes.style.opacity = "0";
     if (rpGlowNo) rpGlowNo.style.opacity = "0";
@@ -2482,6 +2491,21 @@
     resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; resultPopEl.style.transition = "";
     rpClearGlow();
   }
+  // r24: 한 화면(스크롤 불필요)일 때만 touch-action: none(.rp-noscroll) — Android WebView가 제스처를 가로채지 못하게 차단
+  function rpSyncNoscroll() { resultPopEl.classList.toggle("rp-noscroll", !rpScrollableNow()); }
+  // r24: 드래그로 전환된 스와이프가 버튼 위에서 끝날 때 발생하는 합성 click을 캡처 단계에서 1회 차단(댓글·도장 모달 오열 방지)
+  let rpClickBlocked = false, rpClickTimer = 0;
+  function rpArmClickBlock() {
+    rpClickBlocked = true;
+    clearTimeout(rpClickTimer);
+    rpClickTimer = setTimeout(() => { rpClickBlocked = false; }, 600);
+  }
+  function rpClearClickBlock() { rpClickBlocked = false; clearTimeout(rpClickTimer); }
+  resultPopEl.addEventListener("click", e => {
+    if (!rpClickBlocked) return;
+    rpClearClickBlock();
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  }, true);
 
   function advanceFromResult(dir) {
     if (rpAdvancing || !resultPopEl.classList.contains("on")) return;
@@ -2519,10 +2543,12 @@
     clearTimeout(rpSnapTimer);
     resultPopEl.classList.remove("rp-snap", "rp-thresh");
     if (rpSnapPend) { resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; rpSnapPend = false; }
+    rpSyncNoscroll(); // r24: 현재 레이아웃 기준 touch-action(none/pan-y) 동기화
     const now = Date.now();
     rpDrag = {
       src, id, x0: x, y0: y, lx: x, ly: y, t0: now, axis: null,
-      skip: (now - resultShownAt) < RP_GUARD_MS, scrollable: rpScrollableNow(), over: false
+      skip: (now - resultShownAt) < RP_GUARD_MS, scrollable: rpScrollableNow(), over: false,
+      maxMove: 0, moved: false
     };
     rpVis = { dx: 0, dy: 0 };
   }
@@ -2543,27 +2569,33 @@
     const d = rpDrag;
     const dx = x - d.x0, dy = y - d.y0;
     d.lx = x; d.ly = y;
+    const mm = Math.max(Math.abs(dx), Math.abs(dy));
+    if (mm > d.maxMove) d.maxMove = mm;
+    // r24: 10px 이상 움직이면 드래그 모드 — 놓을 때 합성 click 1회 차단 준비(10px 미만 탭은 버튼 클릭 그대로)
+    if (!d.moved && mm >= RP_TAP_PX) { d.moved = true; rpArmClickBlock(); }
 
     if (!d.axis) {
       const adx = Math.abs(dx), ady = Math.abs(dy);
       if (adx < 8 && ady < 8) return;
-      if (adx > RP_LOCK_PX && adx > ady * RP_AXIS_RATIO) d.axis = "x";
+      // r24: 가로는 |dx|>8 && |dx|>|dy|*0.65에서 즉시 잠금 → 같은 호출에서 곧바로 preventDefault(스크롤 상태도 동일)
+      if (adx > RP_X_LOCK_PX && adx > ady * RP_X_AXIS_RATIO) d.axis = "x";
       else if (ady > RP_LOCK_PX) d.axis = d.scrollable ? "scroll" : "y";
       else return; // 방향이 아직 애매하면 조금 더 기다린다
       if (d.axis === "scroll") return; // 세로 스크롤은 브라우저에 맡김(스크롤 충돌 0)
+      if (d.src === "pointer") { try { resultPopEl.setPointerCapture?.(d.id); } catch (_) {} } // r24: button 위 pointerdown은 캡처를 미뤄 탭 click 유지
       resultPopEl.classList.add("rp-dragging", "rp-nopop");
     }
     if (d.axis === "scroll") return;
     if (ev && ev.cancelable) ev.preventDefault(); // WebView 스크롤·pointercancel 가로채기 방지
     rpApply(dx, dy);
 
-    // 엣지 글로우 = .card와 동일: p = min(1, |dx|/72) · opacity = min(1, p*1.05)
+    // 엣지 글로우 = .card와 동일: p = min(1, |dx|/60) · opacity = min(1, p*1.05)
     const adx = Math.abs(dx);
     const p = Math.min(1, adx / SWIPE_TH);
     if (rpGlowYes) rpGlowYes.style.opacity = dx > 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
     if (rpGlowNo) rpGlowNo.style.opacity = dx < 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
 
-    // 임계값 통과 = .card와 동일: |dx| ≥ 72px (위로 쓱은 dy < -80px && |dx| < 60)
+    // 임계값 통과 = .card와 동일: |dx| ≥ 60px (위로 쓱은 dy < -80px && |dx| < 60)
     const over = d.axis === "x" ? adx >= SWIPE_TH : (dy < -SWIPE_UP_TH && adx < 60);
     if (over !== d.over) {
       d.over = over;
@@ -2593,6 +2625,7 @@
     const d = rpDrag; rpDrag = null;
     resultPopEl.classList.remove("rp-dragging");
     rpClearGlow();
+    if (d.moved) rpArmClickBlock(); // r24: 놓는 순간 합성 click 차단 유지(캡처 1회)
     if (!resultPopEl.classList.contains("on") || rpAdvancing) { rpResetVisual(); return; }
     const now = Date.now();
     const dx = d.lx - d.x0, dy = d.ly - d.y0;
@@ -2602,7 +2635,7 @@
     const vx = dx / dt; // .card와 동일한 플릭 속도(px/ms)
     // 세로 스크롤이 필요한 상태(내용 > 컨테이너)면 위 스와이프 넘김은 잠근다(스크롤 충돌 방지) · 좌우 스와이프는 그대로
     const scrollable = rpScrollableNow();
-    // .card와 동일한 커밋 판정: dx > 72 || vx > 0.48(우) · dx < -72 || vx < -0.48(좌) · 위로 쓱: dy < -80 && |dx| < 60
+    // .card와 동일한 커밋 판정: dx > 60 || vx > 0.38(우) · dx < -60 || vx < -0.38(좌) · 위로 쓱: dy < -80 && |dx| < 60
     const side = (dx > 0 && (dx > SWIPE_TH || vx > SWIPE_FLICK_V)) ? "right"
                : (dx < 0 && (dx < -SWIPE_TH || vx < -SWIPE_FLICK_V)) ? "left" : null;
     const hOver = !guard && d.axis === "x" && !!side && adx >= Math.abs(dy) * 0.6;
@@ -2619,6 +2652,7 @@
 
   // ── 터치: Android WebView에서 pointercancel로 먹통 되는 것을 막기 위해 touch 이벤트를 직접 사용 ──
   resultPopEl.addEventListener("touchstart", e => {
+    rpClearClickBlock(); // r24: 새 터치 제스처 시작 → 이전 제스처의 click 차단 해제
     if (e.touches.length > 1) { if (rpDrag && rpDrag.src === "touch") rpCancel(); return; }
     if (rpInteractive(e.target)) return;
     const t = e.changedTouches[0];
@@ -2646,10 +2680,14 @@
   resultPopEl.addEventListener("pointerdown", e => {
     if (e.pointerType === "touch") return; // 터치는 위 touch 핸들러가 전담
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    rpClearClickBlock();
     if (rpInteractive(e.target)) return;
     rpBegin("pointer", e.pointerId, e.clientX, e.clientY);
-    if (e.cancelable) e.preventDefault(); // 마우스 드래그 중 텍스트 선택 방지
-    try { resultPopEl.setPointerCapture?.(e.pointerId); } catch (_) {}
+    // r24: button 위 pointerdown은 preventDefault/캡처하지 않는다 — 탭이면 click이 버튼에 그대로 도달, 드래그가 시작되면 rpMove에서 캡처
+    if (!(e.target && e.target.closest && e.target.closest("button"))) {
+      if (e.cancelable) e.preventDefault(); // 마우스 드래그 중 텍스트 선택 방지
+      try { resultPopEl.setPointerCapture?.(e.pointerId); } catch (_) {}
+    }
   });
   window.addEventListener("pointermove", e => {
     if (!rpDrag || rpDrag.src !== "pointer" || e.pointerId !== rpDrag.id) return;
