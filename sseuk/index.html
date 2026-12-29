@@ -46,11 +46,11 @@
   }
   .glow-yes { background: radial-gradient(circle at 95% 50%, rgba(46,229,157,0.42), transparent 62%); }
   .glow-no  { background: radial-gradient(circle at 5% 50%,  rgba(255,92,108,0.42), transparent 62%); }
-  /* Commit edge flash (220ms) */
+  /* Commit edge flash (r23: 340ms) */
   .edge-flash { position: fixed; inset: 0; pointer-events: none; z-index: 95; opacity: 0; }
   .edge-flash.yes { background: linear-gradient(to left, rgba(46,229,157,0.88) 0%, rgba(46,229,157,0.34) 13%, rgba(46,229,157,0) 44%); box-shadow: inset -26px 0 48px -10px rgba(46,229,157,0.95); }
   .edge-flash.no  { background: linear-gradient(to right, rgba(255,92,108,0.88) 0%, rgba(255,92,108,0.34) 13%, rgba(255,92,108,0) 44%); box-shadow: inset 26px 0 48px -10px rgba(255,92,108,0.95); }
-  .edge-flash.fire { animation: edgeFlash 0.36s ease-out forwards; }
+  .edge-flash.fire { animation: edgeFlash 0.34s ease-out forwards; }
   @keyframes edgeFlash { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: 0; } }
 
   .app {
@@ -60,8 +60,8 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
   /* Directional kick shake: pushed toward the swipe side, then springs back */
-  .app.kick-yes { animation: kickYes 0.27s cubic-bezier(.2,.9,.3,1); }
-  .app.kick-no  { animation: kickNo 0.27s cubic-bezier(.2,.9,.3,1); }
+  .app.kick-yes { animation: kickYes 0.24s cubic-bezier(.2,.9,.3,1); }
+  .app.kick-no  { animation: kickNo 0.24s cubic-bezier(.2,.9,.3,1); }
   @keyframes kickYes {
     0% { transform: translate3d(0,0,0) rotate(0deg); }
     16% { transform: translate3d(8px,0,0) rotate(0.45deg); }
@@ -310,7 +310,7 @@
   .card.behind { z-index: 2; transform: scale(0.955) translateY(12px); opacity: 0.58; pointer-events: none; border-color: var(--line-soft); transition: transform 0.14s ease, opacity 0.14s ease; }
   .card.behind2 { z-index: 1; transform: scale(0.91) translateY(24px); opacity: 0.25; pointer-events: none; border-color: var(--line-soft); }
   /* Next card elastic spring pop */
-  .card.spring-in { animation: cardSpring 0.36s cubic-bezier(.2,1.25,.35,1) both; }
+  .card.spring-in { animation: cardSpring 0.42s cubic-bezier(.2,1.25,.35,1) both; }
   @keyframes cardSpring {
     0% { transform: scale(0.92); opacity: 0.55; }
     55% { transform: scale(1.03); opacity: 1; }
@@ -383,7 +383,7 @@
   .spark {
     position: fixed; border-radius: 50%;
     pointer-events: none; z-index: 90; will-change: transform, opacity;
-    animation: burst 0.78s cubic-bezier(.15,.85,.35,1) forwards;
+    animation: burst 1.02s cubic-bezier(.15,.85,.35,1) forwards;
   }
   .spark.streak { border-radius: 999px; }
   @keyframes burst {
@@ -409,7 +409,7 @@
     background: rgba(9,14,26,0.97); border: 1px solid var(--line); backdrop-filter: blur(12px);
     display: none; flex-direction: column; justify-content: center;
     padding: 20px 18px; gap: 13px; z-index: 12; overflow-y: auto;
-    animation: popIn 0.24s cubic-bezier(.2,1.4,.3,1);
+    animation: popIn 0.34s cubic-bezier(.2,1.4,.3,1);
   }
   .result-pop.on { display: flex; }
   @keyframes popIn {
@@ -869,7 +869,7 @@
   @media (prefers-reduced-motion: reduce) {
     .app.kick-yes, .app.kick-no, .card.spring-in,
     .stamp.yes.slam, .stamp.no.slam, .result-pop.on { animation: none !important; }
-    .edge-flash.fire { animation: edgeFlash 0.36s linear forwards; }
+    .edge-flash.fire { animation: edgeFlash 0.34s linear forwards; }
     .shock-ring, .speed-line, .spark { display: none !important; }
     .rp-fill-no, .rp-fill-yes { transition-duration: 0.12s; }
     .mychoice.slam, .mychoice.slam::after, .rp-fill-no.mine, .rp-fill-yes.mine { animation: none !important; }
@@ -1589,11 +1589,11 @@
       });
     } catch {}
   }
-  // Expanding circular shockwave rings from the card center
+  // Expanding circular shockwave rings from the fixed deck center (r23: 820ms · 720ms)
   function shockwave(side, cx, cy) {
     if (reducedMotion() || !document.body.animate) return;
     const col = side === "yes" ? "#2ee59d" : "#ff5c6c";
-    [[0, 4, 1.0, 1.0, 600], [70, 2.5, 0.72, 0.75, 540]].forEach(([delay, bw, startScale, alpha, dur]) => {
+    [[0, 4, 1.0, 1.0, 820], [90, 2.5, 0.72, 0.75, 720]].forEach(([delay, bw, startScale, alpha, dur]) => {
       const ring = document.createElement("div");
       ring.className = "shock-ring";
       ring.style.left = cx + "px"; ring.style.top = cy + "px";
@@ -1617,51 +1617,49 @@
     if (!el) return;
     el.classList.remove("fire"); void el.offsetWidth; el.classList.add("fire");
   }
-  // Directional kick shake + 5 fast speed lines trailing in the swipe direction
-  function kick(side, cx, cy, cardH) {
+  // Kick shake + radial speed lines (r23: 10 evenly spaced rays shooting out from the fixed deck center, 600~720ms)
+  function kick(side, cx, cy) {
     if (reducedMotion()) return;
     const root = document.getElementById("appRoot");
     root.classList.remove("kick-yes", "kick-no"); void root.offsetWidth;
     root.classList.add(side === "yes" ? "kick-yes" : "kick-no");
     clearTimeout(kick._t);
-    kick._t = setTimeout(() => root.classList.remove("kick-yes", "kick-no"), 320);
+    kick._t = setTimeout(() => root.classList.remove("kick-yes", "kick-no"), 300);
     if (!document.body.animate) return;
     const col = side === "yes" ? "#2ee59d" : "#ff5c6c";
-    const d = side === "yes" ? 1 : -1;
-    const h = cardH || 480;
-    for (let i = 0; i < 5; i++) {
+    const N = 10;
+    for (let i = 0; i < N; i++) {
       const ln = document.createElement("div");
       ln.className = "speed-line";
-      const w = 56 + Math.random() * 86, lh = 2.5 + Math.random() * 3.2;
+      const w = 62 + Math.random() * 66, lh = 2.5 + Math.random() * 2.8;
       ln.style.width = w + "px"; ln.style.height = lh + "px";
-      ln.style.left = (cx + d * (20 + Math.random() * 36)) + "px";
-      ln.style.top = (cy - h * 0.32 + (i + Math.random() * 0.75) * (h * 0.64 / 5)) + "px";
-      ln.style.background = side === "yes"
-        ? `linear-gradient(90deg, rgba(46,229,157,0) 0%, ${col} 45%, #ffffff 100%)`
-        : `linear-gradient(90deg, #ffffff 0%, ${col} 55%, rgba(255,92,108,0) 100%)`;
-      ln.style.boxShadow = `0 0 14px ${col}`;
+      ln.style.left = cx + "px"; ln.style.top = (cy - lh / 2) + "px";
+      ln.style.transformOrigin = "0 50%";
+      const deg = ((Math.PI * 2 * i) / N + (Math.random() - 0.5) * 0.14) * 180 / Math.PI;
+      ln.style.background = `linear-gradient(90deg, rgba(255,255,255,0) 0%, ${col} 32%, #ffffff 100%)`;
+      ln.style.boxShadow = `0 0 12px ${col}`;
       document.body.appendChild(ln);
-      const dist = d * (200 + Math.random() * 180);
+      const r0 = 26 + Math.random() * 20; // starts just off the deck center
+      const dist = 120 + Math.random() * 130;
       let anim = null;
       try {
         anim = ln.animate([
-          { transform: "translateX(0px) scaleX(0.35)", opacity: 0, offset: 0 },
-          { transform: `translateX(${dist * 0.35}px) scaleX(1.15)`, opacity: 0.95, offset: 0.3 },
-          { transform: `translateX(${dist}px) scaleX(0.25)`, opacity: 0, offset: 1 }
-        ], { duration: 420 + Math.random() * 120, easing: "cubic-bezier(.12,.8,.25,1)", fill: "forwards" });
+          { transform: `rotate(${deg}deg) translateX(${r0}px) scaleX(0.35)`, opacity: 0, offset: 0 },
+          { transform: `rotate(${deg}deg) translateX(${r0 + dist * 0.55}px) scaleX(1.15)`, opacity: 0.95, offset: 0.3 },
+          { transform: `rotate(${deg}deg) translateX(${r0 + dist}px) scaleX(0.25)`, opacity: 0, offset: 1 }
+        ], { duration: 600 + Math.random() * 120, easing: "cubic-bezier(.12,.8,.25,1)", fill: "forwards" });
       } catch {}
       if (anim) anim.onfinish = () => ln.remove();
-      setTimeout(() => ln.remove(), 620);
+      setTimeout(() => ln.remove(), 820);
     }
   }
-  // Directional particle explosion: 28..40 pieces (combo bonus), dot + elongated streak mix, gold sparks on combos
+  // Radial particle explosion from the fixed deck center: 28..40 pieces (combo bonus) evenly spread 360°, dot + elongated streak mix, gold sparks on combos (r23: 880~1150ms)
   function burst(side, comboN = 1, cx0, cy0) {
     if (reducedMotion()) return;
     const color = side === "yes" ? "#2ee59d" : "#ff5c6c";
-    const dir = side === "yes" ? 0 : Math.PI;
-    const d = side === "yes" ? 1 : -1;
-    const cx = cx0 != null ? cx0 : (side === "yes" ? window.innerWidth * 0.78 : window.innerWidth * 0.22);
-    const cy = cy0 != null ? cy0 : window.innerHeight * 0.45;
+    const dc = (cx0 == null || cy0 == null) ? deckCenter() : null;
+    const cx = cx0 != null ? cx0 : dc.cx;
+    const cy = cy0 != null ? cy0 : dc.cy;
     const c = Math.max(1, comboN || 1);
     const legendBoost = c >= 20 && c % 20 === 0; // 20연속 전설: 파티클 수·비거리·레인보우 스파크 강화
     const n = 28 + Math.min(12, (c - 1) * 2) + (legendBoost ? 14 : 0); // 28..40 (+14 = 54 at legend)
@@ -1683,11 +1681,11 @@
       sp.style.left = cx + "px"; sp.style.top = cy + "px";
       sp.style.marginLeft = (-w / 2) + "px"; sp.style.marginTop = (-h / 2) + "px";
       document.body.appendChild(sp);
-      const radial = Math.random() < 0.18;
-      const ang = radial ? Math.random() * Math.PI * 2 : dir + (Math.random() - 0.5) * (Math.PI * 0.95);
-      const dist = (90 + Math.random() * 190) * power * (radial ? 0.55 : 1);
-      const tx = Math.cos(ang) * dist + d * 60;
-      const ty = Math.sin(ang) * dist * 0.8 - (isStreak ? 0 : 10);
+      // 방사형 대칭: n개를 360°에 고르게 배치(약간의 지터) → 어느 쪽으로 스와이프해도 덱 정중앙에서 대칭으로 터진다
+      const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.32;
+      const dist = (86 + Math.random() * 168) * power;
+      const tx = Math.cos(ang) * dist;
+      const ty = Math.sin(ang) * dist - (isStreak ? 0 : 8);
       if (sp.animate) {
         const rot = isStreak ? (Math.atan2(ty, tx) * 180 / Math.PI) : 0;
         let anim = null;
@@ -1695,14 +1693,14 @@
           anim = sp.animate([
             { transform: `translate(0px, 0px) rotate(${rot}deg) scale(1.15)`, opacity: 1, offset: 0, easing: "cubic-bezier(.05,.85,.25,1)" },
             { transform: `translate(${tx * 0.58}px, ${ty * 0.58}px) rotate(${rot}deg) scale(0.95)`, opacity: 0.95, offset: 0.36, easing: "cubic-bezier(.3,.1,.7,1)" },
-            { transform: `translate(${tx}px, ${ty + 78}px) rotate(${rot}deg) scale(0.28)`, opacity: 0, offset: 1 }
-          ], { duration: 640 + Math.random() * 280, fill: "forwards" });
+            { transform: `translate(${tx}px, ${ty + 54}px) rotate(${rot}deg) scale(0.28)`, opacity: 0, offset: 1 }
+          ], { duration: 880 + Math.random() * 270, fill: "forwards" });
         } catch {}
         if (anim) anim.onfinish = () => sp.remove();
       } else {
-        sp.style.setProperty("--tx", tx + "px"); sp.style.setProperty("--ty", (ty + 78) + "px");
+        sp.style.setProperty("--tx", tx + "px"); sp.style.setProperty("--ty", (ty + 54) + "px");
       }
-      setTimeout(() => sp.remove(), 1020);
+      setTimeout(() => sp.remove(), 1230);
     }
   }
 
@@ -1731,11 +1729,11 @@
             { transform: "translate(0px, 0px) scale(1.5)", opacity: 1, offset: 0, easing: "cubic-bezier(.1,.8,.3,1)" },
             { transform: `translate(${tx}px, ${ty}px) scale(1)`, opacity: 0.95, offset: 0.55, easing: "cubic-bezier(.3,.1,.7,1)" },
             { transform: `translate(${tx * 1.1}px, ${ty + 46}px) scale(0.2)`, opacity: 0, offset: 1 }
-          ], { duration: (legend ? 720 : 640) + Math.random() * (legend ? 260 : 220), fill: "forwards" });
+          ], { duration: (legend ? 880 : 780) + Math.random() * (legend ? 280 : 220), fill: "forwards" });
         } catch {}
         if (anim) anim.onfinish = () => sp.remove();
       }
-      setTimeout(() => sp.remove(), legend ? 1040 : 960);
+      setTimeout(() => sp.remove(), legend ? 1300 : 1160);
     }
   }
   const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
@@ -2154,7 +2152,7 @@
         top.classList.add("spring-in");
         const clearSpring = () => top.classList.remove("spring-in");
         top.addEventListener("animationend", clearSpring, { once: true });
-        setTimeout(clearSpring, 420);
+        setTimeout(clearSpring, 460);
       }
       attachSwipe(top, slice[0]);
     }
@@ -2185,13 +2183,23 @@
   // ── 공용 스와이프 물리 (투표 카드 .card · 결과 카드 #resultPop 100% 동일) ──
   // 드래그: translate3d(dx, dy * SWIPE_Y_K, 0) rotate(dx * SWIPE_ROT_K deg) · 엣지 글로우: p * SWIPE_GLOW_K
   // 커밋: |dx| >= SWIPE_TH(72px) 또는 플릭 |vx| >= SWIPE_FLICK_V(0.48px/ms, vx = dx/dt) · 위로 쓱: dy < -SWIPE_UP_TH(80px) && |dx| < 60
-  // 비행: transform 0.48s cubic-bezier(.22,.61,.36,1) → ±560px, -20px, ±28deg · opacity 0.42s ease
+  // 비행(r23): transform 0.72s cubic-bezier(.22,.61,.36,1) → ±560px, -20px, ±28deg · opacity 0.62s ease
   // 복귀: transform 0.28s cubic-bezier(.18,1.35,.32,1) · 임계점 통과 틱: haptic(8) + playTick()
   const SWIPE_TH = 72, SWIPE_FLICK_V = 0.48, SWIPE_UP_TH = 80;
   const SWIPE_ROT_K = 0.06, SWIPE_Y_K = 0.32, SWIPE_GLOW_K = 1.05;
   const SWIPE_SPRING_MS = 280, SWIPE_SPRING = "transform 0.28s cubic-bezier(.18,1.35,.32,1)";
-  const SWIPE_FLIGHT_MS = 480, SWIPE_FLIGHT = "transform 0.48s cubic-bezier(.22,.61,.36,1), opacity 0.42s ease";
+  const SWIPE_FLIGHT_MS = 720, SWIPE_FLIGHT = "transform 0.72s cubic-bezier(.22,.61,.36,1), opacity 0.62s ease";
   const swipeDragTf = (dx, dy) => `translate3d(${dx}px, ${dy * SWIPE_Y_K}px, 0) rotate(${dx * SWIPE_ROT_K}deg)`;
+  // r23: 이펙트 기준점 = 덱(카드가 놓이는 영역) 정중앙 고정 좌표.
+  // #stage(padding 4px 16px 10px)의 콘텐츠 박스 = .card / #resultPop 의 inset(4px 16px 10px) 상자와 동일 → 드래그로 카드가 이동한 뒤에도 흔들리지 않는다.
+  function deckRect() {
+    const st = document.getElementById("stage");
+    const r = st.getBoundingClientRect(), cs = getComputedStyle(st);
+    const pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+    const pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+    return { left: r.left + pl, top: r.top + pt, width: r.width - pl - pr, height: r.height - pt - pb };
+  }
+  function deckCenter() { const d = deckRect(); return { cx: d.left + d.width / 2, cy: d.top + d.height / 2 }; }
   const swipeFlightTf = d => `translate3d(${d * 560}px, -20px, 0) rotate(${d * 28}deg)`;
   function attachSwipe(el, card) {
     let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, drag = false, armed = false, armedSide = null;
@@ -2299,9 +2307,9 @@
     const comboTier = !comboBonus ? "" : (isLegendStep ? "legend" : (isGemStep ? "gem" : (isEmperorStep ? "emperor" : "fire")));
     const titleUnlock = prevBest < 5 && (meta.bestCombo || 0) >= 5;
     const emperorUnlock = prevBest < 10 && (meta.bestCombo || 0) >= 10;
-    const rect = el ? el.getBoundingClientRect() : document.getElementById("stage").getBoundingClientRect();
-    const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-    // "쾅!" commit: slam stamp -> 3-layer audio -> double haptic -> shockwave + edge flash + directional kick + speed lines + streak burst
+    // r23: 이펙트는 드래그로 이동한 카드가 아니라 **덱 정중앙 고정 좌표**에서 대칭·방사형으로 터진다
+    const { cx, cy } = deckCenter();
+    // "쾅!" commit: slam stamp -> 3-layer audio -> double haptic -> shockwave + edge flash + kick + radial speed lines + radial burst
     playPop(side, combo);
     haptic([16, 14, 28]);
     if (el) {
@@ -2310,13 +2318,13 @@
     }
     shockwave(side, cx, cy);
     edgeFlash(side);
-    kick(side, cx, cy, rect.height);
+    kick(side, cx, cy);
     burst(side, combo, cx, cy);
     if (combo >= 3) showComboBadge(combo, comboPay);
     if (isLegendStep || isGemStep) playMilestoneChime(isLegendStep ? "legend" : "gem");
     if (comboBonus) goldBurst(cx, cy, isEmperorStep, isLegendStep);
     if (el) {
-      // Slower, readable flight: bang at the threshold → smooth 480ms glide so the slam stamp can be seen
+      // Slower, readable flight (r23): bang at the threshold → smooth 720ms glide so the slam stamp, center shockwave and particles can be seen
       el.style.transition = SWIPE_FLIGHT;
       const d = side === "yes" ? 1 : -1;
       el.style.transform = swipeFlightTf(d); el.style.opacity = "0";
@@ -2350,7 +2358,8 @@
     }
     if (allClearPay) toast(`🌟 4방 올클리어! +5🪙 · 🌟 [올라운더] 칭호 해금!`);
     if (catClearPay) toast(`🧩 전 주제 마스터! +5🪙 · 🧩 [토픽 마스터] 칭호 해금!`);
-    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay), 400);
+    // r23: 결과 화면 등장 대기 400ms → 540ms (비행 720ms·중앙 이펙트가 확실히 보이는 템포)
+    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay), 540);
   }
 
   function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0) {
@@ -2451,7 +2460,7 @@
   // 결과 오버레이 스와이프 (r22 — 투표 카드 .card 스와이프와 100% 동일한 손맛)
   // · 드래그: .card와 같은 swipeDragTf(dx, dy) = translate3d(dx, dy*0.32, 0) rotate(dx*0.06deg) · 엣지 글로우 #glowYes/#glowNo = min(1, p*1.05)
   // · 임계값: |dx| ≥ 72px(.card SWIPE_TH) 통과 시 rp-thresh 골드 글로우 + 틱(vibrate(8) + playTick), 빠른 플릭은 놓을 때 vx = dx/dt ≥ 0.48px/ms
-  // · 커밋: .card와 같은 3-layer punch 사운드 + 햅틱 + 충격파·엣지 플래시·킥·파티클, 480ms cubic-bezier(.22,.61,.36,1) 비행(±560px, -20px, ±28deg · opacity 0.42s)
+  // · 커밋: .card와 같은 3-layer punch 사운드 + 햅틱 + 충격파·엣지 플래시·킥·파티클(모두 덱 정중앙 고정 좌표), 720ms cubic-bezier(.22,.61,.36,1) 비행(±560px, -20px, ±28deg · opacity 0.62s)
   // · 미달: transform 0.28s cubic-bezier(.18,1.35,.32,1) 스프링 복귀
   // · 결과 직후 200ms 안의 스치플릭은 무시(RP_GUARD_MS). 세로 스크롤이 필요한 작은 화면에선 위 스와이프 넘김 잠금(좌우는 항상 허용).
   // · Android WebView 터치 안정성: 터치는 touchstart/move/end(non-passive)로 직접 처리, 마우스·펜은 pointer 이벤트(터치 포인터는 중복 무시).
@@ -2478,8 +2487,8 @@
     if (rpAdvancing || !resultPopEl.classList.contains("on")) return;
     rpAdvancing = true;
     rpClearGlow();
-    const rect = resultPopEl.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    // r23: .card 커밋과 같은 고정 기준점 — 드래그로 이동한 #resultPop 이 아니라 덱 정중앙
+    const { cx, cy } = deckCenter();
     const d = dir === "right" ? 1 : (dir === "left" ? -1 : 0);
     /* .card 커밋과 같은 피드백 (playPop + haptic[16,14,28] + shockwave + edgeFlash + kick + burst) */
     if (dir === "up") { haptic(10); playTick(); } // .card 위로 쓱(패스)과 같은 가벼운 틱
@@ -2489,13 +2498,13 @@
       haptic([16, 14, 28]);
       shockwave(side, cx, cy);
       edgeFlash(side);
-      kick(side, cx, cy, rect.height);
+      kick(side, cx, cy);
       burst(side, combo, cx, cy);
     }
     const finish = () => { rpAdvancing = false; hideResult(); renderDeck(); };
     resultPopEl.classList.remove("rp-dragging", "rp-snap", "rp-thresh");
     resultPopEl.classList.add("rp-nopop");
-    // .card 비행과 완전 동일: 480ms cubic-bezier(.22,.61,.36,1) → ±560px, -20px, ±28deg · opacity 0.42s ease
+    // .card 비행과 완전 동일(r23): 720ms cubic-bezier(.22,.61,.36,1) → ±560px, -20px, ±28deg · opacity 0.62s ease
     resultPopEl.style.transition = SWIPE_FLIGHT;
     resultPopEl.style.transform = dir === "up"
       ? `translate3d(0px, -${Math.round(window.innerHeight + 96)}px, 0) rotate(0deg)`
