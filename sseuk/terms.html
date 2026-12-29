@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>이용약관·운영정책 · 쓱 SSEUK</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f182c; --line: rgba(230, 194, 122, 0.24); --line-soft: rgba(148, 163, 184, 0.18);
+    --text: #f5f3ed; --sub: #d7ddea; --muted: #9aa7bd; --gold: #e6c27a; --yes: #2ee59d;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font-family: var(--font); line-height: 1.62;
+    -webkit-font-smoothing: antialiased; word-break: keep-all;
+    background:
+      radial-gradient(620px 420px at 92% -4%, rgba(46, 229, 157, 0.09), transparent 62%),
+      radial-gradient(560px 400px at -6% 104%, rgba(230, 194, 122, 0.11), transparent 60%),
+      linear-gradient(165deg, #0b1222 0%, #070b14 65%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 18px calc(40px + env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 2px 16px; }
+  .brand { display: flex; align-items: baseline; gap: 7px; }
+  .brand-k { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
+  .brand-e { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
+  nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+  nav a.on { color: var(--gold); font-weight: 900; }
+  h1 { margin: 4px 2px 6px; font-size: 24px; font-weight: 900; letter-spacing: -0.025em; }
+  .meta { margin: 0 2px 16px; font-size: 12px; color: var(--muted); }
+  .card {
+    background: linear-gradient(160deg, rgba(23, 37, 68, 0.86), rgba(13, 21, 39, 0.94));
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 16px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  section h2 { margin: 0 0 4px; font-size: 15px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; }
+  section p { margin: 0; font-size: 13.5px; color: var(--sub); }
+  section ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); display: flex; flex-direction: column; gap: 4px; }
+  .note { font-size: 12px; color: var(--muted); }
+  .highlight {
+    border: 1px dashed rgba(230, 194, 122, 0.42); background: rgba(230, 194, 122, 0.07);
+    border-radius: 14px; padding: 11px 13px; font-size: 13px; font-weight: 700; color: #ffe6a8; line-height: 1.55;
+  }
+  h2.part { margin: 20px 2px 8px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+  footer { margin-top: 18px; padding: 14px 2px 0; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  .ph { color: #ffe6a8; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="brand-k">쓱</span><span class="brand-e">SSEUK</span></div>
+    <nav>
+      <a href="./">앱 열기</a>
+      <a class="on" href="terms.html">이용약관·운영정책</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <h1>이용약관 및 운영정책</h1>
+  <p class="meta">시행일 2026-12-29 · 버전 1.0 · 쓱(SSEUK)</p>
+
+  <h2 class="part">제1부 · 이용약관</h2>
+  <div class="card">
+    <section>
+      <h2>제1조 (목적)</h2>
+      <p>이 약관은 쓱(SSEUK)(이하 "서비스")의 이용 조건과 절차, 이용자와 운영자의 권리·의무를 정해요.</p>
+    </section>
+
+    <section>
+      <h2>제2조 (서비스 내용)</h2>
+      <p>쓱은 YES/NO 질문에 스와이프로 투표하고, 한 줄 생각(댓글)을 남기며, 결과 도장을 만들어 공유하는 체험형 커뮤니티 앱이에요. 지금은 계정과 서버 없이 <b>이 기기에서만</b> 동작하고, 참여 수·비율은 체험용 예시 데이터예요.</p>
+    </section>
+
+    <section>
+      <h2>제3조 (쓱코인)</h2>
+      <ul>
+        <li>쓱코인은 투표·연속 콤보·오늘의 5문제로만 <b>무료 적립</b>돼요. 구매·충전 수단은 없어요.</li>
+        <li>앱 안의 꾸미기 아이템과 부스트에만 쓸 수 있어요.</li>
+        <li><b>현금 환전·출금·양도·제3자 상품권·쿠폰 구매는 할 수 없어요.</b></li>
+        <li>서비스가 종료되거나 기기 데이터를 지우면 쓱코인은 함께 사라져요.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>제4조 (이용자의 콘텐츠와 책임)</h2>
+      <p>이용자가 올린 질문·댓글·사진의 권리와 책임은 작성자에게 있어요. 운영정책을 어긴 콘텐츠는 숨김·삭제될 수 있고, 타인의 권리를 침해한 경우 작성자가 책임져요.</p>
+    </section>
+
+    <section>
+      <h2>제5조 (이용 연령)</h2>
+      <p><b>만 14세 미만은 서비스를 이용할 수 없어요.</b> 만 14세 이상인 이용자만 사용해 주세요.</p>
+    </section>
+
+    <section>
+      <h2>제6조 (서비스의 변경·중단)</h2>
+      <p>기능과 화면은 더 나은 서비스를 위해 바뀔 수 있어요. 체험판 기록은 기기에만 저장되며, 계정·서버 기능을 도입할 때는 이 약관과 개인정보처리방침을 먼저 개정해 알려요.</p>
+    </section>
+
+    <section>
+      <h2>제7조 (책임의 제한)</h2>
+      <p>지금 서비스는 서버 없이 기기에서 동작하는 체험판이에요. 기기 데이터 삭제·브라우저 초기화·기기 시각 변경 등으로 기록이 사라지거나 마감 시각이 달라질 수 있어요.</p>
+    </section>
+
+    <section>
+      <h2>제8조 (준거법 및 문의)</h2>
+      <p>이 약관은 대한민국 법률에 따라 해석돼요. 문의: 운영자 이메일 <span class="ph">help@example.com</span> <span class="note">(출시 전 실제 운영자 이메일로 확정·게시 예정)</span></p>
+    </section>
+  </div>
+
+  <h2 class="part">제2부 · 운영정책 (커뮤니티 가이드)</h2>
+  <div class="card">
+    <div class="highlight">
+      쓱은 욕설·비방·성적·개인정보·광고를 허용하지 않는 <b>무관용</b> 정책을 따라요. 어긋난 글은 숨김·삭제되고 이용이 제한될 수 있어요.
+    </div>
+
+    <section>
+      <h2>1. 금지 행위</h2>
+      <ul>
+        <li>욕설·비방·혐오 표현, 성적·불쾌한 내용</li>
+        <li>전화번호·주민번호·주소·계좌 등 개인정보 올리기</li>
+        <li>광고·도배, 선거·정치 관련 글, 사기·불법 정보</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. 신고와 숨김 처리</h2>
+      <p>질문 카드·댓글의 🚨 신고 버튼을 누르고 사유(욕설·비방 / 성적·불쾌 / 광고·도배 / 개인정보)를 고르면 <b>이 기기에서</b> 숨겨져요. 지금은 서버가 없는 체험판이라 운영자 신고 접수가 아니라 기기 안 숨김 처리예요.</p>
+      <p>서버·계정 기능이 도입되면 신고는 운영자 신고 큐로 전달되고, 운영자가 24시간 안에 검토해 삭제·이용 제한 조치를 해요. 누적 신고가 쌓인 콘텐츠는 자동으로 숨겨져요.</p>
+    </section>
+
+    <section>
+      <h2>3. 작성자 차단</h2>
+      <p>댓글·피드에서 🚫 차단을 누르거나 신고 시트의 "이 작성자 차단"을 누르면 해당 익명 닉네임의 글·댓글이 내 기기에서 보이지 않아요. 차단 목록은 앱의 📋(약관·정책) &gt; 내 기기 관리에서 언제든 해제할 수 있어요.</p>
+    </section>
+
+    <section>
+      <h2>4. 이용 제한</h2>
+      <p>위반 내용과 횟수에 따라 경고 → 숨김 → 이용 제한 순으로 조치해요. 중대한 위반은 즉시 이용을 제한할 수 있어요.</p>
+    </section>
+
+    <section>
+      <h2>5. 콘텐츠 필터</h2>
+      <p>글 본문·부제·양쪽 라벨·댓글·사진 캡션·사진 파일명에 금지어 필터를 적용해요. 사진은 JPG·PNG·WebP·GIF, 2MB 이하만 올릴 수 있어요. 지금 필터는 기기 안에서만 동작하므로 공백·초성 우회까지 막지는 못해요.</p>
+    </section>
+
+    <section>
+      <h2>6. 내 질문의 24시간 마감</h2>
+      <p>내가 올린 질문은 기기 시각 기준 <b>24시간 동안 진행</b>되고, 그동안은 현재 YES/NO 비율(%)만 공개돼요. 24시간이 지나면 자동으로 <b>마감됨</b> 상태가 되어 투표가 막히고, 그때 최종 비율·투표 수·나이대별 갈림표 같은 <b>마감 결과</b>가 공개돼요. (시드 질문 36장은 기간 제한 없는 샘플이라 마감되지 않아요.)</p>
+    </section>
+
+    <section>
+      <h2>7. 연령 및 문의</h2>
+      <p>만 14세 미만은 이용할 수 없어요. 문의·신고: 운영자 이메일 <span class="ph">help@example.com</span> <span class="note">(출시 전 실제 운영자 이메일로 확정·게시 예정)</span></p>
+    </section>
+  </div>
+
+  <footer>
+    <span>쓱 · SSEUK · 시행일 2026-12-29</span>
+    <span><a href="privacy.html">개인정보처리방침</a> · <a href="./">앱으로 돌아가기</a></span>
+  </footer>
+</div>
+</body>
+</html>

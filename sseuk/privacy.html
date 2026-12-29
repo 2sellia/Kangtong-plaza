@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>개인정보처리방침 · 쓱 SSEUK</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f182c; --line: rgba(230, 194, 122, 0.24); --line-soft: rgba(148, 163, 184, 0.18);
+    --text: #f5f3ed; --sub: #d7ddea; --muted: #9aa7bd; --gold: #e6c27a; --yes: #2ee59d;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font-family: var(--font); line-height: 1.62;
+    -webkit-font-smoothing: antialiased; word-break: keep-all;
+    background:
+      radial-gradient(620px 420px at 92% -4%, rgba(46, 229, 157, 0.09), transparent 62%),
+      radial-gradient(560px 400px at -6% 104%, rgba(230, 194, 122, 0.11), transparent 60%),
+      linear-gradient(165deg, #0b1222 0%, #070b14 65%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 18px calc(40px + env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 2px 16px; }
+  .brand { display: flex; align-items: baseline; gap: 7px; }
+  .brand-k { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
+  .brand-e { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
+  nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+  nav a.on { color: var(--gold); font-weight: 900; }
+  h1 { margin: 4px 2px 6px; font-size: 24px; font-weight: 900; letter-spacing: -0.025em; }
+  .meta { margin: 0 2px 16px; font-size: 12px; color: var(--muted); }
+  .card {
+    background: linear-gradient(160deg, rgba(23, 37, 68, 0.86), rgba(13, 21, 39, 0.94));
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 16px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  section h2 { margin: 0 0 4px; font-size: 15px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; }
+  section p { margin: 0; font-size: 13.5px; color: var(--sub); }
+  section ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); display: flex; flex-direction: column; gap: 4px; }
+  .note { font-size: 12px; color: var(--muted); }
+  .highlight {
+    border: 1px dashed rgba(230, 194, 122, 0.42); background: rgba(230, 194, 122, 0.07);
+    border-radius: 14px; padding: 11px 13px; font-size: 13px; font-weight: 700; color: #ffe6a8; line-height: 1.55;
+  }
+  footer { margin-top: 18px; padding: 14px 2px 0; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  .ph { color: #ffe6a8; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="brand-k">쓱</span><span class="brand-e">SSEUK</span></div>
+    <nav>
+      <a href="./">앱 열기</a>
+      <a href="terms.html">이용약관·운영정책</a>
+      <a class="on" href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <h1>개인정보처리방침</h1>
+  <p class="meta">시행일 2026-12-29 · 버전 1.0 · 쓱(SSEUK)</p>
+
+  <div class="card">
+    <div class="highlight">
+      쓱(SSEUK)은 지금 <b>계정·서버·로그인이 없고, 데이터를 기기 밖으로 보내지 않아요.</b>
+      수집하는 개인정보 항목이 없으며, 모든 기록은 이 기기 브라우저 저장소(localStorage)에만 저장돼요.
+    </div>
+
+    <section>
+      <h2>1. 수집하는 개인정보 항목</h2>
+      <p>없음. 쓱은 회원가입·로그인·계정이 없고, 서버로 전송되는 데이터가 없어요. 이름·전화번호·이메일·위치·연락처 등을 묻거나 저장하지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>2. 기기 안에 저장되는 정보(localStorage)</h2>
+      <ul>
+        <li>투표 기록(어떤 질문에 YES/NO를 골랐는지)</li>
+        <li>내가 올린 질문·댓글·첨부 사진, 사진 캡션</li>
+        <li>나이대 설정(10대·20대·30대·40대+ 중 선택한 값)</li>
+        <li>쓱코인·꾸미기 아이템(스킨·캐릭터·테두리·도장), 칭호</li>
+        <li>숨김·차단 목록, 운영정책 동의 여부</li>
+      </ul>
+      <p>이 정보는 내 브라우저 저장소에만 남고 기기 밖으로 전송되지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>3. 이용 목적</h2>
+      <p>기기 안에서 화면을 보여 주고 기능(투표·콤보·코인·꾸미기·숨김·차단)을 동작시키는 데에만 써요. 다른 목적이나 제3자에게 쓰지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>4. 보유 기간과 파기 방법</h2>
+      <p>서버에 보관하는 데이터가 없어요. 기기 안 기록은 아래 방법으로 언제든 바로 지울 수 있어요.</p>
+      <ul>
+        <li>앱 안의 <b>전체 투표 초기화</b> · <b>내 기기 관리</b>(숨김 복원, 차단 해제)</li>
+        <li>브라우저·앱의 사이트 데이터 삭제 또는 앱 삭제</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. 제3자 제공 · 처리위탁</h2>
+      <p>없음. 어떤 제3자에게도 제공하거나 처리를 맡기지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>6. 국외 이전</h2>
+      <p>없음. 데이터가 국외로 이전되지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>7. 광고 · 분석 도구</h2>
+      <p>없음. 무광고 앱이며 광고·추적·분석 SDK를 사용하지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>8. 아동 · 청소년 (만 14세 미만)</h2>
+      <p>쓱은 <b>만 14세 미만은 이용할 수 없어요.</b> 법정대리인의 동의를 받는 구조가 아니므로 만 14세 미만 아동의 개인정보를 처리하지 않아요. 만 14세 이상인 이용자만 사용해 주세요.</p>
+    </section>
+
+    <section>
+      <h2>9. 이용자의 권리</h2>
+      <p>기기 안 기록은 앱에서 직접 숨김·차단·초기화할 수 있어요. 내 질문·댓글·사진은 기기에만 있으므로 브라우저 데이터를 지우면 즉시 삭제돼요.</p>
+    </section>
+
+    <section>
+      <h2>10. 안전성 확보 조치</h2>
+      <p>수집·전송 자체가 없어 데이터가 기기 밖으로 노출되지 않아요. 다만 기기를 다른 사람과 함께 쓰면 브라우저 저장소의 기록을 그 사람이 볼 수 있으니 주의해 주세요.</p>
+    </section>
+
+    <section>
+      <h2>11. 개인정보처리방침의 변경</h2>
+      <p>지금은 수집하는 개인정보가 없어요. 앞으로 <b>계정·서버·실시간 공유 기능</b>을 도입하면 수집 항목·목적·보유기간·파기 절차·제3자 제공·국외 이전·개인정보 보호책임자 등을 포함해 이 방침을 전면 개정하고, 시행 전에 앱 안에서 알려요.</p>
+    </section>
+
+    <section>
+      <h2>12. 문의처</h2>
+      <p>운영자 이메일: <span class="ph">help@example.com</span> <span class="note">(출시 전 실제 운영자 이메일로 확정·게시 예정)</span></p>
+    </section>
+  </div>
+
+  <footer>
+    <span>쓱 · SSEUK · 시행일 2026-12-29</span>
+    <span><a href="terms.html">이용약관·운영정책</a> · <a href="./">앱으로 돌아가기</a></span>
+  </footer>
+</div>
+</body>
+</html>
