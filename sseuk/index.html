@@ -1647,7 +1647,7 @@
     hp.classList.toggle("on", !!open);
     hb.setAttribute("aria-expanded", open ? "true" : "false");
   }
-  document.getElementById("btnHelp").onclick = e => { e.stopPropagation(); setHelp(!document.getElementById("helpPop").classList.contains("on")); };
+  document.getElementById("btnHelp").onclick = e => { e.stopPropagation(); setHelp(!document.getElementById("helpPop").classList.contains("on")); e.currentTarget.blur(); };
   document.getElementById("helpPop").addEventListener("pointerdown", e => e.stopPropagation());
   document.addEventListener("pointerdown", e => {
     const hp = document.getElementById("helpPop");
