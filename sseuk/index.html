@@ -97,6 +97,7 @@
     border: 1px solid var(--line); box-shadow: var(--shadow);
     display: flex; flex-direction: column; overflow: hidden;
     will-change: transform, opacity; touch-action: none; cursor: grab;
+    z-index: 3;
   }
   /* Skins */
   .card.skin-gold {
@@ -119,8 +120,8 @@
     content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.78; pointer-events: none;
   }
-  .card.behind { transform: scale(0.955) translateY(12px); opacity: 0.55; pointer-events: none; border-color: var(--line-soft); }
-  .card.behind2 { transform: scale(0.91) translateY(24px); opacity: 0.25; pointer-events: none; border-color: var(--line-soft); }
+  .card.behind { z-index: 2; transform: scale(0.96) translateY(10px); opacity: 0.6; pointer-events: none; border-color: var(--line-soft); }
+  .card.behind2 { z-index: 1; transform: scale(0.92) translateY(20px); opacity: 0.3; pointer-events: none; border-color: var(--line-soft); }
 
   /* Avatar frames */
   .avatar {
