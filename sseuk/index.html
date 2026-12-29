@@ -199,6 +199,34 @@
   .daily-pip.on { background: var(--gold); box-shadow: 0 0 8px rgba(230,194,122,0.7); }
   .daily-done-txt { font-size: 11.5px; font-weight: 900; color: #ffe6a8; white-space: nowrap; }
 
+  /* 4-room all-clear challenge tracker (ultra-minimal 4 dots/chips) */
+  .ac-track {
+    background: rgba(255,255,255,0.035); border: 1px solid var(--line-soft);
+    border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .ac-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .ac-head b { color: var(--gold); }
+  .ac-head .ac-rew { font-size: 10.5px; font-weight: 900; color: var(--gold); white-space: nowrap; }
+  .ac-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .ac-chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    height: 30px; border-radius: 10px; font-size: 11px; font-weight: 800;
+    background: rgba(255,255,255,0.035); border: 1px solid var(--line-soft); color: var(--muted);
+  }
+  .ac-chip .ac-chk { display: none; }
+  .ac-chip.done {
+    background: linear-gradient(135deg, rgba(230,194,122,0.26), rgba(46,229,157,0.18));
+    border-color: rgba(230,194,122,0.82); color: #ffe6a8; font-weight: 900;
+    box-shadow: 0 0 0 1px rgba(46,229,157,0.22), 0 0 14px rgba(230,194,122,0.26);
+  }
+  .ac-chip.done .ac-chk { display: inline; color: #6cf7c4; }
+  .ac-track.complete {
+    border-color: rgba(230,194,122,0.72);
+    background: linear-gradient(135deg, rgba(230,194,122,0.16), rgba(46,229,157,0.10));
+    box-shadow: 0 0 0 1px rgba(46,229,157,0.20), 0 0 18px rgba(230,194,122,0.22);
+  }
+  .ac-track.complete .ac-head b, .ac-track.complete .ac-head .ac-rew { color: #ffe6a8; }
+
   /* ========== SWIPE ROOM (ULTRA CLEAN!) ========== */
   .room-bar {
     display: flex; align-items: center; justify-content: space-between;
@@ -387,6 +415,21 @@
     box-shadow: 0 0 16px rgba(230,194,122,0.45);
   }
   .rp-badge.combobonus.pop { animation: bonusPop 0.42s cubic-bezier(.2,1.5,.3,1); }
+  .rp-badge.combobonus.gem {
+    background: linear-gradient(135deg, rgba(94,234,212,0.3), rgba(167,139,250,0.34));
+    color: #c8f6ff; border: 1px solid #8fe9ff;
+    box-shadow: 0 0 18px rgba(127,231,255,0.55), 0 0 34px rgba(167,139,250,0.35);
+  }
+  .rp-badge.combobonus.legend {
+    background: linear-gradient(110deg, #ffe6a8 0%, #e6c27a 34%, #ffb3c8 60%, #9ff0ff 100%);
+    color: #09111f; border: 1px solid #fff3d0; font-weight: 900;
+    box-shadow: 0 0 20px rgba(255,230,168,0.8), 0 0 40px rgba(255,140,200,0.4);
+  }
+  .rp-badge.allclearwon {
+    background: linear-gradient(135deg, #ffe6a8, #e6c27a 55%, #9ff0ff); color: #09111f; font-weight: 900;
+    border: 1px solid #fff3d0; box-shadow: 0 0 18px rgba(230,194,122,0.6), 0 0 34px rgba(159,240,255,0.35);
+  }
+  .rp-badge.allclearwon.pop { animation: bonusPop 0.42s cubic-bezier(.2,1.5,.3,1); }
   .rp-badge.dailywon {
     background: linear-gradient(135deg, #f6dfa8, #e6c27a); color: #09111f; font-weight: 900;
     border: 1px solid #fff3d0; box-shadow: 0 0 16px rgba(230,194,122,0.5);
@@ -610,7 +653,33 @@
   .combo-badge.fire { color: #ffb08f; border-color: rgba(255,120,80,0.72); box-shadow: 0 0 20px rgba(255,107,74,0.36); }
   .combo-badge.hot { color: #ffe08f; border-color: #e6c27a; box-shadow: 0 0 22px rgba(230,194,122,0.48); }
   .combo-badge.crown { background: linear-gradient(135deg, #f6dfa8, #e6c27a); color: #09111f; border-color: #f6dfa8; box-shadow: 0 0 26px rgba(230,194,122,0.62); }
+  /* 15-streak: cyan/aurora glow gem badge */
+  .combo-badge.gem {
+    background: linear-gradient(135deg, rgba(12,34,48,0.96), rgba(36,22,66,0.96));
+    color: #b8f4ff; border-color: #7fe7ff;
+    box-shadow: 0 0 0 1px rgba(167,139,250,0.5), 0 0 26px rgba(94,234,212,0.62), 0 0 46px rgba(167,139,250,0.42);
+    text-shadow: 0 0 12px rgba(127,231,255,0.7);
+  }
+  /* 20-streak: rainbow-gold legend badge */
+  .combo-badge.legend {
+    background: linear-gradient(110deg, #ffe6a8 0%, #e6c27a 28%, #ffb3c8 52%, #c5b3ff 74%, #9ff0ff 90%, #ffe6a8 100%);
+    background-size: 220% 100%; color: #09111f; border-color: #fff3d0;
+    box-shadow: 0 0 30px rgba(230,194,122,0.78), 0 0 60px rgba(255,140,200,0.45), 0 0 90px rgba(120,220,255,0.35);
+  }
   .combo-badge.show { animation: comboPop 1.15s cubic-bezier(.2,.9,.3,1) forwards; }
+  .combo-badge.gem.show { animation: comboPop 1.15s cubic-bezier(.2,.9,.3,1) forwards, gemGlow 1.05s ease-out; }
+  .combo-badge.legend.show { animation: comboPop 1.15s cubic-bezier(.2,.9,.3,1) forwards, legendShift 1.15s linear, legendGlow 1.15s ease-out; }
+  @keyframes gemGlow {
+    0% { box-shadow: 0 0 0 rgba(94,234,212,0); }
+    20% { box-shadow: 0 0 34px rgba(127,231,255,0.92), 0 0 58px rgba(167,139,250,0.68); }
+    100% { box-shadow: 0 0 18px rgba(127,231,255,0.5), 0 0 32px rgba(167,139,250,0.3); }
+  }
+  @keyframes legendShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+  @keyframes legendGlow {
+    0% { box-shadow: 0 0 0 rgba(255,230,168,0); }
+    16% { box-shadow: 0 0 46px rgba(255,230,168,0.95), 0 0 84px rgba(255,140,200,0.62), 0 0 120px rgba(120,220,255,0.46); }
+    100% { box-shadow: 0 0 26px rgba(230,194,122,0.6), 0 0 50px rgba(255,140,200,0.3); }
+  }
   @keyframes comboPop {
     0% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.72); }
     14% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.08); }
@@ -778,6 +847,7 @@
           <span class="rp-badge coin">+1 쓱코인</span>
           <span class="rp-badge combobonus" id="rpComboBadge" style="display:none;">+1 콤보 보너스 🔥</span>
           <span class="rp-badge dailywon" id="rpDailyBadge" style="display:none;">🎉 오늘의 5문제 완주 +5🪙</span>
+          <span class="rp-badge allclearwon" id="rpAllClearBadge" style="display:none;">🌟 4방 올클리어 +5🪙</span>
         </div>
         <p class="rp-q" id="rpQ"></p>
         <div>
@@ -1003,7 +1073,8 @@
     { id: "judge10", name: "동네 대법관", ico: "👑", cond: "투표 10회 달성", check: s => s.votes >= 10 },
     { id: "combo_master", name: "콤보 장인", ico: "🔥", cond: "5연속 콤보 달성", check: s => s.bestCombo >= 5 },
     { id: "combo_emperor", name: "콤보 황제", ico: "👑", cond: "10연속 콤보 달성", check: s => s.bestCombo >= 10 },
-    { id: "rich", name: "쓱코인 부자", ico: "🪙", cond: "누적 보유 15🪙", check: s => s.coins >= 15 }
+    { id: "rich", name: "쓱코인 부자", ico: "🪙", cond: "누적 보유 15🪙", check: s => s.coins >= 15 },
+    { id: "all_rounder", name: "올라운더", ico: "🌟", cond: "4개 방 올클리어", check: s => s.allClear }
   ];
 
   const SEED_CARDS = [
@@ -1042,7 +1113,19 @@
     { id: "s33", cat: "일상", age: "30대", icon: "🛌", author: "월요병말기", title: "열혈 답변왕", ago: "14분 전", q: "월요일 아침, 만성 피로가 심하다. 오늘 병가(연차) 쓴다?", sub: "회의는 하나 있고, 팀은 좀 바쁜 편.", noLbl: "출근한다", yesLbl: "쉰다", yes: 448, no: 509, split: { "10대": 39, "20대": 44, "30대": 47, "40대+": 36 }, comments: [{ a: "익명_판교", title: "질문 메이커", side: "yes", t: "몸이 먼저예요. 전염되면 팀에 더 민폐예요." }] },
     { id: "s34", cat: "소비", age: "40대+", icon: "📚", author: "학원비고민", title: "동네 대법관", ago: "6분 전", q: "자녀 학원비 월 80만 원. 그 돈으로 주말 가족여행·시간을 챙긴다?", sub: "아이는 학원을 계속 다니고 싶어 함. 성적은 중상위권.", noLbl: "학원 유지", yesLbl: "줄인다", yes: 319, no: 688, resolved: "no", split: { "10대": 57, "20대": 46, "30대": 35, "40대+": 27 }, comments: [{ a: "익명_강남", title: "질문 메이커", side: "no", t: "아이가 가고 싶다는데 부모가 끊으면 원망 들어요." }] },
     { id: "s35", cat: "직장", age: "40대+", icon: "🏅", author: "후배팀장", title: "동네 대법관", ago: "10분 전", q: "나보다 10살 어린 후배가 먼저 팀장이 됐다. 축하 메시지를 보낸다?", sub: "분하지만 같은 팀에서 계속 일해야 함.", noLbl: "조용히 지낸다", yesLbl: "보낸다", yes: 648, no: 301, resolved: "yes", split: { "10대": 73, "20대": 69, "30대": 61, "40대+": 52 }, comments: [{ a: "익명_일산", title: "촉 신내림", side: "yes", t: "축하는 짧게, 속은 관리하세요. 티 내면 나만 손해야죠." }] },
-    { id: "s36", cat: "인간관계", age: "40대+", icon: "💸", author: "돈거래주의", title: "신입 배심원", ago: "15분 전", q: "친구가 사업 자금으로 300만 원 빌려 달라고 한다. 지난번 100만 원은 아직 못 받음.", sub: "20년 지기고, 다음 달에 갚겠다고 함.", noLbl: "안 빌려준다", yesLbl: "빌려준다", yes: 254, no: 731, resolved: "no", split: { "10대": 24, "20대": 26, "30대": 34, "40대+": 39 }, comments: [{ a: "익명_제주", title: "고민 해결사", side: "no", t: "갚은 적 없는 사람은 다음에도 안 갚아요. 돈과 우정 다 잃어요." }] }
+    { id: "s36", cat: "인간관계", age: "40대+", icon: "💸", author: "돈거래주의", title: "신입 배심원", ago: "15분 전", q: "친구가 사업 자금으로 300만 원 빌려 달라고 한다. 지난번 100만 원은 아직 못 받음.", sub: "20년 지기고, 다음 달에 갚겠다고 함.", noLbl: "안 빌려준다", yesLbl: "빌려준다", yes: 254, no: 731, resolved: "no", split: { "10대": 24, "20대": 26, "30대": 34, "40대+": 39 }, comments: [{ a: "익명_제주", title: "고민 해결사", side: "no", t: "갚은 적 없는 사람은 다음에도 안 갚아요. 돈과 우정 다 잃어요." }] },
+    { id: "s37", cat: "일상", age: "10대", icon: "🍱", author: "급식줄고민", title: "신입 배심원", ago: "2분 전", q: "점심시간 급식 줄이 복도 끝까지. 오늘은 편의점 삼각김밥으로 때운다?", sub: "오늘 메뉴는 제육볶음인데, 5교시 끝나고 줄 서면 10분은 기다려야 함.", noLbl: "줄 선다", yesLbl: "편의점", yes: 486, no: 512, split: { "10대": 49, "20대": 54, "30대": 58, "40대+": 61 }, comments: [{ a: "익명_일산", title: "질문 메이커", side: "no", t: "제육볶음 앞에선 10분쯤 기다려요." }] },
+    { id: "s38", cat: "카톡/연애", age: "10대", icon: "💌", author: "스토리답장", title: "신입 배심원", ago: "5분 전", q: "짝사랑 상대가 내 스토리에 'ㅋㅋ'만 답장. 여기서 대화 더 이어 간다?", sub: "3일째 좋아요만 누르던 상대가 처음으로 답장을 보냄.", noLbl: "여기까지", yesLbl: "이어 간다", yes: 512, no: 388, resolved: "yes", split: { "10대": 61, "20대": 55, "30대": 44, "40대+": 31 }, comments: [{ a: "익명_송파", title: "열혈 답변왕", side: "yes", t: "'ㅋㅋ'도 답장이에요. 다음 말은 가볍게 던져 보세요." }] },
+    { id: "s39", cat: "인간관계", age: "10대", icon: "🤝", author: "숙제빌려줌", title: "고민 해결사", ago: "8분 전", q: "3시간 짠 숙제를 친한 친구가 '한 번만 베끼게' 빌려 달라고 함. 빌려준다?", sub: "선생님이 베낀 건 티 난다고 이미 다들 알고 있음.", noLbl: "안 빌려준다", yesLbl: "빌려준다", yes: 274, no: 689, resolved: "no", split: { "10대": 26, "20대": 30, "30대": 37, "40대+": 44 }, comments: [{ a: "익명_분당", title: "동네 대법관", side: "no", t: "둘 다 걸리면 손해는 네 숙제만 커져요." }] },
+    { id: "s40", cat: "소비", age: "20대", icon: "💳", author: "중고환불러", title: "신입 배심원", ago: "4분 전", q: "중고로 산 5만 원 공기계, 배터리 성능이 80%밖에 안 됨. 환불 요청한다?", sub: "판매글엔 '상태 좋음'이라고만 적혀 있었고, 사진엔 배터리 화면이 없었음.", noLbl: "그냥 쓴다", yesLbl: "환불 요청", yes: 611, no: 342, resolved: "yes", split: { "10대": 55, "20대": 64, "30대": 62, "40대+": 58 }, comments: [{ a: "익명_강남", title: "열혈 답변왕", side: "yes", t: "상태 좋다고만 적었으면 말이 달라요. 요청하세요." }] },
+    { id: "s41", cat: "직장", age: "20대", icon: "🧾", author: "인턴실수", title: "신입 배심원", ago: "7분 전", q: "인턴 첫 주에 실수해서 회의 중 지적받았다. 끝나고 사수에게 따로 찾아가 사과한다?", sub: "실수는 내가 맞음. 다들 앞에서 이미 한 번 혼난 상태라 더 어색함.", noLbl: "다음에", yesLbl: "찾아가요", yes: 702, no: 231, resolved: "yes", split: { "10대": 64, "20대": 73, "30대": 71, "40대+": 68 }, comments: [{ a: "익명_판교", title: "촉 신내림", side: "yes", t: "따로 찾아가면 인상이 완전히 달라져요." }] },
+    { id: "s42", cat: "카톡/연애", age: "20대", icon: "📱", author: "사진과다름", title: "신입 배심원", ago: "9분 전", q: "소개팅 어플에서 만난 사람, 사진이 실물과 많이 다름. 두 번째 만남은 거절한다?", sub: "대화는 재밌었는데 사진이 10년 전 사진이었음.", noLbl: "한 번 더", yesLbl: "거절한다", yes: 455, no: 503, split: { "10대": 48, "20대": 51, "30대": 54, "40대+": 57 }, comments: [{ a: "익명_신촌", title: "고민 해결사", side: "no", t: "사진보다 대화가 괜찮았으면 한 번은 봐줘도 돼요." }] },
+    { id: "s43", cat: "직장", age: "30대", icon: "📊", author: "발표자논란", title: "동네 대법관", ago: "5분 전", q: "내가 거의 다 짠 팀 보고서, 상사가 후배를 발표자로 지명함. 발표 전에 정정 요청한다?", sub: "자료 준비 비중은 나 8 : 후배 2. 팀 전체 성과로 평가되는 건 맞음.", noLbl: "묻어둔다", yesLbl: "요청한다", yes: 507, no: 448, split: { "10대": 47, "20대": 52, "30대": 55, "40대+": 49 }, comments: [{ a: "익명_역삼", title: "질문 메이커", side: "yes", t: "역할은 발표 전에 정리하는 게 깔끔해요." }] },
+    { id: "s44", cat: "소비", age: "30대", icon: "🛵", author: "배달중독", title: "꾸미기 장인", ago: "11분 전", q: "배달 앱에 한 달 20만 원을 씀. 이번 달은 배달 0원에 도전한다?", sub: "야근하면 배달이 유일한 낙인데, 카드값 보니 마음이 아픔.", noLbl: "그냥 시켜", yesLbl: "0원 도전", yes: 388, no: 574, split: { "10대": 41, "20대": 44, "30대": 37, "40대+": 33 }, comments: [{ a: "익명_마포", title: "열혈 답변왕", side: "no", t: "야근한 날은 그냥 먹어요. 대신 주 2회만!" }] },
+    { id: "s45", cat: "일상", age: "30대", icon: "🧺", author: "이사한달차", title: "신입 배심원", ago: "14분 전", q: "이사 온 지 한 달인데 아직 박스 5개가 안 풀림. 이번 주말 다 푼다?", sub: "일요일엔 약속이 있어서 토요일밖에 없음. 안 풀어도 생활은 됨.", noLbl: "다음에", yesLbl: "다 푼다", yes: 519, no: 342, split: { "10대": 59, "20대": 57, "30대": 62, "40대+": 63 }, comments: [{ a: "익명_대전", title: "질문 메이커", side: "yes", t: "한 달이면 박스 속옷은 이미 못 쓰고 있을걸요." }] },
+    { id: "s46", cat: "인간관계", age: "40대+", icon: "☎️", author: "보험연락", title: "동네 대법관", ago: "6분 전", q: "20년 지기 친구가 보험 영업을 시작해 '부탁 좀 하자'고 매달 연락함. 솔직히 거절한다?", sub: "지난달에도 돌려 말해 거절했는데 이번 달 또 연락이 옴.", noLbl: "돌려 말한다", yesLbl: "솔직히 거절", yes: 648, no: 287, split: { "10대": 62, "20대": 66, "30대": 69, "40대+": 72 }, comments: [{ a: "익명_분당", title: "촉 신내림", side: "yes", t: "돌려 말하면 매달 반복돼요. 한 번만 분명하게." }] },
+    { id: "s47", cat: "직장", age: "40대+", icon: "🗂️", author: "마감하루", title: "열혈 답변왕", ago: "9분 전", q: "후배 실수로 팀 보고서 마감이 하루 밀렸다. 윗선에 후배 실수라고 그대로 보고한다?", sub: "후배는 아직 사과하지 않았고, 그대로 덮으면 책임은 내 몫이 됨.", noLbl: "감싸 준다", yesLbl: "그대로 보고", yes: 459, no: 476, split: { "10대": 46, "20대": 47, "30대": 50, "40대+": 53 }, comments: [{ a: "익명_강남", title: "질문 메이커", side: "yes", t: "원인보다 대응 계획을 같이 보고하면 더 깔끔해요." }] },
+    { id: "s48", cat: "카톡/연애", age: "40대+", icon: "💬", author: "부부다툼", title: "고민 해결사", ago: "12분 전", q: "배우자와 어제 크게 다퉜다. 내 말이 맞았지만 먼저 카톡을 보낸다?", sub: "서로 말을 안 한 지 하루째. 상대는 화가 좀 풀린 기색임.", noLbl: "기다린다", yesLbl: "먼저 보낸다", yes: 671, no: 254, resolved: "yes", split: { "10대": 59, "20대": 67, "30대": 72, "40대+": 74 }, comments: [{ a: "익명_제주", title: "동네 대법관", side: "yes", t: "맞고 틀리고보다 하루가 길어지는 게 더 손해예요." }] }
   ];
 
   // 기존 6개 키는 그대로 유지하고, 컴플라이언스용 키 3종을 추가한다.
@@ -1060,7 +1143,7 @@
   if (!Array.isArray(blockedAuthors)) blockedAuthors = [];
 
   // 24시간 마감 규칙 (로컬 체험판 — 서버가 없어 기기 시각 기준으로 계산·자동 마감):
-  //  - 사용자가 올린 질문(userPosts)만 대상. 시드 36장은 계속 놀 수 있는 샘플이라 제외.
+  //  - 사용자가 올린 질문(userPosts)만 대상. 시드 48장은 계속 놀 수 있는 샘플이라 제외.
   //  - 진행 중(작성 후 24시간 이내): 현재 YES/NO 비율(%)만 보여 주고 최종·마감 결과는 비공개.
   //  - 마감(24시간 경과): 자동으로 '마감됨' 전환 → 투표 불가 + 마감 결과 공개.
   const POST_TTL_MS = 24 * 60 * 60 * 1000;
@@ -1069,9 +1152,10 @@
     userPosts.forEach(p => { if (typeof p.createdAt !== "number") { p.createdAt = Date.now(); migrated = true; } });
     if (migrated) sv(LS_P, userPosts);
   }
-  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, bestCombo: 0, comboBonus: 0 });
+  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
   if (typeof meta.bestCombo !== "number") meta.bestCombo = 0;
   if (typeof meta.comboBonus !== "number") meta.comboBonus = 0;
+  if (typeof meta.allClearClaimed !== "boolean") meta.allClearClaimed = false;
   let shop = ld(LS_S, { skins: ["default"], eqSkin: "default", avatars: ["🙂"], eqAvatar: "🙂", frames: ["default"], eqFrame: "default", stamps: ["rect"], eqStamp: "rect" });
 
   let activeRoom = "전체";
@@ -1189,6 +1273,28 @@
       }
     } catch {}
   }
+  // 15연속(💎) 고음 차임 / 20연속(🌟) 전설 아르페지오 — 콤보 마일스톤 전용 사운드
+  function playMilestoneChime(tier) {
+    if (meta.sound === false) return;
+    const ctx = ensureAudio(); if (!ctx) return;
+    try {
+      const t = ctx.currentTime;
+      const legend = tier === "legend";
+      const notes = legend ? [1318.5, 1568, 1975.5, 2637] : [1174.7, 1568, 2349.3];
+      notes.forEach((Hz, i) => {
+        const ts = t + i * (legend ? 0.055 : 0.045);
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(Hz, ts);
+        const dur = legend ? 0.44 : 0.3;
+        g.gain.setValueAtTime(0.0001, ts);
+        g.gain.exponentialRampToValueAtTime(legend ? 0.13 : 0.1, ts + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, ts + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ts); o.stop(ts + dur + 0.02);
+      });
+    } catch {}
+  }
   // Expanding circular shockwave rings from the card center
   function shockwave(side, cx, cy) {
     if (reducedMotion() || !document.body.animate) return;
@@ -1263,15 +1369,18 @@
     const cx = cx0 != null ? cx0 : (side === "yes" ? window.innerWidth * 0.78 : window.innerWidth * 0.22);
     const cy = cy0 != null ? cy0 : window.innerHeight * 0.45;
     const c = Math.max(1, comboN || 1);
-    const n = 28 + Math.min(12, (c - 1) * 2); // 28..40
-    const goldChance = c >= 8 ? 0.36 : (c >= 3 ? 0.24 : 0.14);
-    const power = 1 + Math.min(0.4, (c - 1) * 0.04);
+    const legendBoost = c >= 20 && c % 20 === 0; // 20연속 전설: 파티클 수·비거리·레인보우 스파크 강화
+    const n = 28 + Math.min(12, (c - 1) * 2) + (legendBoost ? 14 : 0); // 28..40 (+14 = 54 at legend)
+    const goldChance = legendBoost ? 0.6 : (c >= 8 ? 0.36 : (c >= 3 ? 0.24 : 0.14));
+    const power = 1 + Math.min(0.4, (c - 1) * 0.04) + (legendBoost ? 0.12 : 0);
+    const LEGEND_COLS = ["#ffe6a8", "#e6c27a", "#ff9ec7", "#c5b3ff", "#9ff0ff"];
     for (let i = 0; i < n; i++) {
       const isStreak = i % 5 < 2 || Math.random() < 0.3;
       const sp = document.createElement("div");
       sp.className = "spark" + (isStreak ? " streak" : "");
       const gold = Math.random() < goldChance;
-      const col = gold ? (Math.random() < 0.5 ? "#e6c27a" : "#ffe6a8") : color;
+      const rainbow = legendBoost && (i % 3 === 0 || Math.random() < 0.3);
+      const col = rainbow ? LEGEND_COLS[i % LEGEND_COLS.length] : (gold ? (Math.random() < 0.5 ? "#e6c27a" : "#ffe6a8") : color);
       let w, h;
       if (isStreak) { w = 15 + Math.random() * 13; h = 3 + Math.random() * 2.4; sp.style.background = `linear-gradient(90deg, ${col}, ${gold ? "#fff3d0" : "#ffffff"})`; }
       else { w = h = (7 + Math.random() * 5) * (gold ? 1.15 : 1); sp.style.background = col; }
@@ -1303,22 +1412,23 @@
     }
   }
 
-  // Extra champagne-gold spark ring for combo bonuses (5-streak: 16 sparks, 10-streak emperor: 30 larger sparks)
-  function goldBurst(cx, cy, big = false) {
+  // Extra spark ring for combo bonuses: 5-streak 16 gold, 10-streak emperor 30 large, 20-streak legend 44 rainbow-gold
+  function goldBurst(cx, cy, big = false, legend = false) {
     if (reducedMotion()) return;
-    const n = big ? 30 : 16;
+    const n = legend ? 44 : (big ? 30 : 16);
+    const LEGEND_COLS = ["#ffe6a8", "#e6c27a", "#ff9ec7", "#c5b3ff", "#9ff0ff"];
     for (let i = 0; i < n; i++) {
       const sp = document.createElement("div");
       sp.className = "spark gold-pop";
-      const w = (big ? 8 : 6) + Math.random() * (big ? 8 : 6);
-      const col = i % 2 ? "#ffe6a8" : "#e6c27a";
+      const w = (legend ? 9 : (big ? 8 : 6)) + Math.random() * (legend ? 9 : (big ? 8 : 6));
+      const col = legend ? LEGEND_COLS[i % LEGEND_COLS.length] : (i % 2 ? "#ffe6a8" : "#e6c27a");
       sp.style.width = w + "px"; sp.style.height = w + "px";
-      sp.style.background = col; sp.style.boxShadow = `0 0 ${big ? 18 : 14}px ${col}`;
+      sp.style.background = col; sp.style.boxShadow = `0 0 ${legend ? 22 : (big ? 18 : 14)}px ${col}`;
       sp.style.left = cx + "px"; sp.style.top = cy + "px";
       sp.style.marginLeft = (-w / 2) + "px"; sp.style.marginTop = (-w / 2) + "px";
       document.body.appendChild(sp);
       const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.5;
-      const dist = (big ? 95 : 70) + Math.random() * (big ? 170 : 110);
+      const dist = (legend ? 115 : (big ? 95 : 70)) + Math.random() * (legend ? 200 : (big ? 170 : 110));
       const tx = Math.cos(ang) * dist, ty = Math.sin(ang) * dist - 18;
       if (sp.animate) {
         let anim = null;
@@ -1327,16 +1437,16 @@
             { transform: "translate(0px, 0px) scale(1.5)", opacity: 1, offset: 0, easing: "cubic-bezier(.1,.8,.3,1)" },
             { transform: `translate(${tx}px, ${ty}px) scale(1)`, opacity: 0.95, offset: 0.55, easing: "cubic-bezier(.3,.1,.7,1)" },
             { transform: `translate(${tx * 1.1}px, ${ty + 46}px) scale(0.2)`, opacity: 0, offset: 1 }
-          ], { duration: 640 + Math.random() * 220, fill: "forwards" });
+          ], { duration: (legend ? 720 : 640) + Math.random() * (legend ? 260 : 220), fill: "forwards" });
         } catch {}
         if (anim) anim.onfinish = () => sp.remove();
       }
-      setTimeout(() => sp.remove(), 960);
+      setTimeout(() => sp.remove(), legend ? 1040 : 960);
     }
   }
   const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
   const isBlockedAuthor = a => !!a && blockedAuthors.includes(a);
-  // 24시간 카운트다운·마감 판정은 사용자가 올린 질문에만 적용한다 (시드 36장은 마감 대상 아님).
+  // 24시간 카운트다운·마감 판정은 사용자가 올린 질문에만 적용한다 (시드 48장은 마감 대상 아님).
   const isOwnPost = c => !!c && userPosts.some(p => p.id === c.id);
   const isClosedPost = c => isOwnPost(c) && (Date.now() - (c.createdAt || 0)) >= POST_TTL_MS;
   const isLiveOwnPost = c => isOwnPost(c) && !isClosedPost(c);
@@ -1365,6 +1475,16 @@
     return true;
   });
   const getQueue = (room = activeRoom, cat = activeCat) => getScopeCards(room, cat).filter(c => !votes[c.id]);
+  // 4개 나이대 방 올클리어 챌린지: 원래 카드가 있는 방 기준, 남은 카드 0장이면 완주
+  const AGE_ROOMS = ["10대", "20대", "30대", "40대+"];
+  function ageRoomStatus() {
+    return AGE_ROOMS.map(id => {
+      const scoped = getScopeCards(id, "전체").length;
+      const left = getQueue(id, "전체").length;
+      return { id, scoped, left, cleared: scoped > 0 && left === 0 };
+    });
+  }
+  const isAllClear = () => { const st = ageRoomStatus(); return st.length > 0 && st.every(r => r.cleared); };
   const roomLabel = (room = activeRoom, cat = activeCat) => room === "전체" ? (cat === "전체" ? "전체 핫방" : `${cat} 방`) : `${room} 방`;
   const frameCls = id => (SHOP_FRAMES.find(x => x.id === id) || {}).cls || "";
 
@@ -1373,7 +1493,7 @@
     allCards().forEach(c => { if (c.resolved && votes[c.id]) { resolved++; if (votes[c.id] === c.resolved) hits++; } });
     const cms = Object.values(userCms).reduce((a, arr) => a + arr.length, 0);
     const owned = (shop.skins.length - 1) + (shop.avatars.length - 1) + (shop.frames.length - 1) + (shop.stamps.length - 1);
-    return { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0 };
+    return { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear() };
   }
 
   function toast(msg) {
@@ -1411,7 +1531,9 @@
   function showComboBadge(n, pay = 0) {
     const el = document.getElementById("comboBadge");
     let txt, cls;
-    if (n >= 10) { txt = `👑 ${n}연속!`; cls = "crown"; }
+    if (n >= 20) { txt = `🌟 ${n}연속! 전설!`; cls = "legend"; }
+    else if (n >= 15) { txt = `💎 ${n}연속!`; cls = "gem"; }
+    else if (n >= 10) { txt = `👑 ${n}연속!`; cls = "crown"; }
     else if (n >= 5) { txt = `⚡ ${n}연속!`; cls = "hot"; }
     else { txt = `🔥 ${n}연속!`; cls = "fire"; }
     if (pay) txt += ` +${pay}🪙`;
@@ -1422,6 +1544,15 @@
   }
 
   function renderLobby() {
+    // 이미 4방이 다 완주된 상태로 로비에 들어온 경우(숨김/차단 등 투표 외 경로 포함)도 1회만 지급
+    if (!meta.allClearClaimed && isAllClear()) {
+      meta.allClearClaimed = true; meta.coins += 5; sv(LS_M, meta); updateHeader();
+      setTimeout(() => toast("🌟 4방 올클리어! +5🪙 · 🌟 [올라운더] 칭호 해금!"), 80);
+    }
+    const acSt = ageRoomStatus();
+    const acDone = acSt.filter(r => r.cleared).length;
+    const acAll = acDone === AGE_ROOMS.length;
+    const acClaimed = !!meta.allClearClaimed;
     const d = Math.min(5, meta.dailyDone);
     const dailyDone = !!meta.dailyClaimed || d >= 5;
     const pips = Array.from({ length: 5 }, (_, i) => `<i class="daily-pip ${i < d ? "on" : ""}"></i>`).join("");
@@ -1442,6 +1573,15 @@
             <div class="daily-track"><div class="daily-fill" style="width:${(d/5)*100}%"></div></div>
             <span style="color:var(--gold);font-weight:800;">+5🪙</span>
           </div>`}
+      <div class="ac-track ${acAll ? "complete" : ""}" id="allClearTracker" data-allclear="${acAll ? "1" : "0"}" data-claimed="${acClaimed ? "1" : "0"}" data-done="${acDone}">
+        <div class="ac-head">
+          <span>🌟 4방 올클리어 챌린지 <b class="ac-count">${acDone}/4</b></span>
+          <span class="ac-rew">${acClaimed ? "보상 수령 완료 ✓" : "+5🪙 · 올라운더"}</span>
+        </div>
+        <div class="ac-chips">
+          ${acSt.map(r => `<span class="ac-chip ${r.cleared ? "done" : ""}" data-ac-room="${r.id}" data-done="${r.cleared ? "1" : "0"}" aria-label="${r.id} ${r.cleared ? "완주" : `남은 카드 ${r.left}장`}"><span class="ac-chk">✓</span>${r.id}</span>`).join("")}
+        </div>
+      </div>
       <div class="room-grid">
         ${ROOMS.map(r => {
           const scoped = getScopeCards(r.id, "전체").length;
@@ -1727,6 +1867,9 @@
     const comboPay = combo >= 5 && combo % 5 === 0 && milestone > roomBestBonus ? (combo % 10 === 0 ? 2 : 1) : 0;
     const comboBonus = comboPay > 0;
     const isEmperorStep = comboBonus && combo % 10 === 0;
+    const isLegendStep = comboBonus && combo % 20 === 0; // 20연속: 🌟 전설
+    const isGemStep = comboBonus && combo % 15 === 0 && !isLegendStep; // 15연속: 💎 고음 차임
+    const comboTier = !comboBonus ? "" : (isLegendStep ? "legend" : (isGemStep ? "gem" : (isEmperorStep ? "emperor" : "fire")));
     const titleUnlock = prevBest < 5 && (meta.bestCombo || 0) >= 5;
     const emperorUnlock = prevBest < 10 && (meta.bestCombo || 0) >= 10;
     const rect = el ? el.getBoundingClientRect() : document.getElementById("stage").getBoundingClientRect();
@@ -1743,7 +1886,8 @@
     kick(side, cx, cy, rect.height);
     burst(side, combo, cx, cy);
     if (combo >= 3) showComboBadge(combo, comboPay);
-    if (comboBonus) goldBurst(cx, cy, isEmperorStep);
+    if (isLegendStep || isGemStep) playMilestoneChime(isLegendStep ? "legend" : "gem");
+    if (comboBonus) goldBurst(cx, cy, isEmperorStep, isLegendStep);
     if (el) {
       // Slower, readable flight: bang at the threshold → smooth 480ms glide so the slam stamp can be seen
       el.style.transition = "transform 0.48s cubic-bezier(.22,.61,.36,1), opacity 0.42s ease";
@@ -1754,7 +1898,11 @@
     meta.coins += 1; meta.dailyDone += 1;
     let bonus = false;
     if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.dailyClaimed = true; bonus = true; }
-    if (bonus && !comboBonus) goldBurst(cx, cy, false);
+    // 4방 올클리어 챌린지: 4개 나이대 방이 모두 완주되면 1회만 +5🪙 + 🌟 올라운더 칭호(되돌리기·재입장·다시보기 재수급 차단)
+    let allClearPay = 0;
+    if (!meta.allClearClaimed && isAllClear()) { meta.allClearClaimed = true; meta.coins += 5; allClearPay = 5; }
+    if (allClearPay) goldBurst(cx, cy, true);
+    else if (bonus && !comboBonus) goldBurst(cx, cy, false);
     if (comboBonus) {
       roomBestBonus = milestone; roomBonusBest[roomKey()] = milestone;
       meta.coins += comboPay; meta.comboBonus = (meta.comboBonus || 0) + 1;
@@ -1763,16 +1911,17 @@
     const gotAnswerKing = Object.keys(votes).length === 5;
     if (gotAnswerKing) toast("🎉 [열혈 답변왕] 칭호 해금!");
     if (comboBonus) {
-      const head = isEmperorStep ? `👑 ${combo}연속!` : `🔥 ${combo}연속!`;
+      const head = isLegendStep ? `🌟 ${combo}연속! 전설!` : (isGemStep ? `💎 ${combo}연속!` : (isEmperorStep ? `👑 ${combo}연속!` : `🔥 ${combo}연속!`));
       if (emperorUnlock) toast(`${head} +${comboPay}🪙 · 👑 [콤보 황제] 칭호 해금!`);
       else if (titleUnlock && gotAnswerKing) toast(`🎉 [열혈 답변왕] · 🔥 [콤보 장인] 칭호 해금! +${comboPay}🪙`);
       else if (titleUnlock) toast(`${head} +${comboPay}🪙 · 🔥 [콤보 장인] 칭호 해금!`);
       else toast(`${head} 콤보 보너스 +${comboPay}🪙!`);
     }
-    setTimeout(() => showResult(card, side, bonus, comboPay), 400);
+    if (allClearPay) toast(`🌟 4방 올클리어! +5🪙 · 🌟 [올라운더] 칭호 해금!`);
+    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier), 400);
   }
 
-  function showResult(card, side, bonus, comboPay = 0) {
+  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "") {
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
     const myPct = side === "yes" ? yesPct : noPct;
@@ -1823,9 +1972,10 @@
     const cb = document.getElementById("rpComboBadge");
     if (cb) {
       cb.style.display = comboPay ? "inline-block" : "none";
-      cb.textContent = comboPay >= 2 ? `👑 +${comboPay} 콤보 보너스` : `🔥 +${comboPay} 콤보 보너스`;
-      cb.classList.remove("pop");
-      if (comboPay) { void cb.offsetWidth; cb.classList.add("pop"); }
+      cb.className = "rp-badge combobonus" + (comboTier === "legend" ? " legend" : (comboTier === "gem" ? " gem" : ""));
+      cb.textContent = comboTier === "legend" ? `🌟 +${comboPay} 전설 콤보 보너스` : (comboTier === "gem" ? `💎 +${comboPay} 젬 콤보 보너스` : (comboPay >= 2 ? `👑 +${comboPay} 콤보 보너스` : `🔥 +${comboPay} 콤보 보너스`));
+      void cb.offsetWidth;
+      if (comboPay) cb.classList.add("pop");
     }
     const db = document.getElementById("rpDailyBadge");
     if (db) {
@@ -1833,12 +1983,18 @@
       db.classList.remove("pop");
       if (bonus) { void db.offsetWidth; db.classList.add("pop"); }
     }
+    const ab = document.getElementById("rpAllClearBadge");
+    if (ab) {
+      ab.style.display = allClearPay ? "inline-block" : "none";
+      ab.classList.remove("pop");
+      if (allClearPay) { void ab.offsetWidth; ab.classList.add("pop"); }
+    }
     document.getElementById("rpNextBtn").textContent = getQueue().length === 0 ? "완주 결과 보기 🎉" : "다음 질문 →";
     const hint = document.getElementById("rpSwipeHint");
     if (hint) hint.textContent = getQueue().length === 0 ? "← → 스와이프로 완주 결과 보기" : "← → 스와이프로 다음 질문";
     resultShownAt = Date.now(); // 결과 직후 스치플릭 무시 가드 기준 시각
     document.getElementById("resultPop").classList.add("on");
-    if (bonus) toast("🎉 오늘의 5문제 완주! 보너스 +5🪙!");
+    if (bonus && !allClearPay) toast("🎉 오늘의 5문제 완주! 보너스 +5🪙!");
   }
   const hideResult = () => { document.getElementById("resultPop").classList.remove("on", "out-left", "out-right", "out-up"); };
   document.getElementById("rpNextBtn").onclick = () => { hideResult(); renderDeck(); };
@@ -2539,7 +2695,7 @@
     refreshViews();
     toast("복원했어요");
   }
-  // ---- 4) 24시간 마감 결과 (내가 올린 질문 전용 — 시드 36장은 마감 대상 아님) ----
+  // ---- 4) 24시간 마감 결과 (내가 올린 질문 전용 — 시드 48장은 마감 대상 아님) ----
   function openFinal(card) {
     if (!card) return;
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
