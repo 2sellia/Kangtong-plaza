@@ -1752,6 +1752,75 @@
   .haptic-toggle.on .ht-track { background: var(--cobalt); }
   .haptic-toggle.on .ht-knob { transform: translateX(20px); }
   .haptic-toggle:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 999px; }
+  /* ===== r32: 소리·진동 설정 카드 (효과음 볼륨 슬라이더·프리셋 칩·미리듣기 + 진동 토글) ===== */
+  .av-card {
+    display: flex; flex-direction: column; gap: 10px;
+    background: #ffffff; border: 1px solid #eceef2; border-radius: 18px;
+    padding: 12px; box-shadow: 0 2px 14px rgba(15, 23, 42, 0.045);
+  }
+  .av-head { display: flex; align-items: center; gap: 10px; padding: 0 2px; }
+  .av-ico {
+    width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0;
+    background: #f7f8fa; border: 1px solid #eceef2; color: #4b5563;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .av-ico .ico { width: 17px; height: 17px; }
+  .av-ttl { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .av-ttl b { font-size: 13px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .av-ttl span { font-size: 10.5px; font-weight: 600; color: var(--meta-ink); letter-spacing: -0.01em; }
+  .av-vol { display: flex; flex-direction: column; gap: 8px; background: #f7f8fa; border: 1px solid #eceef2; border-radius: 14px; padding: 10px 12px 11px; }
+  .av-vol-head { display: flex; align-items: center; gap: 8px; }
+  .av-k { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; white-space: nowrap; }
+  .av-k .ico { width: 15px; height: 15px; color: #4b5563; flex-shrink: 0; }
+  .av-val { margin-left: auto; font-size: 12.5px; font-weight: 900; color: var(--cobalt-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .av-vol[data-vol="0"] .av-val { color: var(--no-ink); }
+  .av-prev {
+    flex-shrink: 0; min-height: 44px; padding: 0 12px; border-radius: 999px;
+    background: #ffffff; border: 1px solid #e5e7eb; color: var(--text);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .av-prev .ico { width: 14px; height: 14px; flex-shrink: 0; }
+  .av-prev:active { transform: scale(0.96); }
+  .av-range { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; accent-color: var(--cobalt); cursor: pointer; }
+  .av-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--cobalt) var(--avp, 100%), #e5e7eb var(--avp, 100%)); }
+  .av-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #ffffff; border: 2px solid var(--cobalt); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18); }
+  .av-range::-moz-range-track { height: 6px; border-radius: 999px; background: #e5e7eb; }
+  .av-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--cobalt); }
+  .av-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 2px solid var(--cobalt); }
+  .av-range:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 999px; }
+  .av-chips { display: flex; gap: 6px; }
+  .av-chip {
+    flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 4px; border-radius: 999px;
+    background: #ffffff; border: 1px solid #e5e7eb; color: #4b5563;
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  }
+  .av-chip.on { background: #18181b; border-color: #18181b; color: #ffffff; font-weight: 900; }
+  .av-chip:active { transform: scale(0.96); }
+  /* ===== r32: 피드 퀵 투표 (미투표 카드 하단 파스텔 ← NO / YES →) ===== */
+  .qv-row { display: flex; gap: 8px; }
+  .qv-btn {
+    flex: 1 1 0; min-width: 0; min-height: 44px; padding: 7px 10px; border-radius: 14px;
+    font-size: 12.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    word-break: keep-all; transition: transform 0.12s ease, box-shadow 0.16s ease;
+  }
+  .qv-btn .ico { width: 14px; height: 14px; flex-shrink: 0; }
+  .qv-btn .qv-lbl { min-width: 0; text-align: center; }
+  .qv-btn.no { background: var(--no-bg); border: 1px solid #fecdd3; color: var(--no-ink); }
+  .qv-btn.yes { background: var(--yes-bg); border: 1px solid #a7f3d0; color: var(--yes-ink); }
+  .qv-btn.no:active { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.14); }
+  .qv-btn.yes:active { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); }
+  .fcard.qv-just .fbar-no, .fcard.qv-just .fbar-yes { transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes qvPickPop { 0% { transform: scale(0.55); opacity: 0; } 55% { transform: scale(1.14); opacity: 1; } 100% { transform: scale(1); } }
+  .fcard.qv-just .fpick { animation: qvPickPop 0.44s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+  @keyframes qvCardGlow { 0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.24); } 100% { box-shadow: 0 2px 14px rgba(15, 23, 42, 0.045); } }
+  .fcard.qv-just { animation: qvCardGlow 0.7s ease-out 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .fcard.qv-just, .fcard.qv-just .fpick { animation: none !important; }
+    .fcard.qv-just .fbar-no, .fcard.qv-just .fbar-yes { transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -2398,7 +2467,9 @@
     userPosts.forEach(p => { if (typeof p.createdAt !== "number") { p.createdAt = Date.now(); migrated = true; } });
     if (migrated) sv(LS_P, userPosts);
   }
-  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
+  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, sfxVol: 1, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
+  if (typeof meta.sfxVol !== "number" || !isFinite(meta.sfxVol)) meta.sfxVol = 1; // r32: 효과음 볼륨 0~1 (기본 1 = 100% · 기존 sseuk3_meta 안 · 새 키 0)
+  meta.sfxVol = Math.max(0, Math.min(1, meta.sfxVol));
   if (typeof meta.bestCombo !== "number") meta.bestCombo = 0;
   if (typeof meta.comboBonus !== "number") meta.comboBonus = 0;
   if (typeof meta.allClearClaimed !== "boolean") meta.allClearClaimed = false;
@@ -2460,6 +2531,27 @@
     } catch { return null; }
   }
   function haptic(pattern = 24) { if (meta.haptic === false) return; try { navigator.vibrate?.(pattern); } catch {} } // r31: 진동 피드백 토글 가드
+  // r32: 효과음 볼륨 0~1(기본 1=100%, meta.sfxVol) — Web Audio 마스터 gain·<audio> 폴백·상단 스피커 아이콘에 일괄 연결
+  function sfxVolume() { const v = Number(meta.sfxVol); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }
+  function masterGainVal() { return meta.sound === false ? 0 : 0.88 * sfxVolume(); }
+  function applyMasterGain() { if (masterBus && masterBus.gain) { try { masterBus.gain.gain.value = masterGainVal(); } catch (_) {} } }
+  function syncVolUI() {
+    const pct = Math.round(sfxVolume() * 100);
+    const rg = document.getElementById("volRange"); if (rg) { rg.value = String(pct); rg.style.setProperty("--avp", pct + "%"); }
+    const vv = document.getElementById("volVal"); if (vv) vv.textContent = pct <= 0 ? "0% · 무음" : pct + "%";
+    const vl = document.getElementById("volLabel"); if (vl) vl.innerHTML = ico(pct > 0 ? "volume" : "volume-x") + "효과음 볼륨";
+    const vr = document.getElementById("volRow"); if (vr) vr.dataset.vol = String(pct);
+    const ac = document.getElementById("avCard"); if (ac) { ac.dataset.vol = String(pct); ac.dataset.muted = (meta.sound === false || pct <= 0) ? "1" : "0"; }
+    document.querySelectorAll("#volChips [data-vol]").forEach(b => { const on = +b.dataset.vol === pct; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  }
+  function setSfxVolPct(pct) {
+    const v = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    meta.sfxVol = v / 100;
+    if (v > 0) meta.sound = true; // 볼륨을 올리면 효과음도 켬 · 0%면 상단 스피커가 음소거 아이콘으로 동기화
+    sv(LS_M, meta);
+    applyMasterGain(); updateHeader(); syncVolUI();
+    return v;
+  }
   // r25 마스터 체인: 입력 Gain → DynamicsCompressor(클리핑 방지) → LowPass(고역 정돈) → MasterGain(0.88) → destination
   function getMaster(ctx) {
     if (masterBus && masterBus.ctx === ctx) return masterBus;
@@ -2480,7 +2572,7 @@
         tail.connect(lp); tail = lp;
       }
       gain = ctx.createGain();
-      try { gain.gain.value = meta.sound === false ? 0 : 0.88; } catch (_) {}
+      try { gain.gain.value = masterGainVal(); } catch (_) {}
       tail.connect(gain); tail = gain;
       tail.connect(ctx.destination);
       masterBus = { ctx, input, comp, lp, gain };
@@ -2526,6 +2618,8 @@
   // r27 폴백: 디코딩 완료 전 첫 스와이프·decodeAudioData 미지원 → data URI <audio> 클론 재생
   function playSfxFallback(side, rate = 1) {
     try {
+      const fv = Math.max(0, Math.min(1, 0.88 * sfxVolume())); // r32: 폴백 <audio> 볼륨도 meta.sfxVol 연결
+      if (fv <= 0) return; // 0% = 무음
       const uri = sfxDataUri(side);
       let tpl = sfxFallbackTpl[side];
       if (!tpl) { tpl = new Audio(uri); tpl.preload = "auto"; sfxFallbackTpl[side] = tpl; }
@@ -2533,7 +2627,7 @@
       if (prev) { try { prev.pause(); prev.currentTime = 0; } catch (_) {} }
       const a = tpl.cloneNode ? tpl.cloneNode(true) : tpl;
       if (!a.src) a.src = uri;
-      try { a.volume = 0.88; a.playbackRate = rate; } catch (_) {}
+      try { a.volume = fv; a.playbackRate = rate; } catch (_) {}
       sfxFallbackPlay[side] = a;
       const pr = a.play && a.play();
       if (pr && typeof pr.catch === "function") pr.catch(() => {});
@@ -2582,6 +2676,7 @@
   // r25: 아주 짧고 정갈한 우드/택타일 틱 — 임계점 통과(28ms 이내, 볼륨 절제 · 1080→1720 삐용음 제거)
   function playTick() {
     if (meta.sound === false) return;
+    if (sfxVolume() <= 0) return; // r32: 볼륨 0% = 무음
     const ctx = ensureAudio(); if (!ctx) return;
     try {
       const bus = getMaster(ctx).input;
@@ -2619,6 +2714,7 @@
   //      · 디코딩 완료 전 첫 스와이프·미지원: <audio> data URI 클론 폴백으로 소리 누락 0건 · 음소거 시 재생 0건
   function playPop(side, comboN = 1) {
     if (meta.sound === false) return;
+    if (sfxVolume() <= 0) return; // r32: 볼륨 0% = 무음
     const yes = side === "yes";
     const c = Math.max(1, comboN || 1);
     let steps = 0;
@@ -2661,6 +2757,7 @@
   // r25: 15연속(젬)/20연속(전설) 마일스톤 — 고음 차임 대신 따뜻한 메이저9 아르페지오(C-E-G-B-D + E5)
   function playMilestoneChime(tier) {
     if (meta.sound === false) return;
+    if (sfxVolume() <= 0) return; // r32: 볼륨 0% = 무음
     const ctx = ensureAudio(); if (!ctx) return;
     try {
       const bus = getMaster(ctx).input;
@@ -2952,7 +3049,7 @@
   function updateHeader() {
     document.getElementById("coinCnt").textContent = String(meta.coins);
     const sb = document.getElementById("btnSound");
-    if (sb) sb.innerHTML = ico(meta.sound === false ? "volume-x" : "volume");
+    if (sb) sb.innerHTML = ico((meta.sound === false || sfxVolume() <= 0) ? "volume-x" : "volume"); // r32: 볼륨 0%도 음소거 아이콘과 동기화
     // r25~r28: 헤더 미니 장착 벡터 아바타·테두리 즉시 반영
     const ha = document.getElementById("hdrAvatar");
     const hk = normAvatarKey(shop.eqAvatar);
@@ -3472,6 +3569,74 @@
     setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay), 540);
   }
 
+  // r32: 피드 퀵 투표 — 카드에서 1탭으로 투표(코인·오늘의 5문제·올클리어·칭호 조건 일괄 반영) → 카드만 바로 결과 바 + 내 픽 배지로 전환
+  function refreshRecentViewed() {
+    const host = document.getElementById("hotList"); if (!host) return;
+    const cur = host.querySelector("#recentViewed");
+    const wrap = document.createElement("div"); wrap.innerHTML = recentViewedHTML();
+    const next = wrap.firstElementChild;
+    if (cur && next) cur.replaceWith(next);
+    else if (!cur && next) host.insertBefore(next, host.firstChild);
+    else if (cur && !next) cur.remove();
+    if (next) next.querySelectorAll("[data-recent-view]").forEach(b => b.onclick = () => openShareFor(b.dataset.recentView));
+  }
+  function refreshHotCounts() {
+    const cards = allCards();
+    const setC = (f, n) => { const b = document.querySelector(`#hotList [data-hf="${f}"] b`); if (b) b.textContent = String(n); };
+    setC("mine", cards.filter(c => votes[c.id]).length);
+    setC("close", cards.filter(c => { const y = yesPctOf(c); return y >= 40 && y <= 60; }).length);
+    setC("closed", cards.filter(isClosedPost).length);
+  }
+  function quickVote(cardId, side) {
+    const card = getCard(cardId);
+    if (!card || (side !== "yes" && side !== "no")) return;
+    if (votes[card.id]) return; // 이미 투표한 카드
+    if (isOwnPost(card) || isClosedPost(card)) return; // 마감 전 본인 질문·마감된 질문은 퀵 투표 제외(기존 정책 유지)
+    const btn = [...document.querySelectorAll("#hotCards .qv-btn[data-qid]")].find(x => x.dataset.qid === card.id && x.dataset.qv === side);
+    const rc = btn ? btn.getBoundingClientRect() : null;
+    const cx = rc ? rc.left + rc.width / 2 : null, cy = rc ? rc.top + rc.height / 2 : null;
+    playPop(side, 1);
+    haptic([16, 14, 28]);
+    if (cx != null) burst(side, 1, cx, cy);
+    votes[card.id] = side;
+    // r26/r32: 최근 본 카드 최대 5장에도 바로 반영 (기존 sseuk3_meta 안 · 새 키 0)
+    meta.recentViewed = [{ id: card.id, side, at: Date.now() }, ...(Array.isArray(meta.recentViewed) ? meta.recentViewed : []).filter(x => x && x.id !== card.id)].slice(0, 5);
+    meta.coins += 1; meta.dailyDone += 1;
+    meta.coinsEarned = (meta.coinsEarned || 0) + 1;
+    let bonus = false;
+    if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; meta.dailyClaimed = true; bonus = true; }
+    let allClearPay = 0;
+    if (!meta.allClearClaimed && isAllClear()) { meta.allClearClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; allClearPay = 5; }
+    let catClearPay = 0;
+    if (!meta.allCatClaimed && isCatAllClear()) { meta.allCatClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; catClearPay = 5; }
+    if (cx != null && (allClearPay || catClearPay)) goldBurst(cx, cy, true);
+    else if (cx != null && bonus) goldBurst(cx, cy, false);
+    sv(LS_V, votes); sv(LS_M, meta); updateHeader();
+    const gotAnswerKing = Object.keys(votes).length === 5;
+    if (allClearPay) toast("4방 올클리어 +5 코인 · [올라운더] 칭호 해금");
+    else if (catClearPay) toast("전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금");
+    else if (bonus && gotAnswerKing) toast("오늘의 5문제 +5 코인 · [열혈 답변왕] 칭호 해금");
+    else if (bonus) toast("오늘의 5문제 보너스 +5 코인");
+    else if (gotAnswerKing) toast("[열혈 답변왕] 칭호 해금");
+    else toast(`${side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO")} · 내 픽 +1 코인`);
+    // 카드 즉시 교체 + 결과 바·내 픽 배지 부드럽게 등장
+    const list = document.getElementById("hotCards");
+    const cur = list ? [...list.querySelectorAll(".fcard[data-fid]")].find(x => x.dataset.fid === card.id) : null;
+    if (cur && list) {
+      const tmp = document.createElement("div"); tmp.innerHTML = hotCardHTML(card);
+      const next = tmp.firstElementChild;
+      const yb = next.querySelector(".fbar-yes"), nb = next.querySelector(".fbar-no");
+      const yw = yb ? yb.style.width : "", nw = nb ? nb.style.width : "";
+      if (yb && nb) { yb.style.width = "0%"; nb.style.width = "0%"; }
+      next.classList.add("qv-just");
+      cur.replaceWith(next);
+      bindHotCards(list);
+      if (yb && nb) requestAnimationFrame(() => requestAnimationFrame(() => { yb.style.width = yw; nb.style.width = nw; }));
+    }
+    refreshRecentViewed();
+    refreshHotCounts();
+  }
+
   function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0) {
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
@@ -3838,12 +4003,16 @@
     setHelp(false);
   }, true);
   document.getElementById("btnSound").onclick = () => {
-    meta.sound = meta.sound === false; sv(LS_M, meta); updateHeader();
-    // r25: 음소거 즉시 반영 — 마스터 게인 0/0.88
-    if (masterBus && masterBus.gain) { try { masterBus.gain.gain.value = meta.sound === false ? 0 : 0.88; } catch (_) {} }
+    const wasMuted = meta.sound === false || sfxVolume() <= 0; // r32: 볼륨 0%도 음소거로 취급
+    if (wasMuted) { meta.sound = true; if (sfxVolume() <= 0) meta.sfxVol = 1; } // 음소거 해제 시 볼륨 0%면 100%로 복원
+    else meta.sound = false;
+    sv(LS_M, meta); updateHeader();
+    // r25/r32: 음소거·볼륨 즉시 반영 — 마스터 게인 0 / 0.88×볼륨
+    applyMasterGain();
     if (meta.sound === false) stopSfxFallback(); // r27: 폴백 <audio>가 재생 중이어도 즉시 정지(음소거 시 재생 0건)
     else ensureAudio(); // r27: 음소거 해제 즉시 차임 버퍼 준비
     toast(meta.sound ? "효과음 켜짐" : "효과음 꺼짐");
+    if (document.getElementById("view-me").classList.contains("on")) syncVolUI(); // r32: 칭호·나 카드 열려 있으면 표시 동기화
   };
   document.getElementById("btnNo").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "no"); };
   document.getElementById("btnYes").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "yes"); };
@@ -3992,6 +4161,8 @@
     const cardCls = `fcard ${skinCls} ${minePost ? "mine" : ""} ${closed ? "isclosed" : ""} ${liveOwn ? "islive" : ""} ${sharable ? "tap-share" : ""}`;
     const tapAttr = sharable ? ` data-sharecard="${esc(c.id)}" title="카드를 누르면 결과 도장이 열려요"` : "";
     const pickRow = my ? `<div class="fpickrow"><span class="fpick ${my}">${my === "yes" ? "✓" : "✕"} ${esc(my === "yes" ? yesLbl : noLbl)} · 내 픽</span>${sharable ? `<span class="ftap">${ico("pointer")}카드 탭 → 결과 도장</span>` : ""}</div>` : "";
+    // r32: 피드 퀵 투표 — 아직 투표하지 않은 남의 카드 하단(마감 전 본인 질문·마감된 내 질문 제외 규칙 준수)
+    const quickRow = (!my && !minePost) ? `<div class="qv-row" role="group" aria-label="빠른 투표"><button class="qv-btn no" data-qv="no" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(noLbl)}" aria-label="${esc(noLbl)} 바로 투표">${ico("arrow-left")}<span class="qv-lbl">${esc(noLbl)}</span></button><button class="qv-btn yes" data-qv="yes" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(yesLbl)}" aria-label="${esc(yesLbl)} 바로 투표"><span class="qv-lbl">${esc(yesLbl)}</span>${ico("arrow-right")}</button></div>` : "";
     return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(minePost ? shop.eqSkin : "default")}">
       <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span>${headRight}</span></div>
       <p class="fq">${esc(c.q)}</p>
@@ -4000,9 +4171,11 @@
       <div class="fbar"><div class="fbar-no" style="width:${100 - yP}%"></div><div class="fbar-yes" style="width:${yP}%"></div></div>
       ${ageBlock}
       <div class="ffoot"><span class="no">${esc(noLbl)} ${100 - yP}%</span><span class="yes">${esc(yesLbl)} ${yP}%</span><button class="fbtn" data-cm="${esc(c.id)}" type="button">${ico("message")}${getComments(c).length}</button>${shareBtn}${finalBtn}${modBtns}</div>
+      ${quickRow}
     </div>`;
   }
   function bindHotCards(root) {
+    root.querySelectorAll("[data-qv]").forEach(b => b.onclick = e => { e.stopPropagation(); quickVote(b.dataset.qid, b.dataset.qv); }); // r32: 피드 퀵 투표
     root.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => openComments(b.dataset.cm));
     root.querySelectorAll("[data-frep]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.frep); if (c) openReport({ kind: "card", cardId: c.id, author: c.author }); });
     root.querySelectorAll("[data-fblock]").forEach(b => b.onclick = () => blockAuthor(b.dataset.fblock));
@@ -4219,6 +4392,8 @@
   function renderMe() {
     const el = document.getElementById("meList"), st = getStats();
     const hapticOn = meta.haptic !== false; // r31: 진동 피드백 토글 (기본 ON · meta.haptic · 새 키 0)
+    const volPct = Math.round(sfxVolume() * 100); // r32: 효과음 볼륨 0~100 (meta.sfxVol 기본 1 = 100%)
+    const soundMuted = meta.sound === false || volPct <= 0;
     const jt = juryTierOf(st.votes); // r19: v2.0 배심원 등급
     // r15: 칭호 정렬/필터(전체/해금/미해금) + 해금 진행률 바 — 칭호 15종
     const titleTotal = TITLE_DEFS.length;
@@ -4228,10 +4403,27 @@
     const shownTitles = titleRows.filter(x => titleFilter === "all" ? true : (titleFilter === "unlocked" ? x.ok : !x.ok));
     const TFILTERS = [{ id: "all", label: "전체", n: titleTotal }, { id: "unlocked", label: "해금됨", n: unN }, { id: "locked", label: "미해금", n: lockN }];
     el.innerHTML = `<div class="fcard mine profile-card ${skinClsOf(shop.eqSkin)}" id="meProfileCard" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar av-${normAvatarKey(shop.eqAvatar)} ${frameCls(shop.eqFrame)}" id="meProfileAvatar" style="width:48px;height:48px;font-size:24px;">${avatarSVG(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>
-      <div class="haptic-row" id="hapticRow" data-haptic="${hapticOn ? "on" : "off"}">
-        <span class="haptic-ico" aria-hidden="true">${ico("zap")}</span>
-        <div class="haptic-txt"><b>진동 피드백</b><span>${hapticOn ? "스와이프·도장 확정 때 짧게 진동해요" : "진동이 꺼져 있어요 · 탭하면 다시 켜져요"}</span></div>
-        <button class="haptic-toggle ${hapticOn ? "on" : ""}" id="hapticToggle" type="button" role="switch" aria-checked="${hapticOn ? "true" : "false"}" aria-label="진동 피드백 켜기/끄기"><span class="ht-track"><span class="ht-knob"></span></span></button>
+      <div class="av-card" id="avCard" data-vol="${volPct}" data-muted="${soundMuted ? "1" : "0"}">
+        <div class="av-head">
+          <span class="av-ico" aria-hidden="true">${ico("sliders")}</span>
+          <div class="av-ttl"><b>소리·진동 설정</b><span>효과음 크기와 진동 피드백을 바로 조절해요</span></div>
+        </div>
+        <div class="av-vol" id="volRow" data-vol="${volPct}">
+          <div class="av-vol-head">
+            <span class="av-k" id="volLabel">${ico(volPct > 0 ? "volume" : "volume-x")}효과음 볼륨</span>
+            <span class="av-val" id="volVal">${volPct <= 0 ? "0% · 무음" : volPct + "%"}</span>
+            <button class="av-prev" id="volPreview" type="button" aria-label="효과음 미리듣기">${ico("volume")}미리듣기</button>
+          </div>
+          <input class="av-range" id="volRange" type="range" min="0" max="100" step="5" value="${volPct}" style="--avp:${volPct}%" aria-label="효과음 볼륨" />
+          <div class="av-chips" id="volChips" role="group" aria-label="효과음 볼륨 프리셋">
+            ${[[0, "무음"], [40, "40%"], [70, "70%"], [100, "100%"]].map(([v, lb]) => `<button class="av-chip ${volPct === v ? "on" : ""}" data-vol="${v}" type="button" aria-pressed="${volPct === v}">${lb}</button>`).join("")}
+          </div>
+        </div>
+        <div class="haptic-row" id="hapticRow" data-haptic="${hapticOn ? "on" : "off"}">
+          <span class="haptic-ico" aria-hidden="true">${ico("zap")}</span>
+          <div class="haptic-txt"><b>진동 피드백</b><span>${hapticOn ? "스와이프·도장 확정 때 짧게 진동해요" : "진동이 꺼져 있어요 · 탭하면 다시 켜져요"}</span></div>
+          <button class="haptic-toggle ${hapticOn ? "on" : ""}" id="hapticToggle" type="button" role="switch" aria-checked="${hapticOn ? "true" : "false"}" aria-label="진동 피드백 켜기/끄기"><span class="ht-track"><span class="ht-knob"></span></span></button>
+        </div>
       </div>
       <div class="stats-grid"><div class="sbox"><div class="snum">${st.votes}</div><div class="slbl">투표</div></div><div class="sbox"><div class="snum">${st.coins}</div><div class="slbl">코인</div></div><div class="sbox"><div class="snum">${st.hits}</div><div class="slbl">적중</div></div><div class="sbox"><div class="snum">${st.cms}</div><div class="slbl">댓글</div></div></div>
       <div class="me-dash" id="meDash" data-yespct="${st.yesPct}" data-topcat="${esc(st.topCat)}" data-majpct="${st.majPct}" data-unlocked="${st.unlocked}" data-totaltitles="${st.titleTotal}" data-combo="${st.bestCombo}">
@@ -4272,6 +4464,22 @@
       if (meta.haptic) haptic(14);
       renderMe();
       toast(meta.haptic ? "진동 피드백 켜짐" : "진동 피드백 꺼짐");
+    };
+    // r32: 효과음 볼륨 슬라이더(0~100%) · 프리셋 칩(무음/40%/70%/100%) · 미리듣기
+    const volRange = document.getElementById("volRange");
+    if (volRange) {
+      volRange.oninput = () => { setSfxVolPct(volRange.value); };
+      volRange.onchange = () => { const v = setSfxVolPct(volRange.value); toast(v <= 0 ? "효과음 무음 · 0%" : `효과음 볼륨 ${v}%`); };
+    }
+    el.querySelectorAll("#volChips [data-vol]").forEach(b => b.onclick = () => {
+      const v = setSfxVolPct(b.dataset.vol);
+      toast(v <= 0 ? "효과음 무음 · 0%" : `효과음 볼륨 ${v}%`);
+    });
+    const volPreview = document.getElementById("volPreview");
+    if (volPreview) volPreview.onclick = () => {
+      if (meta.sound === false || sfxVolume() <= 0) { toast("무음 상태예요 · 볼륨을 올려 보세요"); return; }
+      ensureAudio(); playPop("yes", 1); haptic(14);
+      toast(`효과음 미리듣기 · ${Math.round(sfxVolume() * 100)}%`);
     };
   }
 
