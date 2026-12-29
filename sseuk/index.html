@@ -46,6 +46,12 @@
   }
   .glow-yes { background: radial-gradient(circle at 95% 50%, rgba(46,229,157,0.42), transparent 62%); }
   .glow-no  { background: radial-gradient(circle at 5% 50%,  rgba(255,92,108,0.42), transparent 62%); }
+  /* Commit edge flash (220ms) */
+  .edge-flash { position: fixed; inset: 0; pointer-events: none; z-index: 95; opacity: 0; }
+  .edge-flash.yes { background: linear-gradient(to left, rgba(46,229,157,0.88) 0%, rgba(46,229,157,0.34) 13%, rgba(46,229,157,0) 44%); box-shadow: inset -26px 0 48px -10px rgba(46,229,157,0.95); }
+  .edge-flash.no  { background: linear-gradient(to right, rgba(255,92,108,0.88) 0%, rgba(255,92,108,0.34) 13%, rgba(255,92,108,0) 44%); box-shadow: inset 26px 0 48px -10px rgba(255,92,108,0.95); }
+  .edge-flash.fire { animation: edgeFlash 0.22s ease-out forwards; }
+  @keyframes edgeFlash { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: 0; } }
 
   .app {
     height: 100%; max-width: 520px; margin: 0 auto;
@@ -53,11 +59,24 @@
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .app.shake { animation: shake 0.16s ease; }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
+  /* Directional kick shake: pushed toward the swipe side, then springs back */
+  .app.kick-yes { animation: kickYes 0.27s cubic-bezier(.2,.9,.3,1); }
+  .app.kick-no  { animation: kickNo 0.27s cubic-bezier(.2,.9,.3,1); }
+  @keyframes kickYes {
+    0% { transform: translate3d(0,0,0) rotate(0deg); }
+    16% { transform: translate3d(8px,0,0) rotate(0.45deg); }
+    40% { transform: translate3d(-4.5px,0,0) rotate(-0.25deg); }
+    64% { transform: translate3d(2.5px,0,0) rotate(0.14deg); }
+    82% { transform: translate3d(-1px,0,0) rotate(-0.06deg); }
+    100% { transform: translate3d(0,0,0) rotate(0deg); }
+  }
+  @keyframes kickNo {
+    0% { transform: translate3d(0,0,0) rotate(0deg); }
+    16% { transform: translate3d(-8px,0,0) rotate(-0.45deg); }
+    40% { transform: translate3d(4.5px,0,0) rotate(0.25deg); }
+    64% { transform: translate3d(-2.5px,0,0) rotate(-0.14deg); }
+    82% { transform: translate3d(1px,0,0) rotate(0.06deg); }
+    100% { transform: translate3d(0,0,0) rotate(0deg); }
   }
 
   /* Minimal header */
@@ -178,6 +197,14 @@
   .card.skin-mint { background: linear-gradient(155deg, #0e2e27 0%, #0b1822 100%); border: 1.5px solid #2ee59d; }
   .card.behind { z-index: 2; transform: scale(0.955) translateY(12px); opacity: 0.58; pointer-events: none; border-color: var(--line-soft); transition: transform 0.14s ease, opacity 0.14s ease; }
   .card.behind2 { z-index: 1; transform: scale(0.91) translateY(24px); opacity: 0.25; pointer-events: none; border-color: var(--line-soft); }
+  /* Next card elastic spring pop */
+  .card.spring-in { animation: cardSpring 0.36s cubic-bezier(.2,1.25,.35,1) both; }
+  @keyframes cardSpring {
+    0% { transform: scale(0.92); opacity: 0.55; }
+    55% { transform: scale(1.03); opacity: 1; }
+    78% { transform: scale(0.995); }
+    100% { transform: scale(1); opacity: 1; }
+  }
 
   .avatar {
     width: 38px; height: 38px; border-radius: 50%;
@@ -217,16 +244,49 @@
   }
   .stamp.yes { left: 18px; color: var(--yes); border-color: var(--yes); transform: rotate(-14deg) scale(0.85); }
   .stamp.no  { right: 18px; color: var(--no);  border-color: var(--no);  transform: rotate(14deg) scale(0.85); }
+  /* Threshold tick: stamp pops to 1.18 with a bounced transition and strong glow */
+  .stamp.armed { transition: transform 0.1s cubic-bezier(.2,1.7,.4,1), box-shadow 0.09s ease; }
+  .stamp.yes.armed { box-shadow: 0 0 0 3px rgba(46,229,157,0.5), 0 0 38px rgba(46,229,157,0.9), 0 10px 28px rgba(0,0,0,0.45); border-color: #8affcf; }
+  .stamp.no.armed  { box-shadow: 0 0 0 3px rgba(255,92,108,0.5), 0 0 38px rgba(255,92,108,0.9), 0 10px 28px rgba(0,0,0,0.45); border-color: #ff9aa4; }
+  /* Commit slam: overshoot scale punch as the stamp lands */
+  .stamp.slam { opacity: 1 !important; }
+  .stamp.yes.slam { animation: stampSlamYes 0.26s cubic-bezier(.2,1.45,.35,1) forwards; box-shadow: 0 0 0 3px rgba(46,229,157,0.5), 0 0 42px rgba(46,229,157,0.95), 0 10px 28px rgba(0,0,0,0.45); }
+  .stamp.no.slam  { animation: stampSlamNo 0.26s cubic-bezier(.2,1.45,.35,1) forwards; box-shadow: 0 0 0 3px rgba(255,92,108,0.5), 0 0 42px rgba(255,92,108,0.95), 0 10px 28px rgba(0,0,0,0.45); }
+  @keyframes stampSlamYes {
+    0% { transform: rotate(-14deg) scale(2.15); opacity: 0; }
+    50% { transform: rotate(-14deg) scale(0.9); opacity: 1; }
+    72% { transform: rotate(-14deg) scale(1.12); opacity: 1; }
+    100% { transform: rotate(-14deg) scale(1); opacity: 1; }
+  }
+  @keyframes stampSlamNo {
+    0% { transform: rotate(14deg) scale(2.15); opacity: 0; }
+    50% { transform: rotate(14deg) scale(0.9); opacity: 1; }
+    72% { transform: rotate(14deg) scale(1.12); opacity: 1; }
+    100% { transform: rotate(14deg) scale(1); opacity: 1; }
+  }
 
-  /* Particle Burst */
+  /* Particle Burst (dots + elongated streaks) */
   .spark {
-    position: fixed; width: 10px; height: 10px; border-radius: 50%;
-    pointer-events: none; z-index: 90;
+    position: fixed; border-radius: 50%;
+    pointer-events: none; z-index: 90; will-change: transform, opacity;
     animation: burst 0.58s cubic-bezier(.15,.85,.35,1) forwards;
   }
+  .spark.streak { border-radius: 999px; }
   @keyframes burst {
     0% { opacity: 1; transform: translate(0, 0) scale(1.2); }
     100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
+  }
+
+  /* Commit shockwave ring + directional speed lines */
+  .shock-ring {
+    position: fixed; width: 200px; height: 200px; margin-left: -100px; margin-top: -100px;
+    border-radius: 50%; pointer-events: none; z-index: 89; opacity: 0;
+    border: 4px solid var(--ring, #2ee59d);
+    box-shadow: 0 0 26px var(--ring, #2ee59d), inset 0 0 22px rgba(255,255,255,0.28);
+  }
+  .speed-line {
+    position: fixed; height: 4px; border-radius: 999px; pointer-events: none; z-index: 89;
+    will-change: transform, opacity;
   }
 
   /* Result Pop (super snappy!) */
@@ -235,10 +295,14 @@
     background: rgba(9,14,26,0.97); border: 1px solid var(--line); backdrop-filter: blur(12px);
     display: none; flex-direction: column; justify-content: center;
     padding: 20px 18px; gap: 13px; z-index: 12; overflow-y: auto;
-    animation: popIn 0.18s cubic-bezier(.2,.95,.3,1);
+    animation: popIn 0.24s cubic-bezier(.2,1.4,.3,1);
   }
   .result-pop.on { display: flex; }
-  @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+    55% { opacity: 1; transform: scale(1.022) translateY(-2px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
   .rp-badges { display: flex; flex-wrap: wrap; gap: 6px; }
   .rp-badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
   .rp-badge.win { background: var(--yes-bg); color: var(--yes); border: 1px solid rgba(46,229,157,0.35); }
@@ -246,8 +310,8 @@
   .rp-badge.coin { background: rgba(230,194,122,0.18); color: var(--gold); }
   .rp-q { font-size: 17px; font-weight: 900; line-height: 1.38; margin: 0; word-break: keep-all; }
   .rp-bar { height: 28px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.06); }
-  .rp-fill-no { background: linear-gradient(90deg, #ff4960, #ff7a87); display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 900; color: #fff; }
-  .rp-fill-yes { background: linear-gradient(90deg, #16c982, #46f0ae); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 12px; font-weight: 900; color: #052216; }
+  .rp-fill-no { background: linear-gradient(90deg, #ff4960, #ff7a87); display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 900; color: #fff; transition: width 0.26s cubic-bezier(.2,1.5,.3,1); }
+  .rp-fill-yes { background: linear-gradient(90deg, #16c982, #46f0ae); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 12px; font-weight: 900; color: #052216; transition: width 0.26s cubic-bezier(.2,1.5,.3,1); }
   .rp-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-top: 4px; }
   .rp-labels .no { color: var(--no); } .rp-labels .yes { color: var(--yes); }
 
@@ -404,12 +468,23 @@
     .app { padding-top: 10px; padding-bottom: 10px; }
     .nav { border-radius: 18px; border: 1px solid var(--line-soft); margin: 0 14px; }
   }
+
+  /* Reduced motion: keep feedback readable, strip heavy movement */
+  @media (prefers-reduced-motion: reduce) {
+    .app.kick-yes, .app.kick-no, .card.spring-in,
+    .stamp.yes.slam, .stamp.no.slam, .result-pop.on { animation: none !important; }
+    .edge-flash.fire { animation: edgeFlash 0.22s linear forwards; }
+    .shock-ring, .speed-line, .spark { display: none !important; }
+    .rp-fill-no, .rp-fill-yes { transition-duration: 0.12s; }
+  }
 </style>
 </head>
 <body>
 <div class="glow-bg"></div>
 <div class="glow-yes" id="glowYes"></div>
 <div class="glow-no" id="glowNo"></div>
+<div class="edge-flash yes" id="edgeYes"></div>
+<div class="edge-flash no" id="edgeNo"></div>
 
 <div class="app" id="appRoot">
   <header class="hdr">
@@ -640,48 +715,215 @@
   let cmTargetId = null;
   let combo = 0, bestCombo = 0;
 
-  // Juice: Web Audio pop sound + haptic vibrate + particle burst + screen shake!
-  let actx = null;
-  function playPop(side, comboN = 1) {
-    if (meta.sound === false) return;
+  // Juice engine: 3-layer punch audio + double haptic + shockwave ring + edge flash + directional kick + streak particles + speed lines!
+  let actx = null, noiseBuf = null;
+  const reducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function ensureAudio() {
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
+      if (!Ctx) return null;
       if (!actx) actx = new Ctx();
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.type = side === "yes" ? "triangle" : "sine";
-      // Combo pitch ladder: subtle rise per consecutive swipe, capped so it stays pleasant.
-      const pf = 1 + Math.min(Math.max((comboN || 1) - 1, 0), 12) * 0.03;
-      const f0 = (side === "yes" ? 420 : 280) * pf;
-      const f1 = (side === "yes" ? 760 : 150) * pf;
-      o.frequency.setValueAtTime(f0, actx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(f1, actx.currentTime + 0.11);
-      g.gain.setValueAtTime(0.14, actx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.16);
-      o.connect(g); g.connect(actx.destination);
-      o.start(); o.stop(actx.currentTime + 0.17);
+      if (actx.state === "suspended" && actx.resume) actx.resume();
+      return actx;
+    } catch { return null; }
+  }
+  function haptic(pattern = 24) { try { navigator.vibrate?.(pattern); } catch {} }
+  // Light "탁!" click tick when the drag first crosses the commit threshold
+  function playTick() {
+    if (meta.sound === false) return;
+    const ctx = ensureAudio(); if (!ctx) return;
+    try {
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "square";
+      o.frequency.setValueAtTime(1080, t);
+      o.frequency.exponentialRampToValueAtTime(1720, t + 0.03);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.11, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.065);
     } catch {}
   }
-  function haptic(ms = 24) { try { navigator.vibrate?.(ms); } catch {} }
-  function burst(side, comboN = 1) {
-    const color = side === "yes" ? "#2ee59d" : "#ff5c6c";
-    const cx = side === "yes" ? window.innerWidth * 0.78 : window.innerWidth * 0.22;
-    const cy = window.innerHeight * 0.45;
-    const n = 16 + Math.min(10, Math.max(0, (comboN || 1) - 1)); // tiny uptick with combo, never noisy
-    for (let i = 0; i < n; i++) {
-      const sp = document.createElement("div");
-      sp.className = "spark";
-      sp.style.background = i % 3 === 0 ? "#e6c27a" : color;
-      sp.style.left = cx + "px"; sp.style.top = cy + "px";
-      const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.4;
-      const dist = 60 + Math.random() * 110;
-      sp.style.setProperty("--tx", Math.cos(ang) * dist + "px");
-      sp.style.setProperty("--ty", Math.sin(ang) * dist + "px");
-      document.body.appendChild(sp);
-      setTimeout(() => sp.remove(), 600);
-    }
+  function getNoise(ctx) {
+    if (noiseBuf && noiseBuf.sampleRate === ctx.sampleRate) return noiseBuf;
+    const sr = ctx.sampleRate || 44100;
+    const buf = ctx.createBuffer(1, Math.floor(sr * 0.24), sr);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    noiseBuf = buf;
+    return buf;
+  }
+  // 3-layer punch sound: 1) low thud kick 140->48Hz  2) band-pass noise whip  3) YES bright 2-note chime / NO low double snap
+  function playPop(side, comboN = 1) {
+    if (meta.sound === false) return;
+    const ctx = ensureAudio(); if (!ctx) return;
+    try {
+      const t = ctx.currentTime;
+      const pf = 1 + Math.min(Math.max((comboN || 1) - 1, 0), 12) * 0.025;
+      // 1) Low kick thud
+      {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(140, t);
+        o.frequency.exponentialRampToValueAtTime(48, t + 0.13);
+        g.gain.setValueAtTime(0.42, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.2);
+      }
+      // 2) Snap / whip whoosh (white-noise burst through a sweeping band-pass)
+      {
+        const src = ctx.createBufferSource(); src.buffer = getNoise(ctx);
+        const bq = ctx.createBiquadFilter(); bq.type = "bandpass"; bq.Q.value = 0.9;
+        bq.frequency.setValueAtTime(side === "yes" ? 2600 : 1700, t);
+        bq.frequency.exponentialRampToValueAtTime(side === "yes" ? 700 : 420, t + 0.13);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        src.connect(bq); bq.connect(g); g.connect(ctx.destination);
+        src.start(t); src.stop(t + 0.17);
+      }
+      // 3) Crisp chime
+      if (side === "yes") {
+        [[784, 0.10, 0.3], [1175, 0.075, 0.34]].forEach(([Hz, v, dur]) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(Hz * pf, t);
+          o.frequency.exponentialRampToValueAtTime(Hz * pf * 1.02, t + dur * 0.5);
+          g.gain.setValueAtTime(v, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + dur + 0.02);
+        });
+      } else {
+        [0, 0.06].forEach((dt, k) => {
+          const ts = t + dt;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "square";
+          o.frequency.setValueAtTime((250 - k * 55) * pf, ts);
+          o.frequency.exponentialRampToValueAtTime((150 - k * 40) * pf, ts + 0.05);
+          g.gain.setValueAtTime(0.11, ts);
+          g.gain.exponentialRampToValueAtTime(0.001, ts + 0.08);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ts); o.stop(ts + 0.09);
+        });
+      }
+    } catch {}
+  }
+  // Expanding circular shockwave rings from the card center
+  function shockwave(side, cx, cy) {
+    if (reducedMotion() || !document.body.animate) return;
+    const col = side === "yes" ? "#2ee59d" : "#ff5c6c";
+    [[0, 4, 1.0, 1.0, 420], [55, 2.5, 0.72, 0.75, 380]].forEach(([delay, bw, startScale, alpha, dur]) => {
+      const ring = document.createElement("div");
+      ring.className = "shock-ring";
+      ring.style.left = cx + "px"; ring.style.top = cy + "px";
+      ring.style.setProperty("--ring", col);
+      ring.style.borderWidth = bw + "px";
+      document.body.appendChild(ring);
+      let anim = null;
+      try {
+        anim = ring.animate([
+          { transform: `scale(${0.22 * startScale})`, opacity: 0.95 * alpha, offset: 0 },
+          { transform: `scale(${1.5 * startScale})`, opacity: 0.6 * alpha, offset: 0.55 },
+          { transform: `scale(${2.5 * startScale})`, opacity: 0, offset: 1 }
+        ], { duration: dur, delay, easing: "cubic-bezier(.15,.75,.3,1)", fill: "both" });
+      } catch {}
+      if (anim) anim.onfinish = () => ring.remove();
+      setTimeout(() => ring.remove(), dur + delay + 90);
+    });
+  }
+  function edgeFlash(side) {
+    const el = document.getElementById(side === "yes" ? "edgeYes" : "edgeNo");
+    if (!el) return;
+    el.classList.remove("fire"); void el.offsetWidth; el.classList.add("fire");
+  }
+  // Directional kick shake + 5 fast speed lines trailing in the swipe direction
+  function kick(side, cx, cy, cardH) {
+    if (reducedMotion()) return;
     const root = document.getElementById("appRoot");
-    root.classList.remove("shake"); void root.offsetWidth; root.classList.add("shake");
+    root.classList.remove("kick-yes", "kick-no"); void root.offsetWidth;
+    root.classList.add(side === "yes" ? "kick-yes" : "kick-no");
+    clearTimeout(kick._t);
+    kick._t = setTimeout(() => root.classList.remove("kick-yes", "kick-no"), 320);
+    if (!document.body.animate) return;
+    const col = side === "yes" ? "#2ee59d" : "#ff5c6c";
+    const d = side === "yes" ? 1 : -1;
+    const h = cardH || 480;
+    for (let i = 0; i < 5; i++) {
+      const ln = document.createElement("div");
+      ln.className = "speed-line";
+      const w = 56 + Math.random() * 86, lh = 2.5 + Math.random() * 3.2;
+      ln.style.width = w + "px"; ln.style.height = lh + "px";
+      ln.style.left = (cx + d * (20 + Math.random() * 36)) + "px";
+      ln.style.top = (cy - h * 0.32 + (i + Math.random() * 0.75) * (h * 0.64 / 5)) + "px";
+      ln.style.background = side === "yes"
+        ? `linear-gradient(90deg, rgba(46,229,157,0) 0%, ${col} 45%, #ffffff 100%)`
+        : `linear-gradient(90deg, #ffffff 0%, ${col} 55%, rgba(255,92,108,0) 100%)`;
+      ln.style.boxShadow = `0 0 14px ${col}`;
+      document.body.appendChild(ln);
+      const dist = d * (150 + Math.random() * 140);
+      let anim = null;
+      try {
+        anim = ln.animate([
+          { transform: "translateX(0px) scaleX(0.35)", opacity: 0, offset: 0 },
+          { transform: `translateX(${dist * 0.35}px) scaleX(1.15)`, opacity: 0.95, offset: 0.3 },
+          { transform: `translateX(${dist}px) scaleX(0.25)`, opacity: 0, offset: 1 }
+        ], { duration: 220 + Math.random() * 80, easing: "cubic-bezier(.12,.8,.25,1)", fill: "forwards" });
+      } catch {}
+      if (anim) anim.onfinish = () => ln.remove();
+      setTimeout(() => ln.remove(), 380);
+    }
+  }
+  // Directional particle explosion: 28..40 pieces (combo bonus), dot + elongated streak mix, gold sparks on combos
+  function burst(side, comboN = 1, cx0, cy0) {
+    if (reducedMotion()) return;
+    const color = side === "yes" ? "#2ee59d" : "#ff5c6c";
+    const dir = side === "yes" ? 0 : Math.PI;
+    const d = side === "yes" ? 1 : -1;
+    const cx = cx0 != null ? cx0 : (side === "yes" ? window.innerWidth * 0.78 : window.innerWidth * 0.22);
+    const cy = cy0 != null ? cy0 : window.innerHeight * 0.45;
+    const c = Math.max(1, comboN || 1);
+    const n = 28 + Math.min(12, (c - 1) * 2); // 28..40
+    const goldChance = c >= 8 ? 0.36 : (c >= 3 ? 0.24 : 0.14);
+    const power = 1 + Math.min(0.4, (c - 1) * 0.04);
+    for (let i = 0; i < n; i++) {
+      const isStreak = i % 5 < 2 || Math.random() < 0.3;
+      const sp = document.createElement("div");
+      sp.className = "spark" + (isStreak ? " streak" : "");
+      const gold = Math.random() < goldChance;
+      const col = gold ? (Math.random() < 0.5 ? "#e6c27a" : "#ffe6a8") : color;
+      let w, h;
+      if (isStreak) { w = 15 + Math.random() * 13; h = 3 + Math.random() * 2.4; sp.style.background = `linear-gradient(90deg, ${col}, ${gold ? "#fff3d0" : "#ffffff"})`; }
+      else { w = h = (7 + Math.random() * 5) * (gold ? 1.15 : 1); sp.style.background = col; }
+      sp.style.width = w + "px"; sp.style.height = h + "px";
+      sp.style.boxShadow = `0 0 11px ${col}`;
+      sp.style.left = cx + "px"; sp.style.top = cy + "px";
+      sp.style.marginLeft = (-w / 2) + "px"; sp.style.marginTop = (-h / 2) + "px";
+      document.body.appendChild(sp);
+      const radial = Math.random() < 0.18;
+      const ang = radial ? Math.random() * Math.PI * 2 : dir + (Math.random() - 0.5) * (Math.PI * 0.95);
+      const dist = (90 + Math.random() * 190) * power * (radial ? 0.55 : 1);
+      const tx = Math.cos(ang) * dist + d * 60;
+      const ty = Math.sin(ang) * dist * 0.8 - (isStreak ? 0 : 10);
+      if (sp.animate) {
+        const rot = isStreak ? (Math.atan2(ty, tx) * 180 / Math.PI) : 0;
+        let anim = null;
+        try {
+          anim = sp.animate([
+            { transform: `translate(0px, 0px) rotate(${rot}deg) scale(1.15)`, opacity: 1, offset: 0, easing: "cubic-bezier(.05,.85,.25,1)" },
+            { transform: `translate(${tx * 0.58}px, ${ty * 0.58}px) rotate(${rot}deg) scale(0.95)`, opacity: 0.95, offset: 0.36, easing: "cubic-bezier(.3,.1,.7,1)" },
+            { transform: `translate(${tx}px, ${ty + 78}px) rotate(${rot}deg) scale(0.28)`, opacity: 0, offset: 1 }
+          ], { duration: 480 + Math.random() * 260, fill: "forwards" });
+        } catch {}
+        if (anim) anim.onfinish = () => sp.remove();
+      } else {
+        sp.style.setProperty("--tx", tx + "px"); sp.style.setProperty("--ty", (ty + 78) + "px");
+      }
+      setTimeout(() => sp.remove(), 820);
+    }
   }
 
   const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
@@ -899,49 +1141,99 @@
       btn.onclick = e => { e.stopPropagation(); hiddenIds.push(btn.dataset.rep); sv(LS_H, hiddenIds); renderDeck(); toast("신고 접수되어 숨겼어요"); };
     });
     const top = stage.querySelector(".card:not(.behind):not(.behind2)");
-    if (top) attachSwipe(top, slice[0]);
+    if (top) {
+      if (!reducedMotion()) {
+        top.classList.add("spring-in");
+        const clearSpring = () => top.classList.remove("spring-in");
+        top.addEventListener("animationend", clearSpring, { once: true });
+        setTimeout(clearSpring, 420);
+      }
+      attachSwipe(top, slice[0]);
+    }
   }
 
+  const SWIPE_TH = 72;
   function attachSwipe(el, card) {
-    let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, drag = false;
+    let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, drag = false, armed = false, armedSide = null;
     const ys = el.querySelector(".stamp.yes"), ns = el.querySelector(".stamp.no");
     const gy = document.getElementById("glowYes"), gn = document.getElementById("glowNo");
     const behind = document.querySelector("#stage .card.behind");
+    const behind2 = document.querySelector("#stage .card.behind2");
+
+    function disarm() {
+      if (!armed) return;
+      armed = false; armedSide = null;
+      ys.classList.remove("armed"); ns.classList.remove("armed");
+    }
+    function arm(side) {
+      if (armed) return;
+      armed = true; armedSide = side;
+      (side === "yes" ? ys : ns).classList.add("armed");
+      haptic(8);
+      playTick();
+    }
+    function resetBehind() {
+      if (behind) { behind.style.transition = ""; behind.style.transform = ""; behind.style.opacity = ""; }
+      if (behind2) { behind2.style.transition = ""; behind2.style.transform = ""; behind2.style.opacity = ""; }
+    }
 
     el.addEventListener("pointerdown", e => {
       if (document.getElementById("resultPop").classList.contains("on") || e.target.closest("[data-rep]")) return;
       drag = true; sx = e.clientX; sy = e.clientY; dx = 0; dy = 0; t0 = Date.now();
-      el.style.transition = "none"; el.setPointerCapture?.(e.pointerId);
+      el.style.transition = "none"; el.classList.remove("spring-in"); el.setPointerCapture?.(e.pointerId);
+      if (meta.sound !== false) ensureAudio();
     });
     el.addEventListener("pointermove", e => {
       if (!drag) return;
       dx = e.clientX - sx; dy = e.clientY - sy;
       el.style.transform = `translate3d(${dx}px, ${dy * 0.32}px, 0) rotate(${dx * 0.06}deg)`;
-      const p = Math.min(1, Math.abs(dx) / 80);
-      ys.style.opacity = dx > 0 ? String(p) : "0";
-      ys.style.transform = `rotate(-14deg) scale(${0.82 + p * 0.28})`;
-      ns.style.opacity = dx < 0 ? String(p) : "0";
-      ns.style.transform = `rotate(14deg) scale(${0.82 + p * 0.28})`;
-      gy.style.opacity = dx > 0 ? String(p * 0.9) : "0";
-      gn.style.opacity = dx < 0 ? String(p * 0.9) : "0";
-      if (behind) { behind.style.transform = `scale(${0.955 + p * 0.045}) translateY(${12 - p * 12}px)`; behind.style.opacity = String(0.58 + p * 0.42); }
+      const p = Math.min(1, Math.abs(dx) / SWIPE_TH);
+      const wantSide = dx > 0 ? "yes" : (dx < 0 ? "no" : null);
+      const over = Math.abs(dx) >= SWIPE_TH;
+      // Threshold tick: fires once when the drag crosses the commit line, resets when it drops back
+      if (over && wantSide) arm(wantSide);
+      else if (armed) disarm();
+      const tension = Math.min(1.04, 0.82 + p * 0.3);
+      const sScale = (wantSide === "yes" && armed) ? 1.18 : tension;
+      const nScale = (wantSide === "no" && armed) ? 1.18 : tension;
+      ys.style.opacity = dx > 0 ? String(Math.min(1, p * 1.08)) : "0";
+      ys.style.transform = `rotate(-14deg) scale(${wantSide === "yes" ? sScale : 0.85})`;
+      ns.style.opacity = dx < 0 ? String(Math.min(1, p * 1.08)) : "0";
+      ns.style.transform = `rotate(14deg) scale(${wantSide === "no" ? nScale : 0.85})`;
+      gy.style.opacity = dx > 0 ? String(Math.min(1, p * 1.05)) : "0";
+      gn.style.opacity = dx < 0 ? String(Math.min(1, p * 1.05)) : "0";
+      // Live scrub: the waiting cards grow & rise in real time with drag progress (0 -> 1)
+      if (behind) {
+        behind.style.transition = "none";
+        behind.style.transform = `scale(${0.955 + p * 0.045}) translateY(${12 - p * 12}px)`;
+        behind.style.opacity = String(0.58 + p * 0.42);
+      }
+      if (behind2) {
+        behind2.style.transition = "none";
+        behind2.style.transform = `scale(${0.91 + p * 0.045}) translateY(${24 - p * 12}px)`;
+        behind2.style.opacity = String(0.25 + p * 0.33);
+      }
     });
     const end = () => {
       if (!drag) return; drag = false;
       gy.style.opacity = "0"; gn.style.opacity = "0";
+      disarm();
       const dt = Math.max(1, Date.now() - t0);
       const vx = dx / dt; // flick velocity!
       if (dy < -80 && Math.abs(dx) < 60) {
         el.style.transition = "transform 0.22s ease"; el.style.transform = "";
         ys.style.opacity = "0"; ns.style.opacity = "0";
+        ys.style.transform = ""; ns.style.transform = "";
+        resetBehind();
         openComments(card.id); return;
       }
-      if (dx > 72 || vx > 0.48) commitVote(card, "yes", el);
-      else if (dx < -72 || vx < -0.48) commitVote(card, "no", el);
+      if (dx > SWIPE_TH || vx > 0.48) commitVote(card, "yes", el);
+      else if (dx < -SWIPE_TH || vx < -0.48) commitVote(card, "no", el);
       else {
         el.style.transition = "transform 0.28s cubic-bezier(.18,1.35,.32,1)"; el.style.transform = "";
         ys.style.opacity = "0"; ns.style.opacity = "0";
-        if (behind) { behind.style.transform = ""; behind.style.opacity = ""; }
+        ys.style.transform = ""; ns.style.transform = "";
+        resetBehind();
       }
     };
     el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
@@ -951,10 +1243,22 @@
     if (!card || votes[card.id]) return;
     if (!el) el = document.querySelector(`#stage .card[data-id="${card.id}"]`);
     combo += 1; if (combo > bestCombo) bestCombo = combo;
-    playPop(side, combo); haptic(28); burst(side, combo);
+    const rect = el ? el.getBoundingClientRect() : document.getElementById("stage").getBoundingClientRect();
+    const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    // "쾅!" commit: slam stamp -> 3-layer audio -> double haptic -> shockwave + edge flash + directional kick + speed lines + streak burst
+    playPop(side, combo);
+    haptic([16, 14, 28]);
+    if (el) {
+      const stamp = el.querySelector(side === "yes" ? ".stamp.yes" : ".stamp.no");
+      if (stamp) { stamp.classList.remove("armed"); stamp.style.opacity = "1"; stamp.classList.add("slam"); }
+    }
+    shockwave(side, cx, cy);
+    edgeFlash(side);
+    kick(side, cx, cy, rect.height);
+    burst(side, combo, cx, cy);
     if (combo >= 3) showComboBadge(combo);
     if (el) {
-      el.style.transition = "transform 0.28s cubic-bezier(.2,.85,.3,1), opacity 0.26s ease";
+      el.style.transition = "transform 0.27s cubic-bezier(.22,.8,.28,1), opacity 0.25s ease";
       const d = side === "yes" ? 1 : -1;
       el.style.transform = `translate3d(${d * 560}px, -20px, 0) rotate(${d * 28}deg)`; el.style.opacity = "0";
     }
@@ -976,7 +1280,12 @@
     badge.className = "rp-badge " + (myPct >= 50 ? "win" : "rare");
     badge.textContent = card.resolved ? (card.resolved === side ? "🔮 실제 결과 적중!" : "아쉬운 빗나감!") : (myPct >= 50 ? `다수파 적중! ${myPct}% 🎯` : `소신파! ${myPct}% ✨`);
     document.getElementById("rpQ").textContent = card.q;
-    document.getElementById("rpNoBar").style.width = `${noPct}%`; document.getElementById("rpYesBar").style.width = `${yesPct}%`;
+    const nb = document.getElementById("rpNoBar"), yb = document.getElementById("rpYesBar");
+    nb.style.transition = "none"; yb.style.transition = "none";
+    nb.style.width = "0%"; yb.style.width = "0%";
+    void nb.offsetWidth;
+    nb.style.transition = ""; yb.style.transition = "";
+    requestAnimationFrame(() => { nb.style.width = `${noPct}%`; yb.style.width = `${yesPct}%`; });
     document.getElementById("rpNoBar").textContent = noPct >= 14 ? `${noPct}%` : ""; document.getElementById("rpYesBar").textContent = yesPct >= 14 ? `${yesPct}%` : "";
     document.getElementById("rpNoLbl").textContent = `${card.noLbl || "NO"} ${cnt.no.toLocaleString()}표`;
     document.getElementById("rpYesLbl").textContent = `${card.yesLbl || "YES"} ${cnt.yes.toLocaleString()}표`;
