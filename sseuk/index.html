@@ -1695,6 +1695,63 @@
   .fcard.mine.skin-nordic { border-color: #a5d8f3; }
   .fcard.mine.skin-rosegold { border-color: #f4c2cf; }
   .fcard.mine.skin-royal { border-color: #e2c98f; }
+  /* ===== r31: 꾸미기 점프 탭 · 미리보기 아이콘 여백 · 진동 피드백 토글 ===== */
+  .shop-jump {
+    position: sticky; top: 0; z-index: 4;
+    display: flex; gap: 5px; align-items: center;
+    padding: 8px 0 7px;
+    background: rgba(247, 248, 250, 0.94);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+  }
+  .sjt {
+    flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 4px;
+    border-radius: 999px;
+    background: #ffffff; border: 1px solid #e5e7eb; color: #4b5563;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .sjt:active { transform: scale(0.96); }
+  .sjt.on {
+    background: #18181b; border-color: #18181b; color: #ffffff; font-weight: 900;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  }
+  .sjt.on::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #60a5fa; flex-shrink: 0; }
+  .sec-h.shop-sec { scroll-margin-top: 66px; }
+  .pv-stamp-txt b { display: inline-flex; align-items: center; gap: 5px; }
+  .pv-stamp-txt b .ico { width: 14px; height: 14px; flex-shrink: 0; }
+  .haptic-row {
+    display: flex; align-items: center; gap: 10px;
+    background: #ffffff; border: 1px solid #eceef2; border-radius: 18px;
+    padding: 8px 10px 8px 14px;
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.045);
+  }
+  .haptic-ico {
+    width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0;
+    background: #f7f8fa; border: 1px solid #eceef2; color: #4b5563;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .haptic-ico .ico { width: 17px; height: 17px; }
+  .haptic-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .haptic-txt b { font-size: 13px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .haptic-txt span { font-size: 10.5px; font-weight: 600; color: var(--meta-ink); letter-spacing: -0.01em; }
+  .haptic-toggle {
+    flex-shrink: 0; width: 56px; height: 44px; padding: 0; border: 0; background: transparent;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .ht-track {
+    width: 48px; height: 28px; border-radius: 999px; background: #d1d5db;
+    position: relative; display: block; transition: background 0.18s ease;
+  }
+  .ht-knob {
+    position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+    background: #ffffff; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    transition: transform 0.18s ease;
+  }
+  .haptic-toggle.on .ht-track { background: var(--cobalt); }
+  .haptic-toggle.on .ht-knob { transform: translateX(20px); }
+  .haptic-toggle:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 999px; }
 </style>
 </head>
 <body>
@@ -2341,7 +2398,7 @@
     userPosts.forEach(p => { if (typeof p.createdAt !== "number") { p.createdAt = Date.now(); migrated = true; } });
     if (migrated) sv(LS_P, userPosts);
   }
-  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
+  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
   if (typeof meta.bestCombo !== "number") meta.bestCombo = 0;
   if (typeof meta.comboBonus !== "number") meta.comboBonus = 0;
   if (typeof meta.allClearClaimed !== "boolean") meta.allClearClaimed = false;
@@ -2402,7 +2459,7 @@
       return actx;
     } catch { return null; }
   }
-  function haptic(pattern = 24) { try { navigator.vibrate?.(pattern); } catch {} }
+  function haptic(pattern = 24) { if (meta.haptic === false) return; try { navigator.vibrate?.(pattern); } catch {} } // r31: 진동 피드백 토글 가드
   // r25 마스터 체인: 입력 Gain → DynamicsCompressor(클리핑 방지) → LowPass(고역 정돈) → MasterGain(0.88) → destination
   function getMaster(ctx) {
     if (masterBus && masterBus.ctx === ctx) return masterBus;
@@ -4070,8 +4127,47 @@
     ctx.restore();
   }
 
+  // r31: 꾸미기 상점 카테고리 점프 탭 — 섹션으로 부드럽게 스크롤 + 스크롤 위치에 맞춰 활성 탭 자동 갱신
+  const SHOP_SECS = [["skins", "shopSecSkins"], ["chars", "shopSecChars"], ["frames", "shopSecFrames"], ["stamps", "shopSecStamps"]];
+  let shopJumpLock = 0, shopJumpRAF = 0;
+  function setShopJump(key) {
+    const jump = document.getElementById("shopJump"); if (!jump) return;
+    jump.dataset.active = key;
+    jump.querySelectorAll("[data-shop-jump]").forEach(b => {
+      const on = b.dataset.shopJump === key;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  function computeShopJump() {
+    const list = document.getElementById("shopList"); if (!list || list.clientHeight === 0) return "all";
+    if (list.scrollTop <= 4) return "all";
+    if (list.scrollTop + list.clientHeight >= list.scrollHeight - 8) return "stamps";
+    const lt = list.getBoundingClientRect().top;
+    let cur = "all";
+    for (const [k, id] of SHOP_SECS) { const sec = document.getElementById(id); if (sec && sec.getBoundingClientRect().top - lt <= 78) cur = k; }
+    return cur;
+  }
+  function updateShopJump() { if (document.getElementById("shopJump")) setShopJump(computeShopJump()); }
+  function jumpShopTo(key) {
+    const list = document.getElementById("shopList"); if (!list) return;
+    shopJumpLock = Date.now() + 650;
+    setShopJump(key);
+    if (key === "all") list.scrollTo({ top: 0, behavior: "smooth" });
+    else { const pair = SHOP_SECS.find(x => x[0] === key); const sec = pair && document.getElementById(pair[1]); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    clearTimeout(jumpShopTo._t);
+    jumpShopTo._t = setTimeout(() => { shopJumpLock = 0; updateShopJump(); }, 700);
+  }
+  (function initShopJump() {
+    const list = document.getElementById("shopList"); if (!list) return;
+    list.addEventListener("scroll", () => {
+      if (shopJumpLock || shopJumpRAF) return;
+      shopJumpRAF = requestAnimationFrame(() => { shopJumpRAF = 0; updateShopJump(); });
+    }, { passive: true });
+  })();
   function renderShop() {
     const el = document.getElementById("shopList");
+    const keepShopTop = el.scrollTop;
     const buyBtn = (t, id, p, own, eq) => eq ? `<span class="sprice equipped">${ico("check")}장착 중</span>` : (own ? `<button class="fbtn equip" data-eq="${t}:${id}" type="button">장착</button>` : `<button class="fbtn gold" data-buy="${t}:${id}:${p}" type="button">${p} 코인 구매</button>`);
     const eqSkin = SHOP_SKINS.find(s => s.id === shop.eqSkin) || SHOP_SKINS[0];
     const eqFrame = SHOP_FRAMES.find(f => f.id === shop.eqFrame) || SHOP_FRAMES[0];
@@ -4091,11 +4187,15 @@
         </article>
         <div class="pv-stamp"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}${esc(eqAv.name)} ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></div></div>
       </div>
-      <div class="sec-h"><b class="sec-t">${ico("layers")}카드 스킨</b></div><div class="shop-grid">${SHOP_SKINS.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"><div class="sprev" style="background:${s.bg};border-color:${s.bd};font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
-      <div class="sec-h"><b class="sec-t">${ico("smile")}캐릭터</b></div><div class="shop-grid">${SHOP_AVATARS.map(a => `<div class="sitem ${shop.eqAvatar === a.id ? "eq" : ""}"><div class="sprev sprev-av"><div class="avatar av-${a.id}">${avatarSVG(a.id)}</div></div><div class="sname">${a.name}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), shop.eqAvatar === a.id)}</div>`).join("")}</div>
-      <div class="sec-h"><b class="sec-t">${ico("circle")}테두리</b></div><div class="shop-grid">${SHOP_FRAMES.map(f => `<div class="sitem ${shop.eqFrame === f.id ? "eq" : ""}"><div class="sprev sprev-av"><div class="avatar av-${eqAvKey} ${f.cls}">${avatarSVG(eqAvKey)}</div></div><div class="sname">${f.name}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), shop.eqFrame === f.id)}</div>`).join("")}</div>
-      <div class="sec-h"><b class="sec-t">${ico("stamp")}도장</b><span>${SHOP_STAMPS.length}종 실시간 미리보기</span></div><div class="shop-grid">${SHOP_STAMPS.map(st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}"><canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${st.name}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`).join("")}</div>`;
+      <div class="shop-jump" id="shopJump" role="tablist" aria-label="꾸미기 카테고리 바로 가기" data-active="all">${[["all", "전체"], ["skins", "스킨"], ["chars", "캐릭터"], ["frames", "테두리"], ["stamps", "도장"]].map(([k, lb], i) => `<button class="sjt ${i === 0 ? "on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}">${lb}</button>`).join("")}</div>
+      <div class="sec-h shop-sec" id="shopSecSkins" data-shop-sec="skins"><b class="sec-t">${ico("layers")}카드 스킨</b></div><div class="shop-grid">${SHOP_SKINS.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"><div class="sprev" style="background:${s.bg};border-color:${s.bd};font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
+      <div class="sec-h shop-sec" id="shopSecChars" data-shop-sec="chars"><b class="sec-t">${ico("smile")}캐릭터</b></div><div class="shop-grid">${SHOP_AVATARS.map(a => `<div class="sitem ${shop.eqAvatar === a.id ? "eq" : ""}"><div class="sprev sprev-av"><div class="avatar av-${a.id}">${avatarSVG(a.id)}</div></div><div class="sname">${a.name}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), shop.eqAvatar === a.id)}</div>`).join("")}</div>
+      <div class="sec-h shop-sec" id="shopSecFrames" data-shop-sec="frames"><b class="sec-t">${ico("circle")}테두리</b></div><div class="shop-grid">${SHOP_FRAMES.map(f => `<div class="sitem ${shop.eqFrame === f.id ? "eq" : ""}"><div class="sprev sprev-av"><div class="avatar av-${eqAvKey} ${f.cls}">${avatarSVG(eqAvKey)}</div></div><div class="sname">${f.name}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), shop.eqFrame === f.id)}</div>`).join("")}</div>
+      <div class="sec-h shop-sec" id="shopSecStamps" data-shop-sec="stamps"><b class="sec-t">${ico("stamp")}도장</b><span>${SHOP_STAMPS.length}종 실시간 미리보기</span></div><div class="shop-grid">${SHOP_STAMPS.map(st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}"><canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${st.name}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`).join("")}</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
+    el.querySelectorAll("[data-shop-jump]").forEach(b => b.onclick = () => jumpShopTo(b.dataset.shopJump));
+    el.scrollTop = keepShopTop;
+    updateShopJump();
     const m = { skins: "eqSkin", avatars: "eqAvatar", frames: "eqFrame", stamps: "eqStamp" };
     const itemOf = (t, id) => ((t === "skins" ? SHOP_SKINS : t === "avatars" ? SHOP_AVATARS : t === "frames" ? SHOP_FRAMES : SHOP_STAMPS).find(x => x.id === id) || {}).name || id;
     el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => {
@@ -4118,6 +4218,7 @@
 
   function renderMe() {
     const el = document.getElementById("meList"), st = getStats();
+    const hapticOn = meta.haptic !== false; // r31: 진동 피드백 토글 (기본 ON · meta.haptic · 새 키 0)
     const jt = juryTierOf(st.votes); // r19: v2.0 배심원 등급
     // r15: 칭호 정렬/필터(전체/해금/미해금) + 해금 진행률 바 — 칭호 15종
     const titleTotal = TITLE_DEFS.length;
@@ -4125,8 +4226,13 @@
     const unN = titleRows.filter(x => x.ok).length, lockN = titleTotal - unN;
     const titlePct = titleTotal ? Math.round((unN / titleTotal) * 100) : 0;
     const shownTitles = titleRows.filter(x => titleFilter === "all" ? true : (titleFilter === "unlocked" ? x.ok : !x.ok));
-    const TFILTERS = [{ id: "all", label: "전체", n: titleTotal }, { id: "unlocked", label: "해금", n: unN }, { id: "locked", label: "미해금", n: lockN }];
+    const TFILTERS = [{ id: "all", label: "전체", n: titleTotal }, { id: "unlocked", label: "해금됨", n: unN }, { id: "locked", label: "미해금", n: lockN }];
     el.innerHTML = `<div class="fcard mine profile-card ${skinClsOf(shop.eqSkin)}" id="meProfileCard" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar av-${normAvatarKey(shop.eqAvatar)} ${frameCls(shop.eqFrame)}" id="meProfileAvatar" style="width:48px;height:48px;font-size:24px;">${avatarSVG(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>
+      <div class="haptic-row" id="hapticRow" data-haptic="${hapticOn ? "on" : "off"}">
+        <span class="haptic-ico" aria-hidden="true">${ico("zap")}</span>
+        <div class="haptic-txt"><b>진동 피드백</b><span>${hapticOn ? "스와이프·도장 확정 때 짧게 진동해요" : "진동이 꺼져 있어요 · 탭하면 다시 켜져요"}</span></div>
+        <button class="haptic-toggle ${hapticOn ? "on" : ""}" id="hapticToggle" type="button" role="switch" aria-checked="${hapticOn ? "true" : "false"}" aria-label="진동 피드백 켜기/끄기"><span class="ht-track"><span class="ht-knob"></span></span></button>
+      </div>
       <div class="stats-grid"><div class="sbox"><div class="snum">${st.votes}</div><div class="slbl">투표</div></div><div class="sbox"><div class="snum">${st.coins}</div><div class="slbl">코인</div></div><div class="sbox"><div class="snum">${st.hits}</div><div class="slbl">적중</div></div><div class="sbox"><div class="snum">${st.cms}</div><div class="slbl">댓글</div></div></div>
       <div class="me-dash" id="meDash" data-yespct="${st.yesPct}" data-topcat="${esc(st.topCat)}" data-majpct="${st.majPct}" data-unlocked="${st.unlocked}" data-totaltitles="${st.titleTotal}" data-combo="${st.bestCombo}">
         <div class="dash-head"><span>${ico("bar-chart")}내 성향 대시보드</span><span>해금 칭호 <b id="dashTitles">${st.unlocked}/${st.titleTotal}</b></span></div>
@@ -4159,6 +4265,14 @@
     el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); });
     el.querySelectorAll("[data-tfilter]").forEach(b => b.onclick = () => { titleFilter = b.dataset.tfilter; renderMe(); });
     el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { meta.myTitle = b.dataset.t; sv(LS_M, meta); renderMe(); toast(`[${meta.myTitle}] 장착`); });
+    const hapticToggle = document.getElementById("hapticToggle");
+    if (hapticToggle) hapticToggle.onclick = () => {
+      meta.haptic = meta.haptic === false; // ON → OFF, OFF → ON (기존 저장값에 haptic 이 없으면 ON으로 간주)
+      sv(LS_M, meta);
+      if (meta.haptic) haptic(14);
+      renderMe();
+      toast(meta.haptic ? "진동 피드백 켜짐" : "진동 피드백 꺼짐");
+    };
   }
 
   // Share Canvas — "결과 도장" card: question title + 내 선택 badge + YES/NO gauge (mine highlighted)
