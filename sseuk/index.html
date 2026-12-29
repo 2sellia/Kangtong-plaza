@@ -830,13 +830,39 @@
   .img-cap { margin: -8px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; }
 
   /* ===== 결과 화면 스와이프 전환 + 24시간 진행 중/마감 표기 ===== */
-  .result-pop { touch-action: pan-y; }
-  .result-pop.out-left { animation: rpOutLeft 0.17s ease-in forwards; }
-  .result-pop.out-right { animation: rpOutRight 0.17s ease-in forwards; }
-  .result-pop.out-up { animation: rpOutUp 0.17s ease-in forwards; }
-  @keyframes rpOutLeft { 0% { opacity: 1; transform: translateX(0) scale(1); } 100% { opacity: 0; transform: translateX(-46px) scale(0.98); } }
-  @keyframes rpOutRight { 0% { opacity: 1; transform: translateX(0) scale(1); } 100% { opacity: 0; transform: translateX(46px) scale(0.98); } }
-  @keyframes rpOutUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-46px) scale(0.98); } }
+  /* r21 핫픽스: 실시간 드래그 추적(손가락 따라 카드 이동) + 임계값 골드 글로우/반짝 + 오프스크린 비행 + 터치 폴백 */
+  .result-pop { touch-action: pan-y; will-change: transform, opacity; cursor: grab; }
+  .result-pop.rp-dragging { cursor: grabbing; }
+  /* 드래그·복귀 중에는 popIn 재생을 끊는다. out-* 규칙이 바로 뒤(같은 특이도·뒤쪽)라 비행 애니메이션은 그대로 동작 */
+  .result-pop.rp-dragging, .result-pop.rp-nopop { animation: none; }
+  .result-pop.rp-snap { transition: transform 0.34s cubic-bezier(.22,1,.36,1), opacity 0.22s ease, box-shadow 0.2s ease; }
+  .result-pop.rp-thresh {
+    border-color: rgba(230,194,122,0.92);
+    box-shadow: 0 0 0 1.5px rgba(230,194,122,0.85), 0 0 26px rgba(230,194,122,0.42), 0 0 48px rgba(46,229,157,0.16);
+  }
+  .result-pop.rp-thresh .rp-hint { color: #ffe6a8; text-shadow: 0 0 12px rgba(230,194,122,0.72); animation: rpHintPulse 0.4s ease-in-out infinite alternate; }
+  .result-pop.rp-thresh #rpNextBtn { animation: rpNextPulse 0.4s ease-in-out infinite alternate; }
+  @keyframes rpHintPulse { from { opacity: 0.62; } to { opacity: 1; } }
+  @keyframes rpNextPulse {
+    from { box-shadow: 0 0 0 rgba(230,194,122,0); filter: brightness(1); }
+    to { box-shadow: 0 0 20px rgba(230,194,122,0.85), 0 0 36px rgba(46,229,157,0.32); filter: brightness(1.14); }
+  }
+  .result-pop.out-left { animation: rpOutLeft 0.19s cubic-bezier(.35,0,.72,.26) forwards; }
+  .result-pop.out-right { animation: rpOutRight 0.19s cubic-bezier(.35,0,.72,.26) forwards; }
+  .result-pop.out-up { animation: rpOutUp 0.19s cubic-bezier(.35,0,.72,.26) forwards; }
+  /* 시작값은 JS가 --rp-x0/y0/r0/s0/o0로 넘겨 드래그 중 위치에서 끊김 없이 화면 밖으로 이어서 날아간다 */
+  @keyframes rpOutLeft {
+    0% { opacity: var(--rp-o0, 1); transform: translate3d(var(--rp-x0, 0px), var(--rp-y0, 0px), 0) rotate(var(--rp-r0, 0deg)) scale(var(--rp-s0, 1)); }
+    100% { opacity: 0; transform: translate3d(calc(-100% - 96px), -14px, 0) rotate(-9deg) scale(0.94); }
+  }
+  @keyframes rpOutRight {
+    0% { opacity: var(--rp-o0, 1); transform: translate3d(var(--rp-x0, 0px), var(--rp-y0, 0px), 0) rotate(var(--rp-r0, 0deg)) scale(var(--rp-s0, 1)); }
+    100% { opacity: 0; transform: translate3d(calc(100% + 96px), -14px, 0) rotate(9deg) scale(0.94); }
+  }
+  @keyframes rpOutUp {
+    0% { opacity: var(--rp-o0, 1); transform: translate3d(var(--rp-x0, 0px), var(--rp-y0, 0px), 0) rotate(var(--rp-r0, 0deg)) scale(var(--rp-s0, 1)); }
+    100% { opacity: 0; transform: translate3d(var(--rp-x0, 0px), calc(-100% - 96px), 0) rotate(0deg) scale(0.94); }
+  }
   .rp-hint { text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
   .rp-badge.live { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--line); }
   .rp-badge.closedbadge { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--line-soft); }
@@ -865,6 +891,7 @@
     .daily-mini.done::after { display: none !important; animation: none !important; }
     .help-pop.on { animation: none !important; }
     .result-pop.out-left, .result-pop.out-right, .result-pop.out-up { animation: none !important; }
+    .result-pop.rp-thresh .rp-hint, .result-pop.rp-thresh #rpNextBtn { animation: none !important; }
   }
   /* ===== r13~r16: pass hold box · recent searches · feed sort · title filter · category clear tracker ===== */
   .passbox-btn {
@@ -2411,46 +2438,223 @@
     if (hint) hint.textContent = getQueue().length === 0 ? "← → 스와이프로 완주 결과 보기" : "← → 스와이프로 다음 질문";
     resultShownAt = Date.now(); // 결과 직후 스치플릭 무시 가드 기준 시각
     const rpBox = document.getElementById("resultPop");
+    rpResetVisual(); // 이전 드래그·비행 잔여 스타일/클래스 정리
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
     if (bonus && !allClearPay && !catClearPay) toast("🎉 오늘의 5문제 완주! 보너스 +5🪙!");
   }
-  const hideResult = () => { document.getElementById("resultPop").classList.remove("on", "out-left", "out-right", "out-up"); };
+  const hideResult = () => {
+    clearTimeout(rpSnapTimer);
+    rpDrag = null; rpAdvancing = false;
+    resultPopEl.classList.remove("on", "out-left", "out-right", "out-up", "rp-dragging", "rp-snap", "rp-thresh", "rp-nopop");
+    resultPopEl.style.transform = ""; resultPopEl.style.opacity = "";
+    rpClearVars();
+  };
   document.getElementById("rpNextBtn").onclick = () => { hideResult(); renderDeck(); };
   document.getElementById("rpCommentBtn").onclick = () => lastResult && openComments(lastResult.card.id);
   document.getElementById("rpShareImgBtn").onclick = () => lastResult && openShareModal(lastResult);
 
-  // 결과 오버레이 스와이프: 결과가 뜬 뒤 좌우(또는 위)로 밀면 "다음 질문"과 같은 동작(마지막 카드면 완주 화면).
-  // 결과가 막 뜬 직후 200ms 안의 스치플릭은 무시해서 실수로 넘어가지 않게 한다. 터치·마우스 드래그 모두 같은 pointer 이벤트.
-  const RP_SWIPE_TH = 56, RP_GUARD_MS = 200;
-  let resultShownAt = 0, rpDrag = null, rpAdvancing = false;
+  // 결과 오버레이 스와이프 (r21 핫픽스)
+  // · 손가락을 따라 #resultPop 전체가 실시간 translate3d(dx, dy*0.1, 0) rotate(deg)로 움직이고,
+  //   임계값(42px 또는 빠른 플릭 vx ≥ 0.45px/ms)을 넘으면 골드 글로우 + '다음 →/완주 🎉' 반짝 후 화면 밖으로 비행 → 다음 질문.
+  // · 임계값 미만에서 놓으면 스프링(cubic-bezier(.22,1,.36,1))으로 제자리 복귀.
+  // · 결과가 막 뜬 직후 200ms 안의 스치플릭은 무시(RP_GUARD_MS). 세로 스크롤이 필요한 작은 화면에선 위 스와이프 넘김 잠금(좌우는 항상 허용).
+  // · Android WebView의 pointercancel 먹통 대비: 터치는 touchstart/move/end(non-passive, 가로 판정 즉시 preventDefault)로 직접 처리하고,
+  //   마우스·펜은 pointer 이벤트로 처리한다(터치 포인터는 중복 무시).
+  const RP_SWIPE_TH = 42, RP_FLICK_V = 0.45, RP_GUARD_MS = 200;
+  const RP_LOCK_PX = 10, RP_AXIS_RATIO = 0.8, RP_FLICK_MIN_PX = 16;
+  let resultShownAt = 0, rpDrag = null, rpAdvancing = false, rpSnapTimer = 0, rpSnapPend = false;
+  let rpVis = { dx: 0, dy: 0, rot: 0, scale: 1, opacity: 1 };
   const resultPopEl = document.getElementById("resultPop");
+  const rpClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rpScrollableNow = () => resultPopEl.scrollHeight > resultPopEl.clientHeight + 2;
+  const rpInteractive = t => !!(t && t.closest && t.closest("button, a, input, textarea, select"));
+  const RP_VARS = ["--rp-x0", "--rp-y0", "--rp-r0", "--rp-s0", "--rp-o0"];
+  const rpClearVars = () => RP_VARS.forEach(k => resultPopEl.style.removeProperty(k));
+  function rpResetVisual() {
+    clearTimeout(rpSnapTimer);
+    resultPopEl.classList.remove("rp-dragging", "rp-snap", "rp-thresh", "rp-nopop", "out-left", "out-right", "out-up");
+    resultPopEl.style.transform = ""; resultPopEl.style.opacity = "";
+    rpClearVars();
+  }
+
   function advanceFromResult(dir) {
     if (rpAdvancing || !resultPopEl.classList.contains("on")) return;
     rpAdvancing = true;
     const finish = () => { rpAdvancing = false; hideResult(); renderDeck(); };
     if (reducedMotion()) { finish(); return; }
-    resultPopEl.classList.add(dir === "left" ? "out-left" : (dir === "right" ? "out-right" : "out-up"));
-    setTimeout(finish, 170);
+    // 지금 손가락 밑 위치에서 끊김 없이 화면 밖으로 이어서 날아가도록 시작값을 CSS 변수로 넘긴다
+    resultPopEl.style.setProperty("--rp-x0", `${Math.round(rpVis.dx)}px`);
+    resultPopEl.style.setProperty("--rp-y0", `${Math.round(rpVis.dy)}px`);
+    resultPopEl.style.setProperty("--rp-r0", `${rpVis.rot.toFixed(2)}deg`);
+    resultPopEl.style.setProperty("--rp-s0", rpVis.scale.toFixed(3));
+    resultPopEl.style.setProperty("--rp-o0", rpVis.opacity.toFixed(3));
+    resultPopEl.classList.remove("rp-dragging", "rp-snap", "rp-thresh");
+    resultPopEl.classList.add("rp-nopop", dir === "left" ? "out-left" : (dir === "right" ? "out-right" : "out-up"));
+    setTimeout(finish, 190);
   }
-  resultPopEl.addEventListener("pointerdown", e => {
+
+  function rpBegin(src, id, x, y) {
     if (!resultPopEl.classList.contains("on") || rpAdvancing) return;
-    if (e.target.closest && e.target.closest("button, a, input, textarea, select")) return;
-    rpDrag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, skip: (Date.now() - resultShownAt) < RP_GUARD_MS };
-  });
-  window.addEventListener("pointermove", e => { if (rpDrag) { rpDrag.lx = e.clientX; rpDrag.ly = e.clientY; } });
-  window.addEventListener("pointerup", e => {
+    clearTimeout(rpSnapTimer);
+    resultPopEl.classList.remove("rp-snap", "rp-thresh");
+    if (rpSnapPend) { resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; rpSnapPend = false; }
+    const now = Date.now();
+    rpDrag = {
+      src, id, x0: x, y0: y, lx: x, ly: y, t0: now,
+      samples: [{ t: now, x }], vx: 0, axis: null,
+      skip: (now - resultShownAt) < RP_GUARD_MS, scrollable: rpScrollableNow(), over: false
+    };
+    rpVis = { dx: 0, dy: 0, rot: 0, scale: 1, opacity: 1 };
+  }
+
+  function rpFindTouch(list, id) {
+    for (let i = 0; i < list.length; i++) if (list[i].identifier === id) return list[i];
+    return null;
+  }
+
+  // 실시간 드래그 비주얼: 가로는 translate3d(dx, dy*0.1, 0) rotate(deg), 세로(위 스와이프)는 손가락을 그대로 따라온다
+  function rpApply(dx, dy) {
+    if (reducedMotion()) return;
+    const d = rpDrag;
+    if (d && d.axis === "y") {
+      const effDy = dy < 0 ? dy : Math.min(dy * 0.15, 12); // 아래로 당기면 고무줄 저항
+      const p = Math.min(1, Math.abs(effDy) / RP_SWIPE_TH);
+      rpVis = { dx: dx * 0.08, dy: effDy, rot: rpClamp(dx * 0.02, -4, 4), scale: 1 - p * 0.02, opacity: 1 - p * 0.12 };
+    } else {
+      const adx = Math.abs(dx);
+      const p = Math.min(1, adx / RP_SWIPE_TH);
+      const rot = (dx >= 0 ? 1 : -1) * rpClamp(adx * 0.05, 0, 9);
+      rpVis = { dx, dy: dy * 0.1, rot, scale: 1 - p * 0.025, opacity: 1 - p * 0.14 };
+    }
+    resultPopEl.style.transform = `translate3d(${rpVis.dx.toFixed(2)}px, ${rpVis.dy.toFixed(2)}px, 0) rotate(${rpVis.rot.toFixed(2)}deg) scale(${rpVis.scale.toFixed(3)})`;
+    resultPopEl.style.opacity = rpVis.opacity.toFixed(3);
+  }
+
+  function rpMove(x, y, ev) {
+    if (!rpDrag) return;
+    const d = rpDrag, now = Date.now();
+    const dx = x - d.x0, dy = y - d.y0;
+    d.lx = x; d.ly = y;
+    // 최근 90ms 창 기준 플릭 속도(px/ms)
+    d.samples.push({ t: now, x });
+    while (d.samples.length > 2 && now - d.samples[0].t > 90) d.samples.shift();
+    const s0 = d.samples[0];
+    d.vx = (x - s0.x) / Math.max(1, now - s0.t);
+
+    if (!d.axis) {
+      const adx = Math.abs(dx), ady = Math.abs(dy);
+      if (adx < 8 && ady < 8) return;
+      if (adx > RP_LOCK_PX && adx > ady * RP_AXIS_RATIO) d.axis = "x";
+      else if (ady > RP_LOCK_PX) d.axis = d.scrollable ? "scroll" : "y";
+      else return; // 방향이 아직 애매하면 조금 더 기다린다
+      if (d.axis === "scroll") return; // 세로 스크롤은 브라우저에 맡김(스크롤 충돌 0)
+      resultPopEl.classList.add("rp-dragging", "rp-nopop");
+    }
+    if (d.axis === "scroll") return;
+    if (ev && ev.cancelable) ev.preventDefault(); // WebView 스크롤·pointercancel 가로채기 방지
+    rpApply(dx, dy);
+
+    // 임계값 판정: 42px 이상 또는 빠른 플릭(가로 vx ≥ 0.45px/ms · 최소 16px 이동)
+    const adx = Math.abs(dx);
+    const over = d.axis === "x"
+      ? (adx >= RP_SWIPE_TH || (adx >= RP_FLICK_MIN_PX && Math.abs(d.vx) >= RP_FLICK_V)) && adx >= Math.abs(dy) * 0.6
+      : (dy <= -RP_SWIPE_TH && adx < 60);
+    if (over !== d.over) {
+      d.over = over;
+      resultPopEl.classList.toggle("rp-thresh", over);
+      if (over) { haptic(8); playTick(); }
+    }
+  }
+
+  function rpSnapBack() {
+    resultPopEl.classList.remove("rp-dragging", "rp-thresh");
+    if (!resultPopEl.classList.contains("on")) { rpResetVisual(); return; }
+    resultPopEl.classList.add("rp-snap");
+    resultPopEl.style.transform = ""; resultPopEl.style.opacity = "";
+    rpSnapPend = true;
+    clearTimeout(rpSnapTimer);
+    rpSnapTimer = setTimeout(() => { // 스프링 복귀가 끝나면 잔여 인라인 스타일 정리
+      resultPopEl.classList.remove("rp-snap");
+      if (!rpDrag && !rpAdvancing) { resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; }
+      rpSnapPend = false;
+    }, 360);
+  }
+
+  function rpEnd() {
     if (!rpDrag) return;
     const d = rpDrag; rpDrag = null;
-    if (!resultPopEl.classList.contains("on") || rpAdvancing) return;
-    if (d.skip || (Date.now() - resultShownAt) < RP_GUARD_MS) return; // 결과 직후 스치플릭 무시
-    const dx = d.lx - d.x, dy = d.ly - d.y;
+    resultPopEl.classList.remove("rp-dragging");
+    if (!resultPopEl.classList.contains("on") || rpAdvancing) { rpResetVisual(); return; }
+    const now = Date.now();
+    const dx = d.lx - d.x0, dy = d.ly - d.y0;
+    const adx = Math.abs(dx);
+    const guard = d.skip || (now - resultShownAt) < RP_GUARD_MS; // 결과 직후 스치플릭 무시
+    // 손을 멈춘 뒤 놓았다면(마지막 이동이 90ms 넘게 전) 플릭 속도는 0으로 본다
+    const lastS = d.samples[d.samples.length - 1];
+    const vEnd = lastS && (now - lastS.t) <= 90 ? d.vx : 0;
     // 세로 스크롤이 필요한 상태(내용 > 컨테이너)면 위 스와이프 넘김은 잠근다(스크롤 충돌 방지) · 좌우 스와이프는 그대로
-    const rpScrollable = resultPopEl.scrollHeight > resultPopEl.clientHeight + 2;
-    if (Math.abs(dx) >= RP_SWIPE_TH && Math.abs(dx) >= Math.abs(dy) * 0.6) advanceFromResult(dx > 0 ? "right" : "left");
-    else if (!rpScrollable && dy <= -RP_SWIPE_TH && Math.abs(dx) < 60) advanceFromResult("up");
+    const scrollable = rpScrollableNow();
+    const hOver = !guard && d.axis === "x" &&
+      (adx >= RP_SWIPE_TH || (adx >= RP_FLICK_MIN_PX && Math.abs(vEnd) >= RP_FLICK_V)) && adx >= Math.abs(dy) * 0.6;
+    const uOver = !guard && !scrollable && d.axis === "y" && dy <= -RP_SWIPE_TH && adx < 60;
+    if (hOver) advanceFromResult(dx > 0 ? "right" : "left");
+    else if (uOver) advanceFromResult("up");
+    else rpSnapBack();
+  }
+
+  function rpCancel() {
+    rpDrag = null;
+    rpSnapBack();
+  }
+
+  // ── 터치: Android WebView에서 pointercancel로 먹통 되는 것을 막기 위해 touch 이벤트를 직접 사용 ──
+  resultPopEl.addEventListener("touchstart", e => {
+    if (e.touches.length > 1) { if (rpDrag && rpDrag.src === "touch") rpCancel(); return; }
+    if (rpInteractive(e.target)) return;
+    const t = e.changedTouches[0];
+    if (t) rpBegin("touch", t.identifier, t.clientX, t.clientY);
+  }, { passive: true });
+  resultPopEl.addEventListener("touchmove", e => {
+    if (!rpDrag || rpDrag.src !== "touch") return;
+    const t = rpFindTouch(e.touches, rpDrag.id);
+    if (!t) return;
+    rpMove(t.clientX, t.clientY, e);
+  }, { passive: false });
+  resultPopEl.addEventListener("touchend", e => {
+    if (!rpDrag || rpDrag.src !== "touch") return;
+    const t = rpFindTouch(e.changedTouches, rpDrag.id);
+    if (!t) return;
+    rpDrag.lx = t.clientX; rpDrag.ly = t.clientY;
+    rpEnd();
+  }, { passive: true });
+  resultPopEl.addEventListener("touchcancel", e => {
+    if (!rpDrag || rpDrag.src !== "touch") return;
+    rpCancel();
+  }, { passive: true });
+
+  // ── 마우스·펜(그리고 터치 이벤트가 없는 환경): pointer 이벤트 ──
+  resultPopEl.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch") return; // 터치는 위 touch 핸들러가 전담
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (rpInteractive(e.target)) return;
+    rpBegin("pointer", e.pointerId, e.clientX, e.clientY);
+    if (e.cancelable) e.preventDefault(); // 마우스 드래그 중 텍스트 선택 방지
+    try { resultPopEl.setPointerCapture?.(e.pointerId); } catch (_) {}
   });
-  window.addEventListener("pointercancel", () => { rpDrag = null; });
+  window.addEventListener("pointermove", e => {
+    if (!rpDrag || rpDrag.src !== "pointer" || e.pointerId !== rpDrag.id) return;
+    rpMove(e.clientX, e.clientY, e);
+  });
+  window.addEventListener("pointerup", e => {
+    if (!rpDrag || rpDrag.src !== "pointer" || e.pointerId !== rpDrag.id) return;
+    rpDrag.lx = e.clientX; rpDrag.ly = e.clientY;
+    rpEnd();
+  });
+  window.addEventListener("pointercancel", e => {
+    if (!rpDrag || rpDrag.src !== "pointer" || e.pointerId !== rpDrag.id) return;
+    rpCancel();
+  });
 
   document.getElementById("btnBackLobby").onclick = () => showTab("lobby");
   document.getElementById("btnToggleFilter").onclick = () => {
