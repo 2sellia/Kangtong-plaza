@@ -95,6 +95,9 @@
     background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft);
     display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
   }
+  /* r25: 헤더 미니 장착 아바타 — 장착 아바타·테두리가 상단에 바로 보인다 */
+  .hdr-me { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; flex-shrink: 0; }
+  .avatar.hdr-av { width: 34px; height: 34px; font-size: 17px; border-width: 2px; }
 
   /* Views */
   .view { flex: 1; min-height: 0; display: none; flex-direction: column; position: relative; }
@@ -298,15 +301,13 @@
     will-change: transform, opacity; touch-action: none; cursor: grab;
     z-index: 3;
   }
-  .card.skin-gold { background: linear-gradient(155deg, #2d2414 0%, #141008 100%); border: 1.5px solid #e6c27a; }
-  .card.skin-holo { background: linear-gradient(145deg, #1f1e47 0%, #112a38 50%, #2a183b 100%); border: 1.5px solid #a78bfa; }
-  .card.skin-mint { background: linear-gradient(155deg, #0e2e27 0%, #0b1822 100%); border: 1.5px solid #2ee59d; }
-  .card.skin-nordic, .pvcard.skin-nordic { background: linear-gradient(145deg, #0b2a3e 0%, #124a45 48%, #2a1b52 100%); border: 1.5px solid #5eead4; }
-  .card.skin-rosegold, .pvcard.skin-rosegold { background: linear-gradient(150deg, #3a1d2a 0%, #1d0f17 52%, #3a2418 100%); border: 1.5px solid #ff9ec7; }
-  .card.skin-royal, .pvcard.skin-royal { background: linear-gradient(140deg, #3d2b10 0%, #1d1509 46%, #4a3514 72%, #120f09 100%); border: 1.5px solid #f3d48a; box-shadow: 0 0 0 1px rgba(243,212,138,0.25), 0 14px 30px rgba(0,0,0,0.45), inset 0 0 24px rgba(243,212,138,0.10); }
-  .pvcard.skin-gold { background: linear-gradient(155deg, #2d2414 0%, #141008 100%); border: 1.5px solid #e6c27a; }
-  .pvcard.skin-holo { background: linear-gradient(145deg, #1f1e47 0%, #112a38 50%, #2a183b 100%); border: 1.5px solid #a78bfa; }
-  .pvcard.skin-mint { background: linear-gradient(155deg, #0e2e27 0%, #0b1822 100%); border: 1.5px solid #2ee59d; }
+  /* r25: 장착 스킨 — 투표 카드(.card · 시드 카드 포함), 결과 카드(#resultPop), 피드 내 카드(.fcard), 올리기 미리보기(.post-me) 공통 적용 */
+  .card.skin-gold, .pvcard.skin-gold, .fcard.skin-gold, .result-pop.skin-gold, .post-me.skin-gold { background: linear-gradient(155deg, #2d2414 0%, #141008 100%); border: 1.5px solid #e6c27a; box-shadow: 0 0 0 1px rgba(230,194,122,0.18), 0 14px 30px rgba(0,0,0,0.42), inset 0 0 22px rgba(230,194,122,0.08); }
+  .card.skin-holo, .pvcard.skin-holo, .fcard.skin-holo, .result-pop.skin-holo, .post-me.skin-holo { background: linear-gradient(145deg, #1f1e47 0%, #112a38 50%, #2a183b 100%); border: 1.5px solid #a78bfa; box-shadow: 0 0 0 1px rgba(167,139,250,0.22), 0 14px 30px rgba(0,0,0,0.42), inset 0 0 24px rgba(167,139,250,0.10); }
+  .card.skin-mint, .pvcard.skin-mint, .fcard.skin-mint, .result-pop.skin-mint, .post-me.skin-mint { background: linear-gradient(155deg, #0e2e27 0%, #0b1822 100%); border: 1.5px solid #2ee59d; box-shadow: 0 0 0 1px rgba(46,229,157,0.20), 0 14px 30px rgba(0,0,0,0.42), inset 0 0 22px rgba(46,229,157,0.08); }
+  .card.skin-nordic, .pvcard.skin-nordic, .fcard.skin-nordic, .result-pop.skin-nordic, .post-me.skin-nordic { background: linear-gradient(145deg, #0b2a3e 0%, #124a45 48%, #2a1b52 100%); border: 1.5px solid #5eead4; box-shadow: 0 0 0 1px rgba(94,234,212,0.20), 0 14px 30px rgba(0,0,0,0.42), inset 0 0 24px rgba(94,234,212,0.10); }
+  .card.skin-rosegold, .pvcard.skin-rosegold, .fcard.skin-rosegold, .result-pop.skin-rosegold, .post-me.skin-rosegold { background: linear-gradient(150deg, #3a1d2a 0%, #1d0f17 52%, #3a2418 100%); border: 1.5px solid #ff9ec7; box-shadow: 0 0 0 1px rgba(255,158,199,0.20), 0 14px 30px rgba(0,0,0,0.42), inset 0 0 24px rgba(255,158,199,0.10); }
+  .card.skin-royal, .pvcard.skin-royal, .fcard.skin-royal, .result-pop.skin-royal, .post-me.skin-royal { background: linear-gradient(140deg, #3d2b10 0%, #1d1509 46%, #4a3514 72%, #120f09 100%); border: 1.5px solid #f3d48a; box-shadow: 0 0 0 1px rgba(243,212,138,0.25), 0 14px 30px rgba(0,0,0,0.45), inset 0 0 24px rgba(243,212,138,0.10); }
   .card.behind { z-index: 2; transform: scale(0.955) translateY(12px); opacity: 0.58; pointer-events: none; border-color: var(--line-soft); transition: transform 0.14s ease, opacity 0.14s ease; }
   .card.behind2 { z-index: 1; transform: scale(0.91) translateY(24px); opacity: 0.25; pointer-events: none; border-color: var(--line-soft); }
   /* Next card elastic spring pop */
@@ -328,6 +329,11 @@
   .avatar.frame-fire { border-color: #ff6b4a; box-shadow: 0 0 12px rgba(255,107,74,0.65); }
   .avatar.frame-prism { border-color: #c5b3ff; box-shadow: 0 0 0 2px rgba(159,240,255,0.32), 0 0 14px rgba(197,179,255,0.72), 0 0 26px rgba(255,158,199,0.42); }
   .avatar.frame-stardust { border-color: #9ff0ff; border-style: dotted; background: radial-gradient(circle at 28% 26%, #fff 0 1.3px, transparent 2.2px), radial-gradient(circle at 74% 70%, #ffe6a8 0 1.3px, transparent 2.2px), radial-gradient(circle at 70% 24%, #9ff0ff 0 1.3px, transparent 2.2px), var(--gold-bg); box-shadow: 0 0 14px rgba(159,240,255,0.72), 0 0 26px rgba(230,194,122,0.45); }
+  /* r25: 피드·댓글 미니 아바타(장착 아바타·테두리) */
+  .fwho { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .avatar.f-av { width: 24px; height: 24px; font-size: 12px; border-width: 1.5px; }
+  .cm-who { display: inline-flex; align-items: center; gap: 2px; min-width: 0; flex-wrap: wrap; }
+  .avatar.cm-av { width: 22px; height: 22px; font-size: 11px; border-width: 1.5px; margin-right: 3px; }
 
   .card-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 8px; gap: 8px; flex-shrink: 0; }
   .author { display: flex; align-items: center; gap: 9px; min-width: 0; }
@@ -545,6 +551,13 @@
   .scroll-view { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 18px; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
   .fcard { background: linear-gradient(155deg, rgba(22,34,61,0.92), rgba(14,22,40,0.96)); border: 1px solid var(--line-soft); border-radius: 18px; padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; }
   .fcard.mine { border-color: rgba(230,194,122,0.42); }
+  /* r25: 장착 스킨이 내 카드 테두리도 덮어쓰도록 */
+  .fcard.mine.skin-gold { border-color: #e6c27a; }
+  .fcard.mine.skin-holo { border-color: #a78bfa; }
+  .fcard.mine.skin-mint { border-color: #2ee59d; }
+  .fcard.mine.skin-nordic { border-color: #5eead4; }
+  .fcard.mine.skin-rosegold { border-color: #ff9ec7; }
+  .fcard.mine.skin-royal { border-color: #f3d48a; }
   .fhead { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); gap: 6px; }
   .fhead b { color: var(--text); }
   .fq { font-size: 15px; font-weight: 800; line-height: 1.4; margin: 0; word-break: keep-all; }
@@ -702,6 +715,14 @@
   .cm-h b { color: var(--text); }
   .cm-side.yes { color: var(--yes); font-weight: 800; } .cm-side.no { color: var(--no); font-weight: 800; }
   .cm-t { font-size: 13px; line-height: 1.4; margin: 0; }
+  /* r25: 올리기 미리보기(장착 아바타·테두리·칭호·스킨) */
+  .post-me { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(230,194,122,0.12), rgba(20,32,60,0.9)); }
+  .post-me .avatar { width: 36px; height: 36px; font-size: 18px; }
+  .post-me-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .post-me-txt .aname { font-size: 12.5px; }
+  .post-me-tag { font-size: 9.5px; font-weight: 800; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+  /* r25: 결과 카드 우상단 장착 도장 미리보기(흐름 밖 absolute → 레이아웃 높이 영향 0) */
+  .rp-seal { position: absolute; top: 8px; right: 10px; width: 58px; height: 58px; border-radius: 14px; pointer-events: none; z-index: 2; opacity: 0.96; }
   .cm-form { display: flex; gap: 7px; }
   #shareCanvas { width: 100%; border-radius: 15px; border: 1px solid var(--line); display: block; }
 
@@ -998,6 +1019,7 @@
       <span class="brand-e">SSEUK</span>
     </div>
     <div class="hdr-right">
+      <button class="hdr-me" id="btnMeMini" type="button" title="칭호·나" aria-label="내 칭호·나 열기"><span class="avatar hdr-av" id="hdrAvatar">🙂</span></button>
       <button class="icon-btn" id="btnPolicy" type="button" title="약관·정책·내 기기 관리" aria-label="약관·정책·내 기기 관리">📋</button>
       <button class="icon-btn" id="btnSound" type="button" title="효과음">🔊</button>
       <button class="pill" id="coinPill" type="button">🪙 <span id="coinCnt">12</span></button>
@@ -1067,6 +1089,7 @@
           <button class="btn-main rp-full" id="rpNextBtn" type="button">다음 질문 →</button>
         </div>
         <div class="rp-hint" id="rpSwipeHint">← → 스와이프로 다음 질문</div>
+        <canvas class="rp-seal" id="rpSeal" width="120" height="120" aria-label="장착 도장 미리보기"></canvas>
       </div>
       <div class="combo-badge" id="comboBadge" aria-live="polite"></div>
     </div>
@@ -1128,6 +1151,7 @@
       <label>사진 캡션 (선택 · 최대 40자)</label>
       <input class="inp" id="pImgCap" maxlength="40" placeholder="사진 설명 한 줄" />
     </div>
+    <div class="post-me" id="postMePreview" aria-label="올리기 미리보기"></div>
     <button class="btn-main" id="btnSubmitPost" type="button" style="width:100%;">내 칭호·스킨으로 올리기 🚀</button>
   </div>
 </div>
@@ -1472,8 +1496,8 @@
   const roomBonusBest = {};       // session memory per room so leaving & re-entering cannot re-pay the same milestone
   const roomKey = (room = activeRoom, cat = activeCat) => `${room}|${cat}`;
 
-  // Juice engine: 3-layer punch audio + double haptic + shockwave ring + edge flash + directional kick + streak particles + speed lines!
-  let actx = null, noiseBuf = null;
+  // Juice engine: r25 high-end minimal audio (Apple/Toss 스타일 순수 Web Audio 합성 · 외부 오디오 파일/URL 0) + haptic + shockwave ring + edge flash + directional kick + streak particles + speed lines!
+  let actx = null, noiseBuf = null, masterBus = null;
   const reducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   function ensureAudio() {
     try {
@@ -1485,21 +1509,93 @@
     } catch { return null; }
   }
   function haptic(pattern = 24) { try { navigator.vibrate?.(pattern); } catch {} }
-  // Light "탁!" click tick when the drag first crosses the commit threshold
+  // r25 마스터 체인: 입력 Gain → DynamicsCompressor(클리핑 방지) → LowPass(고역 정돈) → MasterGain(0.88) → destination
+  function getMaster(ctx) {
+    if (masterBus && masterBus.ctx === ctx) return masterBus;
+    try {
+      const input = ctx.createGain();
+      input.gain.value = 1;
+      let tail = input, comp = null, lp = null, gain = null;
+      if (typeof ctx.createDynamicsCompressor === "function") {
+        comp = ctx.createDynamicsCompressor();
+        try {
+          comp.threshold.value = -18; comp.knee.value = 22; comp.ratio.value = 4;
+          comp.attack.value = 0.004; comp.release.value = 0.16;
+        } catch (_) {}
+        tail.connect(comp); tail = comp;
+      }
+      if (typeof ctx.createBiquadFilter === "function") {
+        lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 6400; lp.Q.value = 0.25;
+        tail.connect(lp); tail = lp;
+      }
+      gain = ctx.createGain();
+      try { gain.gain.value = meta.sound === false ? 0 : 0.88; } catch (_) {}
+      tail.connect(gain); tail = gain;
+      tail.connect(ctx.destination);
+      masterBus = { ctx, input, comp, lp, gain };
+      return masterBus;
+    } catch (_) {
+      return { ctx, input: ctx.destination, comp: null, lp: null, gain: null };
+    }
+  }
+  // r25: 부드러운 펠트/우드 톤 공용 헬퍼(부드러운 어택 + 지수 감쇠)
+  function softTone(ctx, bus, type, f0, f1, t0, attack, peak, decay, dest) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    if (f1 && f1 !== f0) {
+      o.frequency.setValueAtTime(f0, t0);
+      o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + Math.max(0.012, decay * 0.72));
+    } else o.frequency.setValueAtTime(f0, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
+    if (dest) { o.connect(g); g.connect(dest); }
+    else { o.connect(g); g.connect(bus); }
+    o.start(t0); o.stop(t0 + decay + 0.006);
+    return o;
+  }
+  // r25: 실크 에어 노이즈 레이어 — 밴드패스 스윕 + 로우패스 마감
+  function airLayer(ctx, bus, t0, dur, startHz, endHz, attack, peak, lpHz) {
+    const src = ctx.createBufferSource(); src.buffer = getNoise(ctx);
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.8;
+    bp.frequency.setValueAtTime(startHz, t0);
+    bp.frequency.exponentialRampToValueAtTime(Math.max(80, endHz), t0 + dur * 0.85);
+    let tail = bp;
+    if (lpHz && typeof ctx.createBiquadFilter === "function") {
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.4;
+      lp.frequency.setValueAtTime(lpHz, t0);
+      bp.connect(lp); tail = lp;
+    }
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(bp); tail.connect(g); g.connect(bus);
+    src.start(t0); src.stop(t0 + dur + 0.02);
+  }
+  // r25: 아주 짧고 정갈한 우드/택타일 틱 — 임계점 통과(28ms 이내, 볼륨 절제 · 1080→1720 삐용음 제거)
   function playTick() {
     if (meta.sound === false) return;
     const ctx = ensureAudio(); if (!ctx) return;
     try {
+      const bus = getMaster(ctx).input;
       const t = ctx.currentTime;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "square";
-      o.frequency.setValueAtTime(1080, t);
-      o.frequency.exponentialRampToValueAtTime(1720, t + 0.03);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.11, t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-      o.connect(g); g.connect(ctx.destination);
-      o.start(t); o.stop(t + 0.065);
+      // 1) 짧은 고역 로우패스 노이즈 버스트 (택타일 클릭)
+      {
+        const src = ctx.createBufferSource(); src.buffer = getNoise(ctx);
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.9;
+        bp.frequency.setValueAtTime(2400, t);
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.5;
+        lp.frequency.setValueAtTime(4600, t);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.05, t + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.015);
+        src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(bus);
+        src.start(t); src.stop(t + 0.018);
+      }
+      // 2) 부드러운 380→180Hz sine 마이크로 펀치
+      softTone(ctx, bus, "sine", 380, 180, t, 0.004, 0.055, 0.022);
     } catch {}
   }
   function getNoise(ctx) {
@@ -1511,83 +1607,82 @@
     noiseBuf = buf;
     return buf;
   }
-  // 3-layer punch sound: 1) low thud kick 140->48Hz  2) band-pass noise whip  3) YES bright 2-note chime / NO low double snap
+  // r25: 하이엔드 미니멀 팝 사운드 — ① 부드러운 실크 에어 후시 ② 따뜻한 펠트 서브 썸(95→42Hz)
+  //     ③ YES: 맑고 절제된 펜타토닉 글래스/벨 하모닉(C5-G5 + 2겹 에코) ④ NO: 차분한 뮤트 마림바/딥 우드 노크(220→155Hz)
+  //     ⑤ 콤보(3·5·10·15·20): 메이저9/펜타토닉 소프트 아르페지오로 우아하게 확장(고음 피로 0)
   function playPop(side, comboN = 1) {
     if (meta.sound === false) return;
     const ctx = ensureAudio(); if (!ctx) return;
     try {
+      const bus = getMaster(ctx).input;
       const t = ctx.currentTime;
-      const pf = 1 + Math.min(Math.max((comboN || 1) - 1, 0), 12) * 0.025;
-      // 1) Low kick thud
-      {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "sine";
-        o.frequency.setValueAtTime(140, t);
-        o.frequency.exponentialRampToValueAtTime(48, t + 0.13);
-        g.gain.setValueAtTime(0.42, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(t); o.stop(t + 0.2);
-      }
-      // 2) Snap / whip whoosh (white-noise burst through a sweeping band-pass)
-      {
-        const src = ctx.createBufferSource(); src.buffer = getNoise(ctx);
-        const bq = ctx.createBiquadFilter(); bq.type = "bandpass"; bq.Q.value = 0.9;
-        bq.frequency.setValueAtTime(side === "yes" ? 2600 : 1700, t);
-        bq.frequency.exponentialRampToValueAtTime(side === "yes" ? 700 : 420, t + 0.13);
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-        src.connect(bq); bq.connect(g); g.connect(ctx.destination);
-        src.start(t); src.stop(t + 0.17);
-      }
-      // 3) Crisp chime
-      if (side === "yes") {
-        [[784, 0.10, 0.3], [1175, 0.075, 0.34]].forEach(([Hz, v, dur]) => {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = "triangle";
-          o.frequency.setValueAtTime(Hz * pf, t);
-          o.frequency.exponentialRampToValueAtTime(Hz * pf * 1.02, t + dur * 0.5);
-          g.gain.setValueAtTime(v, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(t); o.stop(t + dur + 0.02);
-        });
+      const yes = side === "yes";
+      // 1) 따뜻한 펠트 서브 썸 — 95→42Hz sine, 부드러운 어택, 과한 디스토션 0
+      softTone(ctx, bus, "sine", 95, 42, t, 0.014, 0.16, 0.24);
+      // 2) 실크 에어 후시 — 밴드패스 노이즈 스윕 + 로우패스 마감
+      airLayer(ctx, bus, t, 0.28, yes ? 2100 : 1300, yes ? 620 : 380, 0.022, 0.075, 3400);
+      // 3) 사이드별 메인 보이스
+      if (yes) {
+        // 맑고 절제된 펜타토닉 글래스/벨 하모닉 (C5 523.25 · G5 783.99) — 얇은 로우패스 + 부드러운 어택/릴리스
+        let bellBus = bus;
+        if (typeof ctx.createBiquadFilter === "function") {
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.35;
+          lp.frequency.setValueAtTime(2400, t);
+          lp.connect(bus); bellBus = lp;
+        }
+        const notes = [[523.25, 0, 0.075, 0.56], [783.99, 0.022, 0.052, 0.5], [1046.5, 0.034, 0.016, 0.4]];
+        notes.forEach(([Hz, dt, pk, dur]) => softTone(ctx, bus, "sine", Hz, 0, t + dt, 0.014, pk, dur, bellBus));
+        // 2겹 에코/감쇠 — 리버브 느낌의 은은한 잔향
+        [[523.25, 0.095, 0.024, 0.44], [783.99, 0.118, 0.017, 0.4]].forEach(([Hz, dt, pk, dur]) => softTone(ctx, bus, "sine", Hz, 0, t + dt, 0.02, pk, dur, bellBus));
       } else {
-        [0, 0.06].forEach((dt, k) => {
-          const ts = t + dt;
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = "square";
-          o.frequency.setValueAtTime((250 - k * 55) * pf, ts);
-          o.frequency.exponentialRampToValueAtTime((150 - k * 40) * pf, ts + 0.05);
-          g.gain.setValueAtTime(0.11, ts);
-          g.gain.exponentialRampToValueAtTime(0.001, ts + 0.08);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(ts); o.stop(ts + 0.09);
-        });
+        // 차분하고 단단한 뮤트 마림바/딥 우드 노크 — 220→155Hz 부드러운 sine + 짧은 triangle 바디
+        let woodBus = bus;
+        if (typeof ctx.createBiquadFilter === "function") {
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.4;
+          lp.frequency.setValueAtTime(900, t);
+          lp.connect(bus); woodBus = lp;
+        }
+        softTone(ctx, bus, "sine", 220, 155, t, 0.008, 0.11, 0.16, woodBus);
+        softTone(ctx, bus, "triangle", 220, 155, t, 0.006, 0.032, 0.085, woodBus);
+      }
+      // 4) 콤보 확장 — 부드러운 메이저9/펜타토닉 아르페지오 (피치를 찢어 올리지 않음)
+      const c = Math.max(1, comboN || 1);
+      let steps = 0;
+      if (c >= 20) steps = 5; else if (c >= 15) steps = 4; else if (c >= 10) steps = 3; else if (c >= 5) steps = 2; else if (c >= 3) steps = 1;
+      if (steps) {
+        const PENTA = yes ? [329.63, 392.0, 440.0, 523.25, 587.33] : [261.63, 293.66, 329.63, 392.0, 440.0]; // C 메이저 펜타토닉(따뜻한 중역대)
+        let arpBus = bus;
+        if (typeof ctx.createBiquadFilter === "function") {
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.3;
+          lp.frequency.setValueAtTime(2200, t);
+          lp.connect(bus); arpBus = lp;
+        }
+        for (let i = 0; i < steps; i++) {
+          softTone(ctx, bus, "sine", PENTA[i], 0, t + 0.075 + i * 0.075, 0.018, 0.032 * (1 - i * 0.1), 0.42, arpBus);
+        }
       }
     } catch {}
   }
-  // 15연속(💎) 고음 차임 / 20연속(🌟) 전설 아르페지오 — 콤보 마일스톤 전용 사운드
+  // r25: 15연속(💎)/20연속(🌟) 마일스톤 — 고음 차임 대신 따뜻한 메이저9 아르페지오(C-E-G-B-D + E5)
   function playMilestoneChime(tier) {
     if (meta.sound === false) return;
     const ctx = ensureAudio(); if (!ctx) return;
     try {
+      const bus = getMaster(ctx).input;
       const t = ctx.currentTime;
       const legend = tier === "legend";
-      const notes = legend ? [1318.5, 1568, 1975.5, 2637] : [1174.7, 1568, 2349.3];
+      const notes = legend ? [261.63, 329.63, 392.0, 493.88, 587.33, 659.25] : [329.63, 392.0, 493.88, 587.33];
+      let chimeBus = bus;
+      if (typeof ctx.createBiquadFilter === "function") {
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.3;
+        lp.frequency.setValueAtTime(2300, t);
+        lp.connect(bus); chimeBus = lp;
+      }
       notes.forEach((Hz, i) => {
-        const ts = t + i * (legend ? 0.055 : 0.045);
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "triangle";
-        o.frequency.setValueAtTime(Hz, ts);
-        const dur = legend ? 0.44 : 0.3;
-        g.gain.setValueAtTime(0.0001, ts);
-        g.gain.exponentialRampToValueAtTime(legend ? 0.13 : 0.1, ts + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.001, ts + dur);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(ts); o.stop(ts + dur + 0.02);
+        const ts = t + i * (legend ? 0.07 : 0.06);
+        softTone(ctx, bus, "sine", Hz, 0, ts, 0.024, legend ? 0.055 : 0.042, legend ? 0.62 : 0.5, chimeBus);
+        // 은은한 옥타브 감쇠(2겹 에코 효과)
+        softTone(ctx, bus, "sine", Hz, 0, ts + 0.11, 0.03, (legend ? 0.018 : 0.014), 0.42, chimeBus);
       });
     } catch {}
   }
@@ -1831,6 +1926,7 @@
   }
   const roomLabel = (room = activeRoom, cat = activeCat) => room === "전체" ? (cat === "전체" ? "전체 핫방" : `${cat} 방`) : `${room} 방`;
   const frameCls = id => (SHOP_FRAMES.find(x => x.id === id) || {}).cls || "";
+  const skinClsOf = id => { const s = id || shop.eqSkin || "default"; return s !== "default" ? `skin-${s}` : ""; };
 
   function getStats() {
     let resolved = 0, hits = 0;
@@ -1861,6 +1957,9 @@
   function updateHeader() {
     document.getElementById("coinCnt").textContent = String(meta.coins);
     document.getElementById("btnSound").textContent = meta.sound === false ? "🔇" : "🔊";
+    // r25: 헤더 미니 장착 아바타·테두리 즉시 반영
+    const ha = document.getElementById("hdrAvatar");
+    if (ha) { ha.textContent = shop.eqAvatar || "🙂"; ha.className = "avatar hdr-av " + frameCls(shop.eqFrame); }
   }
 
   function showTab(tab) {
@@ -2010,13 +2109,14 @@
   function cardHTML(c, cls = "") {
     const cnt = getCounts(c), total = cnt.yes + cnt.no;
     const isMine = userPosts.some(p => p.id === c.id);
-    const skin = isMine ? (c.skin || shop.eqSkin) : (c.skin || "default");
-    const skinCls = skin !== "default" ? `skin-${skin}` : "";
+    // r25: 장착 스킨은 시드 카드 포함 모든 투표 카드에 적용(내 기기 테마) · 내 글은 현재 장착 아바타/테두리/칭호
+    const skin = shop.eqSkin || "default";
+    const skinCls = skinClsOf(skin);
     const av = isMine ? shop.eqAvatar : (c.icon || "🙂");
     const fr = isMine ? frameCls(shop.eqFrame) : "";
     const ut = isMine ? meta.myTitle : (c.title || "");
     return `
-      <article class="card ${skinCls} ${cls}" data-id="${esc(c.id)}">
+      <article class="card ${skinCls} ${cls}" data-id="${esc(c.id)}" data-skin="${esc(skin)}">
         <div class="stamp yes">${esc(c.yesLbl || "YES")}</div>
         <div class="stamp no">${esc(c.noLbl || "NO")}</div>
         <div class="card-top">
@@ -2444,6 +2544,11 @@
     if (hint) hint.textContent = getQueue().length === 0 ? "← → 스와이프로 완주 결과 보기" : "← → 스와이프로 다음 질문";
     resultShownAt = Date.now(); // 결과 직후 스치플릭 무시 가드 기준 시각
     const rpBox = document.getElementById("resultPop");
+    // r25: 장착 스킨을 결과 카드(#resultPop)에도 즉시 적용 + 우상단 장착 도장 미리보기
+    ["gold", "holo", "mint", "nordic", "rosegold", "royal"].forEach(k => rpBox.classList.remove(`skin-${k}`));
+    if (shop.eqSkin && shop.eqSkin !== "default") rpBox.classList.add(`skin-${shop.eqSkin}`);
+    rpBox.dataset.skin = shop.eqSkin || "default";
+    drawResultSeal();
     rpResetVisual(); // 이전 드래그·비행 잔여 스타일/클래스 정리
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
@@ -2704,6 +2809,7 @@
   });
 
   document.getElementById("btnBackLobby").onclick = () => showTab("lobby");
+  document.getElementById("btnMeMini").onclick = () => showTab("me");
   document.getElementById("btnToggleFilter").onclick = () => {
     const d = document.getElementById("filterDrawer");
     renderDrawer();   // refresh ✓ 완주 marks every time the drawer toggles
@@ -2724,7 +2830,12 @@
     if (e.target.closest && (e.target.closest("#helpPop") || e.target.closest("#btnHelp"))) return;
     setHelp(false);
   }, true);
-  document.getElementById("btnSound").onclick = () => { meta.sound = meta.sound === false; sv(LS_M, meta); updateHeader(); toast(meta.sound ? "효과음 ON 🔊" : "효과음 OFF 🔇"); };
+  document.getElementById("btnSound").onclick = () => {
+    meta.sound = meta.sound === false; sv(LS_M, meta); updateHeader();
+    // r25: 음소거 즉시 반영 — 마스터 게인 0/0.88
+    if (masterBus && masterBus.gain) { try { masterBus.gain.gain.value = meta.sound === false ? 0 : 0.88; } catch (_) {} }
+    toast(meta.sound ? "효과음 ON 🔊" : "효과음 OFF 🔇");
+  };
   document.getElementById("btnNo").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "no"); };
   document.getElementById("btnYes").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "yes"); };
   function undoLastVote() { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.coins = Math.max(0, meta.coins - 1); meta.coinsEarned = Math.max(0, (meta.coinsEarned || 0) - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요!"); }
@@ -2821,6 +2932,11 @@
     const yesLbl = c.yesLbl || "YES", noLbl = c.noLbl || "NO";
     const sp = ageSplitOf(c, yP);
     const minePost = isOwnPost(c);
+    // r25: 피드 내 질문·댓글에 장착 아바타·테두리·칭호·스킨 즉시 반영
+    const skinCls = minePost ? skinClsOf(shop.eqSkin) : "";
+    const avIco = minePost ? (shop.eqAvatar || "🙂") : (c.icon || "🙂");
+    const avFr = minePost ? frameCls(shop.eqFrame) : "";
+    const whoTitle = minePost ? meta.myTitle : (c.title || "");
     const closed = minePost && isClosedPost(c);
     const liveOwn = minePost && !closed;
     const sharable = !!my && !liveOwn; // 투표한 카드만 카드 영역 탭 → 결과 도장 (진행 중 내 질문은 잠금 유지)
@@ -2837,11 +2953,11 @@
       : `<div class="fage">${["10대", "20대", "30대", "40대+"].map(k => { const v = Math.max(0, Math.min(100, Number(sp[k]) || 0)); const me = k === meta.myAge; return `<div class="fage-i ${me ? "me" : ""}"><div class="fage-t"><span>${k}${me ? "★" : ""}</span><b>${v}%</b></div><div class="fage-bar"><div class="fage-fill" style="width:${v}%"></div></div></div>`; }).join("")}</div>`;
     const finalBtn = closed ? `<button class="fbtn gold" data-final="${esc(c.id)}" type="button">📊 마감 결과</button>` : "";
     const shareBtn = liveOwn ? "" : `<button class="fbtn gold" data-share="${esc(c.id)}" type="button">🖼️ 도장</button>`;
-    const cardCls = `fcard ${minePost ? "mine" : ""} ${closed ? "isclosed" : ""} ${liveOwn ? "islive" : ""} ${sharable ? "tap-share" : ""}`;
+    const cardCls = `fcard ${skinCls} ${minePost ? "mine" : ""} ${closed ? "isclosed" : ""} ${liveOwn ? "islive" : ""} ${sharable ? "tap-share" : ""}`;
     const tapAttr = sharable ? ` data-sharecard="${esc(c.id)}" title="카드를 누르면 결과 도장이 열려요"` : "";
     const pickRow = my ? `<div class="fpickrow"><span class="fpick ${my}">${my === "yes" ? "✓" : "✕"} ${esc(my === "yes" ? yesLbl : noLbl)} · 내 픽</span>${sharable ? `<span class="ftap">👆 카드 탭 → 결과 도장</span>` : ""}</div>` : "";
-    return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr}>
-      <div class="fhead"><span>${esc(c.icon || "🙂")} <b>${esc(c.author)}</b> ${c.title ? `<span class="utitle">${esc(c.title)}</span>` : ""}</span><span>${headRight}</span></div>
+    return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(minePost ? shop.eqSkin : "default")}">
+      <div class="fhead"><span class="fwho"><span class="avatar f-av ${avFr}">${esc(avIco)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span>${headRight}</span></div>
       <p class="fq">${esc(c.q)}</p>
       ${statLine}
       ${pickRow}
@@ -2923,6 +3039,41 @@
     }
     if (clr) clr.onclick = () => { clearTimeout(recentTimer); if (hotSearch.trim()) commitRecentSearch(hotSearch); hotSearch = ""; if (inp) { inp.value = ""; inp.focus(); } clr.style.display = "none"; renderHot(); };
   }
+  // r25: 결과 카드 우상단 장착 도장 미리보기 — drawShareSeal 재사용(장착 즉시 반영)
+  function drawResultSeal() {
+    const cv = document.getElementById("rpSeal"); if (!cv) return;
+    try {
+      const ctx = cv.getContext("2d"); if (!ctx) return;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.save();
+      ctx.translate(cv.width / 2, cv.height / 2 + 2);
+      ctx.scale(0.92, 0.92);
+      drawShareSeal(ctx, 0, 0, shop.eqStamp || "rect", (lastResult && lastResult.side) || "yes", 0);
+      ctx.restore();
+    } catch {}
+  }
+  // r25: 꾸미기 저장·전역 갱신 — 저장 후 투표 덱 · 프로필 · 피드 · 상점 · 올리기 미리보기 · 헤더 · 결과 도장을 한 번에
+  function saveShop() { sv(LS_S, shop); }
+  function renderProfile() { renderMe(); }
+  function renderFeed() { renderHot(); }
+  function refreshShopEverywhere() {
+    saveShop();
+    updateHeader();
+    renderDeck();
+    renderProfile();
+    renderFeed();
+    renderShop();
+    renderPostPreview();
+    drawResultSeal();
+  }
+  // r25: 올리기 미리보기 — 장착 아바타·테두리·칭호·스킨이 그대로 보인다
+  function renderPostPreview() {
+    const el = document.getElementById("postMePreview"); if (!el) return;
+    const eqSkin = SHOP_SKINS.find(s => s.id === shop.eqSkin) || SHOP_SKINS[0];
+    const eqFrame = SHOP_FRAMES.find(f => f.id === shop.eqFrame) || SHOP_FRAMES[0];
+    el.className = "post-me " + skinClsOf(shop.eqSkin);
+    el.innerHTML = `<div class="avatar ${frameCls(shop.eqFrame)}">${esc(shop.eqAvatar)}</div><div class="post-me-txt"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(meta.myAge)} · ${esc(eqSkin.name)} · ${esc(eqFrame.name)}</div></div><span class="post-me-tag">이 꾸미기로 올라가요</span>`;
+  }
   // Mini canvas preview of the 3 equipped stamp styles (reuses the share-card seal renderer)
   function drawStampPreview(cv, style) {
     const ctx = cv.getContext("2d");
@@ -2945,10 +3096,10 @@
     const eqFrame = SHOP_FRAMES.find(f => f.id === shop.eqFrame) || SHOP_FRAMES[0];
     const eqStamp = SHOP_STAMPS.find(st => st.id === shop.eqStamp) || SHOP_STAMPS[0];
     const skinCls = shop.eqSkin !== "default" ? `skin-${shop.eqSkin}` : "";
-    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins}🪙</b> · 👑 <b>v2.0 기념</b> — <b>로열 샴페인 v2.0</b> 스킨 + <b>크라운 쉴드</b> 도장 출시! 내 질문 카드와 결과 공유 도장에 바로 적용돼요.</div>
+    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins}🪙</b> · 👑 <b>v2.0 기념</b> — <b>로열 샴페인 v2.0</b> 스킨 + <b>크라운 쉴드</b> 도장 출시! 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 적용돼요.</div>
       <div class="shop-live" id="shopLive" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
         <div class="shop-live-head"><span>✨ v2.0 풀세트 미리보기</span><span class="demo-tag">실시간</span></div>
-        <div class="shop-live-sub">👀 내 질문 카드가 남들에게 이렇게 보여요!</div>
+        <div class="shop-live-sub">👀 내 질문 카드 · 투표 카드 · 결과 화면에 이렇게 적용돼요!</div>
         <article class="pvcard ${skinCls}" id="shopPvCard">
           <div class="pv-top"><div class="pv-author"><div class="avatar ${frameCls(shop.eqFrame)}" id="shopPvAvatar">${esc(shop.eqAvatar)}</div><div style="min-width:0;"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle" id="shopPvTitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(meta.myAge)} · ${esc(eqSkin.name)}</div></div></div></div>
           <p class="pv-q">이 질문, 남들은 YES라고 할까 NO라고 할까?</p>
@@ -2963,8 +3114,23 @@
       <div class="sec-h">🔖 도장 <span>${SHOP_STAMPS.length}종 실시간 미리보기</span></div><div class="shop-grid">${SHOP_STAMPS.map(st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}"><canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${st.name}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`).join("")}</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
     const m = { skins: "eqSkin", avatars: "eqAvatar", frames: "eqFrame", stamps: "eqStamp" };
-    el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => { const [t, id, p] = b.dataset.buy.split(":"); if (meta.coins < +p) { toast("코인이 부족해요!"); return; } meta.coins -= +p; shop[t].push(id); shop[m[t]] = id; sv(LS_M, meta); sv(LS_S, shop); updateHeader(); renderShop(); toast("구매 & 장착 완료! 🎨"); });
-    el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => { const [t, id] = b.dataset.eq.split(":"); shop[m[t]] = id; sv(LS_S, shop); renderShop(); toast("장착 변경!"); });
+    const itemOf = (t, id) => ((t === "skins" ? SHOP_SKINS : t === "avatars" ? SHOP_AVATARS : t === "frames" ? SHOP_FRAMES : SHOP_STAMPS).find(x => x.id === id) || {}).name || id;
+    el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => {
+      const [t, id, p] = b.dataset.buy.split(":");
+      if (meta.coins < +p) { toast("코인이 부족해요!"); return; }
+      meta.coins -= +p;
+      if (!shop[t].includes(id)) shop[t].push(id);
+      shop[m[t]] = id;
+      sv(LS_M, meta);
+      refreshShopEverywhere();
+      toast(`${itemOf(t, id)} 적용 완료! 투표 카드에도 바로 반영됐어요`);
+    });
+    el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => {
+      const [t, id] = b.dataset.eq.split(":");
+      shop[m[t]] = id;
+      refreshShopEverywhere();
+      toast(`${itemOf(t, id)} 적용 완료! 투표 카드에도 바로 반영됐어요`);
+    });
   }
 
   function renderMe() {
@@ -2977,7 +3143,7 @@
     const titlePct = titleTotal ? Math.round((unN / titleTotal) * 100) : 0;
     const shownTitles = titleRows.filter(x => titleFilter === "all" ? true : (titleFilter === "unlocked" ? x.ok : !x.ok));
     const TFILTERS = [{ id: "all", label: "전체", n: titleTotal }, { id: "unlocked", label: "해금", n: unN }, { id: "locked", label: "미해금", n: lockN }];
-    el.innerHTML = `<div class="fcard mine" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar ${frameCls(shop.eqFrame)}" style="width:48px;height:48px;font-size:24px;">${esc(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>
+    el.innerHTML = `<div class="fcard mine profile-card ${skinClsOf(shop.eqSkin)}" id="meProfileCard" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar ${frameCls(shop.eqFrame)}" id="meProfileAvatar" style="width:48px;height:48px;font-size:24px;">${esc(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>
       <div class="stats-grid"><div class="sbox"><div class="snum">${st.votes}</div><div class="slbl">투표</div></div><div class="sbox"><div class="snum">${st.coins}</div><div class="slbl">코인</div></div><div class="sbox"><div class="snum">${st.hits}</div><div class="slbl">적중</div></div><div class="sbox"><div class="snum">${st.cms}</div><div class="slbl">댓글</div></div></div>
       <div class="me-dash" id="meDash" data-yespct="${st.yesPct}" data-topcat="${esc(st.topCat)}" data-majpct="${st.majPct}" data-unlocked="${st.unlocked}" data-totaltitles="${st.titleTotal}" data-combo="${st.bestCombo}">
         <div class="dash-head"><span>📊 내 성향 대시보드</span><span>해금 칭호 <b id="dashTitles">${st.unlocked}/${st.titleTotal}</b></span></div>
@@ -3324,7 +3490,7 @@
     showTab(t);
   });
   const postModal = document.getElementById("postModal");
-  document.getElementById("btnOpenPost").onclick = () => postModal.classList.add("on");
+  document.getElementById("btnOpenPost").onclick = () => { renderPostPreview(); postModal.classList.add("on"); };
   document.getElementById("closePost").onclick = () => postModal.classList.remove("on");
   postModal.addEventListener("click", e => { if (e.target === postModal) postModal.classList.remove("on"); });
   // NOTE(컴플라이언스): 사진·캡션·파일명 필터도 서버가 없는 동안은 클라이언트에서만 동작한다.
@@ -3377,7 +3543,10 @@
     const list = getComments(c);
     document.getElementById("cmList").innerHTML = list.length ? list.map(m => {
       const own = !m.a || m.a === "나 (익명)";
-      return `<div class="cm" data-cmkey="${esc(m._key)}"><div class="cm-h"><span><b>${esc(m.a)}</b> ${m.title ? `<span class="utitle">${esc(m.title)}</span>` : ""}</span><span class="cm-hr">${m.side ? `<span class="cm-side ${m.side}">${m.side === "yes" ? esc(c.yesLbl) : esc(c.noLbl)}</span>` : ""}<button class="cm-act" data-crep="${esc(m._key)}" type="button" title="신고·숨기기">🚨</button>${own ? "" : `<button class="cm-act" data-cblk="${esc(m.a)}" type="button" title="이 작성자 차단">🚫</button>`}</span></div><p class="cm-t">${esc(m.t)}</p></div>`;
+      // r25: 내 댓글에는 장착 아바타·테두리·현재 칭호를 즉시 표시
+      const cmTitle = own ? meta.myTitle : m.title;
+      const cmAv = own ? `<span class="avatar cm-av ${frameCls(shop.eqFrame)}">${esc(shop.eqAvatar || "🙂")}</span>` : "";
+      return `<div class="cm" data-cmkey="${esc(m._key)}"><div class="cm-h"><span class="cm-who">${cmAv}<b>${esc(m.a)}</b> ${cmTitle ? `<span class="utitle">${esc(cmTitle)}</span>` : ""}</span><span class="cm-hr">${m.side ? `<span class="cm-side ${m.side}">${m.side === "yes" ? esc(c.yesLbl) : esc(c.noLbl)}</span>` : ""}<button class="cm-act" data-crep="${esc(m._key)}" type="button" title="신고·숨기기">🚨</button>${own ? "" : `<button class="cm-act" data-cblk="${esc(m.a)}" type="button" title="이 작성자 차단">🚫</button>`}</span></div><p class="cm-t">${esc(m.t)}</p></div>`;
     }).join("") : `<div class="q-sub" style="text-align:center;padding:20px 0;">첫 한줄 생각을 남겨 보세요!</div>`;
     document.querySelectorAll("#cmList [data-crep]").forEach(b => b.onclick = () => {
       const m = getComments(c).find(x => x._key === b.dataset.crep);
