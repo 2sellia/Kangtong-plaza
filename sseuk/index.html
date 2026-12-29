@@ -354,6 +354,52 @@
   }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* Combo badge (subtle, auto-fades) */
+  .combo-badge {
+    position: absolute; top: 14px; left: 50%; z-index: 20;
+    transform: translateX(-50%);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 900; letter-spacing: -0.01em;
+    background: rgba(9,14,26,0.92); color: var(--gold);
+    border: 1px solid rgba(230,194,122,0.55);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    opacity: 0; pointer-events: none; white-space: nowrap;
+  }
+  .combo-badge.fire { color: #ffb08f; border-color: rgba(255,120,80,0.72); box-shadow: 0 0 20px rgba(255,107,74,0.36); }
+  .combo-badge.hot { color: #ffe08f; border-color: #e6c27a; box-shadow: 0 0 22px rgba(230,194,122,0.48); }
+  .combo-badge.crown { background: linear-gradient(135deg, #f6dfa8, #e6c27a); color: #09111f; border-color: #f6dfa8; box-shadow: 0 0 26px rgba(230,194,122,0.62); }
+  .combo-badge.show { animation: comboPop 1.15s cubic-bezier(.2,.9,.3,1) forwards; }
+  @keyframes comboPop {
+    0% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.72); }
+    14% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.08); }
+    24% { transform: translateX(-50%) translateY(0) scale(1); }
+    72% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.96); }
+  }
+
+  /* Room Clear card */
+  .clear-card {
+    width: 100%; max-height: 100%; overflow-y: auto; touch-action: pan-y;
+    background: linear-gradient(160deg, rgba(23,37,68,0.96), rgba(13,21,39,0.97));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 20px; gap: 11px; box-shadow: var(--shadow);
+  }
+  .clear-title { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.025em; color: var(--text); }
+  .clear-sub { margin: 0; }
+  .clear-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+  .clear-stats.three { grid-template-columns: repeat(3, 1fr); }
+  .clear-stat {
+    background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft); border-radius: 14px;
+    padding: 11px 6px; display: flex; flex-direction: column; gap: 2px; align-items: center;
+  }
+  .clear-stat b { font-size: 20px; font-weight: 900; color: var(--gold); line-height: 1.1; }
+  .clear-stat span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .clear-card .btn-main, .clear-card .btn-sub { width: 100%; }
+  .clear-reset {
+    min-height: 34px; font-size: 11.5px; color: var(--muted); font-weight: 700;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+
   @media (min-width: 700px) {
     .app { padding-top: 10px; padding-bottom: 10px; }
     .nav { border-radius: 18px; border: 1px solid var(--line-soft); margin: 0 14px; }
@@ -418,6 +464,7 @@
           <button class="btn-main rp-full" id="rpNextBtn" type="button">다음 질문 →</button>
         </div>
       </div>
+      <div class="combo-badge" id="comboBadge" aria-live="polite"></div>
     </div>
 
     <div class="controls">
@@ -559,7 +606,21 @@
     { id: "s7", cat: "소비", age: "40대+", icon: "🚗", author: "주말아빠", title: "질문 메이커", ago: "25분 전", q: "가족 캠핑용 SUV vs 연비 좋은 세단, 지금 바꾼다면?", sub: "주말 캠핑 월 1회, 평일 출퇴근 40km.", noLbl: "세단", yesLbl: "SUV", yes: 492, no: 448, split: { "10대": 58, "20대": 46, "30대": 52, "40대+": 61 }, comments: [{ a: "익명_분당", title: "동네 대법관", side: "no", t: "평일 40km면 세단 연비 압승!" }] },
     { id: "s8", cat: "일상", age: "20대", icon: "✈️", author: "혼여행러", title: "꾸미기 장인", ago: "36분 전", q: "금요일 연차 쓰고 2박 3일 일본 혼여행, 지금 결제한다?", sub: "항공권 특가 24만 원 떴는데 월요일 출근이 걱정.", noLbl: "아껴", yesLbl: "결제해", yes: 921, no: 136, split: { "10대": 89, "20대": 91, "30대": 80, "40대+": 64 }, comments: [{ a: "익명_제주", title: "촉 신내림", side: "yes", t: "24만 원이면 안 가는 게 손해!" }] },
     { id: "s9", cat: "인간관계", age: "40대+", icon: "🏠", author: "자취3년차", title: "열혈 답변왕", ago: "41분 전", q: "집들이 초대장에 '선물은 현금으로 부탁해요' 적힌 친구. 간다?", sub: "8년 지기 친한 친구긴 함.", noLbl: "안가", yesLbl: "그냥가", yes: 238, no: 594, split: { "10대": 19, "20대": 26, "30대": 33, "40대+": 38 }, comments: [{ a: "익명_대구", title: "고민 해결사", side: "no", t: "조금 선 넘었네요…" }] },
-    { id: "s10", cat: "카톡/연애", age: "20대", icon: "🎁", author: "기념일전날", title: "신입 배심원", ago: "45분 전", q: "1주년 선물: 내가 고른 15만 원 향수 vs 상대가 말한 현금?", sub: "향수는 내 취향, 상대는 실용파.", noLbl: "현금줘", yesLbl: "향수줘", yes: 196, no: 682, split: { "10대": 31, "20대": 22, "30대": 18, "40대+": 15 }, comments: [{ a: "익명_신촌", title: "촉 신내림", side: "no", t: "원하는 거 주는 게 성공률 100%." }] }
+    { id: "s10", cat: "카톡/연애", age: "20대", icon: "🎁", author: "기념일전날", title: "신입 배심원", ago: "45분 전", q: "1주년 선물: 내가 고른 15만 원 향수 vs 상대가 말한 현금?", sub: "향수는 내 취향, 상대는 실용파.", noLbl: "현금줘", yesLbl: "향수줘", yes: 196, no: 682, split: { "10대": 31, "20대": 22, "30대": 18, "40대+": 15 }, comments: [{ a: "익명_신촌", title: "촉 신내림", side: "no", t: "원하는 거 주는 게 성공률 100%." }] },
+    { id: "s11", cat: "카톡/연애", age: "10대", icon: "💌", author: "썸2주차", title: "신입 배심원", ago: "2분 전", q: "썸 타는 애가 '오늘 뭐 해?' 라고 카톡 옴. '보고 싶어'라고 보낸다?", sub: "장난인지 진심인지 아직 애매한 2주 차 썸.", noLbl: "눈치껏", yesLbl: "직진", yes: 604, no: 352, resolved: "yes", split: { "10대": 68, "20대": 61, "30대": 47, "40대+": 33 }, comments: [{ a: "익명_일산", title: "촉 신내림", side: "yes", t: "2주 차면 직진이 답이에요. 눈치만 보다 끝나요." }] },
+    { id: "s12", cat: "소비", age: "10대", icon: "🧋", author: "용돈바닥", title: "신입 배심원", ago: "6분 전", q: "이번 달 용돈 8만 원 남음. 친구 생일 선물로 4만 원 쓴다?", sub: "남은 2주 동안 학교 매점·PC방은 참아야 함.", noLbl: "만 원만", yesLbl: "4만 원", yes: 286, no: 517, resolved: "no", split: { "10대": 41, "20대": 34, "30대": 26, "40대+": 22 }, comments: [{ a: "익명_분당", title: "고민 해결사", side: "no", t: "마음은 알겠는데 남은 2주가 너무 길어요 ㅋㅋ" }] },
+    { id: "s13", cat: "직장", age: "10대", icon: "🍦", author: "알바3개월차", title: "질문 메이커", ago: "10분 전", q: "알바 끝나기 5분 전, 사장님이 '30분만 더 돼?'. 해 준다?", sub: "오늘 친구들이랑 약속 시간 딱 맞춰 놨음. 시급은 그대로.", noLbl: "안 돼요", yesLbl: "해 드려", yes: 391, no: 468, split: { "10대": 46, "20대": 51, "30대": 44, "40대+": 38 }, comments: [{ a: "익명_송파", title: "열혈 답변왕", side: "no", t: "30분이 세 번째면 그냥 습관 돼요." }] },
+    { id: "s14", cat: "일상", age: "10대", icon: "🎮", author: "새벽게이머", title: "열혈 답변왕", ago: "14분 전", q: "내일 아침 8시 등교. 밤 12시에 친구가 '한 판만 더'. 한 판 한다?", sub: "숙제는 다 했고, 1시간만 자면 하루 종일 좀비 확정.", noLbl: "자러 간다", yesLbl: "한 판만", yes: 733, no: 198, resolved: "yes", split: { "10대": 81, "20대": 72, "30대": 56, "40대+": 41 }, comments: [{ a: "익명_대전", title: "고민 해결사", side: "yes", t: "한 판만 하겠다는 사람이 한 판만 한 적은 없지만…" }] },
+    { id: "s15", cat: "직장", age: "20대", icon: "📄", author: "인턴첫주", title: "신입 배심원", ago: "18분 전", q: "밤 11시, 사수가 '지금 시간 돼?' 전화 옴. 받는다?", sub: "긴급 건은 아니고 내일 낼 자료 수정 같은데, 인턴 기간 중.", noLbl: "내일 봬요", yesLbl: "받아요", yes: 512, no: 647, split: { "10대": 48, "20대": 57, "30대": 62, "40대+": 59 }, comments: [{ a: "익명_판교", title: "촉 신내림", side: "yes", t: "인턴 땐 한 번 받아서 인상 남기는 게 남아요." }] },
+    { id: "s16", cat: "인간관계", age: "20대", icon: "🍻", author: "동창단톡", title: "고민 해결사", ago: "22분 전", q: "5년 만에 동창 모임 단톡방 초대 옴. 오늘 1차 회식 간다?", sub: "가는 친구는 3명. 나머지는 다 다음에 보자고 함.", noLbl: "다음에", yesLbl: "간다", yes: 348, no: 456, split: { "10대": 44, "20대": 38, "30대": 41, "40대+": 47 }, comments: [{ a: "익명_신촌", title: "신입 배심원", side: "no", t: "3명이면 거의 소개팅 자리예요 ㅋㅋ" }] },
+    { id: "s17", cat: "소비", age: "30대", icon: "🛋️", author: "봄철고민", title: "질문 메이커", ago: "27분 전", q: "공기청정기, 필터 3년 무료인 30만 원 vs 20만 원. 뭘 산다?", sub: "필터 값 아끼자고 10만 원 더 내는 선택.", noLbl: "싼 거 산다", yesLbl: "비싼 거", yes: 273, no: 521, split: { "10대": 29, "20대": 33, "30대": 38, "40대+": 49 }, comments: [{ a: "익명_마포", title: "동네 대법관", side: "no", t: "초기값 차이가 너무 커요. 3년에 겨우 본전." }] },
+    { id: "s18", cat: "직장", age: "30대", icon: "🍶", author: "금요회식", title: "열혈 답변왕", ago: "31분 전", q: "금요일 회식 2차, 팀장님이 '한 잔 더'. 따라 간다?", sub: "이미 1차에서 세 잔. 내일은 늦잠 예정.", noLbl: "집에 갈게요", yesLbl: "한 잔만", yes: 441, no: 389, split: { "10대": 45, "20대": 46, "30대": 48, "40대+": 52 }, comments: [{ a: "익명_역삼", title: "꾸미기 장인", side: "no", t: "2차는 이미 술이 아니라 근로예요." }] },
+    { id: "s19", cat: "인간관계", age: "30대", icon: "🎁", author: "초교친구", title: "동네 대법관", ago: "35분 전", q: "3년 전 내 결혼에 20만 원 냈던 친구 결혼식. 축의금 얼마?", sub: "이번 결혼식엔 아이 둘 데리고 갈 예정.", noLbl: "10만 원", yesLbl: "20만 원", yes: 562, no: 287, split: { "10대": 37, "20대": 44, "30대": 53, "40대+": 58 }, comments: [{ a: "익명_대구", title: "고민 해결사", side: "yes", t: "받은 만큼 돌려주는 게 깔끔해요." }] },
+    { id: "s20", cat: "일상", age: "30대", icon: "🏃", author: "헬스3일차", title: "질문 메이커", ago: "39분 전", q: "헬스장 3개월권 20만 원, 오늘 등록한다?", sub: "작년에도 결제하고 2주 가고 끝났음. 이번엔 진짜 갈 마음.", noLbl: "안 해", yesLbl: "등록", yes: 409, no: 415, split: { "10대": 56, "20대": 54, "30대": 46, "40대+": 44 }, comments: [{ a: "익명_일산", title: "열혈 답변왕", side: "no", t: "가고 싶으면 동네 러닝부터 2주 해 보세요." }] },
+    { id: "s21", cat: "카톡/연애", age: "40대+", icon: "🎣", author: "취미지름", title: "꾸미기 장인", ago: "43분 전", q: "배우자 몰래 20만 원 넘는 취미 장비 질렀음. 솔직히 말한다?", sub: "다음 달 카드 명세서에 찍히긴 함.", noLbl: "숨긴다", yesLbl: "말한다", yes: 398, no: 372, resolved: "yes", split: { "10대": 52, "20대": 55, "30대": 49, "40대+": 42 }, comments: [{ a: "익명_강남", title: "동네 대법관", side: "yes", t: "명세서에 찍히면 말하는 게 빠릅니다." }] },
+    { id: "s22", cat: "소비", age: "40대+", icon: "📈", author: "적립식고민", title: "열혈 답변왕", ago: "47분 전", q: "월 50만 원 적립식, 3년 묶어둘 수 있으면 지금 시작한다?", sub: "급전이 필요할 수도 있는데 비상금은 300만 원 있음.", noLbl: "보류", yesLbl: "시작", yes: 541, no: 298, split: { "10대": 34, "20대": 42, "30대": 51, "40대+": 57 }, comments: [{ a: "익명_분당", title: "질문 메이커", side: "yes", t: "비상금 300이면 충분히 방어 되죠." }] },
+    { id: "s23", cat: "직장", age: "40대+", icon: "📁", author: "보고서전쟁", title: "동네 대법관", ago: "51분 전", q: "후배가 내 초안을 자기 이름으로 보고서에 올림. 팀장 앞에서 짚는다?", sub: "내용은 거의 똑같음. 내가 만든 파일도 남아 있음.", noLbl: "따로 말한다", yesLbl: "그 자리서", yes: 462, no: 431, split: { "10대": 49, "20대": 48, "30대": 47, "40대+": 53 }, comments: [{ a: "익명_판교", title: "고민 해결사", side: "no", t: "자리에서 짚으면 팀장이 더 불편해해요." }] },
+    { id: "s24", cat: "인간관계", age: "40대+", icon: "🏡", author: "명절고속도로", title: "촉 신내림", ago: "55분 전", q: "명절에 2시간 걸려 부모님 댁 가기 vs 이번엔 영상통화만. 어느 쪽?", sub: "왕복 4시간, 고속도로 정체 확정. 어머니는 '안 와도 된다' 하심.", noLbl: "영상통화", yesLbl: "내려간다", yes: 683, no: 194, split: { "10대": 61, "20대": 66, "30대": 72, "40대+": 77 }, comments: [{ a: "익명_제주", title: "열혈 답변왕", side: "yes", t: "'안 와도 된다'는 건 오지 마라는 뜻이 아니에요." }] }
   ];
 
   const LS_V = "sseuk3_votes", LS_P = "sseuk3_posts", LS_C = "sseuk3_cms", LS_M = "sseuk3_meta", LS_H = "sseuk3_hidden", LS_S = "sseuk3_shop";
@@ -577,10 +638,11 @@
   let lastResult = null;
   let pendingImgData = null;
   let cmTargetId = null;
+  let combo = 0, bestCombo = 0;
 
   // Juice: Web Audio pop sound + haptic vibrate + particle burst + screen shake!
   let actx = null;
-  function playPop(side) {
+  function playPop(side, comboN = 1) {
     if (meta.sound === false) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -588,8 +650,10 @@
       if (!actx) actx = new Ctx();
       const o = actx.createOscillator(), g = actx.createGain();
       o.type = side === "yes" ? "triangle" : "sine";
-      const f0 = side === "yes" ? 420 : 280;
-      const f1 = side === "yes" ? 760 : 150;
+      // Combo pitch ladder: subtle rise per consecutive swipe, capped so it stays pleasant.
+      const pf = 1 + Math.min(Math.max((comboN || 1) - 1, 0), 12) * 0.03;
+      const f0 = (side === "yes" ? 420 : 280) * pf;
+      const f1 = (side === "yes" ? 760 : 150) * pf;
       o.frequency.setValueAtTime(f0, actx.currentTime);
       o.frequency.exponentialRampToValueAtTime(f1, actx.currentTime + 0.11);
       g.gain.setValueAtTime(0.14, actx.currentTime);
@@ -599,16 +663,17 @@
     } catch {}
   }
   function haptic(ms = 24) { try { navigator.vibrate?.(ms); } catch {} }
-  function burst(side) {
+  function burst(side, comboN = 1) {
     const color = side === "yes" ? "#2ee59d" : "#ff5c6c";
     const cx = side === "yes" ? window.innerWidth * 0.78 : window.innerWidth * 0.22;
     const cy = window.innerHeight * 0.45;
-    for (let i = 0; i < 16; i++) {
+    const n = 16 + Math.min(10, Math.max(0, (comboN || 1) - 1)); // tiny uptick with combo, never noisy
+    for (let i = 0; i < n; i++) {
       const sp = document.createElement("div");
       sp.className = "spark";
       sp.style.background = i % 3 === 0 ? "#e6c27a" : color;
       sp.style.left = cx + "px"; sp.style.top = cy + "px";
-      const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+      const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.4;
       const dist = 60 + Math.random() * 110;
       sp.style.setProperty("--tx", Math.cos(ang) * dist + "px");
       sp.style.setProperty("--ty", Math.sin(ang) * dist + "px");
@@ -624,12 +689,13 @@
   const getCard = id => allCards().find(c => c.id === id);
   const getCounts = c => ({ yes: (c.yes || 0) + (votes[c.id] === "yes" ? 1 : 0), no: (c.no || 0) + (votes[c.id] === "no" ? 1 : 0) });
   const getComments = c => [...(userCms[c.id] || []), ...(c.comments || [])];
-  const getQueue = (room = activeRoom, cat = activeCat) => allCards().filter(c => {
-    if (votes[c.id]) return false;
+  const getScopeCards = (room = activeRoom, cat = activeCat) => allCards().filter(c => {
     if (room !== "전체" && c.age && c.age !== "전체" && c.age !== room) return false;
     if (cat !== "전체" && c.cat !== cat) return false;
     return true;
   });
+  const getQueue = (room = activeRoom, cat = activeCat) => getScopeCards(room, cat).filter(c => !votes[c.id]);
+  const roomLabel = (room = activeRoom, cat = activeCat) => room === "전체" ? (cat === "전체" ? "전체 핫방" : `${cat} 방`) : `${room} 방`;
   const frameCls = id => (SHOP_FRAMES.find(x => x.id === id) || {}).cls || "";
 
   function getStats() {
@@ -662,10 +728,23 @@
 
   function enterRoom(room, cat = "전체") {
     activeRoom = room; activeCat = cat;
-    document.getElementById("roomTitle").textContent = room === "전체" ? (cat === "전체" ? "🔥 전체 핫방" : `🔥 ${cat} 방`) : `${room} 방`;
+    combo = 0; bestCombo = 0;
+    document.getElementById("roomTitle").textContent = (room === "전체" ? "🔥 " : "") + roomLabel(room, cat);
     document.getElementById("filterDrawer").classList.remove("on");
     hideResult();
     showTab("swipe");
+  }
+
+  function showComboBadge(n) {
+    const el = document.getElementById("comboBadge");
+    let txt, cls;
+    if (n >= 10) { txt = `👑 ${n}연속!`; cls = "crown"; }
+    else if (n >= 5) { txt = `⚡ ${n}연속!`; cls = "hot"; }
+    else { txt = `🔥 ${n}연속!`; cls = "fire"; }
+    el.textContent = txt;
+    el.className = "combo-badge " + cls;
+    void el.offsetWidth;
+    el.classList.add("show");
   }
 
   function renderLobby() {
@@ -751,18 +830,66 @@
     `;
   }
 
+  function nextRecommendation() {
+    // 1) Category filter on? continue the same room without the filter first.
+    if (activeCat !== "전체" && getQueue(activeRoom, "전체").length > 0) return { room: activeRoom, cat: "전체", label: roomLabel(activeRoom, "전체") };
+    // 2) Age room? cycle to the next age room that still has cards.
+    const ageIds = ["10대", "20대", "30대", "40대+"];
+    if (ageIds.includes(activeRoom) && activeCat === "전체") {
+      const idx = ageIds.indexOf(activeRoom);
+      for (let k = 1; k <= ageIds.length; k++) {
+        const id = ageIds[(idx + k) % ageIds.length];
+        if (id !== activeRoom && getQueue(id, "전체").length > 0) return { room: id, cat: "전체", label: `${id} 방` };
+      }
+    }
+    // 3) Otherwise the room with the most remaining cards.
+    const cands = ROOMS.filter(r => !(r.id === activeRoom && activeCat === "전체"))
+      .map(r => ({ r, n: getQueue(r.id, "전체").length })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+    if (cands.length) return { room: cands[0].r.id, cat: "전체", label: roomLabel(cands[0].r.id, "전체") };
+    return null;
+  }
+
+  function renderClear(stage, rp) {
+    const scope = getScopeCards();
+    const voted = scope.filter(c => votes[c.id]);
+    const hits = voted.filter(c => { const cnt = getCounts(c); const maj = cnt.yes >= cnt.no ? "yes" : "no"; return votes[c.id] === maj; }).length;
+    const d = document.createElement("div"); d.className = "empty clear-card";
+    if (!scope.length) {
+      d.innerHTML = `<h3 class="clear-title">아직 이 조합엔 질문이 없어요</h3><p class="q-sub clear-sub">다른 카테고리나 다른 방을 골라 보세요.</p><button class="btn-sub" id="clearLobbyBtn" type="button">← 방 목록</button>`;
+      stage.insertBefore(d, rp);
+      d.querySelector("#clearLobbyBtn").onclick = () => showTab("lobby");
+      return;
+    }
+    const pct = voted.length ? Math.round((hits / voted.length) * 100) : 0;
+    const rec = nextRecommendation();
+    const showCombo = bestCombo >= 2;
+    d.innerHTML = `
+      <h3 class="clear-title">🎉 ${esc(roomLabel())} 완주!</h3>
+      <p class="q-sub clear-sub">${voted.length}장을 모두 넘겼어요</p>
+      <div class="clear-stats ${showCombo ? "three" : ""}">
+        <div class="clear-stat"><b>${voted.length}</b><span>총 투표 수</span></div>
+        <div class="clear-stat"><b>${pct}%</b><span>다수파 적중률</span></div>
+        ${showCombo ? `<div class="clear-stat"><b>${bestCombo}</b><span>최고 콤보</span></div>` : ""}
+      </div>
+      ${rec ? `<button class="btn-main" id="nextRoomBtn" type="button" data-room="${esc(rec.room)}" data-cat="${esc(rec.cat)}">→ 다음 추천 방: ${esc(rec.label)}</button>` : ""}
+      <button class="btn-sub" id="clearLobbyBtn" type="button">← 방 목록</button>
+      <button class="clear-reset" id="resetAllBtn" type="button">전체 투표 초기화하고 처음부터</button>
+    `;
+    stage.insertBefore(d, rp);
+    d.querySelector("#clearLobbyBtn").onclick = () => showTab("lobby");
+    const nb = d.querySelector("#nextRoomBtn");
+    if (nb) nb.onclick = () => enterRoom(nb.dataset.room, nb.dataset.cat);
+    d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; combo = 0; bestCombo = 0; sv(LS_V, votes); renderDeck(); renderLobby(); toast("카드 새로 채웠어요!"); };
+  }
+
   function renderDeck() {
     const stage = document.getElementById("stage"), rp = document.getElementById("resultPop");
     stage.querySelectorAll(".card, .empty").forEach(el => el.remove());
     const q = getQueue();
-    document.getElementById("roomProg").textContent = `${q.length}장`;
+    document.getElementById("roomProg").textContent = q.length ? `${q.length}장` : "완주 ✓";
     if (!q.length) {
       currentCardId = null;
-      const d = document.createElement("div"); d.className = "empty";
-      d.innerHTML = `<div style="font-size:44px;">🎉</div><h3 style="margin:0;">이 방 질문 클리어!</h3><p class="q-sub">다른 방으로 넘어가거나 다시 섞어 볼까요?</p><button class="btn-main" id="goOtherRoom" type="button">← 다른 방 고르기</button><button class="btn-sub" id="resetAllBtn" type="button">투표 초기화하고 다시 놀기</button>`;
-      stage.insertBefore(d, rp);
-      d.querySelector("#goOtherRoom").onclick = () => showTab("lobby");
-      d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; sv(LS_V, votes); renderDeck(); renderLobby(); toast("카드 새로 채웠어요!"); };
+      renderClear(stage, rp);
       return;
     }
     const slice = q.slice(0, 3); currentCardId = slice[0].id;
@@ -823,7 +950,9 @@
   function commitVote(card, side, el) {
     if (!card || votes[card.id]) return;
     if (!el) el = document.querySelector(`#stage .card[data-id="${card.id}"]`);
-    playPop(side); haptic(28); burst(side);
+    combo += 1; if (combo > bestCombo) bestCombo = combo;
+    playPop(side, combo); haptic(28); burst(side, combo);
+    if (combo >= 3) showComboBadge(combo);
     if (el) {
       el.style.transition = "transform 0.28s cubic-bezier(.2,.85,.3,1), opacity 0.26s ease";
       const d = side === "yes" ? 1 : -1;
@@ -854,6 +983,7 @@
     const sp = card.split || { "10대": Math.min(95, yesPct + 8), "20대": yesPct, "30대": Math.max(5, yesPct - 7), "40대+": Math.max(5, yesPct - 14) };
     document.getElementById("rpSplit").innerHTML = `<div class="split-title"><span>👥 나이대별 갈림표 (YES %)</span><span>내 나이: ${meta.myAge}</span></div>` +
       Object.entries(sp).map(([k, v]) => `<div class="split-row"><span style="${k === meta.myAge ? "color:var(--gold);font-weight:900;" : ""}">${k}${k === meta.myAge ? "★" : ""}</span><div class="split-bar"><div class="split-fill ${k === meta.myAge ? "me" : ""}" style="width:${v}%"></div></div><span style="text-align:right;color:${k === meta.myAge ? "var(--gold)" : "var(--yes)"};">${v}%</span></div>`).join("");
+    document.getElementById("rpNextBtn").textContent = getQueue().length === 0 ? "완주 결과 보기 🎉" : "다음 질문 →";
     document.getElementById("resultPop").classList.add("on");
     if (bonus) toast("오늘의 5문제 완료! 보너스 +5🪙!");
   }
@@ -867,7 +997,7 @@
   document.getElementById("btnSound").onclick = () => { meta.sound = meta.sound === false; sv(LS_M, meta); updateHeader(); toast(meta.sound ? "효과음 ON 🔊" : "효과음 OFF 🔇"); };
   document.getElementById("btnNo").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "no"); };
   document.getElementById("btnYes").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "yes"); };
-  document.getElementById("btnUndo").onclick = () => { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; meta.coins = Math.max(0, meta.coins - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요!"); };
+  document.getElementById("btnUndo").onclick = () => { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.coins = Math.max(0, meta.coins - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요!"); };
   document.getElementById("btnCm").onclick = () => { const id = document.getElementById("resultPop").classList.contains("on") && lastResult ? lastResult.card.id : currentCardId; if (id) openComments(id); };
 
   // Hot / Shop / Me
