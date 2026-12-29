@@ -2673,6 +2673,161 @@
   @media (prefers-reduced-motion: reduce) {
     .room-card.wide { animation: none !important; }
   }
+
+  /* ===== r35: 피드 퀵 투표 3.2초 실행취소 스낵바 (#qvUndoBar) — 다크 네온 글래스 + 시안 헤어라인 + 카운트다운 진행 바 ===== */
+  .qv-undo {
+    position: fixed; left: 50%; bottom: calc(124px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px) scale(0.98);
+    width: min(366px, calc(100vw - 24px));
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px 12px 16px;
+    background: rgba(13, 16, 26, 0.92);
+    -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%);
+    border: 1px solid rgba(34, 211, 238, 0.55);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    z-index: 76; overflow: hidden;
+  }
+  .qv-undo.on {
+    opacity: 1; pointer-events: auto; visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+    transition: opacity 0.18s ease, transform 0.2s ease, visibility 0s;
+  }
+  .qv-undo-txt {
+    flex: 1; min-width: 0; color: #f8fafc; font-size: 13px; font-weight: 800; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .qv-undo-btn {
+    flex: 0 0 auto; min-height: 44px; min-width: 88px; padding: 0 14px;
+    border-radius: 12px; border: 1px solid #22d3ee;
+    background: rgba(34, 211, 238, 0.14); color: #e0f2fe;
+    font-family: inherit; font-size: 13px; font-weight: 900; letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    cursor: pointer; transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .qv-undo-btn:active { transform: scale(0.96); background: rgba(34, 211, 238, 0.24); }
+  .qv-undo-btn:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  .qv-undo-prog {
+    position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
+    background: linear-gradient(90deg, #22d3ee 0%, #a78bfa 55%, #f472b6 100%);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.70);
+    transform-origin: left center; transform: scaleX(0);
+  }
+  .qv-undo.on .qv-undo-prog { animation: qvUndoCountdown 3.2s linear forwards; }
+  @keyframes qvUndoCountdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .qv-undo, .qv-undo.on { transition: none; }
+  }
+
+  /* ===== r35: 네온 펄스 스킨 — 딥 옵시디언 글래스(#0b0d1b) + 시안→바이올렛→핑크 대각선 네온 튜브 보더 + 듀얼 네온 글로우 + 미세 대각 프리즘 광택 ===== */
+  .card.skin-pulse, .pvcard.skin-pulse, .fcard.skin-pulse, .result-pop.skin-pulse, .post-me.skin-pulse {
+    border: none;
+    background:
+      repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.045) 0 1px, rgba(255, 255, 255, 0) 1px 7px),
+      radial-gradient(120% 90% at 100% 0%, rgba(34, 211, 238, 0.16) 0%, rgba(34, 211, 238, 0) 56%),
+      radial-gradient(110% 90% at 0% 100%, rgba(244, 114, 182, 0.14) 0%, rgba(244, 114, 182, 0) 58%),
+      linear-gradient(158deg, #0b0d1b 0%, #0e1126 52%, #0b0d1b 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.46),
+      0 0 18px rgba(34, 211, 238, 0.30), 0 0 34px rgba(167, 139, 250, 0.22), 0 0 46px rgba(244, 114, 182, 0.14);
+  }
+  /* ::after 마스크 링의 기준 박스 — 문서 흐름 요소만 relative (카드·결과 카드는 원래 absolute/fixed 위치 유지) */
+  .pvcard.skin-pulse, .fcard.skin-pulse, .post-me.skin-pulse { position: relative; }
+  /* 대각선 네온 튜브 보더 — 시안→바이올렛→핑크 그라데이션 1.5px mask 링 */
+  .card.skin-pulse::after, .pvcard.skin-pulse::after, .fcard.skin-pulse::after, .result-pop.skin-pulse::after, .post-me.skin-pulse::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 52%, #f472b6 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .fcard.mine.skin-pulse {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.42),
+      0 0 20px rgba(34, 211, 238, 0.36), 0 0 36px rgba(167, 139, 250, 0.26);
+  }
+  .sprev.sprev-pulse {
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.42), 0 0 22px rgba(167, 139, 250, 0.26), inset 0 0 12px rgba(244, 114, 182, 0.16);
+    color: #f0f9ff;
+  }
+
+  /* ===== r35: 로비 10대~40대+ 방 카드 — 네온 기호 아이콘 박스(시안/바이올렛/민트/코랄) + 1.5px 네온 엣지·글로우 (숫자 배지 0 · UI 이모지 0) ===== */
+  .room-card[data-neon]:not(.wide) { border-width: 1.5px; }
+  .room-card[data-neon="10"]:not(.wide):not(.cleared) {
+    border-color: rgba(34, 211, 238, 0.62);
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(34, 211, 238, 0.16) 0%, rgba(34, 211, 238, 0) 58%),
+      radial-gradient(90% 110% at 0% 100%, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0) 60%),
+      #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 20px rgba(34, 211, 238, 0.24);
+  }
+  .room-card[data-neon="20"]:not(.wide):not(.cleared) {
+    border-color: rgba(167, 139, 250, 0.66);
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(139, 92, 246, 0.18) 0%, rgba(139, 92, 246, 0) 58%),
+      radial-gradient(90% 110% at 0% 100%, rgba(167, 139, 250, 0.08) 0%, rgba(167, 139, 250, 0) 60%),
+      #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 20px rgba(167, 139, 250, 0.26);
+  }
+  .room-card[data-neon="30"]:not(.wide):not(.cleared) {
+    border-color: rgba(52, 211, 153, 0.62);
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(52, 211, 153, 0.15) 0%, rgba(52, 211, 153, 0) 58%),
+      radial-gradient(90% 110% at 0% 100%, rgba(52, 211, 153, 0.07) 0%, rgba(52, 211, 153, 0) 60%),
+      #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 20px rgba(52, 211, 153, 0.24);
+  }
+  .room-card[data-neon="40"]:not(.wide):not(.cleared) {
+    border-color: rgba(251, 113, 133, 0.66);
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(244, 63, 94, 0.17) 0%, rgba(244, 63, 94, 0) 58%),
+      radial-gradient(90% 110% at 0% 100%, rgba(251, 113, 133, 0.07) 0%, rgba(251, 113, 133, 0) 60%),
+      #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 20px rgba(251, 113, 133, 0.26);
+  }
+
+  /* 네온 기호 박스 — 전체 핫방 flame 아이콘 박스와 같은 결(36×36 · rounded-12 · 1.5px 컬러 테두리 + 글로우) */
+  .room-ico.room-ico-neon {
+    width: 36px; height: 36px; flex: 0 0 36px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid currentColor;
+  }
+  .room-ico.room-ico-neon .ico { width: 19px; height: 19px; stroke-width: 2; }
+  .room-card[data-neon="10"] .room-ico-neon { color: #22d3ee; background: rgba(34, 211, 238, 0.12); box-shadow: 0 0 12px rgba(34, 211, 238, 0.42), inset 0 0 9px rgba(34, 211, 238, 0.18); }
+  .room-card[data-neon="20"] .room-ico-neon { color: #a78bfa; background: rgba(167, 139, 250, 0.13); box-shadow: 0 0 12px rgba(167, 139, 250, 0.42), inset 0 0 9px rgba(167, 139, 250, 0.18); }
+  .room-card[data-neon="30"] .room-ico-neon { color: #34d399; background: rgba(52, 211, 153, 0.12); box-shadow: 0 0 12px rgba(52, 211, 153, 0.42), inset 0 0 9px rgba(52, 211, 153, 0.18); }
+  .room-card[data-neon="40"] .room-ico-neon { color: #fb7185; background: rgba(251, 113, 133, 0.13); box-shadow: 0 0 12px rgba(251, 113, 133, 0.42), inset 0 0 9px rgba(251, 113, 133, 0.18); }
+  .room-card[data-neon="10"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.90)); }
+  .room-card[data-neon="20"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(167, 139, 250, 0.90)); }
+  .room-card[data-neon="30"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.90)); }
+  .room-card[data-neon="40"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(251, 113, 133, 0.90)); }
+
+  /* 방 제목 — 가독성(화이트 #f8fafc) 유지 + 은은한 방 색상 네온 광채 */
+  .room-card[data-neon="10"] .room-name { text-shadow: 0 0 12px rgba(34, 211, 238, 0.42); }
+  .room-card[data-neon="20"] .room-name { text-shadow: 0 0 12px rgba(167, 139, 250, 0.46); }
+  .room-card[data-neon="30"] .room-name { text-shadow: 0 0 12px rgba(52, 211, 153, 0.42); }
+  .room-card[data-neon="40"] .room-name { text-shadow: 0 0 12px rgba(251, 113, 133, 0.46); }
+
+  /* N장 → pill — 같은 방 색상의 미세 네온 테두리·글로우 */
+  .room-card[data-neon="10"]:not(.cleared) .room-cnt { color: #a5f3fc; background: rgba(34, 211, 238, 0.10); border-color: rgba(34, 211, 238, 0.50); box-shadow: 0 0 10px rgba(34, 211, 238, 0.28); }
+  .room-card[data-neon="20"]:not(.cleared) .room-cnt { color: #ddd6fe; background: rgba(167, 139, 250, 0.11); border-color: rgba(167, 139, 250, 0.52); box-shadow: 0 0 10px rgba(167, 139, 250, 0.28); }
+  .room-card[data-neon="30"]:not(.cleared) .room-cnt { color: #a7f3d0; background: rgba(52, 211, 153, 0.10); border-color: rgba(52, 211, 153, 0.50); box-shadow: 0 0 10px rgba(52, 211, 153, 0.28); }
+  .room-card[data-neon="40"]:not(.cleared) .room-cnt { color: #fecdd3; background: rgba(251, 113, 133, 0.11); border-color: rgba(251, 113, 133, 0.52); box-shadow: 0 0 10px rgba(251, 113, 133, 0.28); }
+  .room-card[data-neon]:not(.cleared) .room-cnt .ico { color: inherit; }
+
+  /* 4방 올클리어 챌린지 칩 — 나이대 네온 엣지 틴트 + 미세 네온 도트 */
+  .ac-chip .ac-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; }
+  .ac-chip[data-ac-neon="10"] .ac-dot { background: #22d3ee; box-shadow: 0 0 6px rgba(34, 211, 238, 0.85); }
+  .ac-chip[data-ac-neon="20"] .ac-dot { background: #a78bfa; box-shadow: 0 0 6px rgba(167, 139, 250, 0.85); }
+  .ac-chip[data-ac-neon="30"] .ac-dot { background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.85); }
+  .ac-chip[data-ac-neon="40"] .ac-dot { background: #fb7185; box-shadow: 0 0 6px rgba(251, 113, 133, 0.85); }
+  .ac-chip[data-ac-neon="10"]:not(.done) { border-color: rgba(34, 211, 238, 0.44); background: rgba(34, 211, 238, 0.07); color: #a5f3fc; }
+  .ac-chip[data-ac-neon="20"]:not(.done) { border-color: rgba(167, 139, 250, 0.46); background: rgba(167, 139, 250, 0.08); color: #ddd6fe; }
+  .ac-chip[data-ac-neon="30"]:not(.done) { border-color: rgba(52, 211, 153, 0.44); background: rgba(52, 211, 153, 0.07); color: #a7f3d0; }
+  .ac-chip[data-ac-neon="40"]:not(.done) { border-color: rgba(251, 113, 133, 0.46); background: rgba(251, 113, 133, 0.08); color: #fecdd3; }
 </style>
 </head>
 <body>
@@ -2922,6 +3077,12 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<!-- r35: 피드 퀵 투표 3.2초 실행취소 스낵바 -->
+<div class="qv-undo" id="qvUndoBar" role="status" aria-live="polite" aria-atomic="true">
+  <span class="qv-undo-txt" id="qvUndoTxt"></span>
+  <button class="qv-undo-btn" id="qvUndoBtn" type="button">되돌리기</button>
+  <span class="qv-undo-prog" aria-hidden="true"></span>
+</div>
 
 <script>
 (() => {
@@ -3120,10 +3281,10 @@
 
   const ROOMS = [
     { id: "전체", ico: "flame", name: "전체 핫방", desc: "지금 제일 뜨거운 질문 모음", wide: true },
-    { id: "10대", name: "10대 방", desc: "학교 · 썸 · 야식" },
-    { id: "20대", name: "20대 방", desc: "연애 · 소비 · 자취" },
-    { id: "30대", name: "30대 방", desc: "직장 · 결혼 · 현실" },
-    { id: "40대+", name: "40대+ 방", desc: "인간관계 · 가족 · 투자" }
+    { id: "10대", neon: "10", ico: "zap", name: "10대 방", desc: "학교 · 썸 · 야식" },
+    { id: "20대", neon: "20", ico: "sparkles", name: "20대 방", desc: "연애 · 소비 · 자취" },
+    { id: "30대", neon: "30", ico: "target", name: "30대 방", desc: "직장 · 결혼 · 현실" },
+    { id: "40대+", neon: "40", ico: "crown", name: "40대+ 방", desc: "인간관계 · 가족 · 투자" }
   ];
 
 
@@ -3134,7 +3295,8 @@
     { id: "mint", name: "네온 민트", price: 8, bg: "linear-gradient(155deg,#10241f,#0d1b1a)", bd: "#34d399", lbl: "MINT" },
     { id: "nordic", name: "아이스 오로라", price: 14, bg: "linear-gradient(145deg,#10203a,#0e2530 48%,#161b3a)", bd: "#38bdf8", lbl: "NORDIC" },
     { id: "rosegold", name: "로즈 네온", price: 16, bg: "linear-gradient(150deg,#2a1620,#1f141c 52%,#211716)", bd: "#fb7185", lbl: "ROSE" },
-    { id: "royal", name: "사파이어 바이올렛", price: 20, bg: "repeating-linear-gradient(112deg, rgba(196,181,253,0.06) 0 1px, rgba(196,181,253,0) 1px 5px), radial-gradient(120% 82% at 88% 0%, rgba(129,140,248,0.28), transparent 58%), linear-gradient(152deg,#151d44,#121a3a 46%,#181540 72%,#0e1226)", bd: "#a5b4fc", lbl: "ROYAL" }
+    { id: "royal", name: "사파이어 바이올렛", price: 20, bg: "repeating-linear-gradient(112deg, rgba(196,181,253,0.06) 0 1px, rgba(196,181,253,0) 1px 5px), radial-gradient(120% 82% at 88% 0%, rgba(129,140,248,0.28), transparent 58%), linear-gradient(152deg,#151d44,#121a3a 46%,#181540 72%,#0e1226)", bd: "#a5b4fc", lbl: "ROYAL" },
+    { id: "pulse", name: "네온 펄스", price: 25, bg: "linear-gradient(135deg,#0c1a26 0%,#141238 52%,#2a1024 100%)", bd: "#a78bfa", lbl: "PULSE" }
   ];
   const SHOP_AVATARS = AVATAR_KEYS.map(id => ({ id, name: AVATAR_DEFS[id].name, price: AVATAR_DEFS[id].price }));
   const SHOP_FRAMES = [
@@ -3834,11 +3996,12 @@
   }
   // 4개 나이대 방 올클리어 챌린지: 원래 카드가 있는 방 기준, 남은 카드 0장이면 완주
   const AGE_ROOMS = ["10대", "20대", "30대", "40대+"];
+  const AGE_NEON = { "10대": "10", "20대": "20", "30대": "30", "40대+": "40" }; // r35: 나이대별 네온 코드(시안/바이올렛/민트/코랄)
   function ageRoomStatus() {
     return AGE_ROOMS.map(id => {
       const scoped = getScopeCards(id, "전체").length;
       const left = getQueue(id, "전체").length;
-      return { id, scoped, left, cleared: scoped > 0 && left === 0 };
+      return { id, neon: AGE_NEON[id] || "", scoped, left, cleared: scoped > 0 && left === 0 };
     });
   }
   const isAllClear = () => { const st = ageRoomStatus(); return st.length > 0 && st.every(r => r.cleared); };
@@ -3909,6 +4072,7 @@
   }
 
   function showTab(tab) {
+    if (tab !== "hot") closeQvUndo(); // r35: 피드 밖으로 이동하면 실행취소 스낵바 닫기
     document.querySelectorAll(".nb[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab || (tab === "swipe" && b.dataset.tab === "lobby")));
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === `view-${tab}`));
     if (tab === "lobby") renderLobby();
@@ -3990,7 +4154,7 @@
           <span class="ac-rew">${acClaimed ? "보상 수령 완료" : "+5 코인 · 올라운더"}</span>
         </div>
         <div class="ac-chips">
-          ${acSt.map(r => `<span class="ac-chip ${r.cleared ? "done" : ""}" data-ac-room="${r.id}" data-done="${r.cleared ? "1" : "0"}" aria-label="${r.id} ${r.cleared ? "완주" : `남은 카드 ${r.left}장`}"><span class="ac-chk">${ico("check")}</span>${r.id}</span>`).join("")}
+          ${acSt.map(r => `<span class="ac-chip ${r.cleared ? "done" : ""}" data-ac-room="${r.id}" data-ac-neon="${r.neon || ""}" data-done="${r.cleared ? "1" : "0"}" aria-label="${r.id} ${r.cleared ? "완주" : `남은 카드 ${r.left}장`}"><span class="ac-chk">${ico("check")}</span><span class="ac-dot" aria-hidden="true"></span>${r.id}</span>`).join("")}
         </div>
       </div>
       <div class="room-grid">
@@ -3999,9 +4163,9 @@
           const n = getQueue(r.id, "전체").length;
           const cleared = scoped > 0 && n === 0;
           return `
-            <button class="room-card ${r.wide ? "wide" : ""} ${cleared ? "cleared" : ""}" data-room="${r.id}" data-cleared="${cleared ? "1" : "0"}" type="button">
+            <button class="room-card ${r.wide ? "wide" : ""} ${cleared ? "cleared" : ""}" data-room="${r.id}"${r.neon ? ` data-neon="${r.neon}"` : ""} data-cleared="${cleared ? "1" : "0"}" type="button">
               <div style="display:flex;align-items:center;gap:10px;">
-                ${r.wide ? `<span class="room-ico">${ico(r.ico)}</span>` : ""}
+                <span class="room-ico${r.wide ? "" : " room-ico-neon"}">${ico(r.ico)}</span>
                 <div>
                   <div class="room-name">${r.name}</div>
                   <div class="room-desc">${r.desc}</div>
@@ -4439,11 +4603,58 @@
     setC("close", cards.filter(c => { const y = yesPctOf(c); return y >= 40 && y <= 60; }).length);
     setC("closed", cards.filter(isClosedPost).length);
   }
+  // ===== r35: 피드 퀵 투표 3.2초 실행취소 스낵바 — 직전 퀵 투표 1건을 안전하게 롤백 =====
+  const QV_UNDO_MS = 3200;
+  let qvUndo = null;
+  function closeQvUndo() {
+    if (qvUndo && qvUndo.timer) clearTimeout(qvUndo.timer);
+    const bar = document.getElementById("qvUndoBar");
+    if (bar) bar.classList.remove("on");
+    qvUndo = null;
+  }
+  function showQvUndoBar(card, side) {
+    const bar = document.getElementById("qvUndoBar"); if (!bar || !qvUndo) return;
+    const txt = document.getElementById("qvUndoTxt");
+    const lbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
+    if (txt) txt.textContent = `"${lbl}" 선택됨`;
+    bar.dataset.qid = card.id; bar.dataset.side = side;
+    bar.classList.remove("on"); void bar.offsetWidth; // r35: 카운트다운 진행 바 애니메이션을 매번 처음부터 다시 시작
+    bar.classList.add("on");
+    clearTimeout(qvUndo.timer);
+    qvUndo.timer = setTimeout(closeQvUndo, QV_UNDO_MS);
+  }
+  function undoQuickVote() {
+    if (!qvUndo) return;
+    const { id } = qvUndo;
+    closeQvUndo();
+    if (!votes[id]) return;
+    const card = getCard(id); if (!card) return;
+    delete votes[id]; // 1) 투표 삭제
+    meta.coins = Math.max(0, (meta.coins || 0) - 1); // 2) 직전에 부여한 +1 코인만 정확히 회수(최소 0)
+    meta.coinsEarned = Math.max(0, (meta.coinsEarned || 0) - 1);
+    meta.dailyDone = Math.max(0, (meta.dailyDone || 0) - 1); // 3) 일일 카운트 1 감소 — dailyClaimed 보너스 플래그는 그대로 두어 중복 수급 차단
+    if (Array.isArray(meta.recentViewed)) meta.recentViewed = meta.recentViewed.filter(x => x && x.id !== id); // 4) 최근 본 카드에서 제거
+    sv(LS_V, votes); sv(LS_M, meta); updateHeader();
+    // 5) 해당 피드 카드 DOM을 미투표(← NO / YES → 퀵 투표 버튼) 상태로 즉시 복원
+    const list = document.getElementById("hotCards");
+    const cur = list ? [...list.querySelectorAll(".fcard[data-fid]")].find(x => x.dataset.fid === id) : null;
+    if (cur && list) {
+      const tmp = document.createElement("div"); tmp.innerHTML = hotCardHTML(card);
+      const next = tmp.firstElementChild;
+      cur.replaceWith(next);
+      bindHotCards(list);
+    }
+    refreshRecentViewed();
+    refreshHotCounts();
+    haptic(12);
+    toast("투표를 되돌렸어요");
+  }
   function quickVote(cardId, side) {
     const card = getCard(cardId);
     if (!card || (side !== "yes" && side !== "no")) return;
     if (votes[card.id]) return; // 이미 투표한 카드
     if (isOwnPost(card) || isClosedPost(card)) return; // 마감 전 본인 질문·마감된 질문은 퀵 투표 제외(기존 정책 유지)
+    closeQvUndo(); // r35: 다른 카드를 퀵 투표하면 이전 스낵바의 타이머까지 깔끔히 교체
     const btn = [...document.querySelectorAll("#hotCards .qv-btn[data-qid]")].find(x => x.dataset.qid === card.id && x.dataset.qv === side);
     const rc = btn ? btn.getBoundingClientRect() : null;
     const cx = rc ? rc.left + rc.width / 2 : null, cy = rc ? rc.top + rc.height / 2 : null;
@@ -4487,6 +4698,8 @@
     }
     refreshRecentViewed();
     refreshHotCounts();
+    qvUndo = { id: card.id, side, timer: 0 }; // r35: 3.2초 실행취소 스낵바 표시
+    showQvUndoBar(card, side);
   }
 
   function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0) {
@@ -4569,7 +4782,7 @@
     resultShownAt = Date.now(); // 결과 직후 스치플릭 무시 가드 기준 시각
     const rpBox = document.getElementById("resultPop");
     // r25: 장착 스킨을 결과 카드(#resultPop)에도 즉시 적용 + 우상단 장착 도장 미리보기
-    ["gold", "holo", "mint", "nordic", "rosegold", "royal"].forEach(k => rpBox.classList.remove(`skin-${k}`));
+    ["gold", "holo", "mint", "nordic", "rosegold", "royal", "pulse"].forEach(k => rpBox.classList.remove(`skin-${k}`));
     if (shop.eqSkin && shop.eqSkin !== "default") rpBox.classList.add(`skin-${shop.eqSkin}`);
     rpBox.dataset.skin = shop.eqSkin || "default";
     drawResultSeal();
@@ -4870,6 +5083,7 @@
   document.getElementById("btnYes").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "yes"); };
   function undoLastVote() { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.coins = Math.max(0, meta.coins - 1); meta.coinsEarned = Math.max(0, (meta.coinsEarned || 0) - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요"); }
   document.getElementById("btnUndo").onclick = undoLastVote;
+  document.getElementById("qvUndoBtn").onclick = () => undoQuickVote(); // r35: 피드 퀵 투표 실행취소
   document.getElementById("btnPass").onclick = () => {
     if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; }
     const c = getCard(currentCardId);
@@ -5200,7 +5414,7 @@
     const eqAv = SHOP_AVATARS.find(a => a.id === shop.eqAvatar) || SHOP_AVATARS[0];
     const eqAvKey = normAvatarKey(shop.eqAvatar);
     const skinCls = shop.eqSkin !== "default" ? `skin-${shop.eqSkin}` : "";
-    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins} 코인</b> · <b>v2.0 기념</b> — <b>사파이어 바이올렛</b> 스킨과 <b>크라운 쉴드</b> 도장이 추가됐어요. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>
+    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins} 코인</b> · <b>v2.0 기념</b> — <b>사파이어 바이올렛</b>·<b>네온 펄스</b> 스킨과 <b>크라운 쉴드</b> 도장이 추가됐어요. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>
       <div class="shop-live" id="shopLive" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
         <div class="shop-live-head"><span>v2.0 풀세트 미리보기</span><span class="demo-tag">실시간</span></div>
         <div class="shop-live-sub">내 질문 카드 · 투표 카드 · 결과 화면에 이렇게 적용돼요</div>
@@ -5213,7 +5427,7 @@
         <div class="pv-stamp"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}${esc(eqAv.name)} ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></div></div>
       </div>
       <div class="shop-jump" id="shopJump" role="tablist" aria-label="꾸미기 카테고리 바로 가기" data-active="all">${[["all", "전체"], ["skins", "스킨"], ["chars", "캐릭터"], ["frames", "테두리"], ["stamps", "도장"]].map(([k, lb], i) => `<button class="sjt ${i === 0 ? "on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}">${lb}</button>`).join("")}</div>
-      <div class="sec-h shop-sec" id="shopSecSkins" data-shop-sec="skins"><b class="sec-t">${ico("layers")}카드 스킨</b></div><div class="shop-grid">${SHOP_SKINS.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"><div class="sprev" style="background:${s.bg};border-color:${s.bd};font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
+      <div class="sec-h shop-sec" id="shopSecSkins" data-shop-sec="skins"><b class="sec-t">${ico("layers")}카드 스킨</b></div><div class="shop-grid">${SHOP_SKINS.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"><div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
       <div class="sec-h shop-sec" id="shopSecChars" data-shop-sec="chars"><b class="sec-t">${ico("smile")}캐릭터</b></div><div class="shop-grid">${SHOP_AVATARS.map(a => `<div class="sitem ${shop.eqAvatar === a.id ? "eq" : ""}"><div class="sprev sprev-av"><div class="avatar av-${a.id}">${avatarSVG(a.id)}</div></div><div class="sname">${a.name}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), shop.eqAvatar === a.id)}</div>`).join("")}</div>
       <div class="sec-h shop-sec" id="shopSecFrames" data-shop-sec="frames"><b class="sec-t">${ico("circle")}테두리</b></div><div class="shop-grid">${SHOP_FRAMES.map(f => `<div class="sitem ${shop.eqFrame === f.id ? "eq" : ""}"><div class="sprev sprev-av"><div class="avatar av-${eqAvKey} ${f.cls}">${avatarSVG(eqAvKey)}</div></div><div class="sname">${f.name}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), shop.eqFrame === f.id)}</div>`).join("")}</div>
       <div class="sec-h shop-sec" id="shopSecStamps" data-shop-sec="stamps"><b class="sec-t">${ico("stamp")}도장</b><span>${SHOP_STAMPS.length}종 실시간 미리보기</span></div><div class="shop-grid">${SHOP_STAMPS.map(st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}"><canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${st.name}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`).join("")}</div>`;
@@ -5432,10 +5646,18 @@
     ctx.clearRect(0, 0, W, H);
     ctx.textBaseline = "alphabetic";
     // 1) r34: Vivid Midnight surface + side glow + violet/pink ambient glow
-    const skinTop = shop.eqSkin === "gold" ? "#1c1812" : (shop.eqSkin === "holo" ? "#141a2e" : (shop.eqSkin === "mint" ? "#0f1f1c" : (shop.eqSkin === "nordic" ? "#0e1a2b" : (shop.eqSkin === "rosegold" ? "#21131c" : (shop.eqSkin === "royal" ? "#101736" : "#131622")))));
+    const skinTop = shop.eqSkin === "gold" ? "#1c1812" : (shop.eqSkin === "holo" ? "#141a2e" : (shop.eqSkin === "mint" ? "#0f1f1c" : (shop.eqSkin === "nordic" ? "#0e1a2b" : (shop.eqSkin === "rosegold" ? "#21131c" : (shop.eqSkin === "royal" ? "#101736" : (shop.eqSkin === "pulse" ? "#0b0d1b" : "#131622"))))));
+    const isPulse = shop.eqSkin === "pulse"; // r35: 네온 펄스 — 딥 옵시디언 글래스 + 대각 프리즘 광택 + 시안→바이올렛→핑크 네온 튜브 프레임
     const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#131622"); grad.addColorStop(1, "#07070c");
+    if (isPulse) { grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#0e1122"); grad.addColorStop(1, "#07070c"); }
+    else { grad.addColorStop(0, skinTop); grad.addColorStop(0.56, "#131622"); grad.addColorStop(1, "#07070c"); }
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    if (isPulse) { // r35: 아주 미세한 대각 프리즘 광택
+      ctx.save(); rrPath(ctx, 20, 20, W - 40, H - 40, 32); ctx.clip();
+      ctx.strokeStyle = "rgba(255,255,255,0.045)"; ctx.lineWidth = 1;
+      for (let i = -H; i < W; i += 14) { ctx.beginPath(); ctx.moveTo(i, H); ctx.lineTo(i + H * 0.62, 0); ctx.stroke(); }
+      ctx.restore();
+    }
     let rg = ctx.createRadialGradient(650, 30, 0, 650, 30, 320);
     rg.addColorStop(0, side === "yes" ? "rgba(52,211,153,0.24)" : "rgba(251,113,133,0.24)");
     rg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
@@ -5446,17 +5668,19 @@
     rg.addColorStop(0, "rgba(236,72,153,0.16)"); rg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
     // 2) r34: vivid double cyan→violet neon frame + shadowBlur glow
     const frg = ctx.createLinearGradient(18, 18, W - 18, H - 18);
-    frg.addColorStop(0, "#22d3ee"); frg.addColorStop(0.5, "#818cf8"); frg.addColorStop(1, "#a78bfa");
+    if (isPulse) { frg.addColorStop(0, "#22d3ee"); frg.addColorStop(0.5, "#a78bfa"); frg.addColorStop(1, "#f472b6"); }
+    else { frg.addColorStop(0, "#22d3ee"); frg.addColorStop(0.5, "#818cf8"); frg.addColorStop(1, "#a78bfa"); }
     ctx.save();
     ctx.strokeStyle = frg; ctx.lineWidth = 2.5;
     ctx.shadowColor = "rgba(34,211,238,0.65)"; ctx.shadowBlur = 16;
     rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke();
     ctx.shadowColor = "rgba(167,139,250,0.55)"; ctx.shadowBlur = 12;
     rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke();
+    if (isPulse) { ctx.shadowColor = "rgba(244,114,182,0.50)"; ctx.shadowBlur = 12; rrPath(ctx, 18, 18, W - 36, H - 36, 34); ctx.stroke(); }
     ctx.restore();
     ctx.save();
-    ctx.strokeStyle = "rgba(167,139,250,0.42)"; ctx.lineWidth = 1.4;
-    ctx.shadowColor = "rgba(139,92,246,0.45)"; ctx.shadowBlur = 8;
+    if (isPulse) { ctx.strokeStyle = "rgba(244,114,182,0.42)"; ctx.lineWidth = 1.4; ctx.shadowColor = "rgba(244,114,182,0.45)"; ctx.shadowBlur = 8; }
+    else { ctx.strokeStyle = "rgba(167,139,250,0.42)"; ctx.lineWidth = 1.4; ctx.shadowColor = "rgba(139,92,246,0.45)"; ctx.shadowBlur = 8; }
     rrPath(ctx, 29, 29, W - 58, H - 58, 26); ctx.stroke();
     ctx.restore();
     // 3) Brand
