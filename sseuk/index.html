@@ -648,6 +648,10 @@
   .jury-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #e6c27a, #ffe6a8 55%, #2ee59d); box-shadow: 0 0 10px rgba(230,194,122,0.5); transition: width 0.3s ease; }
   .jury-next { font-size: 11px; font-weight: 800; color: var(--muted); }
   .jury-next b { color: #ffe6a8; }
+  /* r26: 배심원 등급 다음 등급 혜택 미리보기 */
+  .jury-benefit { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px dashed rgba(230,194,122,0.32); font-size: 10.5px; font-weight: 800; color: var(--text); }
+  .jb-k { flex-shrink: 0; font-size: 9px; font-weight: 900; color: #09111f; background: var(--gold); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+  .jb-v { min-width: 0; color: #ffe6a8; font-weight: 900; }
   .jury-steps { display: flex; flex-wrap: wrap; gap: 4px; }
   .jury-step { font-size: 9.5px; font-weight: 800; padding: 3px 6px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); color: var(--muted); white-space: nowrap; }
   .jury-step.on { background: linear-gradient(135deg, rgba(230,194,122,0.26), rgba(46,229,157,0.16)); border-color: rgba(230,194,122,0.7); color: #ffe6a8; font-weight: 900; }
@@ -911,6 +915,43 @@
     color: #09111f; background: linear-gradient(135deg, #f6dfa8, #e6c27a); border-color: #f6dfa8;
     box-shadow: 0 0 12px rgba(230,194,122,0.42);
   }
+  /* ===== r26: 보류함 모드 1줄 액션 바 ===== */
+  .hold-bar {
+    display: flex; align-items: center; gap: 8px; margin: 0 12px 6px; padding: 4px 4px 4px 12px;
+    border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(230,194,122,0.14), rgba(46,229,157,0.08));
+    border: 1px solid rgba(230,194,122,0.5);
+    box-shadow: 0 0 0 1px rgba(46,229,157,0.08);
+  }
+  .hold-bar[hidden] { display: none; }
+  .hb-chip { flex-shrink: 0; font-size: 10.5px; font-weight: 900; color: #ffe6a8; white-space: nowrap; }
+  .hb-cnt { flex: 1; min-width: 0; font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hb-cnt b { color: var(--gold); }
+  .hb-btn {
+    flex-shrink: 0; min-height: 40px; padding: 0 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 900; color: #09111f;
+    background: linear-gradient(135deg, #f6dfa8, #e6c27a); border: 1px solid #f6dfa8; white-space: nowrap;
+  }
+  /* ===== r26: 피드 최근 본 카드 (최대 5장 · meta.recentViewed) ===== */
+  .recent-strip { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+  .rv-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 2px; }
+  .rv-lbl { font-size: 11.5px; font-weight: 900; color: var(--gold); }
+  .rv-sub { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .rv-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .rv-row::-webkit-scrollbar { display: none; }
+  .rv-chip {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; max-width: 190px;
+    padding: 5px 11px 5px 8px; border-radius: 14px; text-align: left;
+    background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft);
+  }
+  .rv-chip.yes { border-color: rgba(46,229,157,0.42); background: rgba(46,229,157,0.08); }
+  .rv-chip.no { border-color: rgba(255,92,108,0.42); background: rgba(255,92,108,0.08); }
+  .rv-ico { flex-shrink: 0; font-size: 16px; }
+  .rv-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .rv-q { font-size: 11px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+  .rv-pick { font-size: 9.5px; font-weight: 900; white-space: nowrap; }
+  .rv-chip.yes .rv-pick { color: var(--yes); }
+  .rv-chip.no .rv-pick { color: var(--no); }
   .hrecent { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; flex-shrink: 0; }
   .hrecent::-webkit-scrollbar { display: none; }
   .hrecent-lbl { flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: var(--muted); }
@@ -1046,6 +1087,11 @@
       <div class="room-progline"><div class="room-progfill" id="roomProgFill" style="width:0%"></div></div>
       <span class="room-progcnt" id="roomProgCnt">0/0</span>
       <button class="passbox-btn" id="passBoxBtn" type="button" title="패스한 카드 보류함" aria-label="패스한 카드 보류함" aria-pressed="false" hidden>⤴ 패스함 (0)</button>
+    </div>
+    <div class="hold-bar" id="holdBar" role="region" aria-label="보류함" data-hold-count="0" hidden>
+      <span class="hb-chip">⤴ 보류함</span>
+      <span class="hb-cnt">보류 <b id="holdBarCnt">0</b>장</span>
+      <button class="hb-btn" id="holdRestoreBtn" type="button" title="보류를 풀고 원래 카드 순서로 복귀">전체 순서 복귀</button>
     </div>
     <div class="filter-drawer" id="filterDrawer"></div>
     <div class="help-pop" id="helpPop" role="dialog" aria-label="키보드 단축키">
@@ -1311,7 +1357,9 @@
     { id: "voter50", name: "반백의 배심원", ico: "🏆", cond: "투표 50회 달성", check: s => s.votes >= 50 },
     { id: "voter100", name: "백전 배심원", ico: "👑", cond: "투표 100회 달성", check: s => s.votes >= 100 },
     { id: "coin_king", name: "전설의 코인왕", ico: "💎", cond: "누적 100🪙 적립", check: s => s.coinsTotal >= 100 },
-    { id: "topic_master", name: "토픽 마스터", ico: "🧩", cond: "5개 주제 전부 완주", check: s => s.catAll }
+    { id: "topic_master", name: "토픽 마스터", ico: "🧩", cond: "5개 주제 전부 완주", check: s => s.catAll },
+    { id: "best_advisor", name: "베스트 조언가", ico: "💬", cond: "댓글 5회 작성", check: s => s.comments >= 5 },
+    { id: "full_collector", name: "풀세트 컬렉터", ico: "🛍️", cond: "꾸미기 아이템 10개 보유", check: s => s.owned >= 10 }
   ];
 
   const SEED_CARDS = [
@@ -1466,6 +1514,7 @@
   if (typeof meta.comboBonus !== "number") meta.comboBonus = 0;
   if (typeof meta.allClearClaimed !== "boolean") meta.allClearClaimed = false;
   if (!Array.isArray(meta.recentSearch)) meta.recentSearch = []; // r14 최근 검색어 최대 4개 — 기존 sseuk3_meta 안에만 저장(새 키 없음)
+  if (!Array.isArray(meta.recentViewed)) meta.recentViewed = []; // r26 최근 본 카드 최대 5장 — 기존 sseuk3_meta 안에만 저장(새 키 없음)
   if (typeof meta.allCatClaimed !== "boolean") meta.allCatClaimed = false; // r17 주제 5/5 올클리어 보상 1회 지급
   if (["default", "popular", "close"].indexOf(meta.feedSort) < 0) meta.feedSort = "default"; // r18 피드 정렬 선택 기억
   if (typeof meta.coinsEarned !== "number") meta.coinsEarned = Math.max(0, Number(meta.coins) || 0); // r19 누적 적립 코인(전설의 코인왕)
@@ -1607,8 +1656,9 @@
     noiseBuf = buf;
     return buf;
   }
-  // r25: 하이엔드 미니멀 팝 사운드 — ① 부드러운 실크 에어 후시 ② 따뜻한 펠트 서브 썸(95→42Hz)
-  //     ③ YES: 맑고 절제된 펜타토닉 글래스/벨 하모닉(C5-G5 + 2겹 에코) ④ NO: 차분한 뮤트 마림바/딥 우드 노크(220→155Hz)
+  // r25/r26: 하이엔드 미니멀 팝 사운드 — ① 부드러운 실크 에어 후시 ② 따뜻한 펠트 서브 썸(YES 95→42Hz / NO 90→42Hz)
+  //     ③ YES: 맑고 절제된 펜타토닉 글래스/벨 하모닉(C5-G5 + 2겹 에코)
+  //     ④ NO(r26 재설계): 차분한 하강 소프트 글래스/로즈 벨 — 392→329.6Hz '톡' + 70ms 뒤 349.2→261.6Hz '둥' (2음 + 옅은 2배음 · LP1800Hz)
   //     ⑤ 콤보(3·5·10·15·20): 메이저9/펜타토닉 소프트 아르페지오로 우아하게 확장(고음 피로 0)
   function playPop(side, comboN = 1) {
     if (meta.sound === false) return;
@@ -1617,10 +1667,10 @@
       const bus = getMaster(ctx).input;
       const t = ctx.currentTime;
       const yes = side === "yes";
-      // 1) 따뜻한 펠트 서브 썸 — 95→42Hz sine, 부드러운 어택, 과한 디스토션 0
-      softTone(ctx, bus, "sine", 95, 42, t, 0.014, 0.16, 0.24);
-      // 2) 실크 에어 후시 — 밴드패스 노이즈 스윕 + 로우패스 마감
-      airLayer(ctx, bus, t, 0.28, yes ? 2100 : 1300, yes ? 620 : 380, 0.022, 0.075, 3400);
+      // 1) 따뜻한 펠트 서브 썸 — YES 95→42Hz / NO 90→42Hz sine, 부드러운 어택, 과한 디스토션 0
+      softTone(ctx, bus, "sine", yes ? 95 : 90, 42, t, 0.014, yes ? 0.16 : 0.14, 0.24);
+      // 2) 실크 에어 후시 — 밴드패스 노이즈 스윕 + 로우패스 마감 (NO는 한 겹 더 얇게)
+      airLayer(ctx, bus, t, 0.28, yes ? 2100 : 1300, yes ? 620 : 380, 0.022, yes ? 0.075 : 0.06, 3400);
       // 3) 사이드별 메인 보이스
       if (yes) {
         // 맑고 절제된 펜타토닉 글래스/벨 하모닉 (C5 523.25 · G5 783.99) — 얇은 로우패스 + 부드러운 어택/릴리스
@@ -1635,15 +1685,20 @@
         // 2겹 에코/감쇠 — 리버브 느낌의 은은한 잔향
         [[523.25, 0.095, 0.024, 0.44], [783.99, 0.118, 0.017, 0.4]].forEach(([Hz, dt, pk, dur]) => softTone(ctx, bus, "sine", Hz, 0, t + dt, 0.02, pk, dur, bellBus));
       } else {
-        // 차분하고 단단한 뮤트 마림바/딥 우드 노크 — 220→155Hz 부드러운 sine + 짧은 triangle 바디
-        let woodBus = bus;
+        // r26: 차분한 하강 소프트 글래스/로즈(Rhodes) 벨 — 사분하고 단정한 "톡-둥" 하강 2음
+        //      '톡' G4(392)→E4(329.63) · 70ms 뒤 '둥' F4(349.23)→C4(261.63) + 아주 옅은 2배음 · 로우패스 1800Hz 마감
+        let roseBus = bus;
         if (typeof ctx.createBiquadFilter === "function") {
           const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.4;
-          lp.frequency.setValueAtTime(900, t);
-          lp.connect(bus); woodBus = lp;
+          lp.frequency.setValueAtTime(1800, t);
+          lp.connect(bus); roseBus = lp;
         }
-        softTone(ctx, bus, "sine", 220, 155, t, 0.008, 0.11, 0.16, woodBus);
-        softTone(ctx, bus, "triangle", 220, 155, t, 0.006, 0.032, 0.085, woodBus);
+        softTone(ctx, bus, "sine", 392.0, 329.63, t, 0.008, 0.088, 0.26, roseBus);
+        softTone(ctx, bus, "sine", 784.0, 659.25, t, 0.008, 0.018, 0.18, roseBus);
+        softTone(ctx, bus, "sine", 349.23, 261.63, t + 0.07, 0.012, 0.075, 0.44, roseBus);
+        softTone(ctx, bus, "sine", 698.46, 523.25, t + 0.07, 0.012, 0.014, 0.28, roseBus);
+        // 은은한 잔향 피니시 — 아주 옅게 C4가 여운을 남긴다
+        softTone(ctx, bus, "sine", 261.63, 0, t + 0.13, 0.02, 0.02, 0.4, roseBus);
       }
       // 4) 콤보 확장 — 부드러운 메이저9/펜타토닉 아르페지오 (피치를 찢어 올리지 않음)
       const c = Math.max(1, comboN || 1);
@@ -1907,13 +1962,13 @@
     });
   }
   const isCatAllClear = () => { const st = catRoomStatus(); return st.length > 0 && st.every(x => x.cleared); };
-  // r19: v2.0 배심원 등급 (총 투표 수 기준 5단계)
+  // r19: v2.0 배심원 등급 (총 투표 수 기준 5단계) — r26: 다음 등급 혜택(실제 해금 칭호 기준·정직 표기)
   const JURY_TIERS = [
-    { id: "bronze", name: "브론즈", ico: "🥉", min: 0 },
-    { id: "silver", name: "실버", ico: "🥈", min: 10 },
-    { id: "gold", name: "골드", ico: "🥇", min: 30 },
-    { id: "platinum", name: "플래티넘", ico: "💠", min: 50 },
-    { id: "diamond", name: "다이아", ico: "💎", min: 100 }
+    { id: "bronze", name: "브론즈", ico: "🥉", min: 0, benefit: "기본 배심원 배지" },
+    { id: "silver", name: "실버", ico: "🥈", min: 10, benefit: "칭호 '동네 대법관' 해금" },
+    { id: "gold", name: "골드", ico: "🥇", min: 30, benefit: "칭호 '성실 투표러' 해금" },
+    { id: "platinum", name: "플래티넘", ico: "💠", min: 50, benefit: "칭호 '반백의 배심원' 해금" },
+    { id: "diamond", name: "다이아", ico: "💎", min: 100, benefit: "칭호 '백전 배심원' 완주 배지" }
   ];
   function juryTierOf(n) {
     let idx = 0;
@@ -1944,7 +1999,7 @@
     let majHits = 0;
     votedCards.forEach(c => { const cnt = getCounts(c); const maj = cnt.yes >= cnt.no ? "yes" : "no"; if (votes[c.id] === maj) majHits++; });
     const majPct = votedCards.length ? Math.round((majHits / votedCards.length) * 100) : 0;
-    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear() };
+    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, comments: cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear() };
     const unlocked = TITLE_DEFS.filter(t => t.check(base)).length;
     return { ...base, votedN: votedCards.length, yesN, noN, yesPct, topCat, topCatN, majPct, unlocked, titleTotal: TITLE_DEFS.length };
   }
@@ -2225,6 +2280,14 @@
       pb.title = holdMode ? "보류 초기화 — 패스 목록을 비우고 원래 순서로" : "패스한 카드 보류함";
       pb.setAttribute("aria-pressed", holdMode ? "true" : "false");
     }
+    // r26: 보류함 모드 1줄 액션 바 (보류 N장 · 전체 순서 복귀)
+    const hb = document.getElementById("holdBar");
+    if (hb) {
+      hb.hidden = !holdMode;
+      hb.dataset.holdCount = holdMode ? String(holdList.length) : "0";
+      const hbc = document.getElementById("holdBarCnt"); if (hbc) hbc.textContent = holdMode ? String(holdList.length) : "0";
+      hb.setAttribute("aria-label", holdMode ? `보류 ${holdList.length}장 · 전체 순서 복귀` : "보류함");
+    }
     const q = getQueue();
     document.getElementById("roomProg").textContent = q.length ? (holdMode ? `보류 ${q.length}장` : `${q.length}장`) : "완주 ✓";
     // 방 안 진행 바: 현재 방(방+카테고리)에서 넘긴 카드 수 / 전체 카드 수 (예: 3/15)
@@ -2433,6 +2496,8 @@
       el.style.transform = swipeFlightTf(d); el.style.opacity = "0";
     }
     votes[card.id] = side; history.push(card.id);
+    // r26: 최근 본 카드 최대 5장 — meta.recentViewed(기존 sseuk3_meta 내부 · 새 키 0)
+    meta.recentViewed = [{ id: card.id, side, at: Date.now() }, ...(Array.isArray(meta.recentViewed) ? meta.recentViewed : []).filter(x => x && x.id !== card.id)].slice(0, 5);
     meta.coins += 1; meta.dailyDone += 1;
     meta.coinsEarned = (meta.coinsEarned || 0) + 1; // r19 누적 적립 코인
     let bonus = false;
@@ -2845,21 +2910,23 @@
     const c = getCard(currentCardId);
     if (c) passCard(c);
   };
-  // r14 보류함 배지: 클릭 → 패스한 카드만 다시 앞으로 꺼내 보기 / 보류함 모드에서 다시 클릭 → 보류 초기화
+  // r14/r26 보류함 배지: 클릭 → 패스한 카드만 다시 앞으로 꺼내 보기 / 보류함 모드에서 다시 클릭·액션 바 → 전체 순서 복귀
+  function clearHoldOrder() {
+    const ids = new Set(getScopeCards().map(c => c.id));
+    passedOrder = passedOrder.filter(id => !ids.has(id));
+    holdMode = false; hideResult(); renderDeck();
+    toast("보류 초기화 완료 · 원래 순서로 돌아왔어요");
+  }
   document.getElementById("passBoxBtn").onclick = e => {
     if (e && e.currentTarget && e.currentTarget.blur) e.currentTarget.blur(); // 포커스가 남으면 결과 화면 Enter가 배지 클릭으로 재실행되므로 blur
     const holdList = holdCardsNow();
-    if (holdMode) {
-      const ids = new Set(getScopeCards().map(c => c.id));
-      passedOrder = passedOrder.filter(id => !ids.has(id));
-      holdMode = false; hideResult(); renderDeck();
-      toast("보류 초기화 완료 · 원래 순서로 돌아왔어요");
-      return;
-    }
+    if (holdMode) { clearHoldOrder(); return; }
     if (!holdList.length) { toast("패스한 카드가 없어요"); return; }
     holdMode = true; hideResult(); renderDeck();
     toast(`⤴ 패스한 ${holdList.length}장을 앞으로 꺼냈어요`);
   };
+  const holdRestoreBtn = document.getElementById("holdRestoreBtn");
+  if (holdRestoreBtn) holdRestoreBtn.onclick = e => { if (e && e.currentTarget && e.currentTarget.blur) e.currentTarget.blur(); clearHoldOrder(); };
   document.getElementById("btnCm").onclick = () => { const id = document.getElementById("resultPop").classList.contains("on") && lastResult ? lastResult.card.id : currentCardId; if (id) openComments(id); };
 
   // Hot / Shop / Me
@@ -2926,6 +2993,31 @@
     else if (!cur && nextEl) { const sBox = list.querySelector(".hsearch"); if (sBox) sBox.insertAdjacentElement("afterend", nextEl); }
     else if (cur && !nextEl) cur.remove();
     bindRecentRow(list);
+  }
+  // r26: 최근 본 카드 목록 — meta.recentViewed 최대 5장 · 되돌리기로 투표 취소된 카드는 숨김
+  function recentViewedList() {
+    const raw = Array.isArray(meta.recentViewed) ? meta.recentViewed : [];
+    const out = [];
+    for (const rv of raw) {
+      if (!rv || !rv.id || !votes[rv.id]) continue;
+      const c = getCard(rv.id); if (!c) continue;
+      out.push({ c, side: votes[rv.id] });
+      if (out.length >= 5) break;
+    }
+    return out;
+  }
+  function recentViewedHTML() {
+    const list = recentViewedList();
+    if (!list.length) return "";
+    return `<div class="recent-strip" id="recentViewed" data-count="${list.length}" role="group" aria-label="최근 본 카드 최대 5장">
+      <div class="rv-head"><span class="rv-lbl">🕒 최근 본 카드</span><span class="rv-sub">최대 5장 · 탭 → 결과 도장</span></div>
+      <div class="rv-row">${list.map(({ c, side }) => {
+        const lbl = side === "yes" ? (c.yesLbl || "YES") : (c.noLbl || "NO");
+        const qShort = c.q.length > 16 ? c.q.slice(0, 16) + "…" : c.q;
+        const liveOwn = isLiveOwnPost(c);
+        return `<button class="rv-chip ${side}" data-recent-view="${esc(c.id)}" data-side="${side}" type="button" title="탭 → 결과 도장 · ${esc(c.q)}" aria-label="최근 본 카드 ${esc(c.q)} · 내 픽 ${esc(lbl)}${liveOwn ? " · 진행 중 잠금" : ""}"><span class="rv-ico" aria-hidden="true">${esc(c.icon || "🃏")}</span><span class="rv-body"><span class="rv-q">${esc(qShort)}</span><span class="rv-pick">${side === "yes" ? "✓" : "✕"} ${esc(lbl)} · 내 픽${liveOwn ? " 🔒" : ""}</span></span></button>`;
+      }).join("")}</div>
+    </div>`;
   }
   function hotCardHTML(c) {
     const cnt = getCounts(c), total = Math.max(1, cnt.yes + cnt.no), yP = Math.round((cnt.yes / total) * 100), my = votes[c.id];
@@ -2996,7 +3088,7 @@
     const kw = hotSearch.trim();
     const chipLabel = (chips.find(x => x.id === hotFilter) || {}).label || "";
     const infoHTML = k => k ? `<div class="hsearch-info" id="hotSearchInfo">🔍 '<b>${esc(k)}</b>' ${hotShown(allCards()).length}건${hotFilter !== "all" ? ` · ${esc(chipLabel)}` : ""}</div>` : "";
-    el.innerHTML = `<div class="mvp-note">🚫 <b>완전 무광고!</b> 팝업 없이 부스트·꾸미기·칭호로만 굴러가요.</div>
+    el.innerHTML = `${recentViewedHTML()}<div class="mvp-note">🚫 <b>완전 무광고!</b> 팝업 없이 부스트·꾸미기·칭호로만 굴러가요.</div>
       <div class="mvp-note">📊 <b>체험용 예시 결과</b>예요 · 참여 수와 YES/NO %는 실시간 집계가 아니라 예시 값이에요. 내가 올린 질문은 기기 시각 기준 24시간 뒤 자동 마감돼요.</div>
       <div class="hot-chips" role="tablist" aria-label="피드 필터">
         ${chips.map(ch => `<button class="hchip ${hotFilter === ch.id ? "on" : ""}" data-hf="${ch.id}" type="button" aria-pressed="${hotFilter === ch.id}">${ch.label} <b>${ch.n}</b></button>`).join("")}
@@ -3016,6 +3108,7 @@
     el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotFilter = b.dataset.hf; renderHot(); });
     el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; meta.feedSort = hotSort; sv(LS_M, meta); renderHot(); });
     bindHotCards(el);
+    el.querySelectorAll("[data-recent-view]").forEach(b => b.onclick = () => openShareFor(b.dataset.recentView)); // r26 최근 본 카드 칩 → 결과 도장 모달
     bindRecentRow(el);
     const inp = document.getElementById("hotSearch"), clr = document.getElementById("hotClear");
     if (inp) inp.addEventListener("input", () => {
@@ -3160,6 +3253,7 @@
         <div class="jury-head"><span>⚖️ v2.0 배심원 등급</span><span class="jury-badge" id="juryBadge">${jt.tier.ico} ${jt.tier.name}</span></div>
         <div class="jury-bar" role="img" aria-label="배심원 등급 ${jt.tier.name} · 진행률 ${jt.pct}%"><div class="jury-fill" id="juryFill" style="width:${jt.pct}%"></div></div>
         <div class="jury-next" id="juryNext">${jt.next ? `${jt.next.ico} <b>${jt.next.name}</b>까지 <b>${jt.remain}표</b> 남음 · 현재 ${st.votes}표` : `🏆 최고 등급 다이아 달성! · ${st.votes}표`}</div>
+        ${(() => { const jb = jt.next || jt.tier; return `<div class="jury-benefit" id="juryBenefit" data-benefit-tier="${jb.id}"><span class="jb-k">${jt.next ? "다음 등급 혜택" : "최고 등급 혜택"}</span><span class="jb-v">${jb.ico} ${esc(jb.name)} ${jb.min}+ → ${esc(jb.benefit)}</span></div>`; })()}
         <div class="jury-steps">${JURY_TIERS.map((t, i) => `<span class="jury-step ${i <= jt.idx ? "on" : ""} ${i === jt.idx ? "now" : ""}" data-jtier="${t.id}">${t.ico} ${t.name}${t.min ? ` ${t.min}+` : ""}</span>`).join("")}</div>
         <div class="jury-note">누적 적립 <b>${st.coinsTotal}🪙</b> · 보유 ${st.coins}🪙</div>
       </div>
