@@ -362,9 +362,10 @@
     border: 4px solid; opacity: 0; pointer-events: none; z-index: 6;
     background: rgba(255,255,255,0.92); box-shadow: 0 10px 28px rgba(15,23,42,0.10);
   }
-  /* r36 fix: 스와이프 방향 = 선택지 방향 100% 통일 — ← 왼쪽 NO(stamp.no) · → 오른쪽 YES(stamp.yes) · ↑ 패스 */
-  .stamp.yes { right: 18px; color: var(--yes); border-color: var(--yes); transform: rotate(14deg) scale(0.85); }
-  .stamp.no  { left: 18px; color: var(--no);  border-color: var(--no);  transform: rotate(-14deg) scale(0.85); }
+  /* r36 fix: 스와이프 방향 = 선택지 방향 100% 통일 — ← 왼쪽 NO(stamp.no) · → 오른쪽 YES(stamp.yes) · ↑ 패스
+     r38 fix: 도장을 카드 모서리(최대 ±200px 이동 시 화면 밖으로 잘림)에서 뷰포트 기준 고정(중앙에서 방향 쪽 ±56px · JS 가 카드 이동 -dx 를 보정)으로 옮겨 어느 쪽으로 밀어도 글자가 절대 잘리지 않는다 */
+  .stamp.yes { right: auto; left: 50%; color: var(--yes); border-color: var(--yes); transform: translateX(calc(-50% + 56px)) rotate(14deg) scale(0.85); }
+  .stamp.no  { left: 50%; right: auto; color: var(--no);  border-color: var(--no);  transform: translateX(calc(-50% - 56px)) rotate(-14deg) scale(0.85); }
   /* Threshold tick: stamp pops to 1.18 with a bounced transition and strong glow */
   .stamp.armed { transition: transform 0.1s cubic-bezier(.2,1.7,.4,1), box-shadow 0.09s ease; }
   .stamp.yes.armed { box-shadow: 0 0 0 3px rgba(16,185,129,0.5), 0 0 38px rgba(16,185,129,0.9), 0 10px 28px rgba(15,23,42,0.10); border-color: #8affcf; }
@@ -2518,7 +2519,8 @@
     50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.40), 0 0 24px rgba(34, 211, 238, 0.42), 0 0 46px rgba(168, 85, 247, 0.32); }
   }
 
-  /* 로비 나이대 방 카드 — 카드별 네온 엣지 틴트 (10대 시안 · 20대 바이올렛 · 30대 민트 · 40대+ 코랄/핑크) · 숫자 배지 0건 유지 */
+  /* 로비 나이대 방 카드 — 카드별 네온 엣지 틴트 (10대 시안 · 20대 바이올렛 · 30대 앰버 골드 · 40대+ 코랄/핑크) · 숫자 배지 0건 유지
+     r38: 30대 민트(#34d399)가 10대 시안(#22d3ee)·YES 초록과 뒤섞여 구분이 어려워 일렉트릭 앰버 골드(#fbbf24)로 변경 */
   .room-card[data-room="10대"]:not(.wide):not(.cleared) {
     border-color: rgba(34, 211, 238, 0.48);
     background: radial-gradient(120% 140% at 100% 0%, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0) 58%), #131622;
@@ -2530,9 +2532,9 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(139, 92, 246, 0.22);
   }
   .room-card[data-room="30대"]:not(.wide):not(.cleared) {
-    border-color: rgba(52, 211, 153, 0.48);
-    background: radial-gradient(120% 140% at 100% 0%, rgba(52, 211, 153, 0.12) 0%, rgba(52, 211, 153, 0) 58%), #131622;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(52, 211, 153, 0.18);
+    border-color: rgba(251, 191, 36, 0.50);
+    background: radial-gradient(120% 140% at 100% 0%, rgba(251, 191, 36, 0.13) 0%, rgba(251, 191, 36, 0) 58%), #131622;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(251, 191, 36, 0.20);
   }
   .room-card[data-room="40대+"]:not(.wide):not(.cleared) {
     border-color: rgba(251, 113, 133, 0.52);
@@ -2755,7 +2757,7 @@
     color: #f0f9ff;
   }
 
-  /* ===== r35: 로비 10대~40대+ 방 카드 — 네온 기호 아이콘 박스(시안/바이올렛/민트/코랄) + 1.5px 네온 엣지·글로우 (숫자 배지 0 · UI 이모지 0) ===== */
+  /* ===== r35: 로비 10대~40대+ 방 카드 — 네온 기호 아이콘 박스(시안/바이올렛/앰버 골드/코랄 — r38 30대 앰버) + 1.5px 네온 엣지·글로우 (숫자 배지 0 · UI 이모지 0) ===== */
   .room-card[data-neon]:not(.wide) { border-width: 1.5px; }
   .room-card[data-neon="10"]:not(.wide):not(.cleared) {
     border-color: rgba(34, 211, 238, 0.62);
@@ -2774,12 +2776,12 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 20px rgba(167, 139, 250, 0.26);
   }
   .room-card[data-neon="30"]:not(.wide):not(.cleared) {
-    border-color: rgba(52, 211, 153, 0.62);
+    border-color: rgba(251, 191, 36, 0.62);
     background:
-      radial-gradient(120% 140% at 100% 0%, rgba(52, 211, 153, 0.15) 0%, rgba(52, 211, 153, 0) 58%),
-      radial-gradient(90% 110% at 0% 100%, rgba(52, 211, 153, 0.07) 0%, rgba(52, 211, 153, 0) 60%),
+      radial-gradient(120% 140% at 100% 0%, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0) 58%),
+      radial-gradient(90% 110% at 0% 100%, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0) 60%),
       #131622;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 20px rgba(52, 211, 153, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 20px rgba(251, 191, 36, 0.26);
   }
   .room-card[data-neon="40"]:not(.wide):not(.cleared) {
     border-color: rgba(251, 113, 133, 0.66);
@@ -2799,23 +2801,23 @@
   .room-ico.room-ico-neon .ico { width: 19px; height: 19px; stroke-width: 2; }
   .room-card[data-neon="10"] .room-ico-neon { color: #22d3ee; background: rgba(34, 211, 238, 0.12); box-shadow: 0 0 12px rgba(34, 211, 238, 0.42), inset 0 0 9px rgba(34, 211, 238, 0.18); }
   .room-card[data-neon="20"] .room-ico-neon { color: #a78bfa; background: rgba(167, 139, 250, 0.13); box-shadow: 0 0 12px rgba(167, 139, 250, 0.42), inset 0 0 9px rgba(167, 139, 250, 0.18); }
-  .room-card[data-neon="30"] .room-ico-neon { color: #34d399; background: rgba(52, 211, 153, 0.12); box-shadow: 0 0 12px rgba(52, 211, 153, 0.42), inset 0 0 9px rgba(52, 211, 153, 0.18); }
+  .room-card[data-neon="30"] .room-ico-neon { color: #fbbf24; background: rgba(251, 191, 36, 0.13); box-shadow: 0 0 12px rgba(251, 191, 36, 0.44), inset 0 0 9px rgba(251, 191, 36, 0.18); }
   .room-card[data-neon="40"] .room-ico-neon { color: #fb7185; background: rgba(251, 113, 133, 0.13); box-shadow: 0 0 12px rgba(251, 113, 133, 0.42), inset 0 0 9px rgba(251, 113, 133, 0.18); }
   .room-card[data-neon="10"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.90)); }
   .room-card[data-neon="20"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(167, 139, 250, 0.90)); }
-  .room-card[data-neon="30"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.90)); }
+  .room-card[data-neon="30"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.90)); }
   .room-card[data-neon="40"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(251, 113, 133, 0.90)); }
 
   /* 방 제목 — 가독성(화이트 #f8fafc) 유지 + 은은한 방 색상 네온 광채 */
   .room-card[data-neon="10"] .room-name { text-shadow: 0 0 12px rgba(34, 211, 238, 0.42); }
   .room-card[data-neon="20"] .room-name { text-shadow: 0 0 12px rgba(167, 139, 250, 0.46); }
-  .room-card[data-neon="30"] .room-name { text-shadow: 0 0 12px rgba(52, 211, 153, 0.42); }
+  .room-card[data-neon="30"] .room-name { text-shadow: 0 0 12px rgba(251, 191, 36, 0.42); }
   .room-card[data-neon="40"] .room-name { text-shadow: 0 0 12px rgba(251, 113, 133, 0.46); }
 
   /* N장 → pill — 같은 방 색상의 미세 네온 테두리·글로우 */
   .room-card[data-neon="10"]:not(.cleared) .room-cnt { color: #a5f3fc; background: rgba(34, 211, 238, 0.10); border-color: rgba(34, 211, 238, 0.50); box-shadow: 0 0 10px rgba(34, 211, 238, 0.28); }
   .room-card[data-neon="20"]:not(.cleared) .room-cnt { color: #ddd6fe; background: rgba(167, 139, 250, 0.11); border-color: rgba(167, 139, 250, 0.52); box-shadow: 0 0 10px rgba(167, 139, 250, 0.28); }
-  .room-card[data-neon="30"]:not(.cleared) .room-cnt { color: #a7f3d0; background: rgba(52, 211, 153, 0.10); border-color: rgba(52, 211, 153, 0.50); box-shadow: 0 0 10px rgba(52, 211, 153, 0.28); }
+  .room-card[data-neon="30"]:not(.cleared) .room-cnt { color: #fde68a; background: rgba(251, 191, 36, 0.11); border-color: rgba(251, 191, 36, 0.52); box-shadow: 0 0 10px rgba(251, 191, 36, 0.28); }
   .room-card[data-neon="40"]:not(.cleared) .room-cnt { color: #fecdd3; background: rgba(251, 113, 133, 0.11); border-color: rgba(251, 113, 133, 0.52); box-shadow: 0 0 10px rgba(251, 113, 133, 0.28); }
   .room-card[data-neon]:not(.cleared) .room-cnt .ico { color: inherit; }
 
@@ -2823,11 +2825,11 @@
   .ac-chip .ac-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; }
   .ac-chip[data-ac-neon="10"] .ac-dot { background: #22d3ee; box-shadow: 0 0 6px rgba(34, 211, 238, 0.85); }
   .ac-chip[data-ac-neon="20"] .ac-dot { background: #a78bfa; box-shadow: 0 0 6px rgba(167, 139, 250, 0.85); }
-  .ac-chip[data-ac-neon="30"] .ac-dot { background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.85); }
+  .ac-chip[data-ac-neon="30"] .ac-dot { background: #fbbf24; box-shadow: 0 0 6px rgba(251, 191, 36, 0.85); }
   .ac-chip[data-ac-neon="40"] .ac-dot { background: #fb7185; box-shadow: 0 0 6px rgba(251, 113, 133, 0.85); }
   .ac-chip[data-ac-neon="10"]:not(.done) { border-color: rgba(34, 211, 238, 0.44); background: rgba(34, 211, 238, 0.07); color: #a5f3fc; }
   .ac-chip[data-ac-neon="20"]:not(.done) { border-color: rgba(167, 139, 250, 0.46); background: rgba(167, 139, 250, 0.08); color: #ddd6fe; }
-  .ac-chip[data-ac-neon="30"]:not(.done) { border-color: rgba(52, 211, 153, 0.44); background: rgba(52, 211, 153, 0.07); color: #a7f3d0; }
+  .ac-chip[data-ac-neon="30"]:not(.done) { border-color: rgba(251, 191, 36, 0.46); background: rgba(251, 191, 36, 0.08); color: #fde68a; }
   .ac-chip[data-ac-neon="40"]:not(.done) { border-color: rgba(251, 113, 133, 0.46); background: rgba(251, 113, 133, 0.08); color: #fecdd3; }
 
   /* =====================================================================================
@@ -3145,6 +3147,47 @@
   .hold-bar .hb-go:disabled { opacity: 0.5; }
   .hold-bar .hb-restore { color: #cbd5e1; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); }
   .hold-bar .hb-restore:active { transform: scale(0.96); }
+  /* ===== r38: 토스트 1줄 정리 — left:50% 고정 요소가 가용폭(50vw)에 갇혀 마지막 '요' 한 글자가 2줄로 내려가던 문제 수정 ===== */
+  .toast {
+    width: max-content;
+    max-width: calc(100vw - 28px);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .toast.toast-above { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.24); }
+
+  /* r38: 로비는 스크롤되는 column flex 컨테이너 — 자식이 기본 flex-shrink:1 로 눌려(완료 미션 바 24px 로 찌그러짐) 넘치던 문제 방지 */
+  .lobby > * { flex-shrink: 0; }
+  /* ===== r38: 오늘의 미션 2단계 — 5/5(+5 코인) 후 같은 바가 '오늘의 10문제'(5/10~10/10 · +3 코인)로 전환 · 10/10 '오늘 미션 올클리어!' ===== */
+  .daily-mini .daily-rew { color: var(--amber-ink); font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .daily-mini[data-stage="2"] { border-color: rgba(167, 139, 250, 0.42); background: linear-gradient(135deg, rgba(34, 211, 238, 0.10) 0%, #131622 48%, rgba(167, 139, 250, 0.16) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 20px rgba(167, 139, 250, 0.16); }
+  .daily-mini[data-stage="2"] b { color: #a5f3fc; }
+  .daily-mini[data-stage="2"] .daily-rew { color: #fde68a; }
+  .daily-mini[data-stage="2"] .daily-fill { background: linear-gradient(90deg, #22d3ee 0%, #a78bfa 55%, #f472b6 100%); box-shadow: 0 0 10px rgba(167, 139, 250, 0.60), 0 0 18px rgba(244, 114, 182, 0.30); }
+  .daily-mini.done .daily-pips.d10 { gap: 3px; }
+  .daily-mini.done .daily-pips.d10 .daily-pip { width: 6px; height: 6px; }
+  .rp-badge.daily10 { background: rgba(167, 139, 250, 0.16); color: #e9d5ff; border: 1px solid rgba(167, 139, 250, 0.50); box-shadow: 0 0 16px rgba(167, 139, 250, 0.22); }
+
+  /* ===== r38: 스와이프 도장 — 뷰포트 기준 고정(translateX(var(--stx)) = -50% + 방향 오프셋 - dx) · slam 키프레임도 같은 위치 유지 ===== */
+  .stamp.yes.slam { animation-name: stampSlamYesC; }
+  .stamp.no.slam  { animation-name: stampSlamNoC; }
+  @keyframes stampSlamYesC {
+    0% { transform: translateX(var(--stx, calc(-50% + 56px))) rotate(14deg) scale(2.15); opacity: 0; }
+    50% { transform: translateX(var(--stx, calc(-50% + 56px))) rotate(14deg) scale(0.9); opacity: 1; }
+    72% { transform: translateX(var(--stx, calc(-50% + 56px))) rotate(14deg) scale(1.12); opacity: 1; }
+    100% { transform: translateX(var(--stx, calc(-50% + 56px))) rotate(14deg) scale(1); opacity: 1; }
+  }
+  @keyframes stampSlamNoC {
+    0% { transform: translateX(var(--stx, calc(-50% - 56px))) rotate(-14deg) scale(2.15); opacity: 0; }
+    50% { transform: translateX(var(--stx, calc(-50% - 56px))) rotate(-14deg) scale(0.9); opacity: 1; }
+    72% { transform: translateX(var(--stx, calc(-50% - 56px))) rotate(-14deg) scale(1.12); opacity: 1; }
+    100% { transform: translateX(var(--stx, calc(-50% - 56px))) rotate(-14deg) scale(1); opacity: 1; }
+  }
+  /* r38: 스와이프 중 방향에 맞는 하단 버튼(NO 왼쪽 · YES 오른쪽)이 커지며 켜진다 — 방향 이중 확인 */
+  #btnNo.sw-armed { transform: scale(1.14); border-color: #fda4af; box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.30), 0 0 26px rgba(251, 113, 133, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.20); }
+  #btnYes.sw-armed { transform: scale(1.14); border-color: #6ee7b7; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.30), 0 0 26px rgba(52, 211, 153, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.20); }
+  @media (prefers-reduced-motion: reduce) { #btnNo.sw-armed, #btnYes.sw-armed { transform: none; } }
 </style>
 </head>
 <body>
@@ -4170,6 +4213,32 @@
   if (typeof meta.allCatClaimed !== "boolean") meta.allCatClaimed = false; // r17 주제 5/5 올클리어 보상 1회 지급
   if (["default", "popular", "close"].indexOf(meta.feedSort) < 0) meta.feedSort = "default"; // r18 피드 정렬 선택 기억
   if (typeof meta.coinsEarned !== "number") meta.coinsEarned = Math.max(0, Number(meta.coins) || 0); // r19 누적 적립 코인(전설의 코인왕)
+  if (typeof meta.dailyDone !== "number" || !isFinite(meta.dailyDone) || meta.dailyDone < 0) meta.dailyDone = 0; // r38: 오늘의 미션 카운트 정규화
+  if (typeof meta.daily10Claimed !== "boolean") meta.daily10Claimed = false; // r38: 오늘의 10문제 2차 보너스(+3) 수령 여부 — 기존 sseuk3_meta 안(새 키 0)
+  if (typeof meta.dailyDate !== "string") meta.dailyDate = ""; // r38: 오늘의 미션 날짜 키(YYYY-MM-DD) — 기존 sseuk3_meta 안(새 키 0)
+  // ===== r38: 오늘의 미션 2단계 — 오늘의 5문제(+5) → 오늘의 10문제(+3) · 날짜가 바뀌면 같은 meta 안에서 자동 리셋 =====
+  const DAILY_STAGE1 = 5, DAILY_STAGE1_PAY = 5;   // 오늘의 5문제: +5 코인
+  const DAILY_STAGE2 = 10, DAILY_STAGE2_PAY = 3;  // 오늘의 10문제: 2차 +3 코인
+  function dailyDateKey(d = new Date()) {
+    const p2d = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p2d(d.getMonth() + 1)}-${p2d(d.getDate())}`;
+  }
+  function checkDailyReset() {
+    const today = dailyDateKey();
+    if (!meta.dailyDate) { // r38 이전 저장값 이관: 오늘 날짜만 기록하고 오늘 진행은 그대로 유지
+      meta.dailyDate = today;
+      if (meta.dailyDone >= DAILY_STAGE2 && meta.dailyClaimed) meta.daily10Claimed = true; // 이미 10표 이상 진행한 레거시 상태는 10/10 완료로 처리(소급 지급 없음)
+      sv(LS_M, meta);
+      return false;
+    }
+    if (meta.dailyDate !== today) { // 날짜가 바뀌면 5문제·10문제·보너스 플래그를 모두 초기화
+      meta.dailyDate = today; meta.dailyDone = 0; meta.dailyClaimed = false; meta.daily10Claimed = false;
+      sv(LS_M, meta);
+      return true;
+    }
+    return false;
+  }
+  checkDailyReset();
   let shop = ld(LS_S, { skins: ["default"], eqSkin: "default", avatars: ["smile"], eqAvatar: "smile", frames: ["default"], eqFrame: "default", stamps: ["rect"], eqStamp: "rect" });
   // r28: 기존 저장값(이모지 아바타 id · 내 글 icon)을 커스텀 벡터 아바타 키로 자동 이관 (새 localStorage 키 0)
   {
@@ -4674,7 +4743,7 @@
   }
   // 4개 나이대 방 올클리어 챌린지: 원래 카드가 있는 방 기준, 남은 카드 0장이면 완주
   const AGE_ROOMS = ["10대", "20대", "30대", "40대+"];
-  const AGE_NEON = { "10대": "10", "20대": "20", "30대": "30", "40대+": "40" }; // r35: 나이대별 네온 코드(시안/바이올렛/민트/코랄)
+  const AGE_NEON = { "10대": "10", "20대": "20", "30대": "30", "40대+": "40" }; // r35: 나이대별 네온 코드(시안/바이올렛/앰버 골드/코랄)
   function ageRoomStatus() {
     return AGE_ROOMS.map(id => {
       const scoped = getScopeCards(id, "전체").length;
@@ -4734,8 +4803,19 @@
     return { ...base, votedN: votedCards.length, yesN, noN, yesPct, topCat, topCatN, majPct, unlocked, titleTotal: TITLE_DEFS.length };
   }
 
+  // ===== r38: 실행취소 스낵바(#qvUndoBar)가 떠 있으면 토스트를 그 위로 안전하게 띄워 겹침 0px =====
+  const QV_UNDO_BOTTOM = 124; // .qv-undo bottom(px, + env(safe-area-inset-bottom))
+  function placeToastAboveSnackbar(bar) {
+    const el = document.getElementById("toast"); if (!el) return;
+    if (bar && bar.classList.contains("on")) {
+      el.style.bottom = `calc(${QV_UNDO_BOTTOM + bar.offsetHeight + 12}px + env(safe-area-inset-bottom))`;
+      el.classList.add("toast-above");
+    } else { el.style.bottom = ""; el.classList.remove("toast-above"); }
+  }
   function toast(msg) {
-    const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("on");
+    const el = document.getElementById("toast"); el.textContent = msg;
+    placeToastAboveSnackbar(document.getElementById("qvUndoBar")); // r38: 스낵바가 떠 있으면 그 위로(겹침 0)
+    el.classList.add("on");
     clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), 1700);
   }
 
@@ -4807,26 +4887,37 @@
       setTimeout(() => toast("전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금"), 80);
     }
     const catClaimed = !!meta.allCatClaimed;
-    const d = Math.min(5, meta.dailyDone);
-    const dailyDone = !!meta.dailyClaimed || d >= 5;
-    const pips = Array.from({ length: 5 }, (_, i) => `<i class="daily-pip ${i < d ? "on" : ""}"></i>`).join("");
+    // r38: 오늘의 미션 2단계 — 5/5(+5 코인) 후 같은 바가 '오늘의 10문제'(5/10~10/10 · +3 코인)로 전환 · 10/10 '오늘 미션 올클리어!'
+    checkDailyReset(); // 자정을 넘겨 앱을 켜 둔 경우에도 새 날짜로 리셋
+    const d5 = Math.min(5, meta.dailyDone || 0), d10 = Math.min(10, meta.dailyDone || 0);
+    const dailyStage1 = !!meta.dailyClaimed || d5 >= 5;
+    const dailyStage3 = !!meta.daily10Claimed || d10 >= 10;
+    const pips5 = Array.from({ length: 5 }, (_, i) => `<i class="daily-pip ${i < d5 ? "on" : ""}"></i>`).join("");
+    const pips10 = Array.from({ length: 10 }, (_, i) => `<i class="daily-pip ${i < d10 ? "on" : ""}"></i>`).join("");
+    const dailyHTML = dailyStage3
+      ? `<div class="daily-mini done" id="dailyMini" data-done="1" data-stage="3" data-count="${d10}">
+            <span>오늘 미션 <b>올클리어!</b></span>
+            <span class="daily-pips d10" aria-hidden="true">${pips10}</span>
+            <div class="daily-track"><div class="daily-fill" style="width:100%"></div></div>
+            <span class="daily-done-txt">${ico("check")}완료</span>
+          </div>`
+      : dailyStage1
+      ? `<div class="daily-mini" id="dailyMini" data-done="0" data-stage="2" data-count="${d10}">
+            <span>오늘의 10문제 <b>${d10}/10</b></span>
+            <div class="daily-track"><div class="daily-fill" style="width:${d10 * 10}%"></div></div>
+            <span class="daily-rew">+3 코인</span>
+          </div>`
+      : `<div class="daily-mini" id="dailyMini" data-done="0" data-stage="1" data-count="${d5}">
+            <span>오늘의 5문제 <b>${d5}/5</b></span>
+            <div class="daily-track"><div class="daily-fill" style="width:${d5 * 20}%"></div></div>
+            <span class="daily-rew">+5 코인</span>
+          </div>`;
     document.getElementById("lobbyBody").innerHTML = `
       <div class="lobby-hero">
         <h1 class="lobby-h">어느 방에서 볼까요?</h1>
         <p class="lobby-s">방을 고르면 질문 카드가 이어져요 · 광고 없는 1초 스와이프</p>
       </div>
-      ${dailyDone
-        ? `<div class="daily-mini done" id="dailyMini" data-done="1">
-            <span>오늘의 5문제 <b>완주</b></span>
-            <span class="daily-pips" aria-hidden="true">${pips}</span>
-            <div class="daily-track"><div class="daily-fill" style="width:100%"></div></div>
-            <span class="daily-done-txt">${ico("check")}완료</span>
-          </div>`
-        : `<div class="daily-mini" id="dailyMini" data-done="0">
-            <span>오늘의 5문제 <b>${d}/5</b></span>
-            <div class="daily-track"><div class="daily-fill" style="width:${(d/5)*100}%"></div></div>
-            <span style="color:var(--amber-ink);font-weight:800;">+5 코인</span>
-          </div>`}
+      ${dailyHTML}
       <div class="ac-track ${acAll ? "complete" : ""}" id="allClearTracker" data-allclear="${acAll ? "1" : "0"}" data-claimed="${acClaimed ? "1" : "0"}" data-done="${acDone}">
         <div class="ac-head">
           <span>4방 올클리어 챌린지 <b class="ac-count">${acDone}/4</b></span>
@@ -5107,22 +5198,36 @@
   }
   function deckCenter() { const d = deckRect(); return { cx: d.left + d.width / 2, cy: d.top + d.height / 2 }; }
   const swipeFlightTf = d => `translate3d(${d * 560}px, -20px, 0) rotate(${d * 28}deg)`;
+  // ===== r38: 스와이프 도장을 뷰포트 기준으로 고정 — 카드 이동(-dx) 보정 + 진행 방향 쪽 ±56px =====
+  //  → dx>0(오른쪽으로 밀기) = 초록 YES 도장이 화면 오른쪽에 · dx<0(왼쪽으로 밀기) = 코랄 NO 도장이 화면 왼쪽에 뜨고,
+  //    카드가 아무리 멀리 이동해도 도장이 화면 밖으로 잘리지 않는다(기존 right:18px/left:18px 도장은 밀자마자 화면 밖으로 나감).
+  const SW_STAMP_OFF = 56;
+  const swTx = off => `calc(-50% ${off >= 0 ? "+" : "-"} ${Math.abs(Math.round(off))}px)`;
+  function swTouchById(list, id) { for (let i = 0; i < list.length; i++) if (list[i].identifier === id) return list[i]; return null; }
   function attachSwipe(el, card) {
     let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, drag = false, armed = false, armedSide = null;
+    let activeId = null, activeSrc = null; // r38: 한 번에 한 손가락/포인터만 추적 — 멀티터치로 sx 가 덮여 dx 부호가 뒤집히는 문제 원천 차단
     const ys = el.querySelector(".stamp.yes"), ns = el.querySelector(".stamp.no");
     const gy = document.getElementById("glowYes"), gn = document.getElementById("glowNo");
     const behind = document.querySelector("#stage .card.behind");
     const behind2 = document.querySelector("#stage .card.behind2");
+    const btnNoEl = document.getElementById("btnNo"), btnYesEl = document.getElementById("btnYes");
 
+    function setBtnArm(side) { // r38: 스와이프 방향에 맞는 하단 버튼(NO 왼쪽 · YES 오른쪽)이 커지며 켜진다
+      if (btnNoEl) btnNoEl.classList.toggle("sw-armed", side === "no");
+      if (btnYesEl) btnYesEl.classList.toggle("sw-armed", side === "yes");
+    }
     function disarm() {
-      if (!armed) return;
       armed = false; armedSide = null;
       ys.classList.remove("armed"); ns.classList.remove("armed");
+      setBtnArm(null);
     }
     function arm(side) {
-      if (armed) return;
+      if (armed && armedSide === side) return;
+      if (armed) { ys.classList.remove("armed"); ns.classList.remove("armed"); } // r38: 드래그 중 반대쪽으로 넘어가면 도장·버튼도 즉시 교체
       armed = true; armedSide = side;
       (side === "yes" ? ys : ns).classList.add("armed");
+      setBtnArm(side);
       haptic(8);
       playTick();
     }
@@ -5130,16 +5235,9 @@
       if (behind) { behind.style.transition = ""; behind.style.transform = ""; behind.style.opacity = ""; }
       if (behind2) { behind2.style.transition = ""; behind2.style.transform = ""; behind2.style.opacity = ""; }
     }
-
-    el.addEventListener("pointerdown", e => {
-      if (document.getElementById("resultPop").classList.contains("on") || e.target.closest("[data-rep]")) return;
-      drag = true; sx = e.clientX; sy = e.clientY; dx = 0; dy = 0; t0 = Date.now();
-      el.style.transition = "none"; el.classList.remove("spring-in"); try { el.setPointerCapture?.(e.pointerId); } catch (_) {}
-      if (meta.sound !== false) ensureAudio();
-    });
-    el.addEventListener("pointermove", e => {
-      if (!drag) return;
-      dx = e.clientX - sx; dy = e.clientY - sy;
+    // r38: 공용 드래그 렌더 — dx>0 = 오른쪽 = YES(초록) · dx<0 = 왼쪽 = NO(코랄)
+    function dragTo(x, y) {
+      dx = x - sx; dy = y - sy;
       el.style.transform = swipeDragTf(dx, dy);
       const p = Math.min(1, Math.abs(dx) / SWIPE_TH);
       const wantSide = dx > 0 ? "yes" : (dx < 0 ? "no" : null);
@@ -5150,10 +5248,12 @@
       const tension = Math.min(1.04, 0.82 + p * 0.3);
       const sScale = (wantSide === "yes" && armed) ? 1.18 : tension;
       const nScale = (wantSide === "no" && armed) ? 1.18 : tension;
+      const ty = swTx(SW_STAMP_OFF - dx), tn = swTx(-SW_STAMP_OFF - dx); // r38: 카드 이동 -dx 보정 → 뷰포트 고정
+      ys.style.setProperty("--stx", ty); ns.style.setProperty("--stx", tn);
       ys.style.opacity = dx > 0 ? String(Math.min(1, p * 1.08)) : "0";
-      ys.style.transform = `rotate(14deg) scale(${wantSide === "yes" ? sScale : 0.85})`; // r36 fix: YES 스탬프 = 카드 오른쪽(→) · 오른쪽 기울기
+      ys.style.transform = `translateX(${ty}) rotate(14deg) scale(${wantSide === "yes" ? sScale : 0.85})`; // r36 fix: YES 스탬프 = 오른쪽 기울기 · r38 translateX(뷰포트 고정)
       ns.style.opacity = dx < 0 ? String(Math.min(1, p * 1.08)) : "0";
-      ns.style.transform = `rotate(-14deg) scale(${wantSide === "no" ? nScale : 0.85})`; // r36 fix: NO 스탬프 = 카드 왼쪽(←) · 왼쪽 기울기
+      ns.style.transform = `translateX(${tn}) rotate(-14deg) scale(${wantSide === "no" ? nScale : 0.85})`; // r36 fix: NO 스탬프 = 왼쪽 기울기 · r38 translateX(뷰포트 고정)
       gy.style.opacity = dx > 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
       gn.style.opacity = dx < 0 ? String(Math.min(1, p * SWIPE_GLOW_K)) : "0";
       // Live scrub: the waiting cards grow & rise in real time with drag progress (0 -> 1)
@@ -5167,13 +5267,25 @@
         behind2.style.transform = `scale(${0.91 + p * 0.045}) translateY(${24 - p * 12}px)`;
         behind2.style.opacity = String(0.25 + p * 0.33);
       }
-    });
+    }
+    function springBack() {
+      el.style.transition = SWIPE_SPRING; el.style.transform = "";
+      ys.style.opacity = "0"; ns.style.opacity = "0";
+      ys.style.transform = ""; ns.style.transform = "";
+      resetBehind();
+    }
+    function begin(x, y, src, id) {
+      if (document.getElementById("resultPop").classList.contains("on")) return;
+      drag = true; activeSrc = src; activeId = id; sx = x; sy = y; dx = 0; dy = 0; t0 = Date.now();
+      el.style.transition = "none"; el.classList.remove("spring-in");
+      if (meta.sound !== false) ensureAudio();
+    }
     const end = () => {
-      if (!drag) return; drag = false;
+      if (!drag) return; drag = false; activeSrc = null; activeId = null;
       gy.style.opacity = "0"; gn.style.opacity = "0";
       disarm();
       const dt = Math.max(1, Date.now() - t0);
-      const vx = dx / dt; // flick velocity!
+      const vx = dx / dt; // flick velocity! (dx 와 같은 부호)
       if (dy < -SWIPE_UP_TH && Math.abs(dx) < 60) {
         el.style.transition = "transform 0.22s ease"; el.style.transform = "";
         ys.style.opacity = "0"; ns.style.opacity = "0";
@@ -5182,16 +5294,50 @@
         if (!votes[card.id]) passCard(card); // 위로 쓱 = 패스 (댓글은 댓글 버튼)
         return;
       }
-      if (dx > SWIPE_TH || vx > SWIPE_FLICK_V) commitVote(card, "yes", el);
-      else if (dx < -SWIPE_TH || vx < -SWIPE_FLICK_V) commitVote(card, "no", el);
-      else {
-        el.style.transition = SWIPE_SPRING; el.style.transform = "";
-        ys.style.opacity = "0"; ns.style.opacity = "0";
-        ys.style.transform = ""; ns.style.transform = "";
-        resetBehind();
-      }
+      if (dx > SWIPE_TH || vx > SWIPE_FLICK_V) commitVote(card, "yes", el); // r38: 오른쪽으로 밀면 무조건 YES
+      else if (dx < -SWIPE_TH || vx < -SWIPE_FLICK_V) commitVote(card, "no", el); // r38: 왼쪽으로 밀면 무조건 NO
+      else springBack();
     };
-    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+    // ── 마우스·펜: pointer 이벤트 (r38: 터치 포인터는 아래 touch 이벤트가 전담 → 중복 처리 0) ──
+    el.addEventListener("pointerdown", e => {
+      if (e.pointerType === "touch") return;
+      if (e.target.closest("[data-rep]")) return;
+      begin(e.clientX, e.clientY, "pointer", e.pointerId);
+      if (!drag) return;
+      try { el.setPointerCapture?.(e.pointerId); } catch (_) {}
+    });
+    el.addEventListener("pointermove", e => {
+      if (!drag || activeSrc !== "pointer" || e.pointerId !== activeId) return;
+      dragTo(e.clientX, e.clientY);
+    });
+    const pointerEnd = e => { if (drag && activeSrc === "pointer" && e.pointerId === activeId) end(); };
+    el.addEventListener("pointerup", pointerEnd); el.addEventListener("pointercancel", pointerEnd);
+    // ── 터치: Android WebView에서 pointercancel 로 끊겨도 100% 동작하도록 touch 이벤트를 직접 처리 (#resultPop 과 같은 방식) ──
+    el.addEventListener("touchstart", e => {
+      if (e.touches.length > 1) { // 두 번째 손가락이 닿으면 진행 중 드래그를 취소(방향 뒤집힘 방지)
+        if (drag && activeSrc === "touch") { drag = false; activeSrc = null; activeId = null; gy.style.opacity = "0"; gn.style.opacity = "0"; disarm(); springBack(); }
+        return;
+      }
+      if (e.target.closest("[data-rep]")) return;
+      const t = e.changedTouches[0]; if (!t) return;
+      begin(t.clientX, t.clientY, "touch", t.identifier);
+    }, { passive: true });
+    el.addEventListener("touchmove", e => {
+      if (!drag || activeSrc !== "touch") return;
+      const t = swTouchById(e.touches, activeId); if (!t) return;
+      if (e.cancelable) e.preventDefault(); // WebView 스크롤·제스처 가로채기 차단
+      dragTo(t.clientX, t.clientY);
+    }, { passive: false });
+    el.addEventListener("touchend", e => {
+      if (!drag || activeSrc !== "touch") return;
+      if (!swTouchById(e.changedTouches, activeId) && swTouchById(e.touches, activeId)) return; // 다른 손가락 lift 무시
+      end();
+    });
+    el.addEventListener("touchcancel", e => {
+      if (!drag || activeSrc !== "touch") return;
+      if (!swTouchById(e.changedTouches, activeId) && swTouchById(e.touches, activeId)) return;
+      end();
+    });
   }
 
   // ===== r37: 덱·피드 공용 연속 콤보 규칙 (5/10/15/20연속 마일스톤 · 기존 meta.streak/streakPaid/bestCombo 재사용 · 새 localStorage 키 0) =====
@@ -5234,6 +5380,7 @@
   function commitVote(card, side, el) {
     if (!card || votes[card.id]) return;
     if (isClosedPost(card)) { toast("마감된 질문이에요 · 투표할 수 없어요"); return; } // 24시간 지난 내 질문은 투표 불가
+    checkDailyReset(); // r38: 자정이 지났으면 오늘의 미션 5문제·10문제를 새로 시작
     if (!el) el = document.querySelector(`#stage .card[data-id="${card.id}"]`);
     const prevBest = meta.bestCombo || 0;
     combo += 1; if (combo > bestCombo) bestCombo = combo;
@@ -5281,6 +5428,9 @@
     meta.coinsEarned = (meta.coinsEarned || 0) + 1; // r19 누적 적립 코인
     let bonus = false;
     if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; meta.dailyClaimed = true; bonus = true; }
+    // r38: 오늘의 10문제 2차 보너스 — 10/10 이면 하루 1회 +3 코인 (같은 meta.dailyDone 재사용 · daily10Claimed 로 1회만)
+    let bonus10 = false;
+    if (meta.dailyDone >= DAILY_STAGE2 && !meta.daily10Claimed) { meta.coins += DAILY_STAGE2_PAY; meta.coinsEarned = (meta.coinsEarned || 0) + DAILY_STAGE2_PAY; meta.daily10Claimed = true; bonus10 = true; }
     // 4방 올클리어 챌린지: 4개 나이대 방이 모두 완주되면 1회만 +5 코인 + 올라운더 칭호(되돌리기·재입장·다시보기 재수급 차단)
     let allClearPay = 0;
     if (!meta.allClearClaimed && isAllClear()) { meta.allClearClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; allClearPay = 5; }
@@ -5288,7 +5438,7 @@
     let catClearPay = 0;
     if (!meta.allCatClaimed && isCatAllClear()) { meta.allCatClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; catClearPay = 5; }
     if (allClearPay || catClearPay) goldBurst(cx, cy, true);
-    else if (bonus && !comboBonus) goldBurst(cx, cy, false);
+    else if ((bonus || bonus10) && !comboBonus) goldBurst(cx, cy, false);
     if (comboBonus) {
       roomBestBonus = milestone; roomBonusBest[roomKey()] = milestone;
       meta.streakPaid = Math.max(meta.streakPaid || 0, milestone); // r37: 공용 연속 지급 이력 동기화(피드와 중복 지급 차단)
@@ -5307,7 +5457,7 @@
     if (allClearPay) toast(`4방 올클리어 +5 코인 · [올라운더] 칭호 해금`);
     if (catClearPay) toast(`전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금`);
     // r23: 결과 화면 등장 대기 400ms → 540ms (비행 720ms·중앙 이펙트가 확실히 보이는 템포)
-    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay), 540);
+    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay, bonus10), 540);
   }
 
   // r32: 피드 퀵 투표 — 카드에서 1탭으로 투표(코인·오늘의 5문제·올클리어·칭호 조건 일괄 반영) → 카드만 바로 결과 바 + 내 픽 배지로 전환
@@ -5335,6 +5485,7 @@
     if (qvUndo && qvUndo.timer) clearTimeout(qvUndo.timer);
     const bar = document.getElementById("qvUndoBar");
     if (bar) bar.classList.remove("on");
+    placeToastAboveSnackbar(null); // r38: 스낵바가 닫히면 토스트 위치를 기본(bottom 76px)으로 복원
     qvUndo = null;
   }
   function showQvUndoBar(card, side, comboPay = 0) {
@@ -5347,6 +5498,7 @@
     bar.dataset.qid = card.id; bar.dataset.side = side;
     bar.classList.remove("on"); void bar.offsetWidth; // r35: 카운트다운 진행 바 애니메이션을 매번 처음부터 다시 시작
     bar.classList.add("on");
+    placeToastAboveSnackbar(bar); // r38: 먼저 뜬 토스트가 있으면 스낵바 위로 이동(겹침 0)
     clearTimeout(qvUndo.timer);
     qvUndo.timer = setTimeout(closeQvUndo, QV_UNDO_MS);
   }
@@ -5384,6 +5536,7 @@
     if (!card || (side !== "yes" && side !== "no")) return;
     if (votes[card.id]) return; // 이미 투표한 카드
     if (isOwnPost(card) || isClosedPost(card)) return; // 마감 전 본인 질문·마감된 질문은 퀵 투표 제외(기존 정책 유지)
+    checkDailyReset(); // r38: 자정이 지났으면 오늘의 미션 5문제·10문제를 새로 시작
     closeQvUndo(); // r35: 다른 카드를 퀵 투표하면 이전 스낵바의 타이머까지 깔끔히 교체
     const btn = [...document.querySelectorAll("#hotCards .qv-btn[data-qid]")].find(x => x.dataset.qid === card.id && x.dataset.qv === side);
     const rc = btn ? btn.getBoundingClientRect() : null;
@@ -5411,18 +5564,22 @@
     meta.coinsEarned = (meta.coinsEarned || 0) + 1;
     let bonus = false;
     if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; meta.dailyClaimed = true; bonus = true; }
+    // r38: 오늘의 10문제 2차 보너스 — 10/10 이면 하루 1회 +3 코인 (로비·방·피드 어디서 투표해도 같은 dailyDone 으로 카운트)
+    let bonus10 = false;
+    if (meta.dailyDone >= DAILY_STAGE2 && !meta.daily10Claimed) { meta.coins += DAILY_STAGE2_PAY; meta.coinsEarned = (meta.coinsEarned || 0) + DAILY_STAGE2_PAY; meta.daily10Claimed = true; bonus10 = true; }
     let allClearPay = 0;
     if (!meta.allClearClaimed && isAllClear()) { meta.allClearClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; allClearPay = 5; }
     let catClearPay = 0;
     if (!meta.allCatClaimed && isCatAllClear()) { meta.allCatClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; catClearPay = 5; }
     if (comboBonus) { meta.streakPaid = Math.max(meta.streakPaid || 0, stPay.milestone); meta.coins += comboPay; meta.coinsEarned = (meta.coinsEarned || 0) + comboPay; meta.comboBonus = (meta.comboBonus || 0) + 1; }
     if (cx != null && (allClearPay || catClearPay)) goldBurst(cx, cy, true);
-    else if (cx != null && bonus && !comboBonus) goldBurst(cx, cy, false);
+    else if (cx != null && (bonus || bonus10) && !comboBonus) goldBurst(cx, cy, false);
     sv(LS_V, votes); sv(LS_M, meta); updateHeader();
     const gotAnswerKing = Object.keys(votes).length === 5;
     const pickLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
     let tmsg = allClearPay ? "4방 올클리어 +5 코인 · [올라운더] 칭호 해금"
       : catClearPay ? "전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금"
+      : bonus10 ? (gotAnswerKing ? "오늘 미션 올클리어! +3 코인 · [열혈 답변왕] 칭호 해금" : "오늘 미션 올클리어! · 보너스 +3 코인")
       : (bonus && gotAnswerKing) ? "오늘의 5문제 +5 코인 · [열혈 답변왕] 칭호 해금"
       : bonus ? "오늘의 5문제 보너스 +5 코인"
       : gotAnswerKing ? "[열혈 답변왕] 칭호 해금"
@@ -5430,7 +5587,7 @@
     if (comboBonus) { // r37: 콤보 보너스 토스트 — 덱과 같은 문구 결
       const head = streakHead(combo);
       const unlock = emperorUnlock ? " · [콤보 황제] 칭호 해금" : (titleUnlock ? " · [콤보 장인] 칭호 해금" : "");
-      tmsg = (allClearPay || catClearPay || bonus || gotAnswerKing) ? `${head} +${comboPay} 코인${unlock} · ${tmsg}` : `${head} +${comboPay} 코인${unlock} · ${pickLbl} · 내 픽`;
+      tmsg = (allClearPay || catClearPay || bonus || bonus10 || gotAnswerKing) ? `${head} +${comboPay} 코인${unlock} · ${tmsg}` : `${head} +${comboPay} 코인${unlock} · ${pickLbl} · 내 픽`;
     }
     toast(tmsg);
     // 카드 즉시 교체 + 결과 바·내 픽 배지 부드럽게 등장
@@ -5454,7 +5611,7 @@
     showQvUndoBar(card, side, comboPay);
   }
 
-  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0) {
+  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0, bonus10 = 0) {
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
     const myPct = side === "yes" ? yesPct : noPct;
@@ -5512,9 +5669,12 @@
     }
     const db = document.getElementById("rpDailyBadge");
     if (db) {
-      db.style.display = bonus ? "inline-block" : "none";
+      const showDaily = bonus || bonus10; // r38: 5/5 완주(+5) · 10/10 올클리어(+3) 배지
+      db.style.display = showDaily ? "inline-block" : "none";
+      db.className = "rp-badge dailywon" + (bonus10 ? " daily10" : "");
+      db.textContent = bonus10 ? "오늘 미션 올클리어 +3코인" : "오늘의 5문제 완주 +5코인";
       db.classList.remove("pop");
-      if (bonus) { void db.offsetWidth; db.classList.add("pop"); }
+      if (showDaily) { void db.offsetWidth; db.classList.add("pop"); }
     }
     const ab = document.getElementById("rpAllClearBadge");
     if (ab) {
@@ -5542,7 +5702,8 @@
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
     rpSyncNoscroll(); // r24: 한 화면이면 .rp-noscroll(touch-action: none) 부착, 스크롤 필요하면 pan-y 유지
-    if (bonus && !allClearPay && !catClearPay) toast("오늘의 5문제 완주 · 보너스 +5 코인");
+    if (bonus10 && !allClearPay && !catClearPay) toast("오늘 미션 올클리어! · 보너스 +3 코인"); // r38: 10/10 2차 보너스
+    else if (bonus && !allClearPay && !catClearPay) toast("오늘의 5문제 완주 · 보너스 +5 코인");
   }
   const hideResult = () => {
     clearTimeout(rpSnapTimer);
