@@ -3561,6 +3561,62 @@
   @media (prefers-reduced-motion: reduce) {
     .topic-prog-fill, .sft { transition: none; }
   }
+
+  /* ===== r45: (1) 주제별 5색 네온 배지 — 덱 카드 상단 태그·피드 카드 카테고리 연동 + 로비 완주 임박(20~23/24) 진행 바 펄스 (2) 피드 콤보 배지 탭 → 콤보 보너스 안내 미니 시트 ===== */
+  /* (1) 주제 5색 공용 배지 — 로비 CAT_TOPIC 색 토큰 그대로(소비 lime · 카톡/연애 orchid · 직장 blue · 인간관계 orange · 일상 mint) */
+  .cat-badge {
+    display: inline-flex; align-items: center; gap: 3px; flex: 0 1 auto; min-width: 0;
+    padding: 0 7px 0 5px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.46);
+    background: rgba(148, 163, 184, 0.12); color: #e2e8f0;
+    font-size: 9.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.55;
+    white-space: nowrap; vertical-align: middle;
+  }
+  .cat-badge .ico { width: 10px; height: 10px; flex: 0 0 auto; stroke-width: 2.2; }
+  .cat-badge[data-neon="lime"] { color: #d9f99d; border-color: rgba(163, 230, 53, 0.62); background: rgba(163, 230, 53, 0.13); box-shadow: 0 0 10px rgba(163, 230, 53, 0.26); }
+  .cat-badge[data-neon="orchid"] { color: #f5d0fe; border-color: rgba(232, 121, 249, 0.62); background: rgba(232, 121, 249, 0.14); box-shadow: 0 0 10px rgba(232, 121, 249, 0.28); }
+  .cat-badge[data-neon="blue"] { color: #bfdbfe; border-color: rgba(96, 165, 250, 0.64); background: rgba(96, 165, 250, 0.14); box-shadow: 0 0 10px rgba(59, 130, 246, 0.28); }
+  .cat-badge[data-neon="orange"] { color: #fed7aa; border-color: rgba(251, 146, 60, 0.62); background: rgba(251, 146, 60, 0.14); box-shadow: 0 0 10px rgba(249, 115, 22, 0.26); }
+  .cat-badge[data-neon="mint"] { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.60); background: rgba(52, 211, 153, 0.13); box-shadow: 0 0 10px rgba(52, 211, 153, 0.24); }
+  .atime { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .atime .atime-age { flex: 0 0 auto; white-space: nowrap; }
+  .fhead .fmeta { display: inline-flex; align-items: center; gap: 5px; min-width: 0; flex: 0 1 auto; justify-content: flex-end; }
+  .fhead .fmeta-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* 로비 주제별 카드 완주 임박(20~23/24) 진행 바 호흡 펄스 — 24/24 완주(cleared)는 기존 에메랄드 고정 */
+  .topic-card.is-soon .topic-prog-fill { animation: topicSoonPulse 1.5s ease-in-out infinite; }
+  .topic-card.is-soon .topic-prog-txt { color: #f8fafc; }
+  @keyframes topicSoonPulse { 0%, 100% { opacity: 0.72; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.6); } }
+  /* (2) 피드 콤보 배지 버튼형(탭 → 콤보 보너스 안내) + 미니 시트 */
+  button.feed-streak { font-family: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button.feed-streak:active { transform: scale(0.96); }
+  button.feed-streak .fs-chew { display: inline-flex; align-items: center; }
+  button.feed-streak .fs-chew .ico { width: 10px; height: 10px; opacity: 0.8; margin-left: 1px; }
+  .combo-info-sheet .sh-t { display: inline-flex; align-items: center; gap: 6px; }
+  .combo-info-sheet .sh-t .ico { width: 16px; height: 16px; color: #fbbf24; flex: 0 0 auto; }
+  .combo-body { display: flex; flex-direction: column; gap: 10px; }
+  .ci-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .ci-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); text-align: center; }
+  .ci-stat b { font-size: 19px; font-weight: 900; color: #f8fafc; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .ci-stat span { font-size: 10px; font-weight: 800; color: #cbd5e1; white-space: nowrap; }
+  .ci-next { display: flex; align-items: center; gap: 6px; padding: 9px 11px; border-radius: 13px; border: 1px solid rgba(34, 211, 238, 0.62); background: rgba(34, 211, 238, 0.12); color: #cffafe; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; word-break: keep-all; line-height: 1.4; }
+  .ci-next .ico { width: 14px; height: 14px; flex: 0 0 auto; }
+  .ci-next b { font-weight: 900; color: #ffffff; }
+  .ci-next.t10 { border-color: rgba(167, 139, 250, 0.66); background: rgba(167, 139, 250, 0.14); color: #ede9fe; }
+  .ci-next.t15 { border-color: rgba(251, 191, 36, 0.64); background: rgba(251, 146, 60, 0.14); color: #fde68a; }
+  .ci-next.t20 { border-color: rgba(251, 191, 36, 0.74); background: linear-gradient(110deg, rgba(34, 211, 238, 0.18) 0%, rgba(167, 139, 250, 0.20) 50%, rgba(251, 191, 36, 0.24) 100%); color: #fef3c7; }
+  .ci-list { display: flex; flex-direction: column; gap: 6px; }
+  .ci-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .ci-m { color: #f1f5f9; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .ci-pay { color: #fde68a; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ci-st { justify-self: end; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.42); color: #cbd5e1; background: rgba(148, 163, 184, 0.10); white-space: nowrap; }
+  .ci-row.is-paid { border-color: rgba(52, 211, 153, 0.40); background: rgba(52, 211, 153, 0.08); }
+  .ci-row.is-paid .ci-st { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.50); background: rgba(52, 211, 153, 0.14); }
+  .ci-row.is-active { border-color: rgba(34, 211, 238, 0.62); background: rgba(34, 211, 238, 0.10); box-shadow: 0 0 14px rgba(34, 211, 238, 0.22); }
+  .ci-row.is-active .ci-st { color: #a5f3fc; border-color: rgba(34, 211, 238, 0.60); background: rgba(34, 211, 238, 0.16); }
+  .ci-note { margin: 0; font-size: 10.5px; font-weight: 700; color: #9aa5b8; line-height: 1.5; word-break: keep-all; }
+  @media (prefers-reduced-motion: reduce) {
+    .topic-card.is-soon .topic-prog-fill { animation: none; }
+    button.feed-streak:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -3808,6 +3864,16 @@
     <div class="sh-head"><h2 class="sh-t" id="finalTitle"><span class="ic" data-ico="bar-chart"></span>마감 결과</h2><button class="icon-btn" id="closeFinal" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
     <div class="final-body" id="finalBody"></div>
     <button class="btn-sub" id="finalCloseBtn" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- r45: 피드 콤보 배지 탭 → 콤보 보너스 안내 미니 시트 -->
+<div class="backdrop" id="comboInfoSheet" aria-hidden="true">
+  <div class="sheet combo-info-sheet" role="dialog" aria-modal="true" aria-labelledby="comboSheetTitle">
+    <div class="grab"></div>
+    <div class="sh-head"><h2 class="sh-t" id="comboSheetTitle"><span class="ic" data-ico="flame"></span>콤보 보너스 안내</h2><button class="icon-btn" id="closeComboInfo" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <div class="combo-body" id="comboInfoBody"></div>
+    <button class="btn-sub" id="comboInfoCloseBtn" type="button">닫기</button>
   </div>
 </div>
 
@@ -4534,6 +4600,12 @@
   }
   const CAT_ICON = { "소비": "bag", "카톡/연애": "heart", "직장": "briefcase", "인간관계": "users", "일상": "coffee" };
   const catIcon = c => (CAT_ICON[c] ? ico(CAT_ICON[c]) : "");
+  // r45: 주제 5색 네온 배지 — 로비 CAT_TOPIC 색 토큰을 덱 카드 상단 태그·피드 카드 카테고리에 그대로 연동(소비 lime · 카톡/연애 orchid · 직장 blue · 인간관계 orange · 일상 mint)
+  function catBadge(cat) {
+    const tm = CAT_TOPIC[cat];
+    if (!tm) return esc(cat || "");
+    return `<span class="cat-badge" data-neon="${tm.neon}">${catIcon(cat)}<span>${esc(cat)}</span></span>`;
+  }
   // r43: 로비 '주제별 바로 입장' 네온 카드 메타 — 주제별 고유 색·1줄 키워드 부제 (5번째 일상은 와이드 카드)
   const CAT_TOPIC = {
     "소비": { neon: "lime", desc: "가성비 · 지름신 · 지갑" },
@@ -5654,8 +5726,9 @@
           const cleared = scoped > 0 && n === 0;
           const doneN = scopedCards.filter(x => !!votes[x.id]).length; // r44: 주제별 완주 진행(투표한 카드 수)
           const progPct = scoped ? Math.round((doneN / scoped) * 100) : 0;
+          const soon = !cleared && scoped > 0 && doneN >= scoped - 4 && doneN < scoped; // r45: 완주 임박(20~23/24) 진행 바 호흡 펄스
           const tm = CAT_TOPIC[c] || { neon: "cyan", desc: "" };
-          return `<button class="topic-card${ci === 4 ? " wide" : ""}${cleared ? " cleared" : ""}" data-catroom="${c}" data-neon="${tm.neon}" data-cleared="${cleared ? "1" : "0"}" type="button" aria-label="${c}${cleared ? " 완주" : ` ${n}장 남음`}">
+          return `<button class="topic-card${ci === 4 ? " wide" : ""}${cleared ? " cleared" : ""}${soon ? " is-soon" : ""}" data-catroom="${c}" data-neon="${tm.neon}" data-cleared="${cleared ? "1" : "0"}" data-soon="${soon ? "1" : "0"}" type="button" aria-label="${c}${cleared ? " 완주" : ` ${n}장 남음`}">
             <span class="topic-top"><span class="topic-ico" aria-hidden="true">${catIcon(c)}</span>${cleared ? `<span class="topic-cnt topic-stamp">${ico("check")}완주</span>` : `<span class="topic-cnt">${n}장 ${ico("arrow-right")}</span>`}</span>
             <span class="topic-txt"><span class="topic-name">${c}</span><span class="topic-desc">${esc(tm.desc)}</span></span><span class="topic-prog" data-done="${doneN}" data-total="${scoped}" data-pct="${progPct}"><span class="topic-prog-track" aria-hidden="true"><span class="topic-prog-fill" style="width:${progPct}%"></span></span><span class="topic-prog-txt">${doneN}/${scoped}</span></span>
           </button>`;
@@ -5704,7 +5777,7 @@
             <div class="avatar av-${avKey} ${fr}">${avatarSVG(avKey)}</div>
             <div>
               <div class="aname-row"><span class="aname">${esc(c.author || "익명")}</span>${ut ? `<span class="utitle">${esc(ut)}</span>` : ""}</div>
-              <div class="atime">${esc(c.age || "전연령")} · ${esc(c.cat)}</div>
+              <div class="atime"><span class="atime-age">${esc(c.age || "전연령")} ·</span> ${catBadge(c.cat)}</div>
               ${isOwnPost(c) ? `<div class="pttl ${isClosedPost(c) ? "closed" : ""}">${isClosedPost(c) ? ico("lock") + "마감됨" : ico("clock") + `진행 중 · <span data-ttl-id="${esc(c.id)}">남은 시간 ${remainText(c)}</span>`}</div>` : ""}
             </div>
           </div>
@@ -6121,6 +6194,51 @@
     return { next, pay, tariff, tier, paid: already, state: already ? "paid" : "next",
       label: `${next}연속에서 +${tariff} 코인`, aria: `${next}연속 보너스 +${tariff} 코인${already ? " · 이미 수령함" : ""}` };
   }
+  // ===== r45: 피드 콤보 배지 탭 → '콤보 보너스 안내' 미니 시트 — streakPayRule 실제 지급 규칙과 100% 일치 =====
+  //  · 다음 실제 보상 마일스톤: n 다음 5단위부터 시작해 이미 받은 구간(streakPaid) 건너뜀(되돌리기 뒤에도 재지급 구간으로 안내하지 않음)
+  function comboNextReward(n, paidBefore) {
+    const paid = Math.max(0, Number(paidBefore) || 0);
+    let next = (Math.floor(n / 5) + 1) * 5;
+    while (next <= paid) next += 5;
+    return next;
+  }
+  function comboInfoRows(n, paidBefore) {
+    const paid = Math.max(0, Number(paidBefore) || 0);
+    const next = comboNextReward(n, paid);
+    return [5, 10, 15, 20].map(m => {
+      const tariff = streakPayRule(m, -1).pay;
+      const state = m <= paid ? "paid" : (m === next ? "active" : "todo");
+      return { m, tariff, state, label: `${m}연속`, pay: `+${tariff} 코인`, status: state === "paid" ? "수령됨" : (state === "active" ? "진행 중" : "예정") };
+    });
+  }
+  function comboInfoHTML() {
+    const n = Math.max(0, combo || 0);
+    const best = Math.max(meta.bestCombo || 0, n);
+    const paid = Math.max(0, meta.streakPaid || 0);
+    const next = comboNextReward(n, paid);
+    const tariff = streakPayRule(next, -1).pay;
+    const remain = Math.max(0, next - n);
+    const tier = next >= 20 ? "t20" : (next === 15 ? "t15" : (next === 10 ? "t10" : "t5"));
+    const rows = comboInfoRows(n, paid);
+    return `<div class="ci-sum">
+        <div class="ci-stat"><b>${n}</b><span>현재 연속</span></div>
+        <div class="ci-stat"><b>${best}</b><span>최고 기록</span></div>
+        <div class="ci-stat"><b>${remain}</b><span>다음 보너스까지</span></div>
+      </div>
+      <div class="ci-next ${tier}" id="comboInfoNext" data-next="${next}" data-remain="${remain}" data-pay="${tariff}">${ico("flame")}<span>다음 목표 <b>${next}연속</b> · +${tariff} 코인 · <b>${remain}개 남음</b></span></div>
+      <div class="ci-list" role="list" aria-label="연속 콤보 구간별 보너스">${rows.map(r => `<div class="ci-row is-${r.state}" data-m="${r.m}" data-state="${r.state}" data-pay="${r.tariff}" role="listitem"><span class="ci-m">${r.label}</span><span class="ci-pay">${r.pay}</span><span class="ci-st">${r.status}</span></div>`).join("")}</div>
+      <p class="ci-note">5연속마다 보너스 · 10의 배수는 +2 코인 · 20연속 이후도 5연속마다 같은 규칙이 반복돼요. 보너스는 이 기기 기록 기준이에요.</p>`;
+  }
+  function openComboInfo() {
+    const body = document.getElementById("comboInfoBody"), sh = document.getElementById("comboInfoSheet");
+    if (!body || !sh) return;
+    body.innerHTML = comboInfoHTML();
+    sh.classList.add("on"); sh.setAttribute("aria-hidden", "false");
+  }
+  function closeComboInfo() {
+    const sh = document.getElementById("comboInfoSheet"); if (!sh) return;
+    sh.classList.remove("on"); sh.setAttribute("aria-hidden", "true");
+  }
   function feedStreakHTML(bump = false) {
     const n = Math.max(0, combo || 0);
     const show = n >= 2;
@@ -6131,7 +6249,7 @@
     const pg = feedComboProg(n, best); // r40: 콤보 미니 진행 바 비율·캡션
     return `<div class="feed-streak-row" id="feedStreakRow" data-streak="${n}" data-tier="${tier}"${show ? "" : " hidden"} data-best="${best}" data-newbest="${isBest ? "1" : "0"}">
       <div class="fs-top">
-      <span class="feed-streak ${tier}${bump ? " bump" : ""}" id="feedStreakChip" aria-label="현재 ${n}연속 콤보 · 최고 ${best}연속">${ico("flame")}<span class="fs-n">${n}연속</span><span class="fs-best" id="feedStreakBest">최고 ${best}</span></span>
+      <button class="feed-streak ${tier}${bump ? " bump" : ""}" id="feedStreakChip" type="button" title="콤보 보너스 안내" aria-haspopup="dialog" aria-label="현재 ${n}연속 콤보 · 최고 ${best}연속 · 콤보 보너스 안내 열기">${ico("flame")}<span class="fs-n">${n}연속</span><span class="fs-best" id="feedStreakBest">최고 ${best}</span><span class="fs-chew" aria-hidden="true">${ico("chevron-right")}</span></button>
       <span class="fs-newbest" id="feedNewBest"${isBest ? "" : " hidden"}>${ico("sparkles")}<span>NEW BEST</span></span>
       <span class="fs-next ${nm.tier}${nm.paid ? " is-paid" : ""}" id="feedStreakNext" data-next="${nm.next}" data-pay="${nm.pay}" data-tone="${nm.tier}" data-state="${nm.state}" aria-label="${nm.aria}">${show ? nm.label : ""}</span>
       </div>
@@ -6143,6 +6261,7 @@
     const cur = list.querySelector("#feedStreakRow"); if (!cur) return;
     const tmp = document.createElement("div"); tmp.innerHTML = feedStreakHTML(bump);
     const next = tmp.firstElementChild; if (next) cur.replaceWith(next);
+    const fc = document.getElementById("feedStreakChip"); if (fc) fc.onclick = openComboInfo; // r45: 콤보 배지 탭 → 보너스 안내 시트
   }
   // ===== r40: NEW BEST 달성 순간 미니 축하 스파크 버스트 — 시안→골드 8개 인라인 DOM/CSS 파티클 · 0.66s 자동 제거 · prefers-reduced-motion 정지 · 외부 리소스 0 =====
   let feedSparkTimer = 0;
@@ -7010,7 +7129,7 @@
     // r32: 피드 퀵 투표 — 아직 투표하지 않은 남의 카드 하단(마감 전 본인 질문·마감된 내 질문 제외 규칙 준수)
     const quickRow = (!my && !minePost) ? `<div class="qv-row" role="group" aria-label="빠른 투표"><button class="qv-btn no" data-qv="no" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(noLbl)}" aria-label="${esc(noLbl)} 바로 투표">${ico("arrow-left")}<span class="qv-lbl">${esc(noLbl)}</span></button><button class="qv-btn yes" data-qv="yes" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(yesLbl)}" aria-label="${esc(yesLbl)} 바로 투표"><span class="qv-lbl">${esc(yesLbl)}</span>${ico("arrow-right")}</button></div>` : "";
     return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(minePost ? shop.eqSkin : "default")}">
-      <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span>${headRight}</span></div>
+      <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span class="fmeta">${catBadge(c.cat)}<span class="fmeta-t">${headRight}</span></span></div>
       <p class="fq">${esc(c.q)}</p>
       ${statLine}
       ${pickRow}
@@ -7072,6 +7191,7 @@
     el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotFilter = b.dataset.hf; renderHot(); });
     el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; meta.feedSort = hotSort; sv(LS_M, meta); renderHot(); });
     bindHotCards(el);
+    const fchip = document.getElementById("feedStreakChip"); if (fchip) fchip.onclick = openComboInfo; // r45: 피드 콤보 배지 탭 → 콤보 보너스 안내
     el.querySelectorAll("[data-recent-view]").forEach(b => b.onclick = () => openShareFor(b.dataset.recentView)); // r26 최근 본 카드 칩 → 결과 도장 모달
     bindRecentRow(el);
     const inp = document.getElementById("hotSearch"), clr = document.getElementById("hotClear");
@@ -8357,6 +8477,10 @@
   document.getElementById("closeFinal").onclick = closeFinal;
   document.getElementById("finalCloseBtn").onclick = closeFinal;
   document.getElementById("finalModal").addEventListener("click", e => { if (e.target === document.getElementById("finalModal")) closeFinal(); });
+  // r45: 콤보 보너스 안내 미니 시트 닫기 — 배경 탭 · 닫기 버튼 · Escape(closeOpenOverlay)
+  document.getElementById("closeComboInfo").onclick = closeComboInfo;
+  document.getElementById("comboInfoCloseBtn").onclick = closeComboInfo;
+  document.getElementById("comboInfoSheet").addEventListener("click", e => { if (e.target === document.getElementById("comboInfoSheet")) closeComboInfo(); });
 
   document.getElementById("btnPolicy").onclick = () => openPolicy("policy");
   document.getElementById("closePolicy").onclick = closePolicy;
@@ -8376,6 +8500,8 @@
       const m = document.getElementById(id);
       if (m && m.classList.contains("on")) { m.classList.remove("on"); closed = true; }
     });
+    const cis = document.getElementById("comboInfoSheet");
+    if (cis && cis.classList.contains("on")) { closeComboInfo(); closed = true; } // r45: Escape 로도 aria-hidden 정리
     const rm = document.getElementById("reportModal");
     if (rm && rm.classList.contains("on")) { closeReport(); closed = true; }
     const cm0 = document.getElementById("consentModal");
