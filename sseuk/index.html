@@ -4339,9 +4339,9 @@
   @keyframes mythGlow { 0%, 100% { filter: drop-shadow(0 0 1px rgba(236,204,136,0.35)); } 50% { filter: drop-shadow(0 0 5px rgba(236,204,136,0.80)); } }
   /* 신화 귀족 문장 캐릭터 — 대각선 골드 광택 스윕 + 황금 오라 펄스 */
   .avatar[class*="av-mythic_av_"] { position: relative; animation: mythAuraAv 3.2s ease-in-out infinite; }
-  .avatar[class*="av-mythic_av_"]::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 32%, rgba(255,240,204,0.40) 48%, transparent 64%); background-size: 260% 100%; background-position: 130% 0; animation: mythAvatarSweep 3.8s ease-in-out infinite; }
+  .avatar[class*="av-mythic_av_"]::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 28%, rgba(255,250,232,0.58) 44%, rgba(var(--mav-rgb, 245,200,107), 0.42) 52%, transparent 68%); background-size: 260% 100%; background-position: 130% 0; animation: mythAvatarSweep 3.8s ease-in-out infinite; }
   @keyframes mythAvatarSweep { 0%, 48% { background-position: 130% 0; } 82%, 100% { background-position: -60% 0; } }
-  @keyframes mythAuraAv { 0%, 100% { box-shadow: 0 0 0 1px rgba(236,204,136,0.30), 0 0 6px rgba(236,204,136,0.16); } 50% { box-shadow: 0 0 0 1px rgba(236,204,136,0.55), 0 0 14px rgba(236,204,136,0.42); } }
+  @keyframes mythAuraAv { 0%, 100% { box-shadow: 0 0 0 1px rgba(var(--mav-rgb, 245,200,107), 0.36), 0 0 8px rgba(var(--mav-rgb, 245,200,107), 0.22), 0 0 0 4px rgba(var(--mav-rgb, 245,200,107), 0.06); } 50% { box-shadow: 0 0 0 1px rgba(var(--mav-rgb, 245,200,107), 0.66), 0 0 18px rgba(var(--mav-rgb, 245,200,107), 0.50), 0 0 0 7px rgba(var(--mav-rgb, 245,200,107), 0.14); } }
   /* 친구 1:1 비교 카드 — 질문자 공유 캐릭터/도장 */
   .fr-skv { display: flex; align-items: center; gap: 8px; }
   .fr-skv .avatar { width: 40px; height: 40px; }
@@ -4353,6 +4353,71 @@
   }
   /* ===== r60: 귀족 문장 신화 카드스킨 3종 · 상점 아이템 제목 한글 어절 유지 ===== */
   .sitem .sname { word-break: keep-all; overflow-wrap: anywhere; }
+  /* ===== r61: 신화(MYTHIC) 캐릭터·도장 차별화 이펙트 — 회전 광채 링 · 스파클 · 충격파 피니셔 (GPU CSS · 외부 리소스 0) ===== */
+  .avatar[class*="av-mythic_av_"] { --mav-c: #f5c86b; --mav-rgb: 245,200,107; }
+  .avatar.av-mythic_av_02 { --mav-c: #8ab8ff; --mav-rgb: 138,184,255; }
+  .avatar.av-mythic_av_03 { --mav-c: #6ee7a8; --mav-rgb: 110,231,168; }
+  .avatar .mav-fx { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 3; }
+  .shelf-rail .sitem > .hq-tag, .shelf-rail .sitem > .snew { z-index: 6; }
+  .avatar .mav-orb { position: absolute; inset: -15%; border-radius: 50%; pointer-events: none; background: conic-gradient(from 0deg, rgba(255,255,255,0) 0deg, var(--mav-c) 38deg, #fff7dd 68deg, var(--mav-c) 98deg, rgba(255,255,255,0) 146deg, rgba(255,255,255,0) 180deg, var(--mav-c) 218deg, #fff7dd 248deg, var(--mav-c) 278deg, rgba(255,255,255,0) 326deg, rgba(255,255,255,0) 360deg); -webkit-mask: radial-gradient(farthest-side, transparent 90%, #000 94%, #000 99%, transparent 100%); mask: radial-gradient(farthest-side, transparent 90%, #000 94%, #000 99%, transparent 100%); filter: drop-shadow(0 0 2px rgba(var(--mav-rgb), 0.9)); animation: mythAvOrbit 4.5s linear infinite; will-change: transform; }
+  @keyframes mythAvOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .avatar .mav-spk { position: absolute; inset: -20%; border-radius: 50%; pointer-events: none; }
+  .avatar .mav-spk i { position: absolute; width: 22%; height: 22%; background: radial-gradient(circle at 50% 50%, #ffffff 0%, var(--mav-c) 58%, var(--mav-c) 100%); clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%); opacity: 0; transform: scale(0.2); animation: mythAvTwinkle 2.6s ease-in-out infinite; will-change: transform, opacity; }
+  .avatar .mav-spk i:nth-child(1) { left: 2%; top: 2%; animation-delay: 0s; }
+  .avatar .mav-spk i:nth-child(2) { right: 0%; top: 24%; animation-delay: 0.65s; }
+  .avatar .mav-spk i:nth-child(3) { right: 10%; bottom: 0%; animation-delay: 1.3s; }
+  .avatar .mav-spk i:nth-child(4) { left: 8%; bottom: 8%; animation-delay: 1.95s; }
+  @keyframes mythAvTwinkle { 0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); } 35% { opacity: 1; transform: scale(1.05) rotate(45deg); } 55% { opacity: 0.9; transform: scale(0.85) rotate(75deg); } 80% { opacity: 0; transform: scale(0.3) rotate(90deg); } }
+  .avatar[class*="av-mythic_av_"] .av-img { animation: mythAvEmblem 4.2s ease-in-out infinite; will-change: transform; }
+  @keyframes mythAvEmblem { 0%, 100% { transform: translateY(0) perspective(120px) rotateY(0deg) rotate(-5deg) scale(1); } 25% { transform: translateY(-4%) perspective(120px) rotateY(-16deg) rotate(-2deg) scale(1.03); } 50% { transform: translateY(-1%) perspective(120px) rotateY(0deg) rotate(5deg) scale(1.045); } 75% { transform: translateY(-4%) perspective(120px) rotateY(16deg) rotate(2deg) scale(1.03); } }
+  /* r61 신화 도장 — 상시 회전 후광 · 크레스트 글린트 · 메탈릭 스윕 · 4방향 다이아 스파클 */
+  [data-mst="mythic_st_01"], [data-seal="mythic_st_01"] { --st-c: #f0ce84; --st-rgb: 240,206,132; }
+  [data-mst="mythic_st_02"], [data-seal="mythic_st_02"] { --st-c: #ffd884; --st-rgb: 255,216,132; }
+  [data-mst="mythic_st_03"], [data-seal="mythic_st_03"] { --st-c: #ff7d91; --st-rgb: 255,125,145; }
+  .st-wrap { position: relative; display: block; width: 100%; border-radius: 12px; }
+  .st-wrap > canvas.stamp-prev { position: relative; z-index: 1; }
+  .pv-stamp .st-wrap { width: 112px; height: 58px; flex: 0 0 112px; border-radius: 10px; }
+  .pv-stamp .st-wrap > canvas.stamp-prev { width: 100%; height: 100%; border-radius: 10px; }
+  .fr-skv .st-wrap { width: 120px; height: 60px; flex: 0 0 120px; border-radius: 12px; }
+  .fr-skv .st-wrap > canvas.fr-stamp { width: 100%; height: 100%; border-radius: 12px; }
+  .st-fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; border-radius: inherit; }
+  .rp-seal-fx { position: absolute; top: 8px; right: 10px; width: 58px; height: 58px; border-radius: 14px; pointer-events: none; z-index: 3; display: none; }
+  #resultPop.rp-myth-stamp .rp-seal-fx { display: block; }
+  .st-halo, .st-sweep, .st-glint, .st-spk { position: absolute; pointer-events: none; }
+  .st-fx .st-halo, .rp-seal-fx .st-halo { left: 50%; top: 50%; height: 100%; aspect-ratio: 1; width: auto; border-radius: 50%; background: conic-gradient(from 0deg, rgba(var(--st-rgb, 240,206,132), 0) 0deg, var(--st-c, #f0ce84) 40deg, #fff6d8 66deg, var(--st-c, #f0ce84) 92deg, rgba(var(--st-rgb, 240,206,132), 0) 140deg, rgba(var(--st-rgb, 240,206,132), 0) 180deg, var(--st-c, #f0ce84) 220deg, #fff6d8 246deg, var(--st-c, #f0ce84) 272deg, rgba(var(--st-rgb, 240,206,132), 0) 320deg, rgba(var(--st-rgb, 240,206,132), 0) 360deg); -webkit-mask: radial-gradient(farthest-side, transparent 88%, #000 92%, #000 99%, transparent 100%); mask: radial-gradient(farthest-side, transparent 88%, #000 92%, #000 99%, transparent 100%); filter: drop-shadow(0 0 4px rgba(var(--st-rgb, 240,206,132), 0.75)); animation: mythStHalo 6s linear infinite; will-change: transform; }
+  @keyframes mythStHalo { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .st-fx .st-sweep, .rp-seal-fx .st-sweep { inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 30%, rgba(255,248,224,0.46) 46%, rgba(var(--st-rgb, 240,206,132), 0.30) 52%, transparent 66%); background-size: 260% 100%; background-position: 130% 0; animation: mythStSweep 3.8s ease-in-out infinite; }
+  @keyframes mythStSweep { 0%, 48% { background-position: 130% 0; } 84%, 100% { background-position: -60% 0; } }
+  .st-fx .st-glint, .rp-seal-fx .st-glint { left: 50%; top: 12%; height: 46%; aspect-ratio: 1; width: auto; translate: -50% 0; background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fff3c4 26%, rgba(var(--st-rgb, 240,206,132), 0.55) 48%, rgba(var(--st-rgb, 240,206,132), 0) 72%); clip-path: polygon(50% 0%, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0% 50%, 43% 43%); opacity: 0; animation: mythStGlint 3.4s ease-in-out infinite; }
+  @keyframes mythStGlint { 0%, 62%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 74% { opacity: 1; transform: scale(1.08) rotate(45deg); } 84% { opacity: 0.75; transform: scale(0.86) rotate(80deg); } }
+  .st-fx .st-spk, .rp-seal-fx .st-spk { inset: -4%; }
+  .st-spk i { position: absolute; height: 15%; aspect-ratio: 1; width: auto; background: linear-gradient(135deg, #ffffff 0%, var(--st-c, #f0ce84) 55%, rgba(var(--st-rgb, 240,206,132), 0.3) 100%); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); opacity: 0; animation: mythStTwinkle 2.8s ease-in-out infinite; }
+  .st-spk i:nth-child(1) { left: 30%; top: 4%; animation-delay: 0s; }
+  .st-spk i:nth-child(2) { right: 30%; top: 12%; animation-delay: 0.7s; }
+  .st-spk i:nth-child(3) { left: 34%; bottom: 6%; animation-delay: 1.4s; }
+  .st-spk i:nth-child(4) { right: 34%; bottom: 14%; animation-delay: 2.1s; }
+  @keyframes mythStTwinkle { 0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); } 40% { opacity: 1; transform: scale(1.15) rotate(45deg); } 60% { opacity: 0.85; transform: scale(0.85) rotate(70deg); } 82% { opacity: 0; transform: scale(0.3) rotate(90deg); } }
+  /* r61 결과 카드 신화 도장 피니셔 — 2겹 충격파 + 8방향 스파클 파편 + 안착 바운스 (신화 도장 전용 · #stage 레이어라 결과 카드 밖으로도 터짐) */
+  .rp-mfx { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 40; }
+  .rp-mfx-ring { position: absolute; left: 0; top: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; border: 2px solid var(--st-c, #f0ce84); box-shadow: 0 0 12px rgba(var(--st-rgb, 240,206,132), 0.85), inset 0 0 10px rgba(var(--st-rgb, 240,206,132), 0.45); opacity: 0; animation: mythStShockwave 0.7s cubic-bezier(.16,.8,.3,1) forwards; will-change: transform, opacity; }
+  .rp-mfx-ring.r2 { border-width: 1.5px; animation-delay: 0.12s; }
+  @keyframes mythStShockwave { 0% { transform: scale(0.78); opacity: 0.95; } 65% { opacity: 0.5; } 100% { transform: scale(2.5); opacity: 0; } }
+  .rp-mfx-spk { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: linear-gradient(135deg, #ffffff 0%, var(--st-c, #f0ce84) 55%, rgba(var(--st-rgb, 240,206,132), 0.4) 100%); clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%); opacity: 0; animation: mythStSpark 0.7s cubic-bezier(.15,.8,.3,1) var(--dl, 0ms) forwards; will-change: transform, opacity; }
+  @keyframes mythStSpark { 0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 0; } 16% { opacity: 1; } 62% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.9) rotate(120deg); opacity: 0; } }
+  .rp-seal.rp-seal-land { animation: mythStLand 0.62s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes mythStLand { 0% { transform: scale(1.35); opacity: 0.35; } 55% { transform: scale(0.94); opacity: 1; } 78% { transform: scale(1.04); } 100% { transform: scale(1); opacity: 0.96; } }
+  @media (prefers-reduced-motion: reduce) {
+    .avatar .mav-orb, .avatar .mav-spk i, .avatar[class*="av-mythic_av_"] .av-img { animation: none !important; }
+    .avatar .mav-orb { transform: none !important; }
+    .avatar .mav-spk i { opacity: 0 !important; }
+    .avatar[class*="av-mythic_av_"] { box-shadow: 0 0 0 2px var(--mav-c) !important; }
+    .st-fx .st-halo, .rp-seal-fx .st-halo, .st-fx .st-sweep, .rp-seal-fx .st-sweep, .st-fx .st-glint, .rp-seal-fx .st-glint, .st-spk i { animation: none !important; }
+    .st-fx .st-glint, .rp-seal-fx .st-glint, .st-spk i { opacity: 0 !important; }
+    .st-wrap-myth > canvas.stamp-prev { border-color: var(--st-c, #f0ce84) !important; box-shadow: 0 0 0 1px var(--st-c, #f0ce84) !important; }
+    #resultPop.rp-myth-stamp .rp-seal { border: 1px solid var(--st-c, #f0ce84); box-shadow: 0 0 0 1px var(--st-c, #f0ce84); }
+    .rp-mfx { display: none !important; }
+    .rp-seal.rp-seal-land { animation: none !important; transform: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -4449,6 +4514,7 @@
           <button class="btn-main rp-full" id="rpNextBtn" type="button">다음 질문 →</button>
         </div>
         <div class="rp-hint" id="rpSwipeHint">← → 스와이프로 다음 질문</div>
+        <span class="rp-seal-fx" id="rpSealFx" aria-hidden="true"><span class="st-halo"></span><span class="st-sweep"></span><span class="st-glint"></span><span class="st-spk"><i></i><i></i><i></i><i></i></span></span>
         <canvas class="rp-seal" id="rpSeal" width="120" height="120" aria-label="장착 도장 미리보기"></canvas>
       </div>
       <div class="combo-badge" id="comboBadge" aria-live="polite"></div>
@@ -5401,7 +5467,11 @@
   }
   function avatarSVG(key) {
     const k = normAvatarKey(key);
-    if (AV_IMG[k]) return `<img class="av-img" data-av="${k}" src="${skinsUrl(k + ".webp")}" alt="" draggable="false" decoding="async">`; // r59: 이미지 캐릭터(시그니처·신화)
+    if (AV_IMG[k]) { // r59: 이미지 캐릭터(시그니처·신화)
+      // r61: 신화 귀족 문장 캐릭터 3종 — 회전 황금 광채 링 + 4방향 스파클 + 엠블럼 3D 숨쉬기 (상점·헤더·덱·피드·친구 카드 공통)
+      const mfx = /^mythic_av_0[1-3]$/.test(k) ? `<span class="mav-fx" aria-hidden="true"><span class="mav-orb"></span><span class="mav-spk"><i></i><i></i><i></i><i></i></span></span>` : "";
+      return `${mfx}<img class="av-img" data-av="${k}" src="${skinsUrl(k + ".webp")}" alt="" draggable="false" decoding="async">`;
+    }
     const def = AVATAR_DEFS[k], G = def.g || {};
     let defs = "";
     for (const gid of Object.keys(G)) {
@@ -5612,6 +5682,14 @@
     { id: "mythic_st_02", name: "아르모리얼 크라운 실드 실", price: 200, lbl: "MYTHIC", img: true, cx: 529, cy: 533, r: 136.0, wf: 0.80, accent: "226,196,140" },
     { id: "mythic_st_03", name: "임페리얼 루비 문장 왁스 실", price: 220, lbl: "MYTHIC", img: true, cx: 511.7, cy: 525.7, r: 254.3, wf: 0.80, accent: "235,112,122" }
   ];
+  // r61: 신화(MYTHIC) 도장 3종 상시 이펙트 래퍼 — 회전 후광 링 · 크레스트 글린트 · 메탈릭 스윕 · 4방향 다이아 스파클 (상점 타일·미리보기·친구 카드 공통 · 순수 CSS/DOM)
+  const MYTH_STAMP_IDS = ["mythic_st_01", "mythic_st_02", "mythic_st_03"];
+  const isMythicStamp = id => MYTH_STAMP_IDS.indexOf(id) >= 0;
+  function stampWrapHTML(stampId, canvasCls, w, h, ariaLabel) {
+    const cv = `<canvas class="${canvasCls}" data-seal="${esc(stampId)}" width="${w}" height="${h}" aria-label="${esc(ariaLabel)}"></canvas>`;
+    if (!isMythicStamp(stampId)) return cv;
+    return `<span class="st-wrap st-wrap-myth" data-mst="${esc(stampId)}"><span class="st-fx" aria-hidden="true"><span class="st-halo"></span><span class="st-sweep"></span><span class="st-glint"></span><span class="st-spk"><i></i><i></i><i></i><i></i></span></span>${cv}</span>`;
+  }
   // r36: 도장 미리보기 라디얼 틴트 (신규 10종) — drawStampPreview 전용
   const SEAL_TINT = { hex: "rgba(34,211,238,0.14)", gem: "rgba(103,232,249,0.16)", burst: "rgba(251,191,36,0.16)", laurel: "rgba(52,211,153,0.14)", twin: "rgba(167,139,250,0.16)", shield: "rgba(34,211,238,0.16)", inf: "rgba(244,114,182,0.16)", orbit: "rgba(56,189,248,0.16)", tri: "rgba(167,139,250,0.18)", prismst: "rgba(196,181,253,0.20)", star: "rgba(251,191,36,0.18)", wave: "rgba(34,211,238,0.16)", bolt: "rgba(251,191,36,0.18)", luna: "rgba(203,213,225,0.16)", bloom: "rgba(244,114,182,0.16)", compass: "rgba(56,189,248,0.16)", pixel: "rgba(52,211,153,0.16)", sun: "rgba(251,146,60,0.18)", anchor: "rgba(167,139,250,0.16)", apex: "rgba(253,230,138,0.20)" };
   // r36: 720×720 결과 도장 Canvas — 신규 스킨 10종 팔레트(상단·중단·프레임 3색·글로우 3겹·안쪽 라인)
@@ -7846,6 +7924,30 @@
     wrap.appendChild(fx);
     resultSparkTimer = setTimeout(() => { const cur = document.getElementById("rpNewBestFx"); if (cur) cur.remove(); }, 660);
   }
+  // ===== r61: 덱 결과 카드(#resultPop) 신화 도장 진입 피니셔 — 2겹 충격파 링 + 8방향 스파클 파편 + 안착 바운스 (1회성 · 0.84s 자동 정리 · prefers-reduced-motion 정지 · 시그니처 도장 미적용) =====
+  let resultMythTimer = 0;
+  function spawnMythStampFinisher() {
+    const rp = document.getElementById("resultPop"), cv = document.getElementById("rpSeal");
+    if (!rp || !cv || !rp.classList.contains("rp-myth-stamp") || reducedMotion()) return;
+    const old = document.getElementById("rpMythFx"); if (old) old.remove();
+    clearTimeout(resultMythTimer);
+    cv.classList.remove("rp-seal-land"); void cv.offsetWidth; cv.classList.add("rp-seal-land");
+    const stage = document.getElementById("stage"); if (!stage) return;
+    const fx = document.createElement("div");
+    fx.className = "rp-mfx"; fx.id = "rpMythFx"; fx.setAttribute("aria-hidden", "true"); fx.dataset.mst = rp.dataset.seal || "mythic_st_01";
+    // 도장 중심 = #stage 좌표 (레이아웃 값 기준 · popIn 변형에 영향 없음): #rpSeal top 8px · right 10px · 58x58 · rp border 는 clientLeft/Top
+    fx.style.left = Math.round(rp.offsetLeft + rp.clientLeft + rp.clientWidth - 10 - 29) + "px";
+    fx.style.top = Math.round(rp.offsetTop + rp.clientTop + 8 + 29) + "px";
+    const dists = [46, 60, 50, 62, 44, 58, 50, 64];
+    let html = `<i class="rp-mfx-ring"></i><i class="rp-mfx-ring r2"></i>`;
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI * 2 * i) / 8 - Math.PI / 4, d = dists[i];
+      html += `<i class="rp-mfx-spk" style="--dx:${Math.round(Math.cos(a) * d)}px;--dy:${Math.round(Math.sin(a) * d)}px;--dl:${(i % 2) * 30}ms"></i>`;
+    }
+    fx.innerHTML = html;
+    stage.appendChild(fx);
+    resultMythTimer = setTimeout(() => { const cur = document.getElementById("rpMythFx"); if (cur) cur.remove(); cv.classList.remove("rp-seal-land"); }, 840);
+  }
   function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0, bonus10 = 0, missionUnlock = false, newBest = false) {
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
@@ -7943,6 +8045,7 @@
     rpResetVisual(); // 이전 드래그·비행 잔여 스타일/클래스 정리
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
+    spawnMythStampFinisher(); // r61: 신화 도장이면 결과 진입 피니셔 (2겹 충격파 · 스파클 파편 8 · 안착 바운스)
     placeToastAboveSnackbar(document.getElementById("qvUndoBar")); // r47: 결과 카드 표시 중에는 토스트를 기존 하단으로 재배치(결과 카드 버튼 가림 0)
     rpSyncNoscroll(); // r24: 한 화면이면 .rp-noscroll(touch-action: none) 부착, 스크롤 필요하면 pan-y 유지
     if (newBest) spawnResultNewBestSpark(); // r41: NEW BEST 달성 순간 미니 스파크 버스트 1회(0.66s 자동 제거)
@@ -7954,6 +8057,9 @@
     clearTimeout(rpSnapTimer);
     clearTimeout(resultSparkTimer); // r41: 결과 NEW BEST 스파크 잔여 정리
     const rfxOld = document.getElementById("rpNewBestFx"); if (rfxOld) rfxOld.remove();
+    clearTimeout(resultMythTimer); // r61: 신화 도장 피니셔 잔여 정리
+    const rmfxOld = document.getElementById("rpMythFx"); if (rmfxOld) rmfxOld.remove();
+    const rpsOld = document.getElementById("rpSeal"); if (rpsOld) rpsOld.classList.remove("rp-seal-land");
     rpDrag = null; rpAdvancing = false;
     resultPopEl.classList.remove("on", "rp-dragging", "rp-snap", "rp-thresh", "rp-nopop", "rp-noscroll");
     placeToastAboveSnackbar(document.getElementById("qvUndoBar")); // r47: 결과 카드가 닫히면 떠 있던 토스트를 덱 버튼군 상단 위로 재배치
@@ -8581,7 +8687,17 @@
       const rstamp = (rsh && rsh.s) || shop.eqStamp || "rect";
       drawShareSeal(ctx, 0, 0, rstamp, (lastResult && lastResult.side) || "yes", 0);
       ctx.restore();
+      syncResultSealFx(rstamp); // r61: 신화 도장이면 상시 회전 후광 레이어 + 결과 진입 피니셔 클래스 동기화
     } catch {}
+  }
+  // r61: 결과 카드 우상단 도장 — 신화(MYTHIC) 도장일 때만 #rpSealFx 표시 + #resultPop.rp-myth-stamp (시그니처·에픽·기본은 미적용)
+  function syncResultSealFx(rstamp) {
+    const rp = document.getElementById("resultPop"), fx = document.getElementById("rpSealFx");
+    if (!rp || !fx) return;
+    const my = isMythicStamp(rstamp);
+    rp.classList.toggle("rp-myth-stamp", my);
+    if (my) { fx.dataset.mst = rstamp; rp.dataset.seal = rstamp; }
+    else { fx.removeAttribute("data-mst"); rp.removeAttribute("data-seal"); }
   }
   // r25: 꾸미기 저장·전역 갱신 — 저장 후 투표 덱 · 프로필 · 피드 · 상점 · 올리기 미리보기 · 헤더 · 결과 도장을 한 번에
   function saveShop() { sv(LS_S, shop); }
@@ -8771,7 +8887,7 @@
     };
     const stTile = st => {
       const tr = tierOf("stamps", st.id), eq = shop.eqStamp === st.id;
-      return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="stamps:${st.id}" data-tier="${tr}"${newAttr("stamps", st.id)}>${newTag("stamps", st.id)}${tierTag(tr)}<canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${esc(st.name)} 도장 미리보기"></canvas><div class="sname">${esc(st.name)}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), eq)}</div>`;
+      return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="stamps:${st.id}" data-tier="${tr}"${newAttr("stamps", st.id)}>${newTag("stamps", st.id)}${tierTag(tr)}${stampWrapHTML(st.id, "stamp-prev", 240, 120, st.name + " 도장 미리보기")}<div class="sname">${esc(st.name)}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), eq)}</div>`;
     };
     const tileOf = (cat, x) => cat === "skins" ? skinTile(x) : (cat === "chars" ? avTile(x) : (cat === "frames" ? frTile(x) : stTile(x)));
 
@@ -8816,7 +8932,7 @@
           <div class="choice-preview"><div class="cp no">← NO</div><div class="cp yes">YES →</div></div>
           <div class="pv-foot"><span>참여 <b>128명</b><span class="demo-tag">예시</span></span><span>${ico("message")}2 · 위로 쓱 = 패스</span></div>
         </article>
-        <button class="pv-stamp" id="shopPvStamp" type="button" aria-label="지금 장착한 조합으로 결과 도장 크게 보기"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span><span class="pv-tap-hint">탭해서 크게 보기 ${ico("arrow-right")}</span></div></button>
+        <button class="pv-stamp" id="shopPvStamp" type="button" aria-label="지금 장착한 조합으로 결과 도장 크게 보기">${stampWrapHTML(shop.eqStamp, "stamp-prev", 240, 120, eqStamp.name + " 도장 미리보기")}<div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span><span class="pv-tap-hint">탭해서 크게 보기 ${ico("arrow-right")}</span></div></button>
       </div>
       <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>149종</b> — 카드스킨 <b>46종</b>(<b>신화 6종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>35종</b> · 테두리 <b>35종</b> · 도장 <b>33종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
@@ -10612,7 +10728,7 @@
       const cskId = cnSk ? (cnSk.m || cnSk.hq || cnSk.b || "") : "";
       const cskCls = cskId ? " skin-" + cskId : "";
       const cskBadge = sharedBadges(cnSk, true);
-      const cskAv = cnSk && cnSk.a ? `<div class="fr-skv"><div class="avatar av-${esc(cnSk.a)} ${cnSk.f ? frameCls(cnSk.f) : ""}">${avatarSVG(cnSk.a)}</div>${cnSk.s ? `<canvas class="stamp-prev fr-stamp" data-seal="${esc(cnSk.s)}" width="160" height="80" aria-label="질문자 도장 미리보기"></canvas>` : ""}</div>` : "";
+      const cskAv = cnSk && cnSk.a ? `<div class="fr-skv"><div class="avatar av-${esc(cnSk.a)} ${cnSk.f ? frameCls(cnSk.f) : ""}">${avatarSVG(cnSk.a)}</div>${cnSk.s ? stampWrapHTML(cnSk.s, "stamp-prev fr-stamp", 160, 80, "질문자 도장 미리보기") : ""}</div>` : "";
       host.innerHTML = `
         <div class="fr-card${cskCls}" id="frCard" data-cat="${esc(d.cat)}" data-skin="${esc(cskId || "default")}">
           ${skinVidHTML(cskId, true)}
@@ -10644,7 +10760,7 @@
     const fskId = fskObj ? (fskObj.m || fskObj.hq || fskObj.b || "") : "";
     const fskCls = fskId ? " skin-" + fskId : "";
     const fskBadge = sharedBadges(fskObj, true);
-    const fskAv = fskObj && fskObj.a ? `<div class="fr-skv"><div class="avatar av-${esc(fskObj.a)} ${fskObj.f ? frameCls(fskObj.f) : ""}">${avatarSVG(fskObj.a)}</div>${fskObj.s ? `<canvas class="stamp-prev fr-stamp" data-seal="${esc(fskObj.s)}" width="160" height="80" aria-label="질문자 도장 미리보기"></canvas>` : ""}</div>` : "";
+    const fskAv = fskObj && fskObj.a ? `<div class="fr-skv"><div class="avatar av-${esc(fskObj.a)} ${fskObj.f ? frameCls(fskObj.f) : ""}">${avatarSVG(fskObj.a)}</div>${fskObj.s ? stampWrapHTML(fskObj.s, "stamp-prev fr-stamp", 160, 80, "질문자 도장 미리보기") : ""}</div>` : "";
     host.innerHTML = `
       <div class="fr-card done${fskCls}" id="frCompare" data-mine="${esc(m)}" data-friend="${esc(f || "")}" data-same="${same ? "1" : "0"}" data-skin="${esc(fskId || "default")}">
         ${skinVidHTML(fskId, true)}
