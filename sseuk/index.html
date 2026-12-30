@@ -3994,6 +3994,178 @@
   .bgm-sfx-t span { font-size: 10.5px; font-weight: 600; color: #9aa5b8; }
   .bgm-note { margin: 0; font-size: 10.5px; font-weight: 600; line-height: 1.45; color: #8b95a7; word-break: keep-all; }
   .bgm-sheet .btn-sub { width: 100%; }
+
+  /* ===== r57: 시그니처 HQ 12종 — 하이엔드 아트 스킨 (skins/hq_*.webp · 다크 폴백 그라데이션 · 질문자 스킨 공유) ===== */
+  .skin-hq_rose { --hq-img: url("skins/hq_rose.webp"); --hq-a: 226,168,145; --hq-s: 0.36; --hq-s2: 0.26; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_champagne { --hq-img: url("skins/hq_champagne.webp"); --hq-a: 236,204,136; --hq-s: 0.34; --hq-s2: 0.24; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_01 { --hq-img: url("skins/hq_01.webp"); --hq-a: 150,185,240; --hq-s: 0.42; --hq-s2: 0.3; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_02 { --hq-img: url("skins/hq_02.webp"); --hq-a: 90,220,245; --hq-s: 0.36; --hq-s2: 0.26; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_03 { --hq-img: url("skins/hq_03.webp"); --hq-a: 220,185,105; --hq-s: 0.46; --hq-s2: 0.33; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_04 { --hq-img: url("skins/hq_04.webp"); --hq-a: 240,170,200; --hq-s: 0.6; --hq-s2: 0.43; --hq-p0: 0.97; --hq-p1: 0.83; --hq-p2: 0.45; }
+  .skin-hq_05 { --hq-img: url("skins/hq_05.webp"); --hq-a: 255,120,90; --hq-s: 0.36; --hq-s2: 0.26; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_06 { --hq-img: url("skins/hq_06.webp"); --hq-a: 160,180,255; --hq-s: 0.36; --hq-s2: 0.26; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_07 { --hq-img: url("skins/hq_07.webp"); --hq-a: 170,220,255; --hq-s: 0.42; --hq-s2: 0.3; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_08 { --hq-img: url("skins/hq_08.webp"); --hq-a: 200,150,255; --hq-s: 0.6; --hq-s2: 0.43; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  .skin-hq_09 { --hq-img: url("skins/hq_09.webp"); --hq-a: 180,210,240; --hq-s: 0.34; --hq-s2: 0.24; --hq-p0: 0.95; --hq-p1: 0.78; --hq-p2: 0.42; }
+  .skin-hq_10 { --hq-img: url("skins/hq_10.webp"); --hq-a: 236,204,136; --hq-s: 0.52; --hq-s2: 0.37; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
+  /* 공통 배경: cover + 중앙 radial 스크림 + 상하 스크림 + 아트 이미지 · 이미지 실패 시 #08070b + accent 테두리·글로우 폴백 */
+  .card[class*="skin-hq_"], .fcard[class*="skin-hq_"], .pvcard[class*="skin-hq_"], .post-me[class*="skin-hq_"], .fr-card[class*="skin-hq_"], .sprev-hq[class*="skin-hq_"] {
+    background-color: #08070b;
+    background-image:
+      radial-gradient(ellipse 64% 42% at 50% 47%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 45%, rgba(6,5,10,0) 78%),
+      linear-gradient(180deg, rgba(6,4,8,0.10) 0%, rgba(6,4,8,0.24) 46%, rgba(6,4,8,0.46) 100%),
+      var(--hq-img);
+    background-size: cover, cover, cover;
+    background-position: center, center, center;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(var(--hq-a), 0.62);
+    box-shadow: 0 16px 38px rgba(0,0,0,0.78), 0 0 30px rgba(var(--hq-a), 0.24);
+  }
+  .card[class*="skin-hq_"]::before, .card[class*="skin-hq_"]::after,
+  .fcard[class*="skin-hq_"]::before, .fcard[class*="skin-hq_"]::after,
+  .pvcard[class*="skin-hq_"]::before, .pvcard[class*="skin-hq_"]::after,
+  .post-me[class*="skin-hq_"]::before, .post-me[class*="skin-hq_"]::after { display: none; }
+  /* 덱 카드: 상단 좌측 다크 비네팅 패드 + 하단 스크림 + 다크 유리 조작부 */
+  .card[class*="skin-hq_"] .card-top { position: relative; z-index: 3; }
+  .card[class*="skin-hq_"] .card-top::before {
+    content: ""; position: absolute; left: -14px; top: -14px; width: 92%; height: 232px; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 68% 60% at 24% 26%, rgba(4,5,9,var(--hq-p0)) 0%, rgba(4,5,9,var(--hq-p1)) 38%, rgba(4,5,9,var(--hq-p2)) 58%, rgba(4,5,9,0) 80%);
+    filter: blur(4px);
+  }
+  .card[class*="skin-hq_"] .card-body { position: relative; z-index: 3; padding-top: 0; padding-bottom: 16px; }
+  .card[class*="skin-hq_"] .card-foot { position: relative; z-index: 3; border-top-color: rgba(255,255,255,0.10); color: #dfe3ee; text-shadow: 0 1px 8px rgba(0,0,0,0.95); }
+  .card[class*="skin-hq_"] .card-foot::before {
+    content: ""; position: absolute; left: -18px; right: -18px; top: -12px; bottom: -15px; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(4,5,9,0) 0%, rgba(4,5,9,0.52) 42%, rgba(4,5,9,0.82) 100%);
+  }
+  .card[class*="skin-hq_"] .card-foot b { color: #ffffff; }
+  .card[class*="skin-hq_"] .rep-btn { background: rgba(10,8,13,0.72); border: 1px solid rgba(var(--hq-a), 0.55); color: #e8ecf5; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .card[class*="skin-hq_"] .demo-tag, .fcard[class*="skin-hq_"] .demo-tag, .pvcard[class*="skin-hq_"] .demo-tag { background: rgba(10,8,13,0.78); color: #e2e8f0; border-color: rgba(255,255,255,0.14); }
+  [class*="skin-hq_"] .aname { color: #ffffff; text-shadow: 0 2px 10px rgba(0,0,0,0.96), 0 0 18px rgba(0,0,0,0.85); }
+  [class*="skin-hq_"] .atime, [class*="skin-hq_"] .atime-age { color: #e8ecf5; text-shadow: 0 2px 10px rgba(0,0,0,0.96), 0 0 18px rgba(0,0,0,0.85); }
+  [class*="skin-hq_"] .utitle { background: rgba(10,8,13,0.78); color: #c4b5fd; border-color: rgba(167,139,250,0.45); text-shadow: none; }
+  [class*="skin-hq_"] .cat-badge { background: rgba(10,8,13,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  [class*="skin-hq_"] .cat-badge span { text-shadow: 0 2px 10px rgba(0,0,0,0.96); }
+  .card[class*="skin-hq_"] .q-text, .fcard[class*="skin-hq_"] .fq { color: #ffffff; text-shadow: 0 2px 16px rgba(0,0,0,0.96), 0 0 30px rgba(0,0,0,0.82), 0 1px 2px rgba(0,0,0,0.9); }
+  .card[class*="skin-hq_"] .q-sub { color: #e7e9f2; text-shadow: 0 2px 12px rgba(0,0,0,0.96), 0 0 22px rgba(0,0,0,0.8); }
+  .card[class*="skin-hq_"] .img-cap { color: #e7e9f2; }
+  .card[class*="skin-hq_"] .cp.no, .pvcard[class*="skin-hq_"] .cp.no, .post-me[class*="skin-hq_"] .cp.no { background: rgba(14,7,10,0.76); border: 1px solid rgba(251,113,133,0.60); color: #fda4af; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+  .card[class*="skin-hq_"] .cp.yes, .pvcard[class*="skin-hq_"] .cp.yes, .post-me[class*="skin-hq_"] .cp.yes { background: rgba(5,15,12,0.76); border: 1px solid rgba(52,211,153,0.60); color: #6ee7b7; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+  /* 피드 카드: 텍스트 뒤 스크림 강화(중앙 radial + 상하 linear) · 하단 컨트롤 다크 유리 */
+  .fcard[class*="skin-hq_"] {
+    background-image:
+      radial-gradient(ellipse 84% 66% at 50% 50%, rgba(5,5,9,0.70) 0%, rgba(5,5,9,0.55) 52%, rgba(5,5,9,0.20) 100%),
+      linear-gradient(180deg, rgba(5,5,9,0.58) 0%, rgba(5,5,9,0.18) 30%, rgba(5,5,9,0.28) 62%, rgba(5,5,9,0.80) 100%),
+      var(--hq-img);
+    background-size: cover, cover, cover;
+    background-position: center, center, center 44%;
+  }
+  .fcard[class*="skin-hq_"] .fhead, .fcard[class*="skin-hq_"] .fmeta-t { color: #e2e8f0; text-shadow: 0 1px 8px rgba(0,0,0,0.92); }
+  .fcard[class*="skin-hq_"] .fhead b { color: #ffffff; }
+  .fcard[class*="skin-hq_"] .fbar { background: rgba(255,255,255,0.14); }
+  .fcard[class*="skin-hq_"] .fage-i { background: rgba(10,8,13,0.56); border-color: rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .fcard[class*="skin-hq_"] .fage-i.me { border-color: rgba(34,211,238,0.55); background: rgba(34,211,238,0.12); }
+  .fcard[class*="skin-hq_"] .fage-t { color: #cbd5e1; }
+  .fcard[class*="skin-hq_"] .fage-t b { color: #f8fafc; }
+  .fcard[class*="skin-hq_"] .fage-i.me .fage-t b { color: #67e8f9; }
+  .fcard[class*="skin-hq_"] .fage-bar { background: rgba(251,113,133,0.22); }
+  .fcard[class*="skin-hq_"] .ffoot { color: #e2e8f0; }
+  .fcard[class*="skin-hq_"] .ffoot .fbtn { background: rgba(10,8,13,0.62); border: 1px solid rgba(255,255,255,0.16); color: #f1f5f9; }
+  .fcard[class*="skin-hq_"] .ffoot .fbtn.gold { background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.52); color: #fde68a; }
+  .fcard[class*="skin-hq_"] .pstat { background: rgba(10,8,13,0.62); border-color: rgba(34,211,238,0.34); color: #a5f3fc; }
+  .fcard[class*="skin-hq_"] .pstat.closed { color: #e2e8f0; border-color: rgba(255,255,255,0.16); }
+  .fcard[class*="skin-hq_"] .pstat.lock { color: #cbd5e1; border-color: rgba(255,255,255,0.20); }
+  .fcard[class*="skin-hq_"] .ftap { color: #67e8f9; }
+  .fcard[class*="skin-hq_"] .qv-btn.no { background: rgba(14,7,10,0.72); border: 1.5px solid rgba(251,113,133,0.62); color: #fda4af; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .fcard[class*="skin-hq_"] .qv-btn.yes { background: rgba(5,15,12,0.72); border: 1.5px solid rgba(52,211,153,0.62); color: #6ee7b7; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  /* 상점 실시간 미리보기 카드 · 올리기 미리보기 · 친구 1:1 비교 카드 */
+  .pvcard[class*="skin-hq_"] {
+    position: relative;
+    background-image:
+      radial-gradient(ellipse 66% 60% at 50% 46%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 50%, rgba(6,5,10,0) 84%),
+      linear-gradient(180deg, rgba(5,5,9,0.66) 0%, rgba(5,5,9,0.20) 28%, rgba(5,5,9,0.24) 62%, rgba(5,5,9,0.74) 100%),
+      var(--hq-img);
+    background-size: cover, cover, cover;
+    background-position: center, center, center 22%;
+  }
+  .pvcard[class*="skin-hq_"] .pv-q { color: #ffffff; text-shadow: 0 2px 14px rgba(0,0,0,0.96), 0 0 24px rgba(0,0,0,0.8); }
+  .pvcard[class*="skin-hq_"] .pv-foot { color: #e2e8f0; border-top-color: rgba(255,255,255,0.14); }
+  .pvcard[class*="skin-hq_"] .pv-foot b { color: #ffffff; }
+  .fr-card[class*="skin-hq_"] {
+    background-image:
+      radial-gradient(ellipse 70% 62% at 50% 48%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 52%, rgba(6,5,10,0) 86%),
+      linear-gradient(180deg, rgba(5,5,9,0.62) 0%, rgba(5,5,9,0.24) 30%, rgba(5,5,9,0.30) 64%, rgba(5,5,9,0.80) 100%),
+      var(--hq-img);
+    background-size: cover, cover, cover;
+    background-position: center, center, center 30%;
+  }
+  .fr-card[class*="skin-hq_"] .fr-tag { color: #fde68a; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+  .fr-card[class*="skin-hq_"] .fr-q { text-shadow: 0 2px 16px rgba(0,0,0,0.96), 0 0 28px rgba(0,0,0,0.82); }
+  .fr-card[class*="skin-hq_"] .fr-sub, .fr-card[class*="skin-hq_"] .fr-hint { color: #e2e8f0; text-shadow: 0 1px 8px rgba(0,0,0,0.92); }
+  .fr-card[class*="skin-hq_"] .fr-vl { background: rgba(10,8,13,0.62); border-color: rgba(255,255,255,0.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .fr-card[class*="skin-hq_"] .fr-vl span { color: #cbd5e1; }
+  .fr-card[class*="skin-hq_"] .fr-vl em { color: #e2e8f0; }
+  .fr-card[class*="skin-hq_"] .fr-verdict.same { background: rgba(6,30,24,0.80); color: #a7f3d0; }
+  .fr-card[class*="skin-hq_"] .fr-verdict.diff { background: rgba(40,10,16,0.80); color: #fecdd3; }
+  .fr-card[class*="skin-hq_"] .fr-line { color: #e2e8f0; }
+  /* 질문자 스킨 미니 배지 (탭 → 꾸미기 상점 해당 스킨으로) */
+  .sk-line { display: flex; align-items: center; margin-top: 6px; }
+  .sk-line-deck { padding: 0 18px; margin: -2px 0 2px; position: relative; z-index: 3; }
+  .sk-badge { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(10,8,13,0.80); color: #e6ebf5; font: inherit; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .sk-badge::after { content: ""; position: absolute; inset: -9px; border-radius: 999px; }
+  .sk-badge:active { transform: scale(0.96); }
+  .sk-badge:focus-visible { outline: 2px solid rgba(var(--hq-a, 34,211,238), 0.8); outline-offset: 2px; }
+  .sk-badge.sk-static { cursor: default; }
+  .sk-badge.sk-static::after { display: none; }
+  .sk-bd-ico { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; flex: 0 0 12px; }
+  .sk-bd-ico .ico { width: 12px; height: 12px; }
+  .sk-bd-dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; flex: 0 0 7px; }
+  .sk-bd-nm { font-size: 10.5px; font-weight: 900; color: #f8fafc; }
+  .sk-bd-ti { font-size: 9px; font-weight: 900; letter-spacing: 0.04em; padding-left: 5px; margin-left: 1px; border-left: 1px solid rgba(255,255,255,0.22); color: #fde68a; }
+  .sk-badge.sk-sig { border-color: rgba(var(--hq-a, 236,204,136), 0.64); box-shadow: 0 0 14px rgba(var(--hq-a, 236,204,136), 0.18), 0 4px 12px rgba(0,0,0,0.45); }
+  .sk-badge.sk-sig .sk-bd-ico { color: #fde68a; }
+  /* 올리기 미리보기(.post-me) — 실제 카드처럼 (아트 배경 + 질문 + 선택지) */
+  .post-me { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 11px 12px 10px; border-radius: 16px; background: #131622; border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.30); text-align: left; }
+  .post-me[class*="skin-hq_"] {
+    background-image:
+      radial-gradient(ellipse 70% 62% at 50% 48%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 52%, rgba(6,5,10,0) 86%),
+      linear-gradient(180deg, rgba(5,5,9,0.60) 0%, rgba(5,5,9,0.22) 30%, rgba(5,5,9,0.28) 64%, rgba(5,5,9,0.80) 100%),
+      var(--hq-img);
+    background-size: cover, cover, cover;
+    background-position: center, center, center 28%;
+  }
+  .post-me .pm-top { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .post-me .pm-who { flex: 1; min-width: 0; }
+  .post-me .pm-who .aname-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .post-me .pm-q { margin: 0; font-size: 16px; font-weight: 900; line-height: 1.36; letter-spacing: -0.02em; color: #f8fafc; word-break: keep-all; }
+  .post-me[class*="skin-hq_"] .pm-q { color: #ffffff; text-shadow: 0 2px 14px rgba(0,0,0,0.96), 0 0 24px rgba(0,0,0,0.8); }
+  .post-me .pm-choice { display: flex; gap: 8px; }
+  .post-me .pm-choice .cp { flex: 1; padding: 8px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 900; text-align: center; }
+  .post-me .pm-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10px; font-weight: 700; color: #9aa5b8; }
+  .post-me .pm-foot span { display: inline-flex; align-items: center; gap: 4px; }
+  .post-me .pm-foot .ico { width: 12px; height: 12px; }
+  .post-me .post-me-tag { font-size: 9.5px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.14); background: rgba(10,8,13,0.62); border-radius: 999px; padding: 3px 8px; white-space: nowrap; text-shadow: none; }
+  .post-me .sk-line { margin-top: 0; }
+  /* 상점 — 시그니처 HQ 밴드 (썸네일 12종 + 시그니처 미니 배지) */
+  .hq-band { border-radius: 18px; padding: 10px 10px 11px; background: linear-gradient(180deg, rgba(236,204,136,0.10) 0%, rgba(10,11,18,0) 100%), #0c0d15; border: 1px solid rgba(236,204,136,0.34); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 24px rgba(0,0,0,0.34); display: flex; flex-direction: column; gap: 8px; }
+  .hq-band-h { display: flex; align-items: center; gap: 6px; padding: 2px 3px 0; color: #fde68a; font-size: 12px; font-weight: 900; letter-spacing: -0.01em; }
+  .hq-band-h .hq-cr { display: inline-flex; width: 16px; height: 16px; color: #fcd34d; }
+  .hq-band-h .hq-cr .ico { width: 16px; height: 16px; }
+  .hq-band-h b i { font-style: normal; color: #fff7dd; }
+  .hq-band-h .hq-sub { margin-left: auto; font-size: 10.5px; font-weight: 700; color: #cbb88c; }
+  .hq-grid { gap: 8px; }
+  .sitem-hq { background: #10111a; border: 1px solid rgba(255,255,255,0.09); padding: 8px 8px 10px; gap: 7px; position: relative; }
+  .sitem-hq.eq { border-color: rgba(110,231,183,0.6); background: #0f1a1a; }
+  .hq-tag { position: absolute; top: 14px; left: 14px; z-index: 3; display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; border-radius: 999px; background: rgba(10,8,13,0.78); border: 1px solid rgba(236,204,136,0.55); color: #fde68a; font-size: 9px; font-weight: 900; letter-spacing: 0.02em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .hq-tag .ico { width: 10px; height: 10px; }
+  .sprev-hq { position: relative; width: 100%; height: auto; aspect-ratio: 3 / 4.1; border-radius: 13px; overflow: hidden; display: block; flex: 0 0 auto; background-size: cover; background-position: center 30%; background-repeat: no-repeat; }
+  .hq-sub-h { font-size: 11px; font-weight: 800; color: #9aa5b8; margin: 4px 2px -2px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  @keyframes hqFlash { 0% { box-shadow: 0 0 0 0 rgba(253,230,138,0); } 25% { box-shadow: 0 0 0 2px rgba(253,230,138,0.95), 0 0 26px rgba(253,230,138,0.55); } 100% { box-shadow: 0 0 0 0 rgba(253,230,138,0); } }
+  .sitem.hq-flash { animation: hqFlash 1.2s ease-out 2; }
+  @media (prefers-reduced-motion: reduce) {
+    .sk-badge:active { transform: none; }
+    .sitem.hq-flash { animation: none; outline: 2px solid rgba(253,230,138,0.9); }
+  }
 </style>
 </head>
 <body>
@@ -5146,7 +5318,20 @@
     { id: "velvet", name: "벨벳 녹턴", price: 46, bg: "linear-gradient(150deg,#200a2e,#150822 52%,#080310)", bd: "#c084fc", lbl: "VELVET", sw: "0 0 14px rgba(192,132,252,0.45), inset 0 0 12px rgba(192,132,252,0.18)" },
     { id: "solar", name: "솔라 플레어", price: 50, bg: "linear-gradient(155deg,#2a1606,#1e1006 52%,#0d0704)", bd: "#fb923c", lbl: "SOLAR", sw: "0 0 14px rgba(251,146,60,0.46), inset 0 0 12px rgba(251,146,60,0.18)" },
     { id: "chrome", name: "크롬 리퀴드", price: 54, bg: "linear-gradient(155deg,#1b2130,#10151f 52%,#070a10)", bd: "#cbd5e1", lbl: "CHROME", sw: "0 0 14px rgba(203,213,225,0.38), inset 0 0 12px rgba(203,213,225,0.14)" },
-    { id: "celestial", name: "셀레스티얼 크라운", price: 68, bg: "linear-gradient(135deg,#101026 0%,#1b1440 40%,#2a1430 72%,#0b0b1c 100%)", bd: "#fde68a", lbl: "CELESTIAL", sw: "0 0 14px rgba(253,230,138,0.44), 0 0 22px rgba(167,139,250,0.26), inset 0 0 12px rgba(253,230,138,0.16)" }
+    { id: "celestial", name: "셀레스티얼 크라운", price: 68, bg: "linear-gradient(135deg,#101026 0%,#1b1440 40%,#2a1430 72%,#0b0b1c 100%)", bd: "#fde68a", lbl: "CELESTIAL", sw: "0 0 14px rgba(253,230,138,0.44), 0 0 22px rgba(167,139,250,0.26), inset 0 0 12px rgba(253,230,138,0.16)" },
+    // r57 시그니처 HQ 12종 — 하이엔드 아트 스킨(skins/hq_*.webp + 다크 폴백). 기존 28종 ID·가격·보유 100% 보존
+    { id: "hq_rose", name: "로즈 부르고뉴", price: 120, hq: true, accent: "226,168,145", scrim: 0.36, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(226,168,145,0.30) 0%, rgba(226,168,145,0.08) 48%, #08070b 100%)", bd: "rgba(226,168,145,0.62)", sw: "0 0 18px rgba(226,168,145,0.26), inset 0 0 14px rgba(226,168,145,0.12)" },
+    { id: "hq_champagne", name: "샴페인 느와르", price: 120, hq: true, accent: "236,204,136", scrim: 0.34, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(236,204,136,0.30) 0%, rgba(236,204,136,0.08) 48%, #08070b 100%)", bd: "rgba(236,204,136,0.62)", sw: "0 0 18px rgba(236,204,136,0.26), inset 0 0 14px rgba(236,204,136,0.12)" },
+    { id: "hq_01", name: "로열 사파이어", price: 100, hq: true, accent: "150,185,240", scrim: 0.42, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(150,185,240,0.30) 0%, rgba(150,185,240,0.08) 48%, #08070b 100%)", bd: "rgba(150,185,240,0.62)", sw: "0 0 18px rgba(150,185,240,0.26), inset 0 0 14px rgba(150,185,240,0.12)" },
+    { id: "hq_02", name: "블랙다이아 프리즘", price: 100, hq: true, accent: "90,220,245", scrim: 0.36, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(90,220,245,0.30) 0%, rgba(90,220,245,0.08) 48%, #08070b 100%)", bd: "rgba(90,220,245,0.62)", sw: "0 0 18px rgba(90,220,245,0.26), inset 0 0 14px rgba(90,220,245,0.12)" },
+    { id: "hq_03", name: "에메랄드 벨벳", price: 100, hq: true, accent: "220,185,105", scrim: 0.46, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(220,185,105,0.30) 0%, rgba(220,185,105,0.08) 48%, #08070b 100%)", bd: "rgba(220,185,105,0.62)", sw: "0 0 18px rgba(220,185,105,0.26), inset 0 0 14px rgba(220,185,105,0.12)" },
+    { id: "hq_04", name: "실크 진주 리본", price: 100, hq: true, accent: "240,170,200", scrim: 0.6, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(240,170,200,0.30) 0%, rgba(240,170,200,0.08) 48%, #08070b 100%)", bd: "rgba(240,170,200,0.62)", sw: "0 0 18px rgba(240,170,200,0.26), inset 0 0 14px rgba(240,170,200,0.12)" },
+    { id: "hq_05", name: "크림슨 엠버", price: 100, hq: true, accent: "255,120,90", scrim: 0.36, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(255,120,90,0.30) 0%, rgba(255,120,90,0.08) 48%, #08070b 100%)", bd: "rgba(255,120,90,0.62)", sw: "0 0 18px rgba(255,120,90,0.26), inset 0 0 14px rgba(255,120,90,0.12)" },
+    { id: "hq_06", name: "미드나잇 오로라", price: 100, hq: true, accent: "160,180,255", scrim: 0.36, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(160,180,255,0.30) 0%, rgba(160,180,255,0.08) 48%, #08070b 100%)", bd: "rgba(160,180,255,0.62)", sw: "0 0 18px rgba(160,180,255,0.26), inset 0 0 14px rgba(160,180,255,0.12)" },
+    { id: "hq_07", name: "아이스 크리스탈", price: 100, hq: true, accent: "170,220,255", scrim: 0.42, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(170,220,255,0.30) 0%, rgba(170,220,255,0.08) 48%, #08070b 100%)", bd: "rgba(170,220,255,0.62)", sw: "0 0 18px rgba(170,220,255,0.26), inset 0 0 14px rgba(170,220,255,0.12)" },
+    { id: "hq_08", name: "아메티스트", price: 100, hq: true, accent: "200,150,255", scrim: 0.6, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(200,150,255,0.30) 0%, rgba(200,150,255,0.08) 48%, #08070b 100%)", bd: "rgba(200,150,255,0.62)", sw: "0 0 18px rgba(200,150,255,0.26), inset 0 0 14px rgba(200,150,255,0.12)" },
+    { id: "hq_09", name: "네온 홀로그램", price: 100, hq: true, accent: "180,210,240", scrim: 0.34, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(180,210,240,0.30) 0%, rgba(180,210,240,0.08) 48%, #08070b 100%)", bd: "rgba(180,210,240,0.62)", sw: "0 0 18px rgba(180,210,240,0.26), inset 0 0 14px rgba(180,210,240,0.12)" },
+    { id: "hq_10", name: "블랙 마블 골드", price: 100, hq: true, accent: "236,204,136", scrim: 0.52, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(236,204,136,0.30) 0%, rgba(236,204,136,0.08) 48%, #08070b 100%)", bd: "rgba(236,204,136,0.62)", sw: "0 0 18px rgba(236,204,136,0.26), inset 0 0 14px rgba(236,204,136,0.12)" }
   ];
   const SHOP_AVATARS = AVATAR_KEYS.map(id => ({ id, name: AVATAR_DEFS[id].name, price: AVATAR_DEFS[id].price }));
   const SHOP_FRAMES = [
@@ -5213,7 +5398,20 @@
     velvet: { top: "#200a2e", mid: "#150822", c1: "#c084fc", c2: "#9333ea", c3: "#e9d5ff", g1: "rgba(192,132,252,0.65)", g2: "rgba(147,51,234,0.55)", g3: "rgba(233,213,255,0.46)", inn: "rgba(233,213,255,0.42)" },
     solar: { top: "#2a1606", mid: "#1e1006", c1: "#fb923c", c2: "#ea580c", c3: "#fed7aa", g1: "rgba(251,146,60,0.65)", g2: "rgba(234,88,12,0.55)", g3: "rgba(254,215,170,0.46)", inn: "rgba(254,215,170,0.42)" },
     chrome: { top: "#1b2130", mid: "#10151f", c1: "#e2e8f0", c2: "#94a3b8", c3: "#f8fafc", g1: "rgba(226,232,240,0.58)", g2: "rgba(148,163,184,0.50)", g3: "rgba(248,250,252,0.44)", inn: "rgba(248,250,252,0.40)" },
-    celestial: { top: "#101026", mid: "#14112e", c1: "#fde68a", c2: "#a78bfa", c3: "#f9a8d4", g1: "rgba(253,230,138,0.62)", g2: "rgba(167,139,250,0.56)", g3: "rgba(249,168,212,0.50)", inn: "rgba(249,168,212,0.44)" }
+    celestial: { top: "#101026", mid: "#14112e", c1: "#fde68a", c2: "#a78bfa", c3: "#f9a8d4", g1: "rgba(253,230,138,0.62)", g2: "rgba(167,139,250,0.56)", g3: "rgba(249,168,212,0.50)", inn: "rgba(249,168,212,0.44)" },
+    // r57 시그니처 HQ 12종 — 720 결과 도장 Canvas 팔레트(accent 기반)
+    hq_rose: { top: "#2e2424", mid: "#1f191b", c1: "rgb(226,168,145)", c2: "rgb(140,104,90)", c3: "rgb(237,201,187)", g1: "rgba(226,168,145,0.65)", g2: "rgba(140,104,90,0.55)", g3: "rgba(237,201,187,0.46)", inn: "rgba(237,201,187,0.42)" },
+    hq_champagne: { top: "#302a22", mid: "#201d1a", c1: "rgb(236,204,136)", c2: "rgb(146,126,84)", c3: "rgb(243,223,181)", g1: "rgba(236,204,136,0.65)", g2: "rgba(146,126,84,0.55)", g3: "rgba(243,223,181,0.46)", inn: "rgba(243,223,181,0.42)" },
+    hq_01: { top: "#212735", mid: "#171b25", c1: "rgb(150,185,240)", c2: "rgb(93,115,149)", c3: "rgb(190,212,246)", g1: "rgba(150,185,240,0.65)", g2: "rgba(93,115,149,0.55)", g3: "rgba(190,212,246,0.46)", inn: "rgba(190,212,246,0.42)" },
+    hq_02: { top: "#162d36", mid: "#101e26", c1: "rgb(90,220,245)", c2: "rgb(56,136,152)", c3: "rgb(153,233,249)", g1: "rgba(90,220,245,0.65)", g2: "rgba(56,136,152,0.55)", g3: "rgba(153,233,249,0.46)", inn: "rgba(153,233,249,0.42)" },
+    hq_03: { top: "#2d271d", mid: "#1e1b16", c1: "rgb(220,185,105)", c2: "rgb(136,115,65)", c3: "rgb(233,212,162)", g1: "rgba(220,185,105,0.65)", g2: "rgba(136,115,65,0.55)", g3: "rgba(233,212,162,0.46)", inn: "rgba(233,212,162,0.42)" },
+    hq_04: { top: "#31242e", mid: "#211921", c1: "rgb(240,170,200)", c2: "rgb(149,105,124)", c3: "rgb(246,202,221)", g1: "rgba(240,170,200,0.65)", g2: "rgba(149,105,124,0.55)", g3: "rgba(246,202,221,0.46)", inn: "rgba(246,202,221,0.42)" },
+    hq_05: { top: "#341b1a", mid: "#221315", c1: "rgb(255,120,90)", c2: "rgb(158,74,56)", c3: "rgb(255,171,153)", g1: "rgba(255,120,90,0.65)", g2: "rgba(158,74,56,0.55)", g3: "rgba(255,171,153,0.46)", inn: "rgba(255,171,153,0.42)" },
+    hq_06: { top: "#232638", mid: "#181a27", c1: "rgb(160,180,255)", c2: "rgb(99,112,158)", c3: "rgb(196,208,255)", g1: "rgba(160,180,255,0.65)", g2: "rgba(99,112,158,0.55)", g3: "rgba(196,208,255,0.46)", inn: "rgba(196,208,255,0.42)" },
+    hq_07: { top: "#242d38", mid: "#191e27", c1: "rgb(170,220,255)", c2: "rgb(105,136,158)", c3: "rgb(202,233,255)", g1: "rgba(170,220,255,0.65)", g2: "rgba(105,136,158,0.55)", g3: "rgba(202,233,255,0.46)", inn: "rgba(202,233,255,0.42)" },
+    hq_08: { top: "#2a2138", mid: "#1c1727", c1: "rgb(200,150,255)", c2: "rgb(124,93,158)", c3: "rgb(221,190,255)", g1: "rgba(200,150,255,0.65)", g2: "rgba(124,93,158,0.55)", g3: "rgba(221,190,255,0.46)", inn: "rgba(221,190,255,0.42)" },
+    hq_09: { top: "#262c35", mid: "#1a1d25", c1: "rgb(180,210,240)", c2: "rgb(112,130,149)", c3: "rgb(208,227,246)", g1: "rgba(180,210,240,0.65)", g2: "rgba(112,130,149,0.55)", g3: "rgba(208,227,246,0.46)", inn: "rgba(208,227,246,0.42)" },
+    hq_10: { top: "#302a22", mid: "#201d1a", c1: "rgb(236,204,136)", c2: "rgb(146,126,84)", c3: "rgb(243,223,181)", g1: "rgba(236,204,136,0.65)", g2: "rgba(146,126,84,0.55)", g3: "rgba(243,223,181,0.46)", inn: "rgba(243,223,181,0.42)" }
   };
   // r36: 720 도장 아바타 링 — 테두리 16종 링 색(FRAME_RING) + 2차 링(FRAME_RING2)
   const FRAME_RING = { gold: "#fbbf24", mint: "#34d399", fire: "#fb923c", prism: "#a78bfa", stardust: "#38bdf8", cyan: "#22d3ee", violet: "#a78bfa", rose: "#fb7185", laser: "#34d399", duo: "#22d3ee", aurora: "#a78bfa", chrome: "#e2e8f0", geo: "#c4b5fd", amber: "#fbbf24", carbon: "#94a3b8", plasma: "#f472b6", jade: "#34d399", cobalt: "#38bdf8", nova: "#fb923c", lunar: "#cbd5e1", solar: "#fbbf24", frost: "#bae6fd", obsidian: "#64748b", neon: "#22d3ee", eclipse: "#fde68a" };
@@ -6172,6 +6370,68 @@
   const frameCls = id => (SHOP_FRAMES.find(x => x.id === id) || {}).cls || "";
   const skinClsOf = id => { const s = id || shop.eqSkin || "default"; return s !== "default" ? `skin-${s}` : ""; };
 
+  // ===== r57: 질문자 스킨 공유 — 압축 JSON {f,b,s,hq} · 화이트리스트 ID만 · 512B 이내 (XSS/임의 CSS 주입 원천 차단) =====
+  const HQ_SKINS = SHOP_SKINS.filter(s => s.hq);
+  const SKIN_ID_SET = new Set(SHOP_SKINS.map(s => s.id));
+  const FRAME_ID_SET = new Set(SHOP_FRAMES.map(f => f.id));
+  const STAMP_ID_SET = new Set(SHOP_STAMPS.map(s => s.id));
+  const HQ_ID_SET = new Set(HQ_SKINS.map(s => s.id));
+  function normSharedSkin(raw) {
+    if (!raw) return null;
+    let o = raw;
+    if (typeof o === "string") o = { b: o }; // 이전 버전 로컬 글(skin: "galaxy" 문자열) 호환
+    if (typeof o !== "object" || Array.isArray(o)) return null;
+    try { if (JSON.stringify(o).length > 512) return null; } catch (_) { return null; }
+    const out = {};
+    const hq = (typeof o.hq === "string" && HQ_ID_SET.has(o.hq)) ? o.hq : "";
+    const bRaw = (typeof o.b === "string" && SKIN_ID_SET.has(o.b) && o.b !== "default") ? o.b : "";
+    const sid = hq || bRaw;
+    if (sid) { out.b = sid; if (HQ_ID_SET.has(sid)) out.hq = sid; }
+    if (typeof o.f === "string" && FRAME_ID_SET.has(o.f) && o.f !== "default") out.f = o.f;
+    if (typeof o.s === "string" && STAMP_ID_SET.has(o.s) && o.s !== "rect") out.s = o.s;
+    return Object.keys(out).length ? out : null;
+  }
+  function mySharedSkin() {
+    const o = {};
+    if (shop.eqFrame && shop.eqFrame !== "default" && FRAME_ID_SET.has(shop.eqFrame)) o.f = shop.eqFrame;
+    if (shop.eqSkin && shop.eqSkin !== "default" && SKIN_ID_SET.has(shop.eqSkin)) {
+      o.b = shop.eqSkin;
+      if (HQ_ID_SET.has(shop.eqSkin)) o.hq = shop.eqSkin;
+    }
+    if (shop.eqStamp && shop.eqStamp !== "rect" && STAMP_ID_SET.has(shop.eqStamp)) o.s = shop.eqStamp;
+    return o;
+  }
+  const cardSharedSkin = c => normSharedSkin(c && c.skin);
+  const sharedSkinId = c => { const sh = cardSharedSkin(c); return sh ? (sh.hq || sh.b || "") : ""; };
+  function skinBadgeMarkup(sid, tap) {
+    if (!sid || !SKIN_ID_SET.has(sid) || sid === "default") return "";
+    const s = SHOP_SKINS.find(x => x.id === sid); if (!s) return "";
+    const tier = s.hq ? "시그니처" : (s.price >= 40 ? "에픽" : (s.price >= 15 ? "레어" : "일반"));
+    const ic = s.hq ? "crown" : (s.price >= 40 ? "gem" : (s.price >= 15 ? "sparkles" : ""));
+    const inner = `${ic ? `<span class="sk-bd-ico" aria-hidden="true">${ico(ic)}</span>` : `<span class="sk-bd-dot" aria-hidden="true"></span>`}<span class="sk-bd-nm">${esc(s.name)}</span><span class="sk-bd-ti">${tier}</span>`;
+    if (!tap) return `<span class="sk-badge sk-static${s.hq ? " sk-sig" : ""}">${inner}</span>`;
+    return `<button class="sk-badge${s.hq ? " sk-sig" : ""}" data-skjump="${esc(s.id)}" type="button" aria-label="${esc(s.name)} ${tier} 스킨 · 꾸미기 상점에서 보기" title="꾸미기 상점에서 보기">${inner}</button>`;
+  }
+  function skinBadgeBtn(c) {
+    if (!c || isOwnPost(c)) return ""; // 남의 카드에 붙은 유료·HQ 스킨만 배지 표시
+    return skinBadgeMarkup(sharedSkinId(c), true);
+  }
+  function openShopSkin(id) {
+    if (!SKIN_ID_SET.has(id)) return;
+    try { haptic(8); } catch (_) {}
+    if (shopStatus !== "all" && !shop.skins.includes(id)) shopStatus = "all";
+    showTab("shop");
+    const go = () => {
+      const tile = document.querySelector(`#shopList .sitem[data-sku="skins:${id}"]`);
+      if (!tile) return;
+      try { tile.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
+      tile.classList.add("hq-flash");
+      clearTimeout(openShopSkin._t);
+      openShopSkin._t = setTimeout(() => tile.classList.remove("hq-flash"), 1900);
+    };
+    requestAnimationFrame(() => setTimeout(go, 60));
+  }
+
   function getStats() {
     let resolved = 0, hits = 0;
     const votedCards = allCards().filter(c => votes[c.id] && !isClosedPost(c));
@@ -6428,8 +6688,11 @@
     const cnt = getCounts(c), total = cnt.yes + cnt.no;
     const isMine = userPosts.some(p => p.id === c.id);
     // r25: 장착 스킨은 시드 카드 포함 모든 투표 카드에 적용(내 기기 테마) · 내 글은 현재 장착 아바타/테두리/칭호
-    const skin = shop.eqSkin || "default";
-    const skinCls = skinClsOf(skin);
+    // r57: 질문자 공유 스킨(남의 카드·내 글 모두) 우선 적용, 없으면 기존처럼 내 장착 스킨 → 기본(r47)
+    const authorSkin = sharedSkinId(c);
+    const skin = authorSkin || shop.eqSkin || "default";
+    const skinCls = skin !== "default" ? `skin-${skin}` : "";
+    const skBadge = skinBadgeBtn(c);
     const avKey = isMine ? normAvatarKey(shop.eqAvatar) : cardAvatarKey(c);
     const fr = isMine ? frameCls(shop.eqFrame) : "";
     const ut = isMine ? meta.myTitle : (c.title || "");
@@ -6448,6 +6711,7 @@
           </div>
           <button class="rep-btn" data-rep="${esc(c.id)}" type="button" title="신고·숨기기" aria-label="신고·숨기기">${ico("flag")}</button>
         </div>
+        ${skBadge ? `<div class="sk-line sk-line-deck">${skBadge}</div>` : ""}
         <div class="card-body">
           ${c.img ? `<img class="card-img" src="${c.img}" alt="첨부 사진" />` : ""}
           ${c.img && c.imgCap ? `<p class="img-cap">${esc(c.imgCap)}</p>` : ""}
@@ -6579,6 +6843,10 @@
     stage.querySelectorAll("[data-rep]").forEach(btn => {
       btn.addEventListener("pointerdown", e => e.stopPropagation());
       btn.onclick = e => { e.stopPropagation(); const c = getCard(btn.dataset.rep); openReport({ kind: "card", cardId: btn.dataset.rep, commentId: "", author: c ? c.author : "익명", author_key: c ? (c.author_key || "") : "" }); };
+    });
+    stage.querySelectorAll("[data-skjump]").forEach(btn => { // r57: 덱 카드 스킨 미니 배지 탭 → 꾸미기 상점 해당 스킨으로 (카드 스와이프와 분리)
+      btn.addEventListener("pointerdown", e => e.stopPropagation());
+      btn.onclick = e => { e.stopPropagation(); openShopSkin(btn.dataset.skjump); };
     });
     const top = stage.querySelector(".card:not(.behind):not(.behind2)");
     if (top) {
@@ -6777,7 +7045,7 @@
     // ── 마우스·펜: pointer 이벤트 (r38: 터치 포인터는 아래 touch 이벤트가 전담 → 중복 처리 0) ──
     el.addEventListener("pointerdown", e => {
       if (e.pointerType === "touch") return;
-      if (e.target.closest("[data-rep]")) return;
+      if (e.target.closest("[data-rep], button, a")) return;
       begin(e.clientX, e.clientY, "pointer", e.pointerId);
       if (!drag) return;
       try { el.setPointerCapture?.(e.pointerId); } catch (_) {}
@@ -6794,7 +7062,7 @@
         if (drag && activeSrc === "touch") { drag = false; activeSrc = null; activeId = null; gy.style.opacity = "0"; gn.style.opacity = "0"; disarm(); springBack(); }
         return;
       }
-      if (e.target.closest("[data-rep]")) return;
+      if (e.target.closest("[data-rep], button, a")) return;
       const t = e.changedTouches[0]; if (!t) return;
       begin(t.clientX, t.clientY, "touch", t.identifier);
     }, { passive: true });
@@ -7333,9 +7601,10 @@
     resultShownAt = Date.now(); // 결과 직후 스치플릭 무시 가드 기준 시각
     const rpBox = document.getElementById("resultPop");
     // r25: 장착 스킨을 결과 카드(#resultPop)에도 즉시 적용 + 우상단 장착 도장 미리보기
-    ["gold", "holo", "mint", "nordic", "rosegold", "royal", "pulse", "cyan", "violet", "crimson", "emerald", "arctic", "amber", "indigo", "sakura", "carbon", "prism", "plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial"].forEach(k => rpBox.classList.remove(`skin-${k}`));
-    if (shop.eqSkin && shop.eqSkin !== "default") rpBox.classList.add(`skin-${shop.eqSkin}`);
-    rpBox.dataset.skin = shop.eqSkin || "default";
+    const rpSkin = sharedSkinId(card) || shop.eqSkin || "default"; // r57: 질문자 공유 스킨 우선(없으면 내 장착 스킨)
+    rpBox.className = rpBox.className.split(/\s+/).filter(cl => cl && cl.indexOf("skin-") !== 0).join(" ");
+    if (rpSkin !== "default") rpBox.classList.add(`skin-${rpSkin}`);
+    rpBox.dataset.skin = rpSkin;
     drawResultSeal();
     rpResetVisual(); // 이전 드래그·비행 잔여 스타일/클래스 정리
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
@@ -7802,7 +8071,11 @@
     const sp = ageSplitOf(c, yP);
     const minePost = isOwnPost(c);
     // r25: 피드 내 질문·댓글에 장착 아바타·테두리·칭호·스킨 즉시 반영
-    const skinCls = minePost ? skinClsOf(shop.eqSkin) : "";
+    // r57: 질문자 공유 스킨(남의 카드 포함) 우선 · 내 글은 공유 스킨 없으면 장착 스킨 · 남의 기본 카드는 r47 기본
+    const sharedSk = sharedSkinId(c);
+    const feedSkin = sharedSk || (minePost ? (shop.eqSkin || "default") : "default");
+    const skinCls = feedSkin !== "default" ? `skin-${feedSkin}` : "";
+    const skBadge = skinBadgeBtn(c);
     const avKey = minePost ? normAvatarKey(shop.eqAvatar) : cardAvatarKey(c);
     const avFr = minePost ? frameCls(shop.eqFrame) : "";
     const whoTitle = minePost ? meta.myTitle : (c.title || "");
@@ -7827,8 +8100,9 @@
     const pickRow = my ? `<div class="fpickrow"><span class="fpick ${my}">${my === "yes" ? "✓" : "✕"} ${esc(my === "yes" ? yesLbl : noLbl)} · 내 픽</span>${sharable ? `<span class="ftap">${ico("pointer")}카드 탭 → 결과 도장</span>` : ""}</div>` : "";
     // r32: 피드 퀵 투표 — 아직 투표하지 않은 남의 카드 하단(마감 전 본인 질문·마감된 내 질문 제외 규칙 준수)
     const quickRow = (!my && !minePost) ? `<div class="qv-row" role="group" aria-label="빠른 투표"><button class="qv-btn no" data-qv="no" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(noLbl)}" aria-label="${esc(noLbl)} 바로 투표">${ico("arrow-left")}<span class="qv-lbl">${esc(noLbl)}</span></button><button class="qv-btn yes" data-qv="yes" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(yesLbl)}" aria-label="${esc(yesLbl)} 바로 투표"><span class="qv-lbl">${esc(yesLbl)}</span>${ico("arrow-right")}</button></div>` : "";
-    return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(minePost ? shop.eqSkin : "default")}">
+    return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(feedSkin)}">
       <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span class="fmeta">${catJumpBadge(c.cat)}<span class="fmeta-t">${headRight}</span></span></div>
+      ${skBadge ? `<div class="sk-line">${skBadge}</div>` : ""}
       <p class="fq">${esc(c.q)}</p>
       ${statLine}
       ${pickRow}
@@ -7840,6 +8114,7 @@
   }
   function bindHotCards(root) {
     root.querySelectorAll("[data-catjump]").forEach(b => b.onclick = e => { e.stopPropagation(); const cj = b.dataset.catjump; enterRoom("전체", cj); toast(`${cj} 방으로 이동했어요`); }); // r46: 피드 주제 배지 탭 → 해당 주제 방 원탭 입장(카드 도장 탭과 분리)
+    root.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSkin(b.dataset.skjump); }); // r57: 피드 카드 스킨 미니 배지 탭 → 꾸미기 상점 해당 스킨으로
     root.querySelectorAll("[data-qv]").forEach(b => b.onclick = e => { e.stopPropagation(); quickVote(b.dataset.qid, b.dataset.qv); }); // r32: 피드 퀵 투표
     root.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => openComments(b.dataset.cm));
     root.querySelectorAll("[data-frep]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.frep); if (c) openReport({ kind: "card", cardId: c.id, commentId: "", author: c.author, author_key: c.author_key || "" }); });
@@ -7983,14 +8258,27 @@
     renderPostPreview();
     drawResultSeal();
   }
-  // r25: 올리기 미리보기 — 장착 아바타·테두리·칭호·스킨이 그대로 보인다
+  // r25→r57: 올리기 미리보기 — 장착 아바타·테두리·칭호·스킨(시그니처 HQ 아트 포함)이 실제 카드처럼 보이고, 질문·선택지 입력이 즉시 반영된다
   function renderPostPreview() {
     const el = document.getElementById("postMePreview"); if (!el) return;
-    const eqSkin = SHOP_SKINS.find(s => s.id === shop.eqSkin) || SHOP_SKINS[0];
+    const skinId = shop.eqSkin || "default";
+    const eqSkin = SHOP_SKINS.find(s => s.id === skinId) || SHOP_SKINS[0];
     const eqFrame = SHOP_FRAMES.find(f => f.id === shop.eqFrame) || SHOP_FRAMES[0];
-    el.className = "post-me " + skinClsOf(shop.eqSkin);
+    el.className = "post-me " + skinClsOf(skinId);
+    el.dataset.skin = skinId;
     const pk = normAvatarKey(shop.eqAvatar);
-    el.innerHTML = `<div class="avatar av-${pk} ${frameCls(shop.eqFrame)}">${avatarSVG(pk)}</div><div class="post-me-txt"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(meta.myAge)} · ${esc(eqSkin.name)} · ${esc(eqFrame.name)}</div></div><span class="post-me-tag">이 꾸미기로 올라가요</span>`;
+    const qv = (document.getElementById("pText") || {}).value || "";
+    const noV = ((document.getElementById("pNo") || {}).value || "").trim() || "NO";
+    const yesV = ((document.getElementById("pYes") || {}).value || "").trim() || "YES";
+    const ageV = (document.getElementById("pAge") || {}).value || "전체";
+    const ageTxt = ageV === "전체" ? "전 연령" : ageV;
+    const qShow = qv.trim() || "내 질문이 이 카드로 피드에 올라가요";
+    const badge = skinBadgeMarkup(skinId, false);
+    el.innerHTML = `<div class="pm-top"><div class="avatar av-${pk} ${frameCls(shop.eqFrame)}">${avatarSVG(pk)}</div><div class="pm-who"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(ageTxt)} · ${esc(eqSkin.name)} · ${esc(eqFrame.name)}</div></div><span class="post-me-tag">이 카드로 올라가요</span></div>
+      ${badge ? `<div class="sk-line">${badge}</div>` : ""}
+      <p class="pm-q">${esc(qShow)}</p>
+      <div class="pm-choice"><div class="cp no">← ${esc(noV)}</div><div class="cp yes">${esc(yesV)} →</div></div>
+      <div class="pm-foot"><span>${ico("users")}친구들 피드 · 투표 덱에 이렇게 보여요</span></div>`;
   }
   // Mini canvas preview of the 3 equipped stamp styles (reuses the share-card seal renderer)
   function drawStampPreview(cv, style) {
@@ -8085,16 +8373,17 @@
     const skinCls = shop.eqSkin !== "default" ? `skin-${shop.eqSkin}` : "";
     const cnt = shopFilterCounts();
     const pass = (t, id, own) => shopStatus === "all" ? true : (shopStatus === "owned" ? own : (shopStatus === "unowned" ? !own : (shopNewLeft(t, id) || shopNewKept.has(t + ":" + id))));
-    const visSkins = SHOP_SKINS.filter(s => pass("skins", s.id, shop.skins.includes(s.id)));
+    const visHq = SHOP_SKINS.filter(s => s.hq && pass("skins", s.id, shop.skins.includes(s.id))); // r57: 시그니처 HQ 12종
+    const visSkins = SHOP_SKINS.filter(s => !s.hq && pass("skins", s.id, shop.skins.includes(s.id)));
     const visAvatars = SHOP_AVATARS.filter(a => pass("avatars", a.id, shop.avatars.includes(a.id)));
     const visFrames = SHOP_FRAMES.filter(f => pass("frames", f.id, shop.frames.includes(f.id)));
     const visStamps = SHOP_STAMPS.filter(st => pass("stamps", st.id, shop.stamps.includes(st.id)));
-    const anyVis = (visSkins.length + visAvatars.length + visFrames.length + visStamps.length) > 0;
+    const anyVis = (visHq.length + visSkins.length + visAvatars.length + visFrames.length + visStamps.length) > 0;
     const newTag = (t, id) => shopNewLeft(t, id) ? `<span class="snew" aria-hidden="true">NEW</span>` : "";
     const newAttr = (t, id) => shopNewLeft(t, id) ? ` data-new="1"` : "";
     const filterHTML = `<div class="shop-filter" id="shopFilter" role="tablist" aria-label="꾸미기 상태 필터" data-active="${shopStatus}">${SHOP_FILTERS.map(([k, lb]) => `<button class="sft${shopStatus === k ? " on" : ""}" data-shop-filter="${k}" type="button" role="tab" aria-selected="${shopStatus === k ? "true" : "false"}">${lb} <b>${cnt[k]}</b></button>`).join("")}</div>`;
     const emptyHTML = anyVis ? "" : `<div class="shop-empty" id="shopEmpty" role="status">${shopEmptyNote()}</div>`;
-    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins} 코인</b> · <b>꾸미기 대확장</b> — 캐릭터 <b>26종</b> 하이엔드 리디자인 · 스킨 <b>28종</b>(<b>사파이어 바이올렛</b>·<b>네온 펄스</b>·<b>프리즘 아우라</b>·<b>셀레스티얼 크라운</b>) · 테두리 <b>26종</b> · 도장 <b>24종</b> — 전 카테고리 합계 <b>104종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>
+    el.innerHTML = `<div class="mvp-note">보유 <b>${meta.coins} 코인</b> · <b>꾸미기 대확장</b> — 캐릭터 <b>26종</b> 하이엔드 리디자인 · 스킨 <b>40종</b>(<b>시그니처 HQ 12종</b> + 네온 28종) · 테두리 <b>26종</b> · 도장 <b>24종</b> — 전 카테고리 합계 <b>116종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>
       <div class="shop-live" id="shopLive" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
         <div class="shop-live-head"><span>v2.0 풀세트 미리보기</span><span class="demo-tag">실시간</span></div>
         <div class="shop-live-sub">내 질문 카드 · 투표 카드 · 결과 화면에 이렇게 적용돼요</div>
@@ -8108,7 +8397,12 @@
       </div>
       <div class="shop-jump" id="shopJump" role="tablist" aria-label="꾸미기 카테고리 바로 가기" data-active="all">${[["all", "전체"], ["skins", "스킨"], ["chars", "캐릭터"], ["frames", "테두리"], ["stamps", "도장"]].map(([k, lb], i) => `<button class="sjt ${i === 0 ? "on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}">${lb}</button>`).join("")}</div>
       ${filterHTML}
-      ${visSkins.length ? `<div class="sec-h shop-sec" id="shopSecSkins" data-shop-sec="skins"><b class="sec-t">${ico("layers")}카드 스킨</b></div><div class="shop-grid">${visSkins.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}<div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};${s.sw ? `box-shadow:${s.sw};` : ""}font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>` : ""}
+      ${(visHq.length || visSkins.length) ? `<div class="sec-h shop-sec" id="shopSecSkins" data-shop-sec="skins"><b class="sec-t">${ico("layers")}카드 스킨</b><span>${SHOP_SKINS.length}종</span></div>` : ""}
+      ${visHq.length ? `<div class="hq-band" id="shopHqBand" data-count="${visHq.length}">
+        <div class="hq-band-h"><span class="hq-cr" aria-hidden="true">${ico("crown")}</span><b>시그니처 HQ <i>${HQ_SKINS.length}</i></b><span class="hq-sub">하이엔드 아트 스킨</span></div>
+        <div class="shop-grid hq-grid">${visHq.map(s => `<div class="sitem sitem-hq ${shop.eqSkin === s.id ? "eq" : ""}" data-sku="skins:${s.id}"><span class="hq-tag" aria-hidden="true">${ico("crown")}시그니처</span><div class="sprev sprev-hq skin-${s.id}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"></div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>
+      </div>` : ""}
+      ${visSkins.length ? `<div class="hq-sub-h" id="shopRegSkins"><span>기본 · 네온 스킨</span><span>${SHOP_SKINS.length - HQ_SKINS.length}종</span></div><div class="shop-grid">${visSkins.map(s => `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}" data-sku="skins:${s.id}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}<div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};${s.sw ? `box-shadow:${s.sw};` : ""}font-size:13px;">${s.lbl}</div><div class="sname">${s.name}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`).join("")}</div>` : ""}
       ${visAvatars.length ? `<div class="sec-h shop-sec" id="shopSecChars" data-shop-sec="chars"><b class="sec-t">${ico("smile")}캐릭터</b></div><div class="shop-grid">${visAvatars.map(a => `<div class="sitem ${shop.eqAvatar === a.id ? "eq" : ""}"${newAttr("avatars", a.id)}>${newTag("avatars", a.id)}<div class="sprev sprev-av"><div class="avatar av-${a.id}">${avatarSVG(a.id)}</div></div><div class="sname">${a.name}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), shop.eqAvatar === a.id)}</div>`).join("")}</div>` : ""}
       ${visFrames.length ? `<div class="sec-h shop-sec" id="shopSecFrames" data-shop-sec="frames"><b class="sec-t">${ico("circle")}테두리</b></div><div class="shop-grid">${visFrames.map(f => `<div class="sitem ${shop.eqFrame === f.id ? "eq" : ""}"${newAttr("frames", f.id)}>${newTag("frames", f.id)}<div class="sprev sprev-av"><div class="avatar av-${eqAvKey} ${f.cls}">${avatarSVG(eqAvKey)}</div></div><div class="sname">${f.name}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), shop.eqFrame === f.id)}</div>`).join("")}</div>` : ""}
       ${visStamps.length ? `<div class="sec-h shop-sec" id="shopSecStamps" data-shop-sec="stamps"><b class="sec-t">${ico("stamp")}도장</b><span>${SHOP_STAMPS.length}종 실시간 미리보기</span></div><div class="shop-grid">${visStamps.map(st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}"${newAttr("stamps", st.id)}>${newTag("stamps", st.id)}<canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${st.name}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`).join("")}</div>` : ""}
@@ -8946,6 +9240,7 @@
   });
   const postModal = document.getElementById("postModal");
   document.getElementById("btnOpenPost").onclick = () => { renderPostPreview(); postModal.classList.add("on"); };
+  ["pText", "pSub", "pNo", "pYes", "pAge"].forEach(id => { const pel = document.getElementById(id); if (!pel) return; const upd = () => { if (postModal.classList.contains("on")) renderPostPreview(); }; pel.addEventListener("input", upd); pel.addEventListener("change", upd); }); // r57: 올리기 미리보기 실시간 반영
   document.getElementById("closePost").onclick = () => postModal.classList.remove("on");
   postModal.addEventListener("click", e => { if (e.target === postModal) postModal.classList.remove("on"); });
   // NOTE(컴플라이언스): 사진·캡션·파일명 필터도 서버가 없는 동안은 클라이언트에서만 동작한다.
@@ -8986,7 +9281,7 @@
     if (wantBoost && meta.coins < 5) { toast("5 코인이 필요해요"); return; }
     if (wantBoost) { meta.coins -= 5; sv(LS_M, meta); }
     const age = document.getElementById("pAge").value;
-    userPosts.unshift({ id: "u_" + Date.now(), createdAt: Date.now(), cat: document.getElementById("pCat").value, age, icon: shop.eqAvatar, author: "나 (익명)", title: meta.myTitle, ago: "방금", q, sub, noLbl, yesLbl, yes: 0, no: 0, boosted: wantBoost, skin: shop.eqSkin, img: pendingImgData || null, imgCap: pendingImgData ? imgCap : "", comments: [] });
+    userPosts.unshift({ id: "u_" + Date.now(), createdAt: Date.now(), cat: document.getElementById("pCat").value, age, icon: shop.eqAvatar, author: "나 (익명)", title: meta.myTitle, ago: "방금", q, sub, noLbl, yesLbl, yes: 0, no: 0, boosted: wantBoost, skin: mySharedSkin(), img: pendingImgData || null, imgCap: pendingImgData ? imgCap : "", comments: [] });
     _cardsCache = null;
     sv(LS_P, userPosts); document.getElementById("pText").value = ""; document.getElementById("pSub").value = ""; document.getElementById("pBoost").checked = false; resetPostImage();
     postModal.classList.remove("on"); updateHeader(); enterRoom(age, "전체"); toast("질문을 올렸어요");
@@ -9405,6 +9700,7 @@
       split: Object.keys(sp).length === 4 ? sp : null,
       comment_count: srvNum(it && it.comment_count, 0), mine: !!(it && it.mine),
       my_vote: (it && (it.my_vote === "yes" || it.my_vote === "no")) ? it.my_vote : null,
+      skin: normSharedSkin(it && it.skin), // r57: 질문자 스킨(화이트리스트 통과 값만)
       comments: [], boosted: false, resolved: null, img: null, ago: "방금"
     };
   }
@@ -9628,7 +9924,7 @@
     const q = document.getElementById("pText").value.trim(), sub = document.getElementById("pSub").value.trim();
     const noLbl = document.getElementById("pNo").value.trim() || "NO", yesLbl = document.getElementById("pYes").value.trim() || "YES";
     try {
-      const r = await Server.rpc("api_create_question", { p: { cat: document.getElementById("pCat").value, age: document.getElementById("pAge").value, icon: shop.eqAvatar, title: meta.myTitle, body: q, sub, no_label: noLbl, yes_label: yesLbl } });
+      const r = await Server.rpc("api_create_question", { p: { cat: document.getElementById("pCat").value, age: document.getElementById("pAge").value, icon: shop.eqAvatar, title: meta.myTitle, body: q, sub, no_label: noLbl, yes_label: yesLbl, skin: mySharedSkin() } }); // r57: 현재 장착 스킨 압축 JSON {f,b,s,hq} 동봉
       const card = r && r.item ? fromServer(r.item) : null;
       if (card) { card.mine = true; Server.feed.unshift(card); _cardsCache = null; }
       document.getElementById("pText").value = ""; document.getElementById("pSub").value = "";
@@ -9785,6 +10081,7 @@
   function buildFriendLink(card, mySide) {
     try {
       const payload = { v: 1, id: String(card.id || "").slice(0, 60), q: String(card.q || "").slice(0, 90), sub: String(card.sub || "").slice(0, 110), no: String(card.noLbl || "NO").slice(0, 8), yes: String(card.yesLbl || "YES").slice(0, 8), cat: String(card.cat || "일상"), side: (mySide === "yes" || mySide === "no") ? mySide : null };
+      const fsk = normSharedSkin(card && (card.skin || card.sk)); if (fsk) payload.sk = fsk; // r57: 질문자 스킨도 링크에 함께
       const bytes = new TextEncoder().encode(JSON.stringify(payload));
       let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
       const code = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -9799,7 +10096,7 @@
       const bin = atob(b64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       const d = JSON.parse(new TextDecoder().decode(bytes));
       if (!d || typeof d.q !== "string" || d.q.trim().length < 2) return null;
-      return { q: String(d.q).slice(0, 90), sub: String(d.sub || "").slice(0, 110), no: String(d.no || "NO").slice(0, 8), yes: String(d.yes || "YES").slice(0, 8), cat: CATS.indexOf(d.cat) >= 0 ? d.cat : "일상", id: String(d.id || "").slice(0, 60), side: (d.side === "yes" || d.side === "no") ? d.side : null };
+      return { q: String(d.q).slice(0, 90), sub: String(d.sub || "").slice(0, 110), no: String(d.no || "NO").slice(0, 8), yes: String(d.yes || "YES").slice(0, 8), cat: CATS.indexOf(d.cat) >= 0 ? d.cat : "일상", id: String(d.id || "").slice(0, 60), side: (d.side === "yes" || d.side === "no") ? d.side : null, sk: normSharedSkin(d.sk) };
     } catch (_) { return null; }
   }
   function openFriendLinkFor(id) {
@@ -9869,9 +10166,13 @@
   function renderFriend() {
     const d = Friend.data; const host = document.getElementById("friendBody"); if (!host || !d) return;
     if (!Friend.mySide) {
+      const cskId = d.sk ? (d.sk.hq || d.sk.b || "") : "";
+      const cskCls = cskId ? " skin-" + cskId : "";
+      const cskBadge = skinBadgeMarkup(cskId, true);
       host.innerHTML = `
-        <div class="fr-card" id="frCard" data-cat="${esc(d.cat)}">
+        <div class="fr-card${cskCls}" id="frCard" data-cat="${esc(d.cat)}" data-skin="${esc(cskId || "default")}">
           <div class="fr-tag">${ico("send")}친구가 물어본 질문 · 1장만</div>
+          ${cskBadge ? `<div class="sk-line">${cskBadge}</div>` : ""}
           <p class="fr-q">${esc(d.q)}</p>
           ${d.sub ? `<p class="fr-sub">${esc(d.sub)}</p>` : ""}
           <div class="fr-hint">${ico("pointer")}카드를 좌우로 넘기거나 아래 버튼을 눌러 골라 주세요</div>
@@ -9881,6 +10182,7 @@
           <button class="fr-btn yes" id="frYes" type="button">${esc(d.yes)} →</button>
         </div>
         <button class="btn-sub" id="frSkip" type="button">방 목록으로</button>`;
+      host.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSkin(b.dataset.skjump); });
       document.getElementById("frNo").onclick = () => friendChoose("no");
       document.getElementById("frYes").onclick = () => friendChoose("yes");
       document.getElementById("frSkip").onclick = () => leaveFriend();
@@ -9890,9 +10192,13 @@
     const m = Friend.mySide, f = d.side;
     const mTxt = m === "yes" ? d.yes : d.no, fTxt = f === "yes" ? d.yes : d.no;
     const same = !!f && f === m;
+    const fskId = d.sk ? (d.sk.hq || d.sk.b || "") : "";
+    const fskCls = fskId ? " skin-" + fskId : "";
+    const fskBadge = skinBadgeMarkup(fskId, true);
     host.innerHTML = `
-      <div class="fr-card done" id="frCompare" data-mine="${esc(m)}" data-friend="${esc(f || "")}" data-same="${same ? "1" : "0"}">
+      <div class="fr-card done${fskCls}" id="frCompare" data-mine="${esc(m)}" data-friend="${esc(f || "")}" data-same="${same ? "1" : "0"}" data-skin="${esc(fskId || "default")}">
         <div class="fr-tag">${ico("users")}1:1 비교</div>
+        ${fskBadge ? `<div class="sk-line">${fskBadge}</div>` : ""}
         <p class="fr-q">${esc(d.q)}</p>
         <div class="fr-versus">
           <div class="fr-vl mine"><span>너</span><b class="${esc(m)}">${m === "yes" ? "YES" : "NO"}</b><em>${esc(mTxt)}</em></div>
@@ -9905,8 +10211,9 @@
       <button class="btn-main" id="frAskBack" type="button">${ico("send")}나도 친구에게 물어보기</button>
       <button class="btn-sub" id="frAgain" type="button">내 선택 다시 하기</button>
       <button class="btn-sub" id="frSkip2" type="button">방 목록으로</button>`;
+    host.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSkin(b.dataset.skjump); });
     document.getElementById("frAskBack").onclick = () => {
-      const link = buildFriendLink({ id: d.id, q: d.q, sub: d.sub, noLbl: d.no, yesLbl: d.yes, cat: d.cat }, Friend.mySide);
+      const link = buildFriendLink({ id: d.id, q: d.q, sub: d.sub, noLbl: d.no, yesLbl: d.yes, cat: d.cat, skin: d.sk }, Friend.mySide);
       if (!link) { toast("공유 링크를 만들지 못했어요"); return; }
       showFriendLink(link, Friend.mySide, { yesLbl: d.yes, noLbl: d.no });
     };
@@ -10233,6 +10540,26 @@
   }
   function closeNoti() { const el = document.getElementById("notiModal"); if (el) el.classList.remove("on"); }
 
+  // r57: HQ 스킨 에셋 경로 폴백 — skins/hq_*.webp 상대경로가 안 되는 미니앱 샌드박스에선 GitHub Pages 절대 URL 로 자동 전환.
+  //      둘 다 막히면 CSS 다크 그라데이션 + accent 테두리·글로우 폴백이 그대로 보인다.
+  const HQ_ASSET_BASE_ABS = "https://2sellia.github.io/Kangtong-plaza/sseuk/skins/";
+  function hqUseAbsAssets() {
+    if (document.getElementById("hqAbsCss")) return;
+    try {
+      const st = document.createElement("style"); st.id = "hqAbsCss";
+      st.textContent = HQ_SKINS.map(s => `.skin-${s.id}{--hq-img:url("${HQ_ASSET_BASE_ABS}${s.id}.webp")}`).join("\n");
+      document.head.appendChild(st);
+    } catch (_) {}
+  }
+  function hqAssetBoot() {
+    try {
+      const probe = new Image(); let ok = false;
+      probe.onload = () => { ok = true; };
+      probe.onerror = () => { if (!ok) hqUseAbsAssets(); };
+      probe.src = `skins/${HQ_SKINS[0].id}.webp`;
+      setTimeout(() => { if (!ok && probe.complete && !probe.naturalWidth) hqUseAbsAssets(); }, 2600);
+    } catch (_) {}
+  }
   function r49Boot() {
     notiLoad();
     paintSrvBadge();
@@ -10262,6 +10589,7 @@
     const qcnGo = document.getElementById("qcnGo"); if (qcnGo) qcnGo.onclick = () => { const el = document.getElementById("qClosedNotice"); const id = el ? (el.dataset.qid || "") : ""; dismissClosedNotice(id); const c = id ? getCard(id) : null; if (c) openFinal(c); };
     renderNotiBadge();
     bgmBoot(); // r56: 선택형 BGM (기본 OFF · 카드/시트 바인딩)
+    hqAssetBoot(); // r57: 시그니처 HQ 상대경로 에셋 프로브 → 실패 시 절대 URL 자동 전환(그래도 차단되면 CSS 다크 폴백)
     if (Server.configured()) serverInit();
     if (friendBoot()) return;
     checkClosedNotices();
