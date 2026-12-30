@@ -3283,6 +3283,27 @@
     100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .rp-badge.newbest.pop { animation: none !important; } .rp-nbfx { display: none !important; } .rp-nbspk { animation: none !important; } }
+  /* ===== r42: (1) 스와이프 도장 1줄 고정 + 화면 안 수납 클램프 (2) 드래그 방향 선택지 .cp 강조·반대쪽 흐림 ===== */
+  /* 도장 1줄 고정: 4~8자 라벨이 도장 폭에서 '약속 있 / 다' 로 쪼개지지 않게 max-content + nowrap (최대 100vw-96px, 넘치면 말줄임) */
+  .stamp {
+    padding: 7px 16px; font-size: clamp(19px, 5.8vw, 28px); line-height: 1.15;
+    white-space: nowrap; word-break: keep-all; width: max-content; max-width: calc(100vw - 96px);
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  /* 드래그 중 선택 방향 .cp 버튼: 선택쪽 scale+네온 글로우 강조 · 반대쪽 흐림(opacity .16) — JS 가 dx>12 / dx<-12 에서 drag-on·drag-dim 부착 */
+  .cp { transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease; }
+  .cp.drag-on { opacity: 1; }
+  .cp.no.drag-on {
+    transform: scale(1.07); border-color: #fda4af; color: #fecdd3;
+    box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.42), 0 0 22px rgba(251, 113, 133, 0.72), 0 0 38px rgba(251, 113, 133, 0.34), inset 0 0 12px rgba(251, 113, 133, 0.24);
+  }
+  .cp.yes.drag-on {
+    transform: scale(1.07); border-color: #6ee7b7; color: #a7f3d0;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.42), 0 0 22px rgba(52, 211, 153, 0.72), 0 0 38px rgba(52, 211, 153, 0.34), inset 0 0 12px rgba(52, 211, 153, 0.24);
+  }
+  .cp.drag-dim { opacity: 0.16; filter: saturate(0.35); transform: scale(0.96); }
+  .card.sw-dragging { overflow: visible; }
+  @media (prefers-reduced-motion: reduce) { .cp { transition: none; } }
 </style>
 </head>
 <body>
@@ -5358,6 +5379,22 @@
   //    카드가 아무리 멀리 이동해도 도장이 화면 밖으로 잘리지 않는다(기존 right:18px/left:18px 도장은 밀자마자 화면 밖으로 나감).
   const SW_STAMP_OFF = 56;
   const swTx = off => `calc(-50% ${off >= 0 ? "+" : "-"} ${Math.abs(Math.round(off))}px)`;
+  // ===== r42: 도장 뷰포트 수납 클램프 — 1줄 고정으로 넓어진 도장이 화면 좌/우 경계(여백 16px)를 넘지 않도록 실측 폭 + 카드 회전(dx * 0.06deg)까지 계산해 ±56px 오프셋을 안쪽으로 당김 =====
+  //  · 도장은 rotate(±14deg) + armed scale(1.18), 카드도 rotate(±9deg) 로 기울므로 화면 기준 외접 사각형 반폭으로 계산 → dx=±150 에서도 left >= 16 · right <= vw-16 보장
+  //  · X = 카드 중심 기준 도장 translateX 오프셋(px). 화면 도장 중심 = 카드중심 x + X·cosθ - cyRel·sinθ = C(목표 중심)
+  const SW_STAMP_MARGIN = 16, SW_STAMP_MIN_SCALE = 0.85;
+  function stampTx(side, node, el, dx, scale) {
+    const vw = window.innerWidth || 390;
+    const w = node ? node.offsetWidth : 0, h = node ? node.offsetHeight : 0;
+    const cr = el.getBoundingClientRect(), cx = (cr.left + cr.right) / 2; // 카드 회전은 중심을 움직이지 않음 → bbox 중심 = 카드 중심
+    const th = (dx * SWIPE_ROT_K) * Math.PI / 180; // 카드 회전각(rad) = swipeDragTf 의 rotate(dx * SWIPE_ROT_K deg)
+    const cyRel = (73 + h / 2) - (el.offsetHeight / 2); // 카드(테두리 1px 포함) 중심 기준 도장 중심 높이 — 위쪽이 음수
+    const ang = ((side === "yes" ? 14 : -14) * Math.PI / 180) + th; // 도장 자체 회전 + 카드 회전
+    const half = (w * Math.abs(Math.cos(ang)) + h * Math.abs(Math.sin(ang))) * 0.5 * scale; // 화면 기준 외접 사각형 반폭
+    const pref = vw / 2 + (side === "yes" ? SW_STAMP_OFF : -SW_STAMP_OFF);
+    const C = Math.max(SW_STAMP_MARGIN + half, Math.min(vw - SW_STAMP_MARGIN - half, pref)); // [16+half, vw-16-half] 로 클램프
+    return (C - cx + cyRel * Math.sin(th)) / Math.cos(th);
+  }
   function swTouchById(list, id) { for (let i = 0; i < list.length; i++) if (list[i].identifier === id) return list[i]; return null; }
   function attachSwipe(el, card) {
     let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, drag = false, armed = false, armedSide = null;
@@ -5390,6 +5427,22 @@
       if (behind) { behind.style.transition = ""; behind.style.transform = ""; behind.style.opacity = ""; }
       if (behind2) { behind2.style.transition = ""; behind2.style.transform = ""; behind2.style.opacity = ""; }
     }
+    // r42: 드래그 방향의 선택지(.cp) 강조 · 반대쪽 흐림 — 12px 이상 밀면 어느 쪽을 고르는 중인지 즉시 보인다
+    const cpNoEl = el.querySelector(".cp.no"), cpYesEl = el.querySelector(".cp.yes");
+    function setCpFocus(side) {
+      const on = side === "yes" ? cpYesEl : (side === "no" ? cpNoEl : null);
+      const off = side === "yes" ? cpNoEl : (side === "no" ? cpYesEl : null);
+      for (const node of [cpYesEl, cpNoEl]) {
+        if (!node) continue;
+        if (node === on) {
+          if (!node.classList.contains("drag-on")) { node.style.transition = "none"; node.classList.remove("drag-dim"); node.classList.add("drag-on"); }
+        } else if (node === off) {
+          if (!node.classList.contains("drag-dim")) { node.style.transition = "none"; node.classList.remove("drag-on"); node.classList.add("drag-dim"); }
+        } else if (node.classList.contains("drag-on") || node.classList.contains("drag-dim")) {
+          node.classList.remove("drag-on", "drag-dim"); node.style.transition = ""; // r42: 복귀는 CSS transition 으로 부드럽게
+        }
+      }
+    }
     // r38: 공용 드래그 렌더 — dx>0 = 오른쪽 = YES(초록) · dx<0 = 왼쪽 = NO(코랄)
     function dragTo(x, y) {
       dx = x - sx; dy = y - sy;
@@ -5400,10 +5453,11 @@
       // Threshold tick: fires once when the drag crosses the commit line, resets when it drops back
       if (over && wantSide) arm(wantSide);
       else if (armed) disarm();
+      setCpFocus(dx > 12 ? "yes" : (dx < -12 ? "no" : null)); // r42: 선택 방향 .cp 강조 · 반대쪽 흐림(12px 문턱)
       const tension = Math.min(1.04, 0.82 + p * 0.3);
       const sScale = (wantSide === "yes" && armed) ? 1.18 : tension;
       const nScale = (wantSide === "no" && armed) ? 1.18 : tension;
-      const ty = swTx(SW_STAMP_OFF - dx), tn = swTx(-SW_STAMP_OFF - dx); // r38: 카드 이동 -dx 보정 → 뷰포트 고정
+      const ty = swTx(stampTx("yes", ys, el, dx, wantSide === "yes" ? sScale : SW_STAMP_MIN_SCALE)), tn = swTx(stampTx("no", ns, el, dx, wantSide === "no" ? nScale : SW_STAMP_MIN_SCALE)); // r42: 실측 폭 + 카드 회전 보정 클램프 → 뷰포트 고정·화면 안 수납(양끝 16px)
       ys.style.setProperty("--stx", ty); ns.style.setProperty("--stx", tn);
       ys.style.opacity = dx > 0 ? String(Math.min(1, p * 1.08)) : "0";
       ys.style.transform = `translateX(${ty}) rotate(14deg) scale(${wantSide === "yes" ? sScale : 0.85})`; // r36 fix: YES 스탬프 = 오른쪽 기울기 · r38 translateX(뷰포트 고정)
@@ -5428,17 +5482,22 @@
       ys.style.opacity = "0"; ns.style.opacity = "0";
       ys.style.transform = ""; ns.style.transform = "";
       resetBehind();
+      setCpFocus(null); // r42: .cp 강조·흐림 원상 복원(부드럽게)
+      el.classList.remove("sw-dragging"); // r42: 카드 overflow:visible 해제
     }
     function begin(x, y, src, id) {
       if (document.getElementById("resultPop").classList.contains("on")) return;
       drag = true; activeSrc = src; activeId = id; sx = x; sy = y; dx = 0; dy = 0; t0 = Date.now();
       el.style.transition = "none"; el.classList.remove("spring-in");
+      el.classList.add("sw-dragging"); // r42: 드래그 중에만 card overflow:visible — 넓어진 도장이 카드 가장자리에 잘리지 않게
       if (meta.sound !== false) ensureAudio();
     }
     const end = () => {
       if (!drag) return; drag = false; activeSrc = null; activeId = null;
       gy.style.opacity = "0"; gn.style.opacity = "0";
       disarm();
+      setCpFocus(null); // r42: 커밋·패스·복귀 어느 경로로 끝나도 .cp 강조·흐림 원상 복원
+      el.classList.remove("sw-dragging"); // r42: 카드 overflow:visible 해제
       const dt = Math.max(1, Date.now() - t0);
       const vx = dx / dt; // flick velocity! (dx 와 같은 부호)
       if (dy < -SWIPE_UP_TH && Math.abs(dx) < 60) {
