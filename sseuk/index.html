@@ -3955,6 +3955,45 @@
   @media (max-width: 350px) {
     .backup-acts { grid-template-columns: 1fr; }
   }
+  /* r56 [스티어 #25594]: 선택형 BGM — 칭호·나 카드 + BGM 시트 (r47 다크 네이비 1px 헤어라인 · 기본 OFF) */
+  .bgm-card { background: #131622; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 12px 14px 11px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.30); display: flex; flex-direction: column; gap: 8px; }
+  .bgm-head { display: flex; align-items: center; gap: 9px; }
+  .bgm-ico { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #a78bfa; background: rgba(167, 139, 250, 0.10); border: 1px solid rgba(167, 139, 250, 0.30); }
+  .bgm-ico .ico { width: 17px; height: 17px; }
+  .bgm-title { flex: 1; min-width: 0; font-size: 14px; font-weight: 900; letter-spacing: -0.02em; color: #f8fafc; }
+  .bgm-desc { margin: 0; font-size: 11.5px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: #9aa5b8; word-break: keep-all; }
+  .bgm-open { min-height: 44px; border-radius: 12px; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .bgm-open .ico, .bgm-vol-k .ico { width: 15px; height: 15px; }
+  .bgm-sw { width: 52px; height: 44px; min-width: 52px; flex: 0 0 52px; padding: 0; border: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center; }
+  .bgm-track { width: 46px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; justify-content: flex-start; padding: 0 3px; transition: background 160ms ease, border-color 160ms ease; }
+  .bgm-knob { width: 20px; height: 20px; border-radius: 999px; background: #94a3b8; transition: transform 160ms ease, background 160ms ease; }
+  .bgm-sw.on .bgm-track { background: rgba(110, 231, 183, 0.18); border-color: rgba(110, 231, 183, 0.45); justify-content: flex-end; }
+  .bgm-sw.on .bgm-knob { background: #6ee7b7; }
+  .bgm-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #131622; border: 1px solid rgba(255, 255, 255, 0.08); }
+  .bgm-now { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .bgm-now b { font-size: 14px; font-weight: 900; color: #f8fafc; letter-spacing: -0.02em; }
+  .bgm-now span { font-size: 11px; font-weight: 700; color: #9aa5b8; }
+  .bgm-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .bgm-btn { width: 48px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.10); background: rgba(255, 255, 255, 0.04); color: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; }
+  .bgm-btn .ico { width: 18px; height: 18px; }
+  .bgm-btn:active { transform: scale(0.96); }
+  .bgm-state { min-width: 92px; text-align: center; font-size: 12px; font-weight: 900; letter-spacing: 0.02em; color: #9aa5b8; }
+  .bgm-moods { display: flex; flex-direction: column; gap: 9px; }
+  .bgm-mood-k { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; color: #9aa5b8; }
+  .bgm-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+  .bgm-tr { min-height: 44px; border-radius: 12px; padding: 6px 4px; border: 1px solid rgba(255, 255, 255, 0.10); background: rgba(255, 255, 255, 0.04); color: #d7ddea; font-size: 11px; font-weight: 800; line-height: 1.25; text-align: center; word-break: keep-all; }
+  .bgm-tr.on { border-color: rgba(167, 139, 250, 0.55); background: rgba(167, 139, 250, 0.14); color: #ede9fe; }
+  .bgm-tr:active { transform: scale(0.97); }
+  .bgm-vol-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; }
+  .bgm-vol-k { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: #cbd5e1; }
+  .bgm-vol-val { font-size: 11.5px; font-weight: 900; color: #67e8f9; }
+  .bgm-range { grid-column: 1 / -1; height: 44px; }
+  .bgm-sfx-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 14px; background: #131622; border: 1px solid rgba(255, 255, 255, 0.08); }
+  .bgm-sfx-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .bgm-sfx-t b { font-size: 12.5px; font-weight: 900; color: #f8fafc; }
+  .bgm-sfx-t span { font-size: 10.5px; font-weight: 600; color: #9aa5b8; }
+  .bgm-note { margin: 0; font-size: 10.5px; font-weight: 600; line-height: 1.45; color: #8b95a7; word-break: keep-all; }
+  .bgm-sheet .btn-sub { width: 100%; }
 </style>
 </head>
 <body>
@@ -4236,6 +4275,35 @@
   </div>
 </div>
 
+<!-- r56 [스티어 #25594]: 선택형 BGM 시트 (기본 OFF · 깡통광장 bgm/ 9곡) -->
+<div class="backdrop" id="bgmSheet">
+  <div class="sheet bgm-sheet">
+    <div class="grab"></div>
+    <div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="music"></span>배경 음악 · BGM</h2><button class="icon-btn" id="closeBgm" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <div class="bgm-top">
+      <div class="bgm-now"><b id="bgmNowName">카페 무드</b><span id="bgmNowMood">잔잔·감성</span></div>
+      <button class="bgm-sw" id="bgmSheetToggle" data-bgm-toggle type="button" role="switch" aria-checked="false" aria-label="배경 음악 켜기/끄기"><span class="bgm-track"><span class="bgm-knob"></span></span></button>
+    </div>
+    <div class="bgm-ctrl">
+      <button class="bgm-btn" id="bgmPrev" type="button" aria-label="이전 곡"><span class="ic" data-ico="prev"></span></button>
+      <span class="bgm-state" id="bgmState">OFF</span>
+      <button class="bgm-btn" id="bgmNext" type="button" aria-label="다음 곡"><span class="ic" data-ico="next"></span></button>
+    </div>
+    <div class="bgm-moods" id="bgmList"></div>
+    <div class="bgm-vol-row">
+      <span class="bgm-vol-k"><span class="ic" data-ico="volume"></span>BGM 볼륨</span>
+      <span class="bgm-vol-val" id="bgmVolVal">28%</span>
+      <input class="av-range bgm-range" id="bgmVolRange" type="range" min="0" max="100" step="1" value="28" aria-label="배경 음악 볼륨" />
+    </div>
+    <div class="bgm-sfx-row">
+      <span class="bgm-sfx-t"><b>효과음</b><span>BGM과 따로 켜고 꺼요</span></span>
+      <button class="bgm-sw" id="bgmSfxToggle" type="button" role="switch" aria-checked="true" aria-label="효과음 켜기/끄기"><span class="bgm-track"><span class="bgm-knob"></span></span></button>
+    </div>
+    <p class="bgm-note">음원은 깡통광장 BGM 9곡을 스트리밍해요 · 곡이 끝나면 다음 곡이 자동으로 이어지고, 외부 음원을 불러오지 못하면 자동으로 꺼져요.</p>
+    <button class="btn-sub" id="bgmCloseBtn" type="button">닫기</button>
+  </div>
+</div>
+
 <!-- r49 E1: 내 질문 마감 결과 알림 카드(한 번만 뜸 · 헤더 아래 고정) -->
 <div class="qcn" id="qClosedNotice" role="status" aria-live="polite">
   <div class="qcn-top"><span class="qcn-tag"><span class="ic" data-ico="bell"></span>내 질문 마감</span><button class="icon-btn qcn-x" id="qcnClose" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
@@ -4287,6 +4355,9 @@
   <button class="qv-undo-btn" id="qvUndoBtn" type="button">되돌리기</button>
   <span class="qv-undo-prog" aria-hidden="true"></span>
 </div>
+
+<!-- r56 [스티어 #25594]: 선택형 BGM 오디오(기본 OFF · src 는 ON 할 때만 설정) -->
+<audio id="bgmAudio" preload="none"></audio>
 
 <script>
 (() => {
@@ -4365,7 +4436,11 @@
     bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15L6 16.5Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
     send: '<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8.5L2 8.5 21 3Z"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
-    trash: '<path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10.5 11v5M13.5 11v5"/>'
+    trash: '<path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10.5 11v5M13.5 11v5"/>',
+    music: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+    pause: '<path d="M9 5.5v13M15 5.5v13"/>',
+    prev: '<path d="M19 6v12"/><path d="M15 12 6 6v12l9-6Z"/>',
+    next: '<path d="M5 6v12"/><path d="M9 12l9-6v12l-9-6Z"/>'
   };
   function ico(name, cls = "") {
     const body = ICONS[name] || ICONS.circle;
@@ -5437,7 +5512,7 @@
     userPosts.forEach(p => { if (typeof p.createdAt !== "number") { p.createdAt = Date.now(); migrated = true; } });
     if (migrated) sv(LS_P, userPosts);
   }
-  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, sfxVol: 1, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
+  let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
   if (typeof meta.sfxVol !== "number" || !isFinite(meta.sfxVol)) meta.sfxVol = 1; // r32: 효과음 볼륨 0~1 (기본 1 = 100% · 기존 sseuk3_meta 안 · 새 키 0)
   meta.sfxVol = Math.max(0, Math.min(1, meta.sfxVol));
   if (typeof meta.bestCombo !== "number") meta.bestCombo = 0;
@@ -8166,6 +8241,11 @@
         ${TFILTERS.map(f => `<button class="hchip ${titleFilter === f.id ? "on" : ""}" data-tfilter="${f.id}" type="button" role="tab" aria-selected="${titleFilter === f.id}">${f.label} <b>${f.n}</b></button>`).join("")}
       </div>
       <div class="title-grid" id="titleGrid">${shownTitles.length ? shownTitles.map(({ t, ok }) => { const eq = meta.myTitle === t.name; return `<button class="tbadge ${ok ? "unlocked" : ""} ${eq ? "eq" : ""}" ${ok ? `data-t="${t.name}"` : "disabled"} data-title-state="${ok ? "unlocked" : "locked"}" type="button" style="opacity:${ok ? 1 : 0.6}"><div class="tb-n">${ico(t.icon)}<span>${t.name}</span>${eq ? `<span class="tb-eq">${ico("check")}</span>` : ""}</div><div class="tb-c">${t.cond}</div></button>`; }).join("") : `<div class="hot-empty" style="grid-column:1/-1;">${titleFilter === "unlocked" ? "아직 해금한 칭호가 없어요 · 방에서 한 장 넘겨 보세요" : "미해금 칭호가 없어요 · 모든 칭호를 해금했어요"}</div>`}</div>
+      <div class="bgm-card" id="bgmCard" data-on="${meta.bgmOn === true ? "1" : "0"}" aria-label="배경 음악 · BGM">
+        <div class="bgm-head"><span class="bgm-ico" aria-hidden="true">${ico("music")}</span><div class="bgm-title">배경 음악 · BGM</div><button class="bgm-sw ${meta.bgmOn === true ? "on" : ""}" id="bgmCardToggle" data-bgm-toggle type="button" role="switch" aria-checked="${meta.bgmOn === true ? "true" : "false"}" aria-label="배경 음악 켜기/끄기"><span class="bgm-track"><span class="bgm-knob"></span></span></button></div>
+        <p class="bgm-desc" id="bgmCardDesc">${esc(bgmCardDesc())}</p>
+        <button class="btn-sub bgm-open" id="bgmOpenBtn" type="button">${ico("music")}곡 고르기 · 볼륨 조절</button>
+      </div>
       <div class="backup-card" id="backupCard" aria-label="내 기록 백업 · 복원">
         <div class="backup-head"><span class="backup-ico" aria-hidden="true">${ico("replay")}</span><div class="backup-title">내 기록 백업 · 복원</div></div>
         <p class="backup-desc">폰을 바꾸거나 브라우저 초기화 전에 코드를 복사해 두면 그대로 복원돼요</p>
@@ -8176,6 +8256,8 @@
       </div>`;
     const bkCopyBtn = document.getElementById("bkCopyBtn"); if (bkCopyBtn) bkCopyBtn.onclick = copyBackupCode;
     const bkRestoreBtn = document.getElementById("bkRestoreBtn"); if (bkRestoreBtn) bkRestoreBtn.onclick = openBackupRestoreModal;
+    const bgmCardToggle = document.getElementById("bgmCardToggle"); if (bgmCardToggle) bgmCardToggle.onclick = () => bgmSetOn(meta.bgmOn !== true);
+    const bgmOpenBtn = document.getElementById("bgmOpenBtn"); if (bgmOpenBtn) bgmOpenBtn.onclick = openBgmSheet;
     el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); syncAgeBandToServer(meta.myAge); });
     el.querySelectorAll("[data-tfilter]").forEach(b => b.onclick = () => { titleFilter = b.dataset.tfilter; renderMe(); });
     el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { meta.myTitle = b.dataset.t; sv(LS_M, meta); renderMe(); toast(`[${meta.myTitle}] 장착`); });
@@ -9231,7 +9313,7 @@
   };
   function closeOpenOverlay() {
     let closed = false;
-    ["shareModal", "cmModal", "postModal", "policyModal", "finalModal", "notiModal", "friendLinkModal", "backupRestoreModal", "backupCodeModal"].forEach(id => {
+    ["shareModal", "cmModal", "postModal", "policyModal", "finalModal", "notiModal", "friendLinkModal", "backupRestoreModal", "backupCodeModal", "bgmSheet"].forEach(id => {
       const m = document.getElementById(id);
       if (m && m.classList.contains("on")) { m.classList.remove("on"); closed = true; }
     });
@@ -9885,10 +9967,14 @@
     consent = ld(LS_CONSENT, null);
     hiddenIds = ld(LS_HIDE, null); if (!Array.isArray(hiddenIds)) hiddenIds = ld(LS_H, []); if (!Array.isArray(hiddenIds)) hiddenIds = [];
     blockedAuthors = ld(LS_BLOCK, []); if (!Array.isArray(blockedAuthors)) blockedAuthors = [];
-    const dm = { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, sfxVol: 1, bestCombo: 0, comboBonus: 0, allClearClaimed: false, feedTopic: "전체", feedSort: "default", streak: 0 };
+    const dm = { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false, feedTopic: "전체", feedSort: "default", streak: 0 };
     const gm = ld(LS_M, {}); meta = Object.assign({}, dm, (gm && typeof gm === "object" && !Array.isArray(gm)) ? gm : {});
     if (typeof meta.sfxVol !== "number" || !isFinite(meta.sfxVol)) meta.sfxVol = 1;
     meta.sfxVol = Math.max(0, Math.min(1, meta.sfxVol));
+    if (meta.bgmOn !== true) meta.bgmOn = false;
+    if (!BGM_TRACKS.some(t => t.id === meta.bgmTrack)) meta.bgmTrack = BGM_TRACKS[0].id;
+    if (meta.bgmVol === undefined || meta.bgmVol === null || meta.bgmVol === "" || !isFinite(Number(meta.bgmVol))) meta.bgmVol = 0.28;
+    meta.bgmVol = Math.max(0, Math.min(1, Number(meta.bgmVol)));
     if (typeof meta.streak !== "number" || !isFinite(meta.streak) || meta.streak < 0) meta.streak = 0;
     if (CATS.indexOf(meta.feedTopic) < 0) meta.feedTopic = "전체";
     if (["default", "popular", "close"].indexOf(meta.feedSort) < 0) meta.feedSort = "default";
@@ -9913,6 +9999,7 @@
     }
     bkReloadState();
     updateHeader();
+    try { if (meta.bgmOn === true) bgmPlayIdx(bgmTrackIdx()); else bgmSyncUI(); } catch (_) {}
     document.getElementById("backupRestoreModal").classList.remove("on");
     showTab("me");
     try { renderNotiBadge(); } catch (_) {}
@@ -9949,6 +10036,138 @@
       return;
     }
     if (bkLegacyCopy(code)) done(); else fallback();
+  }
+
+  // ---- r56 [스티어 #25594]: 선택형 BGM — 깡통광장 bgm/ 음원 9곡 스트리밍 · 기본 완전 OFF · 새 localStorage 키 0(meta.bgmOn/bgmTrack/bgmVol) ----
+  const BGM_TRACKS = [
+    { id: "home-4-cafe", mood: "잔잔·감성", name: "카페 무드", file: "home-4-cafe.mp3" },
+    { id: "home-6-rainy", mood: "잔잔·감성", name: "비 오는 밤", file: "home-6-rainy.mp3" },
+    { id: "home-7-starlight", mood: "잔잔·감성", name: "별빛 감성", file: "home-7-starlight.mp3" },
+    { id: "casino-1-noir", mood: "고급 재즈", name: "누아르 재즈", file: "casino-1-noir.mp3" },
+    { id: "casino-2-velvet", mood: "고급 재즈", name: "벨벳 라운지", file: "casino-2-velvet.mp3" },
+    { id: "casino-3-champagne", mood: "고급 재즈", name: "샴페인 재즈", file: "casino-3-champagne.mp3" },
+    { id: "edm-9-synthwave", mood: "네온 무드", name: "신스웨이브", file: "edm-9-synthwave.mp3" },
+    { id: "edm-10-luxuryhouse", mood: "네온 무드", name: "럭셔리 하우스", file: "edm-10-luxuryhouse.mp3" },
+    { id: "edm-12-melodictechno", mood: "네온 무드", name: "멜로딕 테크노", file: "edm-12-melodictechno.mp3" }
+  ];
+  const BGM_BASE = "../bgm/";
+  let bgmAudioEl = null;
+  function bgmTrackIdx() { const i = BGM_TRACKS.findIndex(t => t.id === meta.bgmTrack); return i >= 0 ? i : 0; }
+  function bgmTrack() { return BGM_TRACKS[bgmTrackIdx()]; }
+  function bgmVolume() { const raw = meta.bgmVol; const v = Number(raw); return (raw === "" || raw === null || raw === undefined || !isFinite(v)) ? 0.28 : Math.max(0, Math.min(1, v)); }
+  function bgmCardDesc() {
+    const t = bgmTrack();
+    return meta.bgmOn === true ? `재생 중 · ${t.name} (${t.mood}) · 곡이 끝나면 다음 곡으로 이어져요` : `꺼져 있어요 · 켜면 '${t.name}'부터 재생돼요`;
+  }
+  function bgmEnsureAudio() {
+    if (bgmAudioEl) return bgmAudioEl;
+    bgmAudioEl = document.getElementById("bgmAudio");
+    if (!bgmAudioEl) { bgmAudioEl = document.createElement("audio"); bgmAudioEl.id = "bgmAudio"; bgmAudioEl.preload = "none"; document.body.appendChild(bgmAudioEl); }
+    bgmAudioEl.addEventListener("ended", () => { if (meta.bgmOn === true) bgmPlayIdx((bgmTrackIdx() + 1) % BGM_TRACKS.length); });
+    bgmAudioEl.addEventListener("error", () => { if (meta.bgmOn === true) bgmFail(); });
+    return bgmAudioEl;
+  }
+  function bgmFail() {
+    // 외부 음원 로드 실패 — 콘솔 에러 폭탄/크래시 없이 토스트 1줄 + 자동 OFF 복귀(로컬 meta 의 다른 설정은 유지)
+    meta.bgmOn = false; sv(LS_M, meta);
+    try { const a = bgmAudioEl; if (a) { a.pause(); a.removeAttribute("src"); a.dataset.src = ""; try { a.load(); } catch (_) {} } } catch (_) {}
+    bgmSyncUI();
+    toast("외부 음원을 불러오지 못했어요 · 웹 링크에서 들을 수 있어요");
+  }
+  function bgmPlayIdx(i) {
+    const a = bgmEnsureAudio();
+    const n = BGM_TRACKS.length, k = ((i % n) + n) % n, t = BGM_TRACKS[k];
+    meta.bgmTrack = t.id; sv(LS_M, meta);
+    try { a.volume = bgmVolume(); } catch (_) {}
+    const url = BGM_BASE + t.file;
+    if (a.dataset.src !== url) { a.dataset.src = url; a.src = url; }
+    try {
+      const pr = a.play();
+      if (pr && typeof pr.catch === "function") pr.catch(err => { if (meta.bgmOn === true && !(err && err.name === "AbortError")) bgmFail(); });
+    } catch (_) { if (meta.bgmOn === true) bgmFail(); }
+    bgmSyncUI();
+  }
+  function bgmSetOn(on) {
+    if (on) { meta.bgmOn = true; sv(LS_M, meta); bgmPlayIdx(bgmTrackIdx()); }
+    else {
+      meta.bgmOn = false; sv(LS_M, meta);
+      try { if (bgmAudioEl) bgmAudioEl.pause(); } catch (_) {}
+      bgmSyncUI();
+    }
+  }
+  function bgmStep(dir) {
+    const ni = (bgmTrackIdx() + dir + BGM_TRACKS.length) % BGM_TRACKS.length;
+    meta.bgmTrack = BGM_TRACKS[ni].id; sv(LS_M, meta);
+    if (meta.bgmOn === true) bgmPlayIdx(ni); else bgmSyncUI();
+  }
+  function bgmSelect(id) {
+    const i = BGM_TRACKS.findIndex(t => t.id === id); if (i < 0) return;
+    meta.bgmTrack = BGM_TRACKS[i].id; sv(LS_M, meta);
+    if (meta.bgmOn === true) bgmPlayIdx(i); else bgmSyncUI();
+  }
+  function bgmSetVol(pct) {
+    const v = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    meta.bgmVol = v / 100; sv(LS_M, meta);
+    if (bgmAudioEl) { try { bgmAudioEl.volume = bgmVolume(); } catch (_) {} }
+    bgmSyncUI();
+  }
+  function bgmToggleSfx() {
+    const muted = meta.sound === false || sfxVolume() <= 0;
+    if (muted) { meta.sound = true; if (sfxVolume() <= 0) meta.sfxVol = 1; }
+    else meta.sound = false;
+    sv(LS_M, meta); updateHeader(); applyMasterGain();
+    if (meta.sound === false) stopSfxFallback(); else ensureAudio();
+    try { syncVolUI(); } catch (_) {}
+    bgmSyncUI();
+    toast(meta.sound ? "효과음 켜짐" : "효과음 꺼짐");
+  }
+  function bgmSyncUI() {
+    const on = meta.bgmOn === true, t = bgmTrack(), pct = Math.round(bgmVolume() * 100);
+    const card = document.getElementById("bgmCard"); if (card) card.dataset.on = on ? "1" : "0";
+    document.querySelectorAll("[data-bgm-toggle]").forEach(b => { b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); });
+    const cd = document.getElementById("bgmCardDesc"); if (cd) cd.textContent = bgmCardDesc();
+    const nn = document.getElementById("bgmNowName"); if (nn) nn.textContent = t.name;
+    const nm = document.getElementById("bgmNowMood"); if (nm) nm.textContent = t.mood;
+    const st = document.getElementById("bgmState"); if (st) st.textContent = on ? "ON · 재생 중" : "OFF";
+    document.querySelectorAll("[data-bgm-tr]").forEach(b => { const sel = b.dataset.bgmTr === t.id; b.classList.toggle("on", sel); b.setAttribute("aria-pressed", sel ? "true" : "false"); });
+    const vv = document.getElementById("bgmVolVal"); if (vv) vv.textContent = pct + "%";
+    const vr = document.getElementById("bgmVolRange"); if (vr) { vr.value = String(pct); vr.style.setProperty("--avp", pct + "%"); }
+    const sf = document.getElementById("bgmSfxToggle"); if (sf) { const so = !(meta.sound === false || sfxVolume() <= 0); sf.classList.toggle("on", so); sf.setAttribute("aria-checked", so ? "true" : "false"); }
+  }
+  function bgmRenderList() {
+    const box = document.getElementById("bgmList"); if (!box) return;
+    const moods = [];
+    BGM_TRACKS.forEach(t => { const m = moods.find(x => x.mood === t.mood); if (m) m.list.push(t); else moods.push({ mood: t.mood, list: [t] }); });
+    box.innerHTML = moods.map(m => `<div class="bgm-mood"><div class="bgm-mood-k">${esc(m.mood)}</div><div class="bgm-tracks">${m.list.map(t => `<button class="bgm-tr" data-bgm-tr="${esc(t.id)}" type="button" aria-pressed="false">${esc(t.name)}</button>`).join("")}</div></div>`).join("");
+    box.querySelectorAll("[data-bgm-tr]").forEach(b => b.onclick = () => bgmSelect(b.dataset.bgmTr));
+    bgmSyncUI();
+  }
+  function openBgmSheet() { bgmSyncUI(); const m = document.getElementById("bgmSheet"); if (m) m.classList.add("on"); }
+  function closeBgmSheet() { const m = document.getElementById("bgmSheet"); if (m) m.classList.remove("on"); }
+  function bgmBoot() {
+    if (meta.bgmOn === true) { meta.bgmOn = false; sv(LS_M, meta); } // r56: 자동 재생 금지 — 새로 열면 항상 OFF 에서 시작(선택 곡·볼륨은 유지)
+    bgmAudioEl = document.getElementById("bgmAudio");
+    if (bgmAudioEl) {
+      bgmAudioEl.addEventListener("ended", () => { if (meta.bgmOn === true) bgmPlayIdx((bgmTrackIdx() + 1) % BGM_TRACKS.length); });
+      bgmAudioEl.addEventListener("error", () => { if (meta.bgmOn === true) bgmFail(); });
+      try { bgmAudioEl.volume = bgmVolume(); } catch (_) {}
+    }
+    bgmRenderList();
+    const x1 = document.getElementById("closeBgm"); if (x1) x1.onclick = closeBgmSheet;
+    const x2 = document.getElementById("bgmCloseBtn"); if (x2) x2.onclick = closeBgmSheet;
+    const sh = document.getElementById("bgmSheet"); if (sh) sh.addEventListener("click", e => { if (e.target === sh) closeBgmSheet(); });
+    const t1 = document.getElementById("bgmSheetToggle"); if (t1) t1.onclick = () => bgmSetOn(meta.bgmOn !== true);
+    const pv = document.getElementById("bgmPrev"); if (pv) pv.onclick = () => bgmStep(-1);
+    const nx = document.getElementById("bgmNext"); if (nx) nx.onclick = () => bgmStep(1);
+    const vr = document.getElementById("bgmVolRange");
+    if (vr) { vr.oninput = () => bgmSetVol(vr.value); vr.onchange = () => bgmSetVol(vr.value); }
+    const sf = document.getElementById("bgmSfxToggle"); if (sf) sf.onclick = bgmToggleSfx;
+    document.addEventListener("visibilitychange", () => {
+      if (meta.bgmOn !== true || !bgmAudioEl) return;
+      if (document.hidden) { try { bgmAudioEl.pause(); } catch (_) {} }
+      else if (bgmAudioEl.paused) { try { const pr = bgmAudioEl.play(); if (pr && typeof pr.catch === "function") pr.catch(() => {}); } catch (_) {} }
+    });
+    bgmSyncUI();
   }
 
   // ---- E3: 알림 센터(종 아이콘) + 코인 부스트 ----
@@ -10042,6 +10261,7 @@
     const qcnX = document.getElementById("qcnClose"); if (qcnX) qcnX.onclick = () => dismissClosedNotice(document.getElementById("qClosedNotice").dataset.qid || "");
     const qcnGo = document.getElementById("qcnGo"); if (qcnGo) qcnGo.onclick = () => { const el = document.getElementById("qClosedNotice"); const id = el ? (el.dataset.qid || "") : ""; dismissClosedNotice(id); const c = id ? getCard(id) : null; if (c) openFinal(c); };
     renderNotiBadge();
+    bgmBoot(); // r56: 선택형 BGM (기본 OFF · 카드/시트 바인딩)
     if (Server.configured()) serverInit();
     if (friendBoot()) return;
     checkClosedNotices();
