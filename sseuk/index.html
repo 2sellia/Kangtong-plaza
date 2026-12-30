@@ -32,7 +32,7 @@
   button { cursor: pointer; border: none; background: none; padding: 0; }
   button:active { transform: scale(0.95); }
 
-  /* Dynamic reactive glow layer */
+  
   .glow-bg {
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
@@ -46,7 +46,7 @@
   }
   .glow-yes { background: radial-gradient(circle at 95% 50%, rgba(16,185,129,0.42), transparent 62%); }
   .glow-no  { background: radial-gradient(circle at 5% 50%,  rgba(244,63,94,0.42), transparent 62%); }
-  /* Commit edge flash (r23: 340ms) */
+  
   .edge-flash { position: fixed; inset: 0; pointer-events: none; z-index: 95; opacity: 0; }
   .edge-flash.yes { background: linear-gradient(to left, rgba(16,185,129,0.88) 0%, rgba(16,185,129,0.34) 13%, rgba(16,185,129,0) 44%); box-shadow: inset -26px 0 48px -10px rgba(16,185,129,0.95); }
   .edge-flash.no  { background: linear-gradient(to right, rgba(244,63,94,0.88) 0%, rgba(244,63,94,0.34) 13%, rgba(244,63,94,0) 44%); box-shadow: inset 26px 0 48px -10px rgba(244,63,94,0.95); }
@@ -59,7 +59,7 @@
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
   }
-  /* Directional kick shake: pushed toward the swipe side, then springs back */
+  
   .app.kick-yes { animation: kickYes 0.24s cubic-bezier(.2,.9,.3,1); }
   .app.kick-no  { animation: kickNo 0.24s cubic-bezier(.2,.9,.3,1); }
   @keyframes kickYes {
@@ -79,7 +79,7 @@
     100% { transform: translate3d(0,0,0) rotate(0deg); }
   }
 
-  /* Minimal header */
+  
   .hdr { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px 6px; flex-shrink: 0; gap: 8px; }
   .brand { display: flex; align-items: baseline; gap: 6px; }
   .brand-k { font-size: 24px; font-weight: 900; letter-spacing: -0.03em; }
@@ -95,15 +95,15 @@
     background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft);
     display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
   }
-  /* r25: 헤더 미니 장착 아바타 — 장착 아바타·테두리가 상단에 바로 보인다 */
+  
   .hdr-me { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; flex-shrink: 0; }
   .avatar.hdr-av { width: 34px; height: 34px; font-size: 17px; border-width: 2px; }
 
-  /* Views */
+  
   .view { flex: 1; min-height: 0; display: none; flex-direction: column; position: relative; }
   .view.on { display: flex; }
 
-  /* ========== LOBBY (ROOM PICKER) ========== */
+  
   .lobby {
     flex: 1; min-height: 0; overflow-y: auto; padding: 8px 16px 18px;
     display: flex; flex-direction: column; gap: 14px;
@@ -139,7 +139,7 @@
     background: rgba(16,185,129,0.12); color: var(--yes); border: 1px solid rgba(16,185,129,0.3);
   }
   .room-card.wide .room-cnt { align-self: center; background: var(--gold); color: #ffffff; border-color: var(--gold); }
-  /* Cleared room: subtle champagne-gold + emerald stamp */
+  
   .room-card.cleared {
     border-color: rgba(229, 201, 144, 0.72);
     background: linear-gradient(155deg, rgba(245,158,11,0.16) 0%, rgba(13,44,36,0.96) 58%, #ffffff 100%);
@@ -167,7 +167,7 @@
     background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft);
     font-size: 12.5px; font-weight: 800; color: var(--text);
   }
-  /* Cleared lobby category chip: champagne-gold + emerald cleared tone */
+  
   .chip-cleared, .cat-tile.chip-cleared {
     background: linear-gradient(135deg, rgba(245,158,11,0.24), rgba(16,185,129,0.16));
     border-color: rgba(245,158,11,0.78);
@@ -183,7 +183,7 @@
   .daily-mini b { color: var(--gold); }
   .daily-track { flex: 1; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
   .daily-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--yes)); transition: width 0.3s ease; }
-  /* 5/5 daily clear: champagne-gold celebration badge with a soft shine sweep */
+  
   .daily-mini.done {
     position: relative; overflow: hidden;
     border-color: rgba(245,158,11,0.8);
@@ -203,7 +203,7 @@
   .daily-pip.on { background: var(--gold); box-shadow: 0 0 8px rgba(245,158,11,0.7); }
   .daily-done-txt { font-size: 11.5px; font-weight: 900; color: #111827; white-space: nowrap; }
 
-  /* 4-room all-clear challenge tracker (ultra-minimal 4 dots/chips) */
+  
   .ac-track {
     background: rgba(255,255,255,0.035); border: 1px solid var(--line-soft);
     border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
@@ -231,7 +231,7 @@
   }
   .ac-track.complete .ac-head b, .ac-track.complete .ac-head .ac-rew { color: #111827; }
 
-  /* ========== SWIPE ROOM (ULTRA CLEAN!) ========== */
+  
   .room-bar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 4px 12px 4px; flex-shrink: 0; gap: 6px;
@@ -248,7 +248,7 @@
   .room-progfill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--yes)); box-shadow: 0 0 8px rgba(245,158,11,0.55); transition: width 0.3s ease; }
   .room-progcnt { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; min-width: 30px; text-align: right; }
 
-  /* Collapsible filter drawer */
+  
   .filter-drawer {
     display: none; padding: 0 16px 8px; gap: 6px; flex-wrap: wrap; flex-shrink: 0;
   }
@@ -259,7 +259,7 @@
     background: rgba(255,255,255,0.045); border: 1px solid var(--line-soft);
   }
   .chip.on { color: #ffffff; background: var(--gold); border-color: var(--gold); font-weight: 900; }
-  /* Drawer category chip cleared state: same champagne-gold + emerald tone as the lobby */
+  
   .filter-drawer .chip.chip-cleared {
     background: linear-gradient(135deg, rgba(245,158,11,0.24), rgba(16,185,129,0.16));
     border-color: rgba(245,158,11,0.78); color: #111827; font-weight: 900;
@@ -267,7 +267,7 @@
   }
   .filter-drawer .chip.on.chip-cleared { background: var(--gold); border-color: var(--gold); color: #ffffff; box-shadow: 0 0 12px rgba(245,158,11,0.42); }
 
-  /* Quiet keyboard shortcut guide (? button + minimal popover) */
+  
   .help-btn { min-width: 40px; min-height: 40px; font-size: 12px; font-weight: 900; color: var(--muted); }
   .help-pop {
     display: none; position: absolute; top: 42px; right: 16px; z-index: 30;
@@ -288,7 +288,7 @@
   }
   .help-note { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin: 0; }
 
-  /* Stage & Cards */
+  
   .stage {
     flex: 1; min-height: 0; position: relative; padding: 4px 16px 10px;
     display: flex; align-items: center; justify-content: center; touch-action: none;
@@ -301,7 +301,7 @@
     will-change: transform, opacity; touch-action: none; cursor: grab;
     z-index: 3;
   }
-  /* r25: 장착 스킨 — 투표 카드(.card · 시드 카드 포함), 결과 카드(#resultPop), 피드 내 카드(.fcard), 올리기 미리보기(.post-me) 공통 적용 */
+  
   .card.skin-gold, .pvcard.skin-gold, .fcard.skin-gold, .result-pop.skin-gold, .post-me.skin-gold { background: linear-gradient(155deg, #fffdf7 0%, #f7ead1 100%); border: 1.5px solid #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,0.18), 0 14px 30px rgba(15,23,42,0.10), inset 0 0 22px rgba(245,158,11,0.08); }
   .card.skin-holo, .pvcard.skin-holo, .fcard.skin-holo, .result-pop.skin-holo, .post-me.skin-holo { background: linear-gradient(145deg, #eef2ff 0%, #e6f7fb 50%, #fbeafe 100%); border: 1.5px solid #a78bfa; box-shadow: 0 0 0 1px rgba(167,139,250,0.22), 0 14px 30px rgba(15,23,42,0.10), inset 0 0 24px rgba(167,139,250,0.10); }
   .card.skin-mint, .pvcard.skin-mint, .fcard.skin-mint, .result-pop.skin-mint, .post-me.skin-mint { background: linear-gradient(155deg, #f0fdf7 0%, #d9f8ea 100%); border: 1.5px solid #10b981; box-shadow: 0 0 0 1px rgba(16,185,129,0.20), 0 14px 30px rgba(15,23,42,0.10), inset 0 0 22px rgba(16,185,129,0.08); }
@@ -310,7 +310,7 @@
   .card.skin-royal, .pvcard.skin-royal, .fcard.skin-royal, .result-pop.skin-royal, .post-me.skin-royal { background: linear-gradient(140deg, #fffdf8 0%, #fbf4e6 46%, #f8eedb 72%, #fdf9f1 100%); border: 1.5px solid #edd9ae; box-shadow: 0 0 0 1px rgba(245,158,11,0.25), 0 14px 30px rgba(15,23,42,0.10), inset 0 0 24px rgba(245,158,11,0.10); }
   .card.behind { z-index: 2; transform: scale(0.955) translateY(12px); opacity: 0.58; pointer-events: none; border-color: var(--line-soft); transition: transform 0.14s ease, opacity 0.14s ease; }
   .card.behind2 { z-index: 1; transform: scale(0.91) translateY(24px); opacity: 0.25; pointer-events: none; border-color: var(--line-soft); }
-  /* Next card elastic spring pop */
+  
   .card.spring-in { animation: cardSpring 0.42s cubic-bezier(.2,1.25,.35,1) both; }
   @keyframes cardSpring {
     0% { transform: scale(0.92); opacity: 0.55; }
@@ -329,7 +329,7 @@
   .avatar.frame-fire { border-color: #ff6b4a; box-shadow: 0 0 12px rgba(255,107,74,0.65); }
   .avatar.frame-prism { border-color: #c5b3ff; box-shadow: 0 0 0 2px rgba(159,240,255,0.32), 0 0 14px rgba(197,179,255,0.72), 0 0 26px rgba(255,158,199,0.42); }
   .avatar.frame-stardust { border-color: #9ff0ff; border-style: dotted; background: radial-gradient(circle at 28% 26%, #fff 0 1.3px, transparent 2.2px), radial-gradient(circle at 74% 70%, #111827 0 1.3px, transparent 2.2px), radial-gradient(circle at 70% 24%, #9ff0ff 0 1.3px, transparent 2.2px), var(--gold-bg); box-shadow: 0 0 14px rgba(159,240,255,0.72), 0 0 26px rgba(245,158,11,0.45); }
-  /* r25: 피드·댓글 미니 아바타(장착 아바타·테두리) */
+  
   .fwho { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
   .avatar.f-av { width: 24px; height: 24px; font-size: 12px; border-width: 1.5px; }
   .cm-who { display: inline-flex; align-items: center; gap: 2px; min-width: 0; flex-wrap: wrap; }
@@ -355,22 +355,21 @@
   .card-foot { padding: 10px 18px 15px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
   .card-foot b { color: var(--text); }
 
-  /* Giant Stamps */
+  
   .stamp {
     position: absolute; top: 72px; padding: 9px 20px; border-radius: 16px;
     font-size: 32px; font-weight: 900; letter-spacing: 0.04em;
     border: 4px solid; opacity: 0; pointer-events: none; z-index: 6;
     background: rgba(255,255,255,0.92); box-shadow: 0 10px 28px rgba(15,23,42,0.10);
   }
-  /* r36 fix: 스와이프 방향 = 선택지 방향 100% 통일 — ← 왼쪽 NO(stamp.no) · → 오른쪽 YES(stamp.yes) · ↑ 패스
-     r38 fix: 도장을 카드 모서리(최대 ±200px 이동 시 화면 밖으로 잘림)에서 뷰포트 기준 고정(중앙에서 방향 쪽 ±56px · JS 가 카드 이동 -dx 를 보정)으로 옮겨 어느 쪽으로 밀어도 글자가 절대 잘리지 않는다 */
+  
   .stamp.yes { right: auto; left: 50%; color: var(--yes); border-color: var(--yes); transform: translateX(calc(-50% + 56px)) rotate(14deg) scale(0.85); }
   .stamp.no  { left: 50%; right: auto; color: var(--no);  border-color: var(--no);  transform: translateX(calc(-50% - 56px)) rotate(-14deg) scale(0.85); }
-  /* Threshold tick: stamp pops to 1.18 with a bounced transition and strong glow */
+  
   .stamp.armed { transition: transform 0.1s cubic-bezier(.2,1.7,.4,1), box-shadow 0.09s ease; }
   .stamp.yes.armed { box-shadow: 0 0 0 3px rgba(16,185,129,0.5), 0 0 38px rgba(16,185,129,0.9), 0 10px 28px rgba(15,23,42,0.10); border-color: #8affcf; }
   .stamp.no.armed  { box-shadow: 0 0 0 3px rgba(244,63,94,0.5), 0 0 38px rgba(244,63,94,0.9), 0 10px 28px rgba(15,23,42,0.10); border-color: #f0a0ad; }
-  /* Commit slam: overshoot scale punch as the stamp lands */
+  
   .stamp.slam { opacity: 1 !important; }
   .stamp.yes.slam { animation: stampSlamYes 0.26s cubic-bezier(.2,1.45,.35,1) forwards; box-shadow: 0 0 0 3px rgba(16,185,129,0.5), 0 0 42px rgba(16,185,129,0.95), 0 10px 28px rgba(15,23,42,0.10); }
   .stamp.no.slam  { animation: stampSlamNo 0.26s cubic-bezier(.2,1.45,.35,1) forwards; box-shadow: 0 0 0 3px rgba(244,63,94,0.5), 0 0 42px rgba(244,63,94,0.95), 0 10px 28px rgba(15,23,42,0.10); }
@@ -387,7 +386,7 @@
     100% { transform: rotate(-14deg) scale(1); opacity: 1; }
   }
 
-  /* Particle Burst (dots + elongated streaks) */
+  
   .spark {
     position: fixed; border-radius: 50%;
     pointer-events: none; z-index: 90; will-change: transform, opacity;
@@ -399,7 +398,7 @@
     100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
   }
 
-  /* Commit shockwave ring + directional speed lines */
+  
   .shock-ring {
     position: fixed; width: 200px; height: 200px; margin-left: -100px; margin-top: -100px;
     border-radius: 50%; pointer-events: none; z-index: 89; opacity: 0;
@@ -411,7 +410,7 @@
     will-change: transform, opacity;
   }
 
-  /* Result Pop (super snappy!) */
+  
   .result-pop {
     position: absolute; inset: 4px 16px 10px; border-radius: var(--radius);
     background: rgba(255,255,255,0.97); border: 1px solid var(--line); backdrop-filter: blur(12px);
@@ -466,7 +465,7 @@
     60% { transform: scale(1.14); opacity: 1; }
     100% { transform: scale(1); opacity: 1; }
   }
-  /* "My choice" stamp: big, unmistakable, slams in with overshoot + color shimmer */
+  
   .mychoice {
     --mc: #10b981; --mc-glow: rgba(16,185,129,0.5); --mc-glow-strong: rgba(16,185,129,0.9);
     --mc-in: rgba(16,185,129,0.2); --mc-in-strong: rgba(16,185,129,0.42); --mc-ring: rgba(16,185,129,0.45);
@@ -540,7 +539,7 @@
   .btn-main { min-height: 48px; border-radius: 14px; background: var(--gold); color: #ffffff; font-size: 14.5px; font-weight: 900; padding: 0 14px; }
   .btn-sub { min-height: 46px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); color: var(--text); font-size: 13px; font-weight: 800; padding: 0 12px; }
 
-  /* Controls */
+  
   .controls { display: flex; align-items: center; justify-content: center; gap: clamp(5px, 2.2vw, 16px); padding: 2px 8px 12px; flex-shrink: 0; }
   .act { border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 12px 28px rgba(15,23,42,0.10); transition: transform 0.12s ease; }
   .act-sm { width: 44px; height: 44px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); font-size: 17px; color: var(--muted); }
@@ -549,11 +548,11 @@
   .act-pass { width: 50px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-soft); color: var(--gold); font-size: 10.5px; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
   .act-pass:active { transform: scale(0.94); background: rgba(245,158,11,0.16); }
 
-  /* Lists (Hot / Shop / Me) */
+  
   .scroll-view { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 18px; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
   .fcard { background: linear-gradient(155deg, rgba(255,255,255,0.82), rgba(247,248,250,0.86)); border: 1px solid var(--line-soft); border-radius: 18px; padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; }
   .fcard.mine { border-color: rgba(245,158,11,0.42); }
-  /* r25: 장착 스킨이 내 카드 테두리도 덮어쓰도록 */
+  
   .fcard.mine.skin-gold { border-color: #f59e0b; }
   .fcard.mine.skin-holo { border-color: #a78bfa; }
   .fcard.mine.skin-mint { border-color: #10b981; }
@@ -571,7 +570,7 @@
   .fbtn.gold { background: var(--gold-bg); border-color: var(--line); color: var(--gold); }
   .fbtn.yes { background: var(--yes-bg); border-color: rgba(16,185,129,0.32); color: var(--yes); }
   .fbtn.no { background: var(--no-bg); border-color: rgba(244,63,94,0.32); color: var(--no); }
-  /* Live feed: minimal filter chips, my-pick badge, compact 10·20·30·40 age summary */
+  
   .hot-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; flex-shrink: 0; }
   .hot-chips::-webkit-scrollbar { display: none; }
   .hchip {
@@ -642,7 +641,7 @@
   .sitem.eq .stamp-prev { border-color: rgba(16,185,129,0.55); }
   .sname { font-size: 12.5px; font-weight: 800; }
   .sprice { font-size: 11px; color: var(--gold); font-weight: 800; }
-  /* ===== r19: v2.0 배심원 등급 카드 ===== */
+  
   .jury-card { background: linear-gradient(155deg, rgba(255,255,255,0.84), rgba(247,248,250,0.86)); border: 1px solid rgba(245,158,11,0.45); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 0 0 1px rgba(245,158,11,0.08), 0 10px 24px rgba(15,23,42,0.08); }
   .jury-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; color: var(--gold); }
   .jury-badge { font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, rgba(245,158,11,0.24), rgba(16,185,129,0.14)); border: 1px solid rgba(245,158,11,0.55); color: #111827; white-space: nowrap; }
@@ -650,7 +649,7 @@
   .jury-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #111827 55%, #10b981); box-shadow: 0 0 10px rgba(245,158,11,0.5); transition: width 0.3s ease; }
   .jury-next { font-size: 11px; font-weight: 800; color: var(--muted); }
   .jury-next b { color: #111827; }
-  /* r26: 배심원 등급 다음 등급 혜택 미리보기 */
+  
   .jury-benefit { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px dashed rgba(245,158,11,0.32); font-size: 10.5px; font-weight: 800; color: var(--text); }
   .jb-k { flex-shrink: 0; font-size: 9px; font-weight: 900; color: #ffffff; background: var(--gold); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
   .jb-v { min-width: 0; color: #111827; font-weight: 900; }
@@ -685,7 +684,7 @@
   .mvp-note { font-size: 11.5px; line-height: 1.45; color: var(--muted); background: rgba(245,158,11,0.05); border: 1px dashed rgba(245,158,11,0.28); border-radius: 12px; padding: 9px 12px; }
   .empty { text-align: center; padding: 26px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
-  /* Nav 5 items */
+  
   .nav { display: flex; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); padding: 4px 6px; flex-shrink: 0; }
   .nb { flex: 1; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 800; color: var(--muted); border-radius: 12px; }
   .nb .ni { font-size: 18px; line-height: 1; }
@@ -693,7 +692,7 @@
   .nb.post-btn .ni { width: 32px; height: 32px; border-radius: 11px; background: var(--gold); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; }
   .nb.post-btn { color: var(--gold); }
 
-  /* Modals */
+  
   .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.36); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; z-index: 40; }
   .backdrop.on { display: flex; }
   .sheet {
@@ -721,13 +720,13 @@
   .cm-h b { color: var(--text); }
   .cm-side.yes { color: var(--yes); font-weight: 800; } .cm-side.no { color: var(--no); font-weight: 800; }
   .cm-t { font-size: 13px; line-height: 1.4; margin: 0; }
-  /* r25: 올리기 미리보기(장착 아바타·테두리·칭호·스킨) */
+  
   .post-me { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(255,255,255,0.82)); }
   .post-me .avatar { width: 36px; height: 36px; font-size: 18px; }
   .post-me-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .post-me-txt .aname { font-size: 12.5px; }
   .post-me-tag { font-size: 9.5px; font-weight: 800; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
-  /* r25: 결과 카드 우상단 장착 도장 미리보기(흐름 밖 absolute → 레이아웃 높이 영향 0) */
+  
   .rp-seal { position: absolute; top: 8px; right: 10px; width: 58px; height: 58px; border-radius: 14px; pointer-events: none; z-index: 2; opacity: 0.96; }
   .cm-form { display: flex; gap: 7px; }
   #shareCanvas { width: 100%; border-radius: 15px; border: 1px solid var(--line); display: block; }
@@ -742,7 +741,7 @@
   }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* Combo badge (subtle, auto-fades) */
+  
   .combo-badge {
     position: absolute; top: 14px; left: 50%; z-index: 20;
     transform: translateX(-50%);
@@ -756,14 +755,14 @@
   .combo-badge.fire { color: #ffb08f; border-color: rgba(255,120,80,0.72); box-shadow: 0 0 20px rgba(255,107,74,0.36); }
   .combo-badge.hot { color: #ffe08f; border-color: #f59e0b; box-shadow: 0 0 22px rgba(245,158,11,0.48); }
   .combo-badge.crown { background: linear-gradient(135deg, #fef3c7, #f59e0b); color: #ffffff; border-color: #fef3c7; box-shadow: 0 0 26px rgba(245,158,11,0.62); }
-  /* 15-streak: cyan/aurora glow gem badge */
+  
   .combo-badge.gem {
     background: linear-gradient(135deg, rgba(12,34,48,0.96), rgba(36,22,66,0.96));
     color: #b8f4ff; border-color: #7fe7ff;
     box-shadow: 0 0 0 1px rgba(167,139,250,0.5), 0 0 26px rgba(94,234,212,0.62), 0 0 46px rgba(167,139,250,0.42);
     text-shadow: 0 0 12px rgba(127,231,255,0.7);
   }
-  /* 20-streak: rainbow-gold legend badge */
+  
   .combo-badge.legend {
     background: linear-gradient(110deg, #111827 0%, #f59e0b 28%, #ffb3c8 52%, #c5b3ff 74%, #9ff0ff 90%, #111827 100%);
     background-size: 220% 100%; color: #ffffff; border-color: #ffffff;
@@ -791,7 +790,7 @@
     100% { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.96); }
   }
 
-  /* Room Clear card */
+  
   .clear-card {
     width: 100%; max-height: 100%; overflow-y: auto; touch-action: pan-y;
     background: linear-gradient(160deg, rgba(255,255,255,0.86), rgba(247,248,250,0.88));
@@ -814,7 +813,7 @@
     text-decoration: underline; text-underline-offset: 2px;
   }
 
-  /* ===== Compliance: honest demo labels, consent, report, terms/privacy/policy ===== */
+  
   .demo-tag {
     display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px;
     font-size: 9.5px; font-weight: 900; color: var(--muted);
@@ -856,15 +855,15 @@
   .cm-act { min-width: 40px; min-height: 40px; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: var(--muted); background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); }
   .img-cap { margin: -8px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; }
 
-  /* ===== 결과 화면 스와이프 전환 + 24시간 진행 중/마감 표기 ===== */
-  /* r21 핫픽스: 실시간 드래그 추적(손가락 따라 카드 이동) + 임계값 골드 글로우/반짝 + 오프스크린 비행 + 터치 폴백 */
+  
+  
   .result-pop { touch-action: pan-y; will-change: transform, opacity; cursor: grab; }
-  /* r24: 한 화면(스크롤 불필요) 상태에선 touch-action: none — Android WebView가 제스처를 가로채지 못하게 차단 */
+  
   .result-pop.rp-noscroll { touch-action: none; }
   .result-pop.rp-dragging { cursor: grabbing; }
-  /* 드래그·복귀 중에는 popIn 재생을 끊는다(.card와 같은 transform/opacity만 사용) */
+  
   .result-pop.rp-dragging, .result-pop.rp-nopop { animation: none; }
-  /* 복귀 스프링 = .card와 동일: transform 0.28s cubic-bezier(.18,1.35,.32,1) */
+  
   .result-pop.rp-snap { transition: transform 0.28s cubic-bezier(.18,1.35,.32,1), box-shadow 0.2s ease; }
   .result-pop.rp-thresh {
     border-color: rgba(245,158,11,0.92);
@@ -894,7 +893,7 @@
     .nav { border-radius: 18px; border: 1px solid var(--line-soft); margin: 0 14px; }
   }
 
-  /* Reduced motion: keep feedback readable, strip heavy movement */
+  
   @media (prefers-reduced-motion: reduce) {
     .app.kick-yes, .app.kick-no, .card.spring-in,
     .stamp.yes.slam, .stamp.no.slam, .result-pop.on { animation: none !important; }
@@ -906,7 +905,7 @@
     .help-pop.on { animation: none !important; }
     .result-pop.rp-thresh .rp-hint, .result-pop.rp-thresh #rpNextBtn { animation: none !important; }
   }
-  /* ===== r13~r16: pass hold box · recent searches · feed sort · title filter · category clear tracker ===== */
+  
   .passbox-btn {
     min-height: 40px; padding: 0 11px; border-radius: 999px; flex-shrink: 0;
     font-size: 10.5px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em;
@@ -917,7 +916,7 @@
     color: #ffffff; background: linear-gradient(135deg, #fef3c7, #f59e0b); border-color: #fef3c7;
     box-shadow: 0 0 12px rgba(245,158,11,0.42);
   }
-  /* ===== r26: 보류함 모드 1줄 액션 바 ===== */
+  
   .hold-bar {
     display: flex; align-items: center; gap: 8px; margin: 0 12px 6px; padding: 4px 4px 4px 12px;
     border-radius: 14px; flex-shrink: 0;
@@ -934,7 +933,7 @@
     font-size: 11px; font-weight: 900; color: #ffffff;
     background: linear-gradient(135deg, #fef3c7, #f59e0b); border: 1px solid #fef3c7; white-space: nowrap;
   }
-  /* ===== r26: 피드 최근 본 카드 (최대 5장 · meta.recentViewed) ===== */
+  
   .recent-strip { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
   .rv-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 2px; }
   .rv-lbl { font-size: 11.5px; font-weight: 900; color: var(--gold); }
@@ -989,7 +988,7 @@
   .cc-dot.done { background: linear-gradient(135deg, #fef3c7, #f59e0b); border-color: #fef3c7; color: #ffffff; }
   .cat-clear.complete { border-color: rgba(245,158,11,0.72); background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(16,185,129,0.10)); }
 
-  /* ===== r16 실기기 수정: 결과 오버레이 상단 클리핑 0 (안전 중앙 정렬 + 컴팩트 + 짧은 화면 미디어쿼리) ===== */
+  
   .result-pop {
     inset: 8px 16px 10px;
     justify-content: flex-start;
@@ -999,10 +998,10 @@
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
   }
-  /* 공간이 남으면 가운데 정렬, 내용이 넘치면 위부터 시작해 세로 스크롤(위쪽 '내 선택' 배지가 절대 잘리지 않음) */
+  
   .result-pop > :first-child { margin-top: auto; }
   .result-pop > :last-child { margin-bottom: auto; }
-  /* r20: 320×568처럼 내용이 넘칠 때 flex 자식이 눌려 찌그러지지 않고 그대로 세로 스크롤되게 */
+  
   .result-pop > * { flex-shrink: 0; }
   .result-pop .mychoice { padding: 8px 15px; font-size: 18px; border-radius: 14px; }
   .result-pop .rp-badges { gap: 5px; }
@@ -1017,7 +1016,7 @@
   .result-pop .rp-actions .btn-sub { min-height: 42px; }
   .result-pop .rp-actions .btn-main { min-height: 44px; font-size: 14px; }
   .result-pop .rp-hint { font-size: 10.5px; }
-  /* 미니앱 실기기 가용 높이(~700px 이하): 스크롤 없이 한 화면에 들어오도록 한 단계 더 타이트 */
+  
   @media (max-height: 760px) {
     .result-pop { inset: 8px 16px 8px; padding: 10px 13px; gap: 7px; }
     .result-pop .mychoice { padding: 6px 12px; font-size: 16px; border-radius: 12px; gap: 4px; border-width: 2px; }
@@ -1046,7 +1045,7 @@
     .result-pop .split-row { font-size: 10px; }
   }
 
-  /* ===== r28: 디-AI · 인라인 SVG 라인 아이콘 + 커스텀 벡터 아바타 + 절제된 샴페인·에메랄드·코랄 톤 ===== */
+  
   .ic { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .ico { width: 1.2em; height: 1.2em; display: inline-block; vertical-align: -0.2em; flex-shrink: 0; }
   .icon-btn .ico { width: 19px; height: 19px; }
@@ -1076,7 +1075,7 @@
   .rv-ico { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--gold-bg); border: 1px solid var(--line); flex-shrink: 0; }
   .rv-ico .av-svg { width: 20px; height: 20px; }
   .rv-pick .ico { width: 11px; height: 11px; vertical-align: -1.5px; }
-  /* room cards: flame badge + typographic age badge */
+  
   .room-ico { width: 46px; height: 46px; border-radius: 15px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold); background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.28); }
   .room-card.wide .room-ico { width: 44px; height: 44px; border-radius: 15px; background: linear-gradient(145deg, rgba(245,158,11,0.24), rgba(245,158,11,0.06)); }
   .room-ico .ico { width: 24px; height: 24px; }
@@ -1084,12 +1083,12 @@
   .room-cnt .ico { width: 12px; height: 12px; }
   .cat-tile, .filter-drawer .chip { display: inline-flex; align-items: center; gap: 4px; }
   .cat-tile .ico, .chip .ico { width: 14px; height: 14px; opacity: 0.9; }
-  /* nav */
+  
   .nb .ni { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
   .nb .ni .ico { width: 22px; height: 22px; }
   .nb.post-btn .ni { width: 32px; height: 32px; border-radius: 11px; background: linear-gradient(145deg, #fef3c7, #f59e0b); color: #ffffff; }
   .nb.post-btn .ni .ico { width: 19px; height: 19px; stroke-width: 2.1; }
-  /* avatar svg + per-character tint */
+  
   .avatar .av-svg { width: 80%; height: 80%; display: block; }
   .avatar.f-av .av-svg, .avatar.cm-av .av-svg { width: 84%; height: 84%; }
   .avatar.hdr-av .av-svg { width: 84%; height: 84%; }
@@ -1101,7 +1100,7 @@
   .avatar.av-panda { background: linear-gradient(160deg, rgba(245,239,226,0.18), rgba(142,160,189,0.10)); }
   .sitem .sprev .avatar { width: 38px; height: 38px; }
   .post-me .avatar .av-svg { width: 82%; height: 82%; }
-  /* tier marks (배심원 등급 — 이모지 메달 대신 미니멀 기하 뱃지) */
+  
   .tier-mark { width: 11px; height: 11px; border-radius: 3px; display: inline-block; transform: rotate(45deg); vertical-align: 0; margin: 0 3px 0 1px; flex-shrink: 0; }
   .tier-mark.t-bronze { background: linear-gradient(135deg, #e0a781, #9a5f3c); box-shadow: 0 0 6px rgba(190,120,80,0.45); }
   .tier-mark.t-silver { background: linear-gradient(135deg, #cbd5e1, #64748b); box-shadow: 0 0 6px rgba(200,210,225,0.45); }
@@ -1109,7 +1108,7 @@
   .tier-mark.t-platinum { background: linear-gradient(135deg, #eafcff, #9ff0ff); box-shadow: 0 0 7px rgba(159,240,255,0.55); }
   .tier-mark.t-diamond { background: linear-gradient(135deg, #dff6ff, #a78bfa); box-shadow: 0 0 8px rgba(167,139,250,0.55); }
   .jury-badge, .jury-benefit .jb-v, .jury-step { display: inline-flex; align-items: center; gap: 4px; }
-  /* titles */
+  
   .tb-n { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .tb-n .ico { width: 15px; height: 15px; color: var(--gold); }
   .tbadge.eq .tb-n .ico { color: var(--yes); }
@@ -1122,7 +1121,7 @@
   .room-stamp .ico { width: 12px; height: 12px; }
   .hsearch-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; opacity: 0.65; flex-shrink: 0; color: var(--muted); }
   .hsearch-ico .ico { width: 16px; height: 16px; }
-  /* restrained palette: 무지개 → 샴페인 골드 · 에메랄드 · 코랄 3색 위계 */
+  
   .combo-badge.gem { background: linear-gradient(135deg, rgba(236,253,245,0.94), rgba(255,247,230,0.94)); color: #b9f7de; border-color: #4fe0b0; box-shadow: 0 0 0 1px rgba(245,158,11,0.35), 0 0 24px rgba(16,185,129,0.42), 0 0 42px rgba(245,158,11,0.25); text-shadow: 0 0 10px rgba(120,240,200,0.55); }
   .combo-badge.legend { background: linear-gradient(110deg, #ffffff 0%, #fef3c7 26%, #f59e0b 52%, #ffeec2 74%, #f59e0b 92%, #ffffff 100%); background-size: 220% 100%; color: #ffffff; border-color: #ffffff; box-shadow: 0 0 28px rgba(245,158,11,0.72), 0 0 54px rgba(245,158,11,0.32); }
   .rp-badge.combobonus { background: linear-gradient(135deg, rgba(245,158,11,0.30), rgba(245,158,11,0.14)); color: #111827; border: 1px solid rgba(245,158,11,0.72); box-shadow: 0 0 14px rgba(245,158,11,0.32); }
@@ -1131,11 +1130,11 @@
   .rp-badge.allclearwon { background: linear-gradient(135deg, #ffffff, #f59e0b); color: #ffffff; font-weight: 900; border: 1px solid #ffffff; box-shadow: 0 0 16px rgba(245,158,11,0.5); }
   .rp-badge.catclearwon { background: linear-gradient(135deg, #fef3c7, #f59e0b 62%, #9fe8c8); color: #ffffff; font-weight: 900; border: 1px solid #ffffff; box-shadow: 0 0 16px rgba(245,158,11,0.5); }
   .rp-badge.dailywon { background: linear-gradient(135deg, #fef3c7, #f59e0b); color: #ffffff; font-weight: 900; border: 1px solid #ffffff; box-shadow: 0 0 16px rgba(245,158,11,0.5); }
-  /* boost checkbox — 미니멀 골드 체크 */
+  
   .boost-toggle input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; border-radius: 6px; border: 1.5px solid rgba(245,158,11,0.55); background: rgba(255,255,255,0.04); display: inline-grid; place-content: center; flex-shrink: 0; }
   .boost-toggle input[type="checkbox"]:checked { background: var(--gold); border-color: var(--gold); }
   .boost-toggle input[type="checkbox"]:checked::after { content: ""; width: 10px; height: 5px; border-left: 2px solid #ffffff; border-bottom: 2px solid #ffffff; transform: rotate(-45deg) translateY(-1px); }
-  /* fine polish: 여백·타이포 대비 */
+  
   .fcard { padding: 14px 15px; gap: 9px; }
   .mvp-note { line-height: 1.5; }
   .sitem { padding: 12px 10px 11px; }
@@ -1150,7 +1149,7 @@
   .pv-stamp-txt .pv-meta { display: inline-flex; align-items: center; gap: 4px; }
   .pv-stamp-txt .pv-meta .av-svg { width: 15px; height: 15px; }
 
-  /* ===== r30: Clean Editorial Light · 대중적 고급 라이트 (Toss · 29CM · Threads 결) ===== */
+  
   :root {
     --bg: #f7f8fa;
     --surface: #ffffff;
@@ -1184,7 +1183,7 @@
     --card-shadow: 0 2px 14px rgba(15, 23, 42, 0.045);
   }
 
-  /* 깨끗한 웜 오프화이트 캔버스 — 금색 글로우·다크 네이비·옵시디언 전부 제거 */
+  
   html, body { background: #f7f8fa; color: var(--text); font-variant-numeric: tabular-nums; }
   .glow-bg {
     background:
@@ -1196,14 +1195,14 @@
   .edge-flash.yes { background: linear-gradient(to left, rgba(16,185,129,0.48) 0%, rgba(16,185,129,0.15) 13%, rgba(16,185,129,0) 44%); box-shadow: inset -26px 0 48px -12px rgba(16,185,129,0.50); }
   .edge-flash.no  { background: linear-gradient(to right, rgba(244,63,94,0.48) 0%, rgba(244,63,94,0.15) 13%, rgba(244,63,94,0) 44%); box-shadow: inset 26px 0 48px -12px rgba(244,63,94,0.50); }
 
-  /* Header — 깔끔한 워드마크 + 화이트 컨트롤 */
+  
   .brand-k { font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
   .brand-e { font-size: 10.5px; font-weight: 800; letter-spacing: 0.24em; color: var(--cobalt); }
   .pill { background: var(--amber-bg); border: 1px solid #fde68a; color: var(--amber-ink); box-shadow: none; font-weight: 800; }
   .pill .ico { color: #d97706; }
   .icon-btn { background: #ffffff; border: 1px solid var(--hairline); color: #4b5563; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
 
-  /* ===== LOBBY — 순수 에디토리얼 타이포 방 카드 (나이대 숫자 배지 없음) ===== */
+  
   .lobby { gap: 13px; }
   .lobby-h { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
   .lobby-s { font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; }
@@ -1265,7 +1264,7 @@
   .room-card.wide.cleared { border-color: #a7f3d0; background: linear-gradient(135deg, #eef4ff 0%, #ffffff 74%); }
   .room-card.cleared .room-ico { border-color: #a7f3d0; color: var(--yes-ink); }
 
-  /* 로비 트래커 — 화이트 카드 + 부드러운 회색/에메랄드 */
+  
   .daily-mini, .ac-track, .cat-clear { background: #ffffff; border: 1px solid #eceef2; box-shadow: 0 2px 14px rgba(15, 23, 42, 0.045); }
   .daily-mini { color: var(--muted); }
   .daily-mini b { color: var(--text); }
@@ -1298,7 +1297,7 @@
     .room-desc { font-size: 11.5px; }
   }
 
-  /* ===== SWIPE ROOM ===== */
+  
   .back-btn { background: #ffffff; border: 1px solid var(--hairline); color: var(--text); font-weight: 700; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
   .room-title { color: var(--text); font-weight: 800; letter-spacing: -0.01em; }
   .room-prog, .room-progcnt { color: var(--meta-ink); font-variant-numeric: tabular-nums; }
@@ -1341,7 +1340,7 @@
   .demo-line b { color: #374151; }
   .img-cap { color: var(--meta-ink); }
 
-  /* Giant stamps — 화이트 페이퍼 스탬프 */
+  
   .stamp { background: rgba(255, 255, 255, 0.94); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12); }
   .stamp.yes { color: #059669; border-color: #10b981; }
   .stamp.no  { color: #e11d48; border-color: #f43f5e; }
@@ -1350,7 +1349,7 @@
   .stamp.yes.slam { box-shadow: 0 0 0 3px rgba(16,185,129,0.22), 0 10px 28px rgba(15,23,42,0.12); }
   .stamp.no.slam  { box-shadow: 0 0 0 3px rgba(244,63,94,0.22), 0 10px 28px rgba(15,23,42,0.12); }
 
-  /* Avatars — 라이트 파스텔 틴트 */
+  
   .avatar { background: #f3f4f6; border: 2px solid #e5e7eb; }
   .avatar.av-smile { background: linear-gradient(160deg, #fff7e6, #ffedd5); }
   .avatar.av-fox { background: linear-gradient(160deg, #fff1e6, #ffe4d1); }
@@ -1364,14 +1363,14 @@
   .avatar.frame-prism { border-color: #8b5cf6; box-shadow: 0 0 0 2px rgba(59,130,246,0.18), 0 0 0 3.5px rgba(236,72,153,0.14); }
   .avatar.frame-stardust { border-color: #0ea5e9; border-style: dotted; background: radial-gradient(circle at 28% 26%, #ffffff 0 1.3px, transparent 2.2px), radial-gradient(circle at 74% 70%, #f59e0b 0 1.3px, transparent 2.2px), radial-gradient(circle at 70% 24%, #0ea5e9 0 1.3px, transparent 2.2px), #f0f9ff; box-shadow: 0 0 0 2px rgba(14,165,233,0.18); }
 
-  /* Controls — 화이트/민트/로즈 소프트 버튼 */
+  
   .act-sm { background: #ffffff; border: 1px solid #eceef2; color: #4b5563; box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06); }
   .act-no { background: linear-gradient(150deg, #fff1f2, #ffe4e6); border: 1.5px solid #fda4af; color: var(--no-ink); font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 4px 14px rgba(244, 63, 94, 0.12); }
   .act-yes { background: linear-gradient(150deg, #ecfdf5, #d1fae5); border: 1.5px solid #6ee7b7; color: var(--yes-ink); font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12); }
   .act-pass { background: #ffffff; border: 1px solid #eceef2; color: #4b5563; font-weight: 800; box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05); }
   .act-pass:active { background: #f3f4f6; }
 
-  /* Result overlay — 퓨어 화이트 + 부드러운 그림자 */
+  
   .result-pop {
     background: #ffffff;
     border: 1px solid #eceef2;
@@ -1432,7 +1431,7 @@
   .combo-badge.legend { background: linear-gradient(110deg, #fef3c7 0%, #ffffff 28%, #dbeafe 56%, #fce7f3 82%, #fef3c7 100%); background-size: 220% 100%; color: #78350f; border-color: #fde68a; box-shadow: 0 8px 26px rgba(245, 158, 11, 0.18); }
   .toast { background: #18181b; color: #ffffff; font-weight: 800; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18); }
 
-  /* ===== FEED ===== */
+  
   .fcard { background: #ffffff; border: 1px solid #eceef2; border-radius: 18px; box-shadow: 0 2px 14px rgba(15, 23, 42, 0.045); }
   .fcard.mine { border-color: #bfdbfe; }
   .fhead { color: var(--meta-ink); }
@@ -1486,7 +1485,7 @@
   .mvp-note { background: #f7f8fa; border: 1px dashed #e5e7eb; color: #4b5563; }
   .mvp-note b { color: var(--text); }
 
-  /* ===== SHOP — 라이트 부티크 ===== */
+  
   .sec-h { font-size: 12.5px; letter-spacing: -0.01em; color: var(--text); margin: 10px 2px 2px; }
   .sec-h .sec-t { color: var(--text); }
   .sec-h .ico { color: var(--text); }
@@ -1540,7 +1539,7 @@
   .boost-toggle input[type="checkbox"]:checked { background: #18181b; border-color: #18181b; }
   .boost-toggle input[type="checkbox"]:checked::after { border-left: 2px solid #ffffff; border-bottom: 2px solid #ffffff; }
 
-  /* ===== TITLES / ME ===== */
+  
   .jury-card, .me-dash { background: #ffffff; border: 1px solid #eceef2; box-shadow: 0 2px 14px rgba(15, 23, 42, 0.045); }
   .jury-card { border-color: #e5e7eb; }
   .jury-head, .dash-head { color: var(--text); }
@@ -1595,7 +1594,7 @@
   .tier-mark.t-platinum { background: linear-gradient(135deg, #7dd3fc, #0369a1); box-shadow: none; }
   .tier-mark.t-diamond { background: linear-gradient(135deg, #a78bfa, #6d28d9); box-shadow: none; }
 
-  /* ===== MODALS / SHEETS — 화이트 바텀 시트 ===== */
+  
   .backdrop { background: rgba(15, 23, 42, 0.36); }
   .sheet { background: #ffffff; border: 1px solid #eceef2; border-bottom: none; box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.12); }
   .grab { background: #d1d5db; }
@@ -1628,7 +1627,7 @@
   #shareCanvas { border: 1px solid #eceef2; }
   .toast { max-width: calc(100vw - 28px); white-space: normal; text-align: center; line-height: 1.35; padding: 10px 16px; }
 
-  /* ===== 하단 내비게이션 — 프로스티드 화이트 글래스 + 매트 블랙 (+) ===== */
+  
   .nav {
     position: relative;
     background: rgba(255, 255, 255, 0.92);
@@ -1656,7 +1655,7 @@
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
   }
 
-  /* ===== 스킨 7종 라이트 재해석 (도박 느낌 0%) ===== */
+  
   .card.skin-gold, .pvcard.skin-gold, .fcard.skin-gold, .result-pop.skin-gold, .post-me.skin-gold {
     background: linear-gradient(150deg, #fffdf7 0%, #fbf3e2 56%, #f7ead1 100%);
     border: 1.5px solid #e8cf98;
@@ -1697,7 +1696,7 @@
   .fcard.mine.skin-nordic { border-color: #a5d8f3; }
   .fcard.mine.skin-rosegold { border-color: #f4c2cf; }
   .fcard.mine.skin-royal { border-color: #e2c98f; }
-  /* ===== r31: 꾸미기 점프 탭 · 미리보기 아이콘 여백 · 진동 피드백 토글 ===== */
+  
   .shop-jump {
     position: sticky; top: 0; z-index: 4;
     display: flex; gap: 5px; align-items: center;
@@ -1754,7 +1753,7 @@
   .haptic-toggle.on .ht-track { background: var(--cobalt); }
   .haptic-toggle.on .ht-knob { transform: translateX(20px); }
   .haptic-toggle:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 999px; }
-  /* ===== r32: 소리·진동 설정 카드 (효과음 볼륨 슬라이더·프리셋 칩·미리듣기 + 진동 토글) ===== */
+  
   .av-card {
     display: flex; flex-direction: column; gap: 10px;
     background: #ffffff; border: 1px solid #eceef2; border-radius: 18px;
@@ -1800,7 +1799,7 @@
   }
   .av-chip.on { background: #18181b; border-color: #18181b; color: #ffffff; font-weight: 900; }
   .av-chip:active { transform: scale(0.96); }
-  /* ===== r32: 피드 퀵 투표 (미투표 카드 하단 파스텔 ← NO / YES →) ===== */
+  
   .qv-row { display: flex; gap: 8px; }
   .qv-btn {
     flex: 1 1 0; min-width: 0; min-height: 44px; padding: 7px 10px; border-radius: 14px;
@@ -1824,7 +1823,7 @@
     .fcard.qv-just .fbar-no, .fcard.qv-just .fbar-yes { transition: none !important; }
   }
 
-  /* ===== r33: Subtle Dark Neon · 힙한 다크 + 은은한 네온 (Linear · Raycast · Discord Nitro · Arc 결) ===== */
+  
   :root {
     --bg: #09090d;
     --bg-2: #0c0e16;
@@ -1862,7 +1861,7 @@
     --card-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 26px rgba(0, 0, 0, 0.38);
   }
 
-  /* 매트 딥 블랙 캔버스 + 상단 은은한 바이올렛 7% · 시안 6% 앰비언트 라디얼 */
+  
   html, body { background: #09090d; color: var(--text); font-variant-numeric: tabular-nums; }
   .glow-bg {
     background:
@@ -1876,7 +1875,7 @@
   .edge-flash.yes { background: linear-gradient(to left, rgba(52,211,153,0.52) 0%, rgba(52,211,153,0.16) 13%, rgba(52,211,153,0) 44%); box-shadow: inset -26px 0 48px -12px rgba(52,211,153,0.55); }
   .edge-flash.no  { background: linear-gradient(to right, rgba(251,113,133,0.52) 0%, rgba(251,113,133,0.16) 13%, rgba(251,113,133,0) 44%); box-shadow: inset 26px 0 48px -12px rgba(251,113,133,0.55); }
 
-  /* Header — 워드마크 + 다크 컨트롤 + 앰버 아웃라인 코인 */
+  
   .brand-k { font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
   .brand-e { font-size: 10.5px; font-weight: 800; letter-spacing: 0.24em; color: #22d3ee; }
   .pill { background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.38); color: #fcd34d; box-shadow: 0 0 14px rgba(251,191,36,0.08); font-weight: 800; }
@@ -1884,7 +1883,7 @@
   .icon-btn { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; box-shadow: none; }
   .icon-btn:active { background: rgba(255,255,255,0.10); }
 
-  /* ===== LOBBY — 다크 글래스 방 카드 (나이대 숫자 배지 0건 유지) ===== */
+  
   .lobby { gap: 13px; }
   .lobby-h { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
   .lobby-s { font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; }
@@ -1915,7 +1914,7 @@
     min-height: 0;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 12px 30px rgba(0,0,0,0.40), 0 0 26px rgba(99,102,241,0.10);
   }
-  /* r33: 전체 핫방 — 시안→바이올렛 은은한 그라데이션 헤어라인 (mask 링) */
+  
   .room-card.wide::before {
     content: ""; position: absolute; inset: 0; border-radius: 20px; padding: 1px;
     background: linear-gradient(135deg, rgba(34,211,238,0.62) 0%, rgba(129,140,248,0.42) 50%, rgba(167,139,250,0.58) 100%);
@@ -1974,7 +1973,7 @@
   .room-card.wide.cleared::before { background: linear-gradient(135deg, rgba(52,211,153,0.66) 0%, rgba(34,211,238,0.50) 100%); }
   .room-card.cleared .room-ico { border-color: rgba(52,211,153,0.40); color: #34d399; }
 
-  /* 로비 트래커 — 다크 카드 + 시안/민트 네온 */
+  
   .daily-mini, .ac-track, .cat-clear { background: #131622; border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 20px rgba(0,0,0,0.30); }
   .daily-mini { color: var(--muted); }
   .daily-mini b { color: var(--text); }
@@ -2007,7 +2006,7 @@
     .room-desc { font-size: 11.5px; }
   }
 
-  /* ===== SWIPE ROOM ===== */
+  
   .back-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: var(--text); font-weight: 700; box-shadow: none; }
   .room-title { color: var(--text); font-weight: 800; letter-spacing: -0.01em; }
   .room-prog, .room-progcnt { color: var(--meta-ink); font-variant-numeric: tabular-nums; }
@@ -2050,7 +2049,7 @@
   .demo-line b { color: #e2e8f0; }
   .img-cap { color: var(--meta-ink); }
 
-  /* Giant stamps — 다크 네온 스탬프 */
+  
   .stamp { background: rgba(9,9,13,0.86); box-shadow: 0 10px 28px rgba(0,0,0,0.55); }
   .stamp.yes { color: #34d399; border-color: #34d399; }
   .stamp.no  { color: #fb7185; border-color: #fb7185; }
@@ -2059,7 +2058,7 @@
   .stamp.yes.slam { box-shadow: 0 0 0 3px rgba(52,211,153,0.26), 0 0 38px rgba(52,211,153,0.55), 0 10px 28px rgba(0,0,0,0.55); }
   .stamp.no.slam  { box-shadow: 0 0 0 3px rgba(251,113,133,0.26), 0 0 38px rgba(251,113,133,0.55), 0 10px 28px rgba(0,0,0,0.55); }
 
-  /* Avatars — 다크 틴트 + 네온 프레임 */
+  
   .avatar { background: #1a1e2e; border: 2px solid rgba(255,255,255,0.12); }
   .avatar.av-smile { background: linear-gradient(160deg, #1e2a44, #141b2e); }
   .avatar.av-fox { background: linear-gradient(160deg, #2a2233, #1a1522); }
@@ -2073,14 +2072,14 @@
   .avatar.frame-prism { border-color: #a78bfa; box-shadow: 0 0 0 2px rgba(34,211,238,0.22), 0 0 0 3.5px rgba(167,139,250,0.16), 0 0 14px rgba(167,139,250,0.25); }
   .avatar.frame-stardust { border-color: #38bdf8; border-style: dotted; background: radial-gradient(circle at 28% 26%, #e0f2fe 0 1.3px, transparent 2.2px), radial-gradient(circle at 74% 70%, #fbbf24 0 1.3px, transparent 2.2px), radial-gradient(circle at 70% 24%, #38bdf8 0 1.3px, transparent 2.2px), #101828; box-shadow: 0 0 0 2px rgba(56,189,248,0.20), 0 0 12px rgba(56,189,248,0.25); }
 
-  /* Controls — 다크 서클 + 네온 민트/코랄 */
+  
   .act-sm { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
   .act-no { background: linear-gradient(150deg, rgba(251,113,133,0.22), rgba(251,113,133,0.07)); border: 1.5px solid rgba(251,113,133,0.72); color: #fda4af; font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 4px 18px rgba(251,113,133,0.18), 0 0 22px rgba(251,113,133,0.14); }
   .act-yes { background: linear-gradient(150deg, rgba(52,211,153,0.22), rgba(52,211,153,0.07)); border: 1.5px solid rgba(52,211,153,0.72); color: #6ee7b7; font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 4px 18px rgba(52,211,153,0.18), 0 0 22px rgba(52,211,153,0.14); }
   .act-pass { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,0.30); }
   .act-pass:active { background: rgba(255,255,255,0.10); }
 
-  /* Result overlay — 다크 서피스 + 은은한 네온 */
+  
   .result-pop {
     background: #131622;
     border: 1px solid rgba(255,255,255,0.08);
@@ -2141,7 +2140,7 @@
   .combo-badge.legend { background: linear-gradient(110deg, rgba(251,191,36,0.22) 0%, rgba(19,22,34,0.90) 28%, rgba(34,211,238,0.18) 56%, rgba(167,139,250,0.20) 82%, rgba(251,191,36,0.22) 100%); background-size: 220% 100%; color: #fde68a; border-color: rgba(251,191,36,0.50); box-shadow: 0 0 26px rgba(251,191,36,0.18); }
   .toast { background: rgba(19,22,34,0.96); color: var(--text); font-weight: 800; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 28px rgba(0,0,0,0.55), 0 0 18px rgba(34,211,238,0.10); }
 
-  /* ===== FEED ===== */
+  
   .fcard { background: #131622; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.30); }
   .fcard.mine { border-color: rgba(167,139,250,0.45); }
   .fhead { color: var(--meta-ink); }
@@ -2152,7 +2151,7 @@
   .ffoot { color: #cbd5e1; gap: 6px 3px; }
   .ffoot > span { font-size: 10.5px; letter-spacing: -0.01em; white-space: nowrap; }
   .ffoot .yes { color: #34d399; } .ffoot .no { color: #fb7185; }
-  /* r33: 피드 카드 하단 4버튼(댓글·도장·신고·차단) 390px 한 줄 정렬 — 버튼 묶음(foot-btns)이 통째로 흐르고 패딩/간격 컴팩트 */
+  
   .ffoot-btns { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; flex: 0 0 auto; }
   .ffoot .fbtn { padding: 0 6px; gap: 2px; font-size: 10.5px; }
   .ffoot .fbtn .ico { width: 11px; height: 11px; }
@@ -2200,7 +2199,7 @@
   .mvp-note { background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.12); color: #cbd5e1; }
   .mvp-note b { color: var(--text); }
 
-  /* ===== SHOP — 다크 네온 부티크 ===== */
+  
   .sec-h { font-size: 12.5px; letter-spacing: -0.01em; color: var(--text); margin: 10px 2px 2px; }
   .sec-h .sec-t { color: var(--text); }
   .sec-h .ico { color: var(--text); }
@@ -2254,7 +2253,7 @@
   .boost-toggle input[type="checkbox"]:checked { background: #22d3ee; border-color: #22d3ee; }
   .boost-toggle input[type="checkbox"]:checked::after { border-left: 2px solid #06111c; border-bottom: 2px solid #06111c; }
 
-  /* ===== TITLES / ME ===== */
+  
   .jury-card, .me-dash { background: #131622; border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.30); }
   .jury-card { border-color: rgba(167,139,250,0.28); }
   .jury-head, .dash-head { color: var(--text); }
@@ -2309,7 +2308,7 @@
   .tier-mark.t-platinum { background: linear-gradient(135deg, #a5f3fc, #0369a1); box-shadow: none; }
   .tier-mark.t-diamond { background: linear-gradient(135deg, #c4b5fd, #6d28d9); box-shadow: none; }
 
-  /* ===== MODALS / SHEETS — 다크 바텀 시트 ===== */
+  
   .backdrop { background: rgba(3, 4, 8, 0.66); }
   .sheet { background: #10131e; border: 1px solid rgba(255,255,255,0.10); border-bottom: none; box-shadow: 0 -12px 40px rgba(0,0,0,0.60), inset 0 1px 0 rgba(255,255,255,0.05); }
   .grab { background: rgba(255,255,255,0.18); }
@@ -2342,7 +2341,7 @@
   #shareCanvas { border: 1px solid rgba(255,255,255,0.10); }
   .toast { max-width: calc(100vw - 28px); white-space: normal; text-align: center; line-height: 1.35; padding: 10px 16px; }
 
-  /* ===== 하단 내비게이션 — 다크 글래스 + 시안 도트 + 시안→바이올렛 (+) ===== */
+  
   .nav {
     position: relative;
     background: rgba(13, 16, 26, 0.78);
@@ -2370,7 +2369,7 @@
     box-shadow: 0 4px 16px rgba(34,211,238,0.30), 0 0 20px rgba(129,140,248,0.22);
   }
 
-  /* ===== 스킨 7종 다크 네온 재해석 (금장 카지노 느낌 0%) ===== */
+  
   .card.skin-gold, .pvcard.skin-gold, .fcard.skin-gold, .result-pop.skin-gold, .post-me.skin-gold {
     background: linear-gradient(155deg, #1c1812 0%, #131118 55%, #0f0e14 100%);
     border: 1.5px solid rgba(212,175,110,0.45);
@@ -2412,7 +2411,7 @@
   .fcard.mine.skin-rosegold { border-color: rgba(251,113,133,0.62); }
   .fcard.mine.skin-royal { border-color: rgba(165,180,252,0.65); }
 
-  /* ===== r31/r32 부품 다크 네온 ===== */
+  
   .shop-jump {
     background: rgba(9, 9, 13, 0.88);
     backdrop-filter: blur(12px) saturate(120%);
@@ -2465,7 +2464,7 @@
   .qv-btn.yes:active { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(52,211,153,0.18); }
   @keyframes qvCardGlow { 0% { box-shadow: 0 0 0 0 rgba(34,211,238,0.30); } 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.30); } }
 
-  /* ===== r34: Vivid Dark Neon · 네온 발광감·채도·글로우를 한 단계 끌어올린 네온사인 (r33 Subtle Dark Neon 계승) ===== */
+  
   :root {
     --bg: #07070c;
     --bg-2: #0a0c18;
@@ -2476,7 +2475,7 @@
     --neon-glow-violet: 0 0 34px rgba(168,85,247,0.20);
   }
 
-  /* 순검정 #07070c 바탕 + 상·하·모서리 앰비언트 네온 오라 (바이올렛 18% · 일렉트릭 시안 14% · 핫핑크 9%) */
+  
   html, body { background: #07070c; }
   .glow-bg {
     background:
@@ -2493,12 +2492,12 @@
   .edge-flash.yes { background: linear-gradient(to left, rgba(52,211,153,0.56) 0%, rgba(52,211,153,0.18) 13%, rgba(52,211,153,0) 44%); box-shadow: inset -26px 0 48px -12px rgba(52,211,153,0.60); }
   .edge-flash.no  { background: linear-gradient(to right, rgba(251,113,133,0.56) 0%, rgba(251,113,133,0.18) 13%, rgba(251,113,133,0) 44%); box-shadow: inset 26px 0 48px -12px rgba(251,113,133,0.60); }
 
-  /* 로고 — 슥틱 은은한 화이트-시안 광채 · SSEUKTIK 시안 네온 text-shadow */
+  
   .brand-k { color: #f8fafc; text-shadow: 0 0 12px rgba(224, 242, 254, 0.55), 0 0 26px rgba(34, 211, 238, 0.35); }
   .brand-e { color: #22d3ee; text-shadow: 0 0 10px rgba(34, 211, 238, 0.80), 0 0 22px rgba(34, 211, 238, 0.45); }
   .pill { box-shadow: 0 0 16px rgba(251, 191, 36, 0.22); }
 
-  /* ===== 로비 — 전체 핫방: 시안→바이올렛→핑크 1.5px 네온 링 + 이중 글로우 + neonPulse 호흡 ===== */
+  
   .room-card.wide {
     border: 1.5px solid transparent;
     background:
@@ -2519,8 +2518,7 @@
     50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.40), 0 0 24px rgba(34, 211, 238, 0.42), 0 0 46px rgba(168, 85, 247, 0.32); }
   }
 
-  /* 로비 나이대 방 카드 — 카드별 네온 엣지 틴트 (10대 시안 · 20대 바이올렛 · 30대 앰버 골드 · 40대+ 코랄/핑크) · 숫자 배지 0건 유지
-     r38: 30대 민트(#34d399)가 10대 시안(#22d3ee)·YES 초록과 뒤섞여 구분이 어려워 일렉트릭 앰버 골드(#fbbf24)로 변경 */
+  
   .room-card[data-room="10대"]:not(.wide):not(.cleared) {
     border-color: rgba(34, 211, 238, 0.48);
     background: radial-gradient(120% 140% at 100% 0%, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0) 58%), #131622;
@@ -2542,7 +2540,7 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(251, 113, 133, 0.20);
   }
 
-  /* ===== 덱 — 메인 투표 카드: 시안-바이올렛 네온 헤어라인 링 + 외곽 0 0 28px rgba(99,102,241,.22) ===== */
+  
   .card {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px rgba(0, 0, 0, 0.58), 0 0 28px rgba(99, 102, 241, 0.22);
   }
@@ -2557,7 +2555,7 @@
   }
   .room-progfill { background: linear-gradient(90deg, #0891b2 0%, #22d3ee 46%, #a78bfa 88%, #f0f9ff 100%); }
 
-  /* 스와이프 선택지 버튼(← 아껴 / 결제해 →) — 네온 튜브 테두리 + 글로우 + 미세 inset 광택 */
+  
   .cp.no {
     border: 1.5px solid #fb7185;
     box-shadow: 0 0 14px rgba(251, 113, 133, 0.36), 0 0 26px rgba(251, 113, 133, 0.16), inset 0 0 10px rgba(251, 113, 133, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -2567,7 +2565,7 @@
     box-shadow: 0 0 14px rgba(52, 211, 153, 0.36), 0 0 26px rgba(52, 211, 153, 0.16), inset 0 0 10px rgba(52, 211, 153, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 
-  /* 하단 원형 NO / YES 버튼 — 네온 튜브 밝은 테두리(#fb7185 / #34d399) + 0 0 16~30px 글로우 + inset 광택 */
+  
   .act-no {
     border: 2px solid #fb7185;
     box-shadow: 0 0 16px rgba(251, 113, 133, 0.50), 0 0 30px rgba(251, 113, 133, 0.22), inset 0 0 12px rgba(251, 113, 133, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -2578,7 +2576,7 @@
   }
   .act-sm { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.40), 0 0 14px rgba(99, 102, 241, 0.14); }
 
-  /* 결과 카드 — 네온 외곽 글로우 */
+  
   .result-pop {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 44px rgba(0, 0, 0, 0.62), 0 0 30px rgba(99, 102, 241, 0.24);
   }
@@ -2589,7 +2587,7 @@
   .rp-fill-no { box-shadow: 0 0 16px rgba(251, 113, 133, 0.42); }
   .rp-fill-yes { box-shadow: 0 0 16px rgba(52, 211, 153, 0.42); }
 
-  /* 피드 카드 · 퀵 투표 — 네온 튜브 테두리 + 글로우 + 미세 inset 광택 */
+  
   .fcard {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px rgba(0, 0, 0, 0.34), 0 0 18px rgba(99, 102, 241, 0.12);
   }
@@ -2606,7 +2604,7 @@
   .fpick.yes { box-shadow: 0 0 14px rgba(52, 211, 153, 0.50); }
   .fpick.no { box-shadow: 0 0 14px rgba(251, 113, 133, 0.50); }
 
-  /* 하단 독 — 시안 헤어라인 + (+) 일렉트릭 시안→바이올렛→핑크 2중 네온 오라 · 활성 탭 아이콘/4px 도트 선명 시안 글로우 */
+  
   .nav {
     background: rgba(13, 16, 26, 0.78);
     -webkit-backdrop-filter: blur(22px) saturate(130%);
@@ -2625,7 +2623,7 @@
     box-shadow: 0 0 14px rgba(34, 211, 238, 0.50), 0 0 28px rgba(168, 85, 247, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
-  /* 진행률 바(오늘의 5문제 · 덱 진행률 · 성향 대시보드 · 칭호 진행률) — 끝이 빛나는 네온 튜브 그라데이션 + glow */
+  
   .daily-track, .room-progline, .title-prog-track, .jury-bar, .cc-track, .trait-bar { overflow: visible; }
   .daily-fill, .room-progfill, .title-prog-fill, .jury-fill, .cc-fill {
     background: linear-gradient(90deg, #0891b2 0%, #22d3ee 46%, #a78bfa 88%, #f0f9ff 100%);
@@ -2639,7 +2637,7 @@
   .fage-fill { box-shadow: 0 0 6px rgba(52, 211, 153, 0.45); }
   .fage-i.me .fage-fill { box-shadow: 0 0 6px rgba(34, 211, 238, 0.55); }
 
-  /* 소리·진동 슬라이더 — 끝이 빛나는 시안 네온 튜브 트랙 + 글로우 썸 */
+  
   .av-range { filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.45)); }
   .av-range::-webkit-slider-runnable-track {
     background: linear-gradient(90deg, #0891b2 0%, #22d3ee calc(var(--avp, 100%) - 10%), #e0f2fe var(--avp, 100%), rgba(255, 255, 255, 0.12) var(--avp, 100%));
@@ -2649,7 +2647,7 @@
   .av-range::-moz-range-progress { background: linear-gradient(90deg, #0891b2, #22d3ee); box-shadow: 0 0 10px rgba(34, 211, 238, 0.50); }
   .av-range::-moz-range-thumb { box-shadow: 0 0 10px rgba(34, 211, 238, 0.85); }
 
-  /* 활성 칩(20대 · 100% 프리셋 · 진동 피드백 ON · 점프 탭 · 빌더 칩) — 선명한 시안 네온 box-shadow 글로우 */
+  
   .chip.on, .hchip.on, .dt.on {
     color: #06111c; background: #22d3ee; border-color: #22d3ee; font-weight: 800;
     box-shadow: 0 0 14px rgba(34, 211, 238, 0.52), 0 0 26px rgba(34, 211, 238, 0.24);
@@ -2672,12 +2670,12 @@
   .sitem.eq { box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 0 22px rgba(34, 211, 238, 0.22); }
   .sprice.equipped { box-shadow: 0 0 14px rgba(34, 211, 238, 0.34); }
 
-  /* prefers-reduced-motion: neonPulse 호흡 정지 */
+  
   @media (prefers-reduced-motion: reduce) {
     .room-card.wide { animation: none !important; }
   }
 
-  /* ===== r35: 피드 퀵 투표 3.2초 실행취소 스낵바 (#qvUndoBar) — 다크 네온 글래스 + 시안 헤어라인 + 카운트다운 진행 바 ===== */
+  
   .qv-undo {
     position: fixed; left: 50%; bottom: calc(124px + env(safe-area-inset-bottom));
     transform: translateX(-50%) translateY(12px) scale(0.98);
@@ -2725,7 +2723,7 @@
     .qv-undo, .qv-undo.on { transition: none; }
   }
 
-  /* ===== r35: 네온 펄스 스킨 — 딥 옵시디언 글래스(#0b0d1b) + 시안→바이올렛→핑크 대각선 네온 튜브 보더 + 듀얼 네온 글로우 + 미세 대각 프리즘 광택 ===== */
+  
   .card.skin-pulse, .pvcard.skin-pulse, .fcard.skin-pulse, .result-pop.skin-pulse, .post-me.skin-pulse {
     border: none;
     background:
@@ -2736,9 +2734,9 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.46),
       0 0 18px rgba(34, 211, 238, 0.30), 0 0 34px rgba(167, 139, 250, 0.22), 0 0 46px rgba(244, 114, 182, 0.14);
   }
-  /* ::after 마스크 링의 기준 박스 — 문서 흐름 요소만 relative (카드·결과 카드는 원래 absolute/fixed 위치 유지) */
+  
   .pvcard.skin-pulse, .fcard.skin-pulse, .post-me.skin-pulse { position: relative; }
-  /* 대각선 네온 튜브 보더 — 시안→바이올렛→핑크 그라데이션 1.5px mask 링 */
+  
   .card.skin-pulse::after, .pvcard.skin-pulse::after, .fcard.skin-pulse::after, .result-pop.skin-pulse::after, .post-me.skin-pulse::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
     background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 52%, #f472b6 100%);
@@ -2757,7 +2755,7 @@
     color: #f0f9ff;
   }
 
-  /* ===== r35: 로비 10대~40대+ 방 카드 — 네온 기호 아이콘 박스(시안/바이올렛/앰버 골드/코랄 — r38 30대 앰버) + 1.5px 네온 엣지·글로우 (숫자 배지 0 · UI 이모지 0) ===== */
+  
   .room-card[data-neon]:not(.wide) { border-width: 1.5px; }
   .room-card[data-neon="10"]:not(.wide):not(.cleared) {
     border-color: rgba(34, 211, 238, 0.62);
@@ -2792,7 +2790,7 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 20px rgba(251, 113, 133, 0.26);
   }
 
-  /* 네온 기호 박스 — 전체 핫방 flame 아이콘 박스와 같은 결(36×36 · rounded-12 · 1.5px 컬러 테두리 + 글로우) */
+  
   .room-ico.room-ico-neon {
     width: 36px; height: 36px; flex: 0 0 36px; border-radius: 12px;
     display: inline-flex; align-items: center; justify-content: center;
@@ -2808,20 +2806,20 @@
   .room-card[data-neon="30"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.90)); }
   .room-card[data-neon="40"] .room-ico-neon .ico { filter: drop-shadow(0 0 4px rgba(251, 113, 133, 0.90)); }
 
-  /* 방 제목 — 가독성(화이트 #f8fafc) 유지 + 은은한 방 색상 네온 광채 */
+  
   .room-card[data-neon="10"] .room-name { text-shadow: 0 0 12px rgba(34, 211, 238, 0.42); }
   .room-card[data-neon="20"] .room-name { text-shadow: 0 0 12px rgba(167, 139, 250, 0.46); }
   .room-card[data-neon="30"] .room-name { text-shadow: 0 0 12px rgba(251, 191, 36, 0.42); }
   .room-card[data-neon="40"] .room-name { text-shadow: 0 0 12px rgba(251, 113, 133, 0.46); }
 
-  /* N장 → pill — 같은 방 색상의 미세 네온 테두리·글로우 */
+  
   .room-card[data-neon="10"]:not(.cleared) .room-cnt { color: #a5f3fc; background: rgba(34, 211, 238, 0.10); border-color: rgba(34, 211, 238, 0.50); box-shadow: 0 0 10px rgba(34, 211, 238, 0.28); }
   .room-card[data-neon="20"]:not(.cleared) .room-cnt { color: #ddd6fe; background: rgba(167, 139, 250, 0.11); border-color: rgba(167, 139, 250, 0.52); box-shadow: 0 0 10px rgba(167, 139, 250, 0.28); }
   .room-card[data-neon="30"]:not(.cleared) .room-cnt { color: #fde68a; background: rgba(251, 191, 36, 0.11); border-color: rgba(251, 191, 36, 0.52); box-shadow: 0 0 10px rgba(251, 191, 36, 0.28); }
   .room-card[data-neon="40"]:not(.cleared) .room-cnt { color: #fecdd3; background: rgba(251, 113, 133, 0.11); border-color: rgba(251, 113, 133, 0.52); box-shadow: 0 0 10px rgba(251, 113, 133, 0.28); }
   .room-card[data-neon]:not(.cleared) .room-cnt .ico { color: inherit; }
 
-  /* 4방 올클리어 챌린지 칩 — 나이대 네온 엣지 틴트 + 미세 네온 도트 */
+  
   .ac-chip .ac-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; }
   .ac-chip[data-ac-neon="10"] .ac-dot { background: #22d3ee; box-shadow: 0 0 6px rgba(34, 211, 238, 0.85); }
   .ac-chip[data-ac-neon="20"] .ac-dot { background: #a78bfa; box-shadow: 0 0 6px rgba(167, 139, 250, 0.85); }
@@ -2832,11 +2830,8 @@
   .ac-chip[data-ac-neon="30"]:not(.done) { border-color: rgba(251, 191, 36, 0.46); background: rgba(251, 191, 36, 0.08); color: #fde68a; }
   .ac-chip[data-ac-neon="40"]:not(.done) { border-color: rgba(251, 113, 133, 0.46); background: rgba(251, 113, 133, 0.08); color: #fecdd3; }
 
-  /* =====================================================================================
-     r36: 꾸미기 대확장 — 캐릭터 16종(하이엔드 리디자인) · 카드 스킨 18종 · 테두리 16종 · 도장 14종
-     (r35 Vivid Dark Neon 위에 얹는 최종 레이어 — 기존 1~35회차 규칙 100% 보존)
-     ===================================================================================== */
-  /* ===== r36 캐릭터 16종 — 아바타별 딥 글래스 라디얼 스포트라이트 배경 (기존 6종 ID 보존 + 신규 10종) ===== */
+  
+  
   .avatar.av-smile { background: radial-gradient(circle at 50% 30%, #1b2440 0%, #0d1122 58%, #06070f 100%); }
   .avatar.av-fox { background: radial-gradient(circle at 50% 26%, #3a1f14 0%, #20101a 58%, #0d0710 100%); }
   .avatar.av-capy { background: radial-gradient(circle at 50% 28%, #11443a 0%, #0a2622 58%, #04100e 100%); }
@@ -2854,7 +2849,7 @@
   .avatar.av-tiger { background: radial-gradient(circle at 50% 28%, #3a2508 0%, #1f1408 58%, #0c0704 100%); }
   .avatar.av-monarch { background: radial-gradient(circle at 50% 28%, #221a52 0%, #120f33 58%, #06061a 100%); }
 
-  /* ===== r36 상점 캐릭터·테두리 미리보기 패드 — 다크 글래스 라디얼 스포트라이트 ===== */
+  
   .shop-grid .sprev.sprev-av {
     background:
       radial-gradient(120% 92% at 50% 36%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.032) 46%, rgba(255, 255, 255, 0.012) 100%),
@@ -2870,7 +2865,7 @@
   }
   .shop-grid .sprev.sprev-av .avatar { box-shadow: 0 5px 14px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(255, 255, 255, 0.04); }
 
-  /* ===== r36 신규 테두리 10종 — 네온/프리즘/메탈릭 링 (기존 6종 보존 → 16종) ===== */
+  
   .avatar.frame-cyan { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.30), 0 0 14px rgba(34, 211, 238, 0.62), inset 0 0 8px rgba(34, 211, 238, 0.24); }
   .avatar.frame-violet { border-color: #a78bfa; box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.30), 0 0 16px rgba(167, 139, 250, 0.66), 0 0 28px rgba(139, 92, 246, 0.36), inset 0 0 8px rgba(167, 139, 250, 0.22); }
   .avatar.frame-rose { border-color: #fb7185; box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.30), 0 0 14px rgba(251, 113, 133, 0.62), inset 0 0 8px rgba(251, 113, 133, 0.22); }
@@ -2882,7 +2877,7 @@
   .avatar.frame-amber { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.30), 0 0 14px rgba(251, 191, 36, 0.58), 0 0 24px rgba(245, 158, 11, 0.30), inset 0 0 8px rgba(251, 191, 36, 0.22); }
   .avatar.frame-carbon { border-color: #94a3b8; box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.24), 0 0 0 3.6px rgba(2, 6, 23, 0.88), 0 0 12px rgba(148, 163, 184, 0.20), inset 0 0 8px rgba(0, 0, 0, 0.45); }
 
-  /* ===== r36 신규 카드 스킨 10종 (기존 8종 보존 → 18종) — 고급 다크 네온/에디토리얼 ===== */
+  
   .card.skin-cyan, .pvcard.skin-cyan, .fcard.skin-cyan, .result-pop.skin-cyan, .post-me.skin-cyan {
     background:
       radial-gradient(120% 90% at 100% 0%, rgba(34, 211, 238, 0.22) 0%, rgba(34, 211, 238, 0) 58%),
@@ -2991,8 +2986,8 @@
   .fcard.mine.skin-prism { border-color: rgba(196, 181, 253, 0.70); }
 
 
-  /* ===== r36: 칭호·나 — 배심원 등급 티어표 하이엔드 리뉴얼 (히어로 엠블럼 + 5단계 로드맵 그리드) ===== */
-  /* 티어 팔레트 — 브론즈 코퍼 #d97706 · 실버 #cbd5e1 · 골드 #fbbf24 · 플래티넘 시안 #22d3ee · 다이아 바이올렛-핑크 #a78bfa/#f472b6 */
+  
+  
   .jury-card[data-tier="bronze"], .jury-step[data-jtier="bronze"] { --tc: #d97706; --tc2: #f59e0b; --tcr: 217, 119, 6; --tci: #fdba74; }
   .jury-card[data-tier="silver"], .jury-step[data-jtier="silver"] { --tc: #cbd5e1; --tc2: #94a3b8; --tcr: 203, 213, 225; --tci: #e2e8f0; }
   .jury-card[data-tier="gold"], .jury-step[data-jtier="gold"] { --tc: #fbbf24; --tc2: #f59e0b; --tcr: 251, 191, 36; --tci: #fde68a; }
@@ -3009,7 +3004,7 @@
     gap: 10px;
   }
 
-  /* 상단 히어로 — 현재 등급 네온 엠블럼(현재 티어 컬러 링 + 아이콘) + 등급명 + N표 / 다음 등급 M표 + 네온 진행률 바 */
+  
   .jury-hero { display: flex; align-items: center; gap: 14px; min-width: 0; }
   .jury-emblem {
     position: relative; width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%;
@@ -3032,7 +3027,7 @@
   .jury-hero .jury-next { font-size: 10.5px; font-weight: 700; color: #cbd5e1; }
   .jury-hero .jury-next b { font-weight: 900; color: #f8fafc; }
 
-  /* 다음 등급 혜택 — 1줄 팩트 카드 */
+  
   .jury-card .jury-benefit {
     display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 12px; min-width: 0;
     background: rgba(var(--tcr), 0.08);
@@ -3042,7 +3037,7 @@
   .jury-card .jb-k { flex-shrink: 0; font-size: 9px; font-weight: 900; letter-spacing: 0.02em; padding: 3px 7px; border-radius: 999px; background: rgba(var(--tcr), 0.16); border: 1px solid rgba(var(--tcr), 0.45); color: var(--tci); box-shadow: none; }
   .jury-card .jb-v { min-width: 0; color: #f8fafc; font-weight: 800; }
 
-  /* 티어 로드맵 — 5단계 그리드: 달성(done) · 현재(now) · 잠금(기본) 3상태 구분 */
+  
   .jury-road { min-width: 0; }
   .jury-road .jury-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
   .jury-road .jury-step {
@@ -3061,13 +3056,13 @@
   .jury-step .js-st .ico { width: 9px; height: 9px; stroke-width: 2.2; }
   .jury-step .js-dot { width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; background: var(--tc); box-shadow: 0 0 7px rgba(var(--tcr), 0.95); display: inline-block; }
   .jury-step:not(.on) .js-emblem .tier-mark { opacity: 0.55; }
-  /* 달성됨 — 티어 컬러 틴트 + 체크 */
+  
   .jury-step.done { background: rgba(var(--tcr), 0.085); border-color: rgba(var(--tcr), 0.36); }
   .jury-step.done .js-emblem { background: rgba(var(--tcr), 0.16); border-color: rgba(var(--tcr), 0.46); }
   .jury-step.done .js-name { color: #f8fafc; }
   .jury-step.done .js-min { color: #cbd5e1; }
   .jury-step.done .js-st { color: var(--tci); }
-  /* 현재 등급 — 네온 보더 + 글로우 + 강조 */
+  
   .jury-step.now {
     background: linear-gradient(180deg, rgba(var(--tcr), 0.22) 0%, rgba(var(--tcr), 0.07) 100%);
     border-color: var(--tc);
@@ -3081,7 +3076,7 @@
   .jury-card .jury-note { font-size: 10px; font-weight: 700; color: #9aa5b8; }
   .jury-card .jury-note b { color: #fcd34d; }
 
-  /* ===== r37: 피드 연속 콤보 네온 미니 칩 (덱과 공용 combo 카운터 · streak >= 2일 때만 표시) ===== */
+  
   .feed-streak-row { display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-width: 0; }
   .feed-streak-row[hidden] { display: none; }
   .feed-streak {
@@ -3103,7 +3098,7 @@
   .fs-next { min-width: 0; font-size: 10.5px; font-weight: 800; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (prefers-reduced-motion: reduce) { .feed-streak.bump { animation: none; } }
 
-  /* ===== r37: 퀵 투표 실행취소 스낵바 — 콤보 보너스 지급 시 미니 태그 ===== */
+  
   .qv-undo-combo {
     flex: 0 0 auto; font-size: 10.5px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap;
     color: #fde68a; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.55);
@@ -3111,7 +3106,7 @@
   }
   .qv-undo-combo[hidden] { display: none; }
 
-  /* ===== r37: 보류함 1줄 액션 바 (#holdBar) — 다크 네온 글래스: [보류 N장] + 다음 질문 1줄 미리보기 + [바로 투표] + [전체 복귀] ===== */
+  
   .hold-bar {
     display: flex; align-items: center; gap: 5px; margin: 0 12px 6px; padding: 5px 5px 5px 7px;
     border-radius: 14px; flex-shrink: 0; min-width: 0; min-height: 50px;
@@ -3147,7 +3142,7 @@
   .hold-bar .hb-go:disabled { opacity: 0.5; }
   .hold-bar .hb-restore { color: #cbd5e1; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); }
   .hold-bar .hb-restore:active { transform: scale(0.96); }
-  /* ===== r38: 토스트 1줄 정리 — left:50% 고정 요소가 가용폭(50vw)에 갇혀 마지막 '요' 한 글자가 2줄로 내려가던 문제 수정 ===== */
+  
   .toast {
     width: max-content;
     max-width: calc(100vw - 28px);
@@ -3159,9 +3154,9 @@
   }
   .toast.toast-above { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.24); }
 
-  /* r38: 로비는 스크롤되는 column flex 컨테이너 — 자식이 기본 flex-shrink:1 로 눌려(완료 미션 바 24px 로 찌그러짐) 넘치던 문제 방지 */
+  
   .lobby > * { flex-shrink: 0; }
-  /* ===== r38: 오늘의 미션 2단계 — 5/5(+5 코인) 후 같은 바가 '오늘의 10문제'(5/10~10/10 · +3 코인)로 전환 · 10/10 '오늘 미션 올클리어!' ===== */
+  
   .daily-mini .daily-rew { color: var(--amber-ink); font-weight: 800; white-space: nowrap; flex-shrink: 0; }
   .daily-mini[data-stage="2"] { border-color: rgba(167, 139, 250, 0.42); background: linear-gradient(135deg, rgba(34, 211, 238, 0.10) 0%, #131622 48%, rgba(167, 139, 250, 0.16) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 20px rgba(167, 139, 250, 0.16); }
   .daily-mini[data-stage="2"] b { color: #a5f3fc; }
@@ -3171,7 +3166,7 @@
   .daily-mini.done .daily-pips.d10 .daily-pip { width: 6px; height: 6px; }
   .rp-badge.daily10 { background: rgba(167, 139, 250, 0.16); color: #e9d5ff; border: 1px solid rgba(167, 139, 250, 0.50); box-shadow: 0 0 16px rgba(167, 139, 250, 0.22); }
 
-  /* ===== r38: 스와이프 도장 — 뷰포트 기준 고정(translateX(var(--stx)) = -50% + 방향 오프셋 - dx) · slam 키프레임도 같은 위치 유지 ===== */
+  
   .stamp.yes.slam { animation-name: stampSlamYesC; }
   .stamp.no.slam  { animation-name: stampSlamNoC; }
   @keyframes stampSlamYesC {
@@ -3186,12 +3181,12 @@
     72% { transform: translateX(var(--stx, calc(-50% - 56px))) rotate(-14deg) scale(1.12); opacity: 1; }
     100% { transform: translateX(var(--stx, calc(-50% - 56px))) rotate(-14deg) scale(1); opacity: 1; }
   }
-  /* r38: 스와이프 중 방향에 맞는 하단 버튼(NO 왼쪽 · YES 오른쪽)이 커지며 켜진다 — 방향 이중 확인 */
+  
   #btnNo.sw-armed { transform: scale(1.14); border-color: #fda4af; box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.30), 0 0 26px rgba(251, 113, 133, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.20); }
   #btnYes.sw-armed { transform: scale(1.14); border-color: #6ee7b7; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.30), 0 0 26px rgba(52, 211, 153, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.20); }
   @media (prefers-reduced-motion: reduce) { #btnNo.sw-armed, #btnYes.sw-armed { transform: none; } }
 
-  /* ===== r39: 피드 콤보 최고 기록 + NEW BEST 네온 배지 · 실행취소 스택 (남은 취소 N) 미니 카운트 ===== */
+  
   .feed-streak .fs-best {
     display: inline-flex; align-items: center; margin-left: 4px; padding-left: 6px;
     border-left: 1px solid rgba(251, 191, 36, 0.42);
@@ -3217,13 +3212,13 @@
     border-radius: 999px; padding: 2px 5px; box-shadow: 0 0 10px rgba(34, 211, 238, 0.20);
   }
   .qv-undo-cnt[hidden] { display: none; }
-  /* r39: 문구 영역(라벨 + 남은 취소 N)을 한 덩어리로 — 360px 3건 스택+콤보 태그 공존에서도 라벨 잘림 방지 */
+  
   .qv-undo-msg { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; }
   .qv-undo { gap: 5px; padding: 9px 10px 12px 10px; }
   .qv-undo .qv-undo-combo { font-size: 9px; padding: 2px 5px; }
   @media (prefers-reduced-motion: reduce) { .feed-streak-row .fs-newbest { animation: none; } }
 
-  /* ===== r40: (1) NEW BEST 스파크 버스트 + 콤보 미니 진행 바(.fs-prog) (2) 로비 #dailyMini '연속 N일' 네온 배지 ===== */
+  
   .feed-streak-row { flex-direction: column; align-items: stretch; gap: 5px; position: relative; }
   .feed-streak-row .fs-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .feed-streak-row .fs-prog { display: flex; align-items: center; gap: 6px; min-width: 0; }
@@ -3244,7 +3239,7 @@
     100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .feed-streak-row .fs-spark-fx { display: none !important; } .feed-streak-row .fs-spk { animation: none !important; } }
-  /* r40: 로비 오늘의 미션 바 '연속 N일' 슬림 네온 배지 */
+  
   .daily-mini .daily-streak {
     flex-shrink: 0; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap;
     height: 15px; padding: 0 6px 0 4px; border-radius: 999px;
@@ -3255,7 +3250,7 @@
   .daily-mini .daily-streak .ico { width: 9px; height: 9px; color: #fdba74; filter: drop-shadow(0 0 3px rgba(251, 146, 60, 0.90)); }
   .daily-mini .daily-streak .ds-n { color: #fde68a; font-weight: 900; }
   .daily-mini.done .daily-streak { background: rgba(251, 146, 60, 0.18); border-color: rgba(251, 191, 36, 0.66); box-shadow: 0 0 14px rgba(251, 191, 36, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
-  /* ===== r41: (1) 연속 3·7일 미션 마일스톤 + 끈기왕 칭호 (2) 피드 진행 바 마일스톤 펄스 · 덱 결과 NEW BEST 배지/스파크 ===== */
+  
   .feed-streak-row .fs-prog.is-milestone { animation: fsProgPulse 0.65s ease-out; }
   .feed-streak-row .fs-prog.is-milestone .fs-prog-fill { box-shadow: 0 0 12px rgba(253, 230, 138, 0.95), 0 0 22px rgba(34, 211, 238, 0.62), 0 0 32px rgba(167, 139, 250, 0.44); }
   @keyframes fsProgPulse {
@@ -3283,14 +3278,14 @@
     100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .rp-badge.newbest.pop { animation: none !important; } .rp-nbfx { display: none !important; } .rp-nbspk { animation: none !important; } }
-  /* ===== r42: (1) 스와이프 도장 1줄 고정 + 화면 안 수납 클램프 (2) 드래그 방향 선택지 .cp 강조·반대쪽 흐림 ===== */
-  /* 도장 1줄 고정: 4~8자 라벨이 도장 폭에서 '약속 있 / 다' 로 쪼개지지 않게 max-content + nowrap (최대 100vw-96px, 넘치면 말줄임) */
+  
+  
   .stamp {
     padding: 7px 16px; font-size: clamp(19px, 5.8vw, 28px); line-height: 1.15;
     white-space: nowrap; word-break: keep-all; width: max-content; max-width: calc(100vw - 96px);
     overflow: hidden; text-overflow: ellipsis;
   }
-  /* 드래그 중 선택 방향 .cp 버튼: 선택쪽 scale+네온 글로우 강조 · 반대쪽 흐림(opacity .16) — JS 가 dx>12 / dx<-12 에서 drag-on·drag-dim 부착 */
+  
   .cp { transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease; }
   .cp.drag-on { opacity: 1; }
   .cp.no.drag-on {
@@ -3304,8 +3299,8 @@
   .cp.drag-dim { opacity: 0.16; filter: saturate(0.35); transform: scale(0.96); }
   .card.sw-dragging { overflow: visible; }
   @media (prefers-reduced-motion: reduce) { .cp { transition: none; } }
-  /* ===== r43: (1) 피드 콤보 다음 마일스톤 보너스 미리보기 — 구간별 네온 배지 (2) 연속 미션 14일·30일 마일스톤 + 전설의 꾸준함 ===== */
-  /* 다음 마일스톤 보너스 배지 — 5 시안 · 10 바이올렛 · 15 앰버 골드 · 20+ 3색/골드 하이라이트 · 다크 배경 대비 WCAG AA(4.5:1+) */
+  
+  
   .feed-streak-row .fs-next {
     flex: 0 1 auto; min-width: 0; display: inline-block;
     padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.44);
@@ -3321,8 +3316,8 @@
   .feed-streak-row .fs-next.t20 { color: #fef3c7; border-color: rgba(251, 191, 36, 0.74); background: linear-gradient(110deg, rgba(34, 211, 238, 0.18) 0%, rgba(167, 139, 250, 0.20) 50%, rgba(251, 191, 36, 0.24) 100%); box-shadow: 0 0 14px rgba(251, 191, 36, 0.40), 0 0 22px rgba(34, 211, 238, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.10); }
   .feed-streak-row .fs-next.is-paid { color: #cbd5e1; border-color: rgba(148, 163, 184, 0.46); background: rgba(148, 163, 184, 0.10); box-shadow: 0 0 8px rgba(148, 163, 184, 0.14); }
   .feed-streak-row .fs-next.is-paid::after { content: " · 수령됨"; color: #cbd5e1; font-weight: 800; }
-  /* ===== r43b: (A) 로비 '주제별 바로 입장' 2열 네온 카드 그리드 (5번째 일상은 전체 핫방처럼 와이드) (B) 꾸미기 +10종×4 (캐릭터 26 · 스킨 28 · 테두리 26 · 도장 24 = 104종) ===== */
-  /* A) 주제별 카드 — 나이대 방(.room-card)과 같은 결: 다크 서피스 + 1.5px 네온 엣지 + 발광 아이콘 박스 + N장 → pill */
+  
+  
   .cat-lobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
   .topic-card {
     position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
@@ -3369,7 +3364,7 @@
   .topic-card[data-neon="orange"]:not(.cleared) .topic-cnt { color: #fed7aa; background: rgba(251, 146, 60, 0.11); border-color: rgba(251, 146, 60, 0.50); box-shadow: 0 0 10px rgba(249, 115, 22, 0.26); }
   .topic-card[data-neon="mint"]:not(.cleared) .topic-cnt { color: #a7f3d0; background: rgba(52, 211, 153, 0.10); border-color: rgba(52, 211, 153, 0.48); box-shadow: 0 0 10px rgba(52, 211, 153, 0.24); }
   .topic-card[data-neon]:not(.cleared) .topic-cnt .ico { color: inherit; }
-  /* 5번째 주제(일상) — 전체 핫방과 같은 와이드 카드 + 3색 그라데이션 헤어라인 */
+  
   .topic-card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 11px; min-height: 0; padding: 13px 14px; border-color: transparent; background: radial-gradient(120% 160% at 0% 0%, rgba(52, 211, 153, 0.12) 0%, rgba(52, 211, 153, 0) 54%), radial-gradient(110% 150% at 100% 100%, rgba(96, 165, 250, 0.10) 0%, rgba(96, 165, 250, 0) 56%), #131622; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.40), 0 0 22px rgba(52, 211, 153, 0.12); }
   .topic-card.wide::before { content: ""; position: absolute; inset: 0; border-radius: 18px; padding: 1.5px; background: linear-gradient(135deg, rgba(163, 230, 53, 0.66) 0%, rgba(96, 165, 250, 0.55) 52%, rgba(52, 211, 153, 0.60) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; }
   .topic-card.wide .topic-top { flex: 0 0 auto; }
@@ -3388,7 +3383,7 @@
     .topic-card.wide { padding: 12px 12px; }
     .topic-card.wide .topic-name { font-size: 15.5px; }
   }
-  /* B) 신규 캐릭터 10종(네온 코멧 · 사이버 로터스 · 미드나잇 레이븐 · 글레이셔 크리스탈 · 네뷸라 오브 · 어비스 웨이브 · 스펙터 마스크 · 발키리 윙 · 타이탄 코어 · 이클립스 모나크) 배경 — 딥 글래스 라디얼 스포트라이트 */
+  
   .avatar.av-comet { background: radial-gradient(circle at 50% 28%, #0b3346 0%, #061c2a 58%, #020a12 100%); }
   .avatar.av-lotus { background: radial-gradient(circle at 50% 28%, #2a2466 0%, #16123a 58%, #05040f 100%); }
   .avatar.av-raven { background: radial-gradient(circle at 50% 28%, #2a1350 0%, #170d30 58%, #05030c 100%); }
@@ -3399,7 +3394,7 @@
   .avatar.av-valkyrie { background: radial-gradient(circle at 50% 28%, #4a2410 0%, #2a140a 58%, #0a0505 100%); }
   .avatar.av-titan { background: radial-gradient(circle at 50% 28%, #4a2a12 0%, #241208 58%, #070403 100%); }
   .avatar.av-eclipse { background: radial-gradient(circle at 50% 28%, #22205a 0%, #100f2e 58%, #020208 100%); }
-  /* B) 신규 테두리 10종 — 네온/메탈릭 링 */
+  
   .avatar.frame-plasma { border-color: #f472b6; box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.30), 0 0 14px rgba(244, 114, 182, 0.62), 0 0 26px rgba(192, 38, 211, 0.30), inset 0 0 8px rgba(244, 114, 182, 0.22); }
   .avatar.frame-jade { border-color: #34d399; box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.30), 0 0 14px rgba(52, 211, 153, 0.60), inset 0 0 8px rgba(52, 211, 153, 0.22); }
   .avatar.frame-cobalt { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.60), 0 0 0 4px rgba(37, 99, 235, 0.42), 0 0 16px rgba(56, 189, 248, 0.44), inset 0 0 8px rgba(56, 189, 248, 0.20); }
@@ -3410,7 +3405,7 @@
   .avatar.frame-obsidian { border-color: #64748b; box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.30), 0 0 0 3.8px rgba(2, 6, 23, 0.90), 0 0 12px rgba(148, 163, 184, 0.22), inset 0 0 8px rgba(0, 0, 0, 0.45); }
   .avatar.frame-neon { border-color: #22d3ee; box-shadow: 0 0 0 1.6px rgba(34, 211, 238, 0.72), 0 0 0 3.2px rgba(244, 114, 182, 0.55), 0 0 0 4.8px rgba(167, 139, 250, 0.42), 0 0 18px rgba(34, 211, 238, 0.44), inset 0 0 8px rgba(34, 211, 238, 0.18); }
   .avatar.frame-eclipse { border-color: #fde68a; box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.62), 0 0 0 4px rgba(167, 139, 250, 0.42), 0 0 16px rgba(253, 230, 138, 0.46), inset 0 0 8px rgba(253, 230, 138, 0.20); }
-  /* B) 신규 카드 스킨 10종 — 고급 다크 네온/글래스 (top·mid·c1~c3·g1~g3·inn 팔레트는 SKIN_FX — 720 도장 Canvas 공용) */
+  
   .card.skin-plasma, .pvcard.skin-plasma, .fcard.skin-plasma, .result-pop.skin-plasma, .post-me.skin-plasma {
     background:
       radial-gradient(120% 90% at 100% 0%, rgba(244, 114, 182, 0.24) 0%, rgba(244, 114, 182, 0) 58%),
@@ -3500,7 +3495,7 @@
   .fcard.mine.skin-solar { border-color: rgba(251, 146, 60, 0.68); }
   .fcard.mine.skin-chrome { border-color: rgba(203, 213, 225, 0.64); }
   .fcard.mine.skin-celestial { border-color: rgba(253, 230, 138, 0.70); }
-  /* ===== r44: (1) 꾸미기 상점 상태 필터(전체·보유·미보유·NEW) + NEW 미니 태그 + 미리보기 부제 구분점 (2) 로비 주제별 카드 완주 진행 미니 바(N/24) ===== */
+  
   .shop-filter { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; padding: 0 0 11px; }
   .sft {
     flex: 1 1 0; min-width: 0; min-height: 34px; padding: 0 5px; border-radius: 999px;
@@ -3539,7 +3534,7 @@
   .pv-stamp-txt .pv-meta { min-width: 0; max-width: 100%; }
   .pv-stamp-txt .pv-meta .pv-meta-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pv-stamp-txt .pv-meta .av-svg { flex: 0 0 auto; }
-  /* (2) 로비 주제별 카드 — 고유 네온 3px 슬림 완주 진행 바 + N/24 */
+  
   .topic-prog { display: flex; align-items: center; gap: 7px; min-width: 0; }
   .topic-prog-track { flex: 1 1 auto; min-width: 0; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
   .topic-prog-fill { display: block; height: 100%; border-radius: 999px; background: #22d3ee; box-shadow: 0 0 8px rgba(34, 211, 238, 0.55); transition: width 0.3s ease; }
@@ -3562,8 +3557,8 @@
     .topic-prog-fill, .sft { transition: none; }
   }
 
-  /* ===== r45: (1) 주제별 5색 네온 배지 — 덱 카드 상단 태그·피드 카드 카테고리 연동 + 로비 완주 임박(20~23/24) 진행 바 펄스 (2) 피드 콤보 배지 탭 → 콤보 보너스 안내 미니 시트 ===== */
-  /* (1) 주제 5색 공용 배지 — 로비 CAT_TOPIC 색 토큰 그대로(소비 lime · 카톡/연애 orchid · 직장 blue · 인간관계 orange · 일상 mint) */
+  
+  
   .cat-badge {
     display: inline-flex; align-items: center; gap: 3px; flex: 0 1 auto; min-width: 0;
     padding: 0 7px 0 5px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.46);
@@ -3581,11 +3576,11 @@
   .atime .atime-age { flex: 0 0 auto; white-space: nowrap; }
   .fhead .fmeta { display: inline-flex; align-items: center; gap: 5px; min-width: 0; flex: 0 1 auto; justify-content: flex-end; }
   .fhead .fmeta-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  /* 로비 주제별 카드 완주 임박(20~23/24) 진행 바 호흡 펄스 — 24/24 완주(cleared)는 기존 에메랄드 고정 */
+  
   .topic-card.is-soon .topic-prog-fill { animation: topicSoonPulse 1.5s ease-in-out infinite; }
   .topic-card.is-soon .topic-prog-txt { color: #f8fafc; }
   @keyframes topicSoonPulse { 0%, 100% { opacity: 0.72; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.6); } }
-  /* (2) 피드 콤보 배지 버튼형(탭 → 콤보 보너스 안내) + 미니 시트 */
+  
   button.feed-streak { font-family: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   button.feed-streak:active { transform: scale(0.96); }
   button.feed-streak .fs-chew { display: inline-flex; align-items: center; }
@@ -3618,13 +3613,13 @@
     button.feed-streak:active { transform: none; }
   }
 
-  /* ===== r46: (1) 피드 카드 주제 배지 = 버튼형 숏컷(탭 → 해당 주제 방 원탭 입장) (2) 로비 완주 임박 1줄 추천 숏컷 배너 ===== */
-  /* (1) 피드 카드 전용 — button.cat-jump 리셋 + 미세한 눌림 피드백 + 미니 화살표 · 덱 카드 .cat-badge(span)는 표시 전용 그대로 */
+  
+  
   button.cat-jump { font-family: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; appearance: none; -webkit-appearance: none; flex: 0 0 auto; }
   button.cat-jump:active { transform: scale(0.93); filter: brightness(1.28); }
   button.cat-jump .cj-arw { display: inline-flex; align-items: center; margin-left: -1px; opacity: 0.85; }
   button.cat-jump .cj-arw .ico { width: 8px; height: 8px; stroke-width: 2.8; }
-  /* (2) 로비 주제 완주 트래커 바로 아래 — 완주 임박 1줄 추천 숏컷 배너(주제 고유 네온 컬러) */
+  
   .cat-soon-hint {
     display: flex; align-items: center; gap: 7px; width: 100%; min-height: 40px; margin: -5px 0 0; padding: 9px 12px;
     border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.42); background: rgba(148, 163, 184, 0.10); color: #e2e8f0;
@@ -3650,10 +3645,10 @@
   @media (prefers-reduced-motion: reduce) {
     button.cat-jump:active, .cat-soon-hint:active { transform: none; }
   }
-  /* ===== r47: (1) 덱 화면 토스트 → NO/YES/패스 버튼군(.controls) 상단 10px 위 동적 배치 (2) 피드 주제 필터 5색 네온 칩 + 로비 임박 숏컷 '외 N' ===== */
-  /* (1) 덱 토스트 — 기본 다크 토스트와 같은 그림자 결에 시안 네온 글로우만 살짝(위치 bottom 은 JS 인라인) */
+  
+  
   .toast.toast-deck { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.22); }
-  /* (2a) 피드 주제 필터 행 — 1줄 컴팩트 가로 스크롤(문서 넘침 0) · 5주제 고유 네온 토큰(비활성: 네온 틴트 외곽 / 활성: 네온 솔리드 + 다크 잉크 + 글로우) */
+  
   .hot-topics { gap: 5px; align-items: center; }
   .tchip {
     flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
@@ -3678,7 +3673,7 @@
   @media (max-width: 380px) {
     .tchip { min-height: 34px; padding: 0 9px; font-size: 10.5px; }
   }
-  /* (2b) 로비 임박 숏컷 — 남은 장 수 뒤 작고 절제된 '외 N' (임박 주제 2개 이상일 때만) */
+  
   .cat-soon-hint .csh-txt { flex: 0 1 auto; }
   .cat-soon-hint .csh-arw { margin-left: auto; }
   .cat-soon-hint .csh-more {
@@ -3691,8 +3686,8 @@
   @media (prefers-reduced-motion: reduce) {
     .tchip, .tchip:active { transition: none; transform: none; }
   }
-  /* ===== r48: (1) 피드 주제 필터 활성 시 1줄 네온 미니 숏컷 배너 (2) 상점 NEW = 미보유 신상 기준 ===== */
-  /* (1) 피드 주제 숏컷 — 주제 필터 행 바로 아래·정렬 행 위 · 1줄 · 주제 고유 네온 컬러(로비 임박 숏컷과 같은 결) */
+  
+  
   .feed-topic-go {
     display: flex; align-items: center; gap: 7px; width: 100%; min-height: 40px; margin: 0; padding: 9px 12px;
     border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.42); background: rgba(148, 163, 184, 0.10); color: #e2e8f0;
@@ -3715,16 +3710,16 @@
   @media (max-width: 380px) {
     .feed-topic-go { font-size: 11.5px; padding: 8px 10px; gap: 6px; }
   }
-  /* (2) 상점 NEW — 보유 신상은 NEW 태그가 사라지고 기존 보유/장착 중 상태로 자연스럽게 전환 · 미리보기 스킨 위 '예시/실시간' 태그 대비 보강(모든 스킨 WCAG AA) */
+  
   .shop-grid .sitem .snew { transition: opacity 0.2s ease; }
   .shop-live .demo-tag { color: #cbd5e1; }
   @media (prefers-reduced-motion: reduce) {
     .feed-topic-go:active { transform: none; }
     .shop-grid .sitem .snew { transition: none; }
   }
-  /* ===== r48c [사용자 스티어 #24542]: 로비 상단 3덩어리 제거 → 헤더 바로 아래 전체 핫방부터 (상단 여백 8~12px 정돈) ===== */
+  
   #view-lobby .lobby { padding-top: 10px; gap: 11px; }
-  /* ===== r49: 서버 배지 · 알림 센터 · 내 질문 대시보드 · 친구 1:1 비교 · 마감 알림 카드 ===== */
+  
   .srv-badge { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding: 0 5px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; border: 1px solid rgba(253,224,71,0.5); background: rgba(15,23,42,0.82); color: #fde68a; align-self: center; flex-shrink: 0; }
   .srv-badge .sb-short { display: none; }
   .srv-badge.on { border-color: rgba(110,231,183,0.55); color: #6ee7b7; }
@@ -3824,7 +3819,7 @@
     .mq-box span { font-size: 8.5px; }
     .fr-q { font-size: 17px; }
   }
-  /* ===== r50: (1) 피드 상단 안내 2단 → 초컴팩트 1줄 배너 통합(탭 펼침) (2) 헤더 로고 시안·바이올렛 네온 광채 소폭 강화 ===== */
+  
   .feed-notice { display: flex; flex-direction: column; gap: 6px; }
   .feed-notice .fn-btn {
     display: flex; align-items: center; gap: 6px; width: 100%; min-height: 36px; margin: 0; padding: 0 10px;
@@ -3857,22 +3852,22 @@
     .feed-notice .fn-chev { transition: none; }
     .feed-notice .fn-btn:active { transform: none; }
   }
-  /* ===== r52 [사용자 피드백 #25007 "이때로 돌아가자 지금 별로야"]: r48b·r50b·r51 스타일 오버라이드 제거 → r47 차분한 다크 네온(딥 네이비 #07070c + 은은한 오라 + 1px 헤어라인) 완전 복원 + r51 신규 UI(rp-friend/rp-full · 검색 X)만 r47 기본 토큰으로 정리 ===== */
-  /* (1) 결과 카드 액션 — 댓글·결과 도장·친구에게 물어보기 3서브 한 줄 + 전체 폭 다음 질문 (r51 레이아웃 유지, 색·테두리는 r47 .btn-sub/.btn-main 기본값) */
+  
+  
   .result-pop .rp-actions { display: flex; flex-wrap: wrap; gap: 7px; }
   .result-pop .rp-actions .btn-sub { flex: 0 1 auto; min-width: 0; padding: 0 9px; gap: 4px; white-space: nowrap; }
   .result-pop .rp-actions .btn-sub .ico { width: 14px; height: 14px; }
   .result-pop .rp-actions .rp-friend { flex: 1 1 auto; }
   .result-pop .rp-actions .btn-main.rp-full { flex: 1 1 100%; }
-  /* (2) 피드 검색창 X — r47 검색 필드(.hsearch) 안 작은 글리프 버튼 톤 그대로(36px 터치 영역 + 14px 인라인 SVG) */
+  
   .hsearch-x { width: 36px; height: 36px; min-width: 36px; margin-right: 3px; padding: 0; border-radius: 999px; color: var(--meta-ink); background: transparent; border: none; }
   .hsearch-x .ico { width: 14px; height: 14px; }
   .hsearch-x:active { transform: scale(0.94); color: var(--text); }
   @media (prefers-reduced-motion: reduce) {
     .hsearch-x:active { transform: none; }
   }
-  /* ===== r53: (1) 로비 9방 터치 펄스 피드백 + '내 질문'(.mq-card)·상점 미리보기(.pvcard) r47 1px 헤어라인 통일 (2) 친구 링크 모달 → 모달 닫고 다음 질문 1탭 + 상점 결과 도장 미리보기 탭 ===== */
-  /* (1a) 로비 9방(전체 핫방 · 나이대 4방 · 주제 5방) — 탭 눌림 스케일 + 방 색 은은한 펄스(::after) · 색·투명도는 r47 절제 톤(기존 방 색 그대로) */
+  
+  
   .room-card, .topic-card { -webkit-tap-highlight-color: transparent; --r53c: 34, 211, 238; }
   .room-card.wide { --r53c: 99, 102, 241; }
   .room-card[data-neon="10"] { --r53c: 34, 211, 238; }
@@ -3894,15 +3889,15 @@
   @keyframes r53TapPulse { 0% { opacity: 0; } 32% { opacity: 1; } 100% { opacity: 0; } }
   .room-card.wide:active { animation: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.42), 0 0 24px rgba(34, 211, 238, 0.40), 0 0 42px rgba(168, 85, 247, 0.26); }
   .room-card:focus-visible, .topic-card:focus-visible { outline: 2px solid rgba(34, 211, 238, 0.72); outline-offset: 2px; }
-  /* (1b) r47 딥 네이비 1px 헤어라인 통일 — '칭호·나 > 내 질문' 카드(.mq-card) · 상점 실시간 미리보기 카드(.pvcard) */
+  
   .mq-card { background: #131622; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 12px 13px 11px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.30); }
   .mq-card.boosted { border-color: rgba(253, 224, 71, 0.60); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(253, 224, 71, 0.16), 0 8px 22px rgba(0, 0, 0, 0.30); }
   .mq-card.closed { border-color: rgba(148, 163, 184, 0.40); }
   .pvcard { border-radius: 16px; padding: 12px 13px; background: #131622; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.30); }
-  /* (2a) 친구 링크 모달 — 결과 카드에서 열었을 때만 '모달 닫고 다음 질문 →' 1탭 버튼 표시 */
+  
   .sheet .fl-next { justify-content: center; }
   .sheet .fl-next[hidden] { display: none; }
-  /* (2b) 상점 실시간 미리보기 — '결과 도장' 카드 자체를 탭 → 지금 장착한 캐릭터·스킨·테두리·도장 그대로 결과 도장 모달 · r47 1px 헤어라인 */
+  
   .pv-stamp { width: 100%; padding: 8px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
   .pv-stamp:active { transform: scale(0.985); border-color: rgba(34, 211, 238, 0.42); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.14), 0 0 18px rgba(34, 211, 238, 0.12); }
   .pv-stamp:focus-visible { outline: 2px solid rgba(34, 211, 238, 0.72); outline-offset: 2px; }
@@ -3916,7 +3911,7 @@
     .pv-stamp { transition: none; }
     .pv-stamp:active { transform: none; }
   }
-  /* ===== r55 [사용자 선택 #25396]: 로비 9방·주제·전체 핫방 카드 '2번 미세 리니어 틴트' — 내부 원형 블러/radial 그라데이션 제거 → 세로 리니어 틴트 + 얇은 1px 색 테두리 유지 + r53 터치 펄스(::after) 유지 ===== */
+  
   #view-lobby .room-card,
   #view-lobby .topic-card,
   #view-lobby .room-card.wide,
@@ -3938,7 +3933,7 @@
   #view-lobby .topic-ico .ico {
     filter: none;
   }
-  /* r55 [스티어 #25419]: 칭호·나 탭 '내 기록 백업 · 복원' 카드 + 백업/복원 시트 (r47 다크 네이비 1px 헤어라인) */
+  
   .backup-card { background: #131622; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 13px 14px 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.30); display: flex; flex-direction: column; gap: 8px; }
   .backup-head { display: flex; align-items: center; gap: 9px; }
   .backup-ico { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #67e8f9; background: rgba(34, 211, 238, 0.10); border: 1px solid rgba(34, 211, 238, 0.30); }
@@ -3955,7 +3950,7 @@
   @media (max-width: 350px) {
     .backup-acts { grid-template-columns: 1fr; }
   }
-  /* r56 [스티어 #25594]: 선택형 BGM — 칭호·나 카드 + BGM 시트 (r47 다크 네이비 1px 헤어라인 · 기본 OFF) */
+  
   .bgm-card { background: #131622; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 12px 14px 11px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.30); display: flex; flex-direction: column; gap: 8px; }
   .bgm-head { display: flex; align-items: center; gap: 9px; }
   .bgm-ico { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #a78bfa; background: rgba(167, 139, 250, 0.10); border: 1px solid rgba(167, 139, 250, 0.30); }
@@ -3995,7 +3990,7 @@
   .bgm-note { margin: 0; font-size: 10.5px; font-weight: 600; line-height: 1.45; color: #8b95a7; word-break: keep-all; }
   .bgm-sheet .btn-sub { width: 100%; }
 
-  /* ===== r57: 시그니처 HQ 12종 — 하이엔드 아트 스킨 (skins/hq_*.webp · 다크 폴백 그라데이션 · 질문자 스킨 공유) ===== */
+  
   .skin-hq_rose { --hq-img: url("skins/hq_rose.webp"); --hq-a: 226,168,145; --hq-s: 0.36; --hq-s2: 0.26; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
   .skin-hq_champagne { --hq-img: url("skins/hq_champagne.webp"); --hq-a: 236,204,136; --hq-s: 0.34; --hq-s2: 0.24; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
   .skin-hq_01 { --hq-img: url("skins/hq_01.webp"); --hq-a: 150,185,240; --hq-s: 0.42; --hq-s2: 0.3; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
@@ -4008,8 +4003,10 @@
   .skin-hq_08 { --hq-img: url("skins/hq_08.webp"); --hq-a: 200,150,255; --hq-s: 0.6; --hq-s2: 0.43; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
   .skin-hq_09 { --hq-img: url("skins/hq_09.webp"); --hq-a: 180,210,240; --hq-s: 0.34; --hq-s2: 0.24; --hq-p0: 0.95; --hq-p1: 0.78; --hq-p2: 0.42; }
   .skin-hq_10 { --hq-img: url("skins/hq_10.webp"); --hq-a: 236,204,136; --hq-s: 0.52; --hq-s2: 0.37; --hq-p0: 0.9; --hq-p1: 0.74; --hq-p2: 0.4; }
-  /* 공통 배경: cover + 중앙 radial 스크림 + 상하 스크림 + 아트 이미지 · 이미지 실패 시 #08070b + accent 테두리·글로우 폴백 */
-  .card[class*="skin-hq_"], .fcard[class*="skin-hq_"], .pvcard[class*="skin-hq_"], .post-me[class*="skin-hq_"], .fr-card[class*="skin-hq_"], .sprev-hq[class*="skin-hq_"] {
+  
+  .card[class*="skin-hq_"],
+  
+  .card[class*="skin-mythic_"], .fcard[class*="skin-hq_"], .fcard[class*="skin-mythic_"], .pvcard[class*="skin-hq_"], .pvcard[class*="skin-mythic_"], .post-me[class*="skin-hq_"], .post-me[class*="skin-mythic_"], .fr-card[class*="skin-hq_"], .fr-card[class*="skin-mythic_"], .sprev-hq[class*="skin-hq_"] , .sprev-hq[class*="skin-mythic_"] {
     background-color: #08070b;
     background-image:
       radial-gradient(ellipse 64% 42% at 50% 47%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 45%, rgba(6,5,10,0) 78%),
@@ -4021,38 +4018,63 @@
     border: 1px solid rgba(var(--hq-a), 0.62);
     box-shadow: 0 16px 38px rgba(0,0,0,0.78), 0 0 30px rgba(var(--hq-a), 0.24);
   }
-  .card[class*="skin-hq_"]::before, .card[class*="skin-hq_"]::after,
-  .fcard[class*="skin-hq_"]::before, .fcard[class*="skin-hq_"]::after,
-  .pvcard[class*="skin-hq_"]::before, .pvcard[class*="skin-hq_"]::after,
-  .post-me[class*="skin-hq_"]::before, .post-me[class*="skin-hq_"]::after { display: none; }
-  /* 덱 카드: 상단 좌측 다크 비네팅 패드 + 하단 스크림 + 다크 유리 조작부 */
-  .card[class*="skin-hq_"] .card-top { position: relative; z-index: 3; }
-  .card[class*="skin-hq_"] .card-top::before {
+  .card[class*="skin-hq_"]::before,
+  .card[class*="skin-mythic_"]::before, .card[class*="skin-hq_"]::after, .card[class*="skin-mythic_"]::after,
+  .fcard[class*="skin-hq_"]::before,
+  .fcard[class*="skin-mythic_"]::before, .fcard[class*="skin-hq_"]::after, .fcard[class*="skin-mythic_"]::after,
+  .pvcard[class*="skin-hq_"]::before,
+  .pvcard[class*="skin-mythic_"]::before, .pvcard[class*="skin-hq_"]::after, .pvcard[class*="skin-mythic_"]::after,
+  .post-me[class*="skin-hq_"]::before,
+  .post-me[class*="skin-mythic_"]::before, .post-me[class*="skin-hq_"]::after , .post-me[class*="skin-mythic_"]::after { display: none; }
+  
+  .card[class*="skin-hq_"] .card-top ,
+  
+  .card[class*="skin-mythic_"] .card-top { position: relative; z-index: 3; }
+  .card[class*="skin-hq_"] .card-top::before ,
+  .card[class*="skin-mythic_"] .card-top::before {
     content: ""; position: absolute; left: -14px; top: -14px; width: 92%; height: 232px; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 68% 60% at 24% 26%, rgba(4,5,9,var(--hq-p0)) 0%, rgba(4,5,9,var(--hq-p1)) 38%, rgba(4,5,9,var(--hq-p2)) 58%, rgba(4,5,9,0) 80%);
     filter: blur(4px);
   }
-  .card[class*="skin-hq_"] .card-body { position: relative; z-index: 3; padding-top: 0; padding-bottom: 16px; }
-  .card[class*="skin-hq_"] .card-foot { position: relative; z-index: 3; border-top-color: rgba(255,255,255,0.10); color: #dfe3ee; text-shadow: 0 1px 8px rgba(0,0,0,0.95); }
-  .card[class*="skin-hq_"] .card-foot::before {
+  .card[class*="skin-hq_"] .card-body ,
+  .card[class*="skin-mythic_"] .card-body { position: relative; z-index: 3; padding-top: 0; padding-bottom: 16px; }
+  .card[class*="skin-hq_"] .card-foot ,
+  .card[class*="skin-mythic_"] .card-foot { position: relative; z-index: 3; border-top-color: rgba(255,255,255,0.10); color: #dfe3ee; text-shadow: 0 1px 8px rgba(0,0,0,0.95); }
+  .card[class*="skin-hq_"] .card-foot::before ,
+  .card[class*="skin-mythic_"] .card-foot::before {
     content: ""; position: absolute; left: -18px; right: -18px; top: -12px; bottom: -15px; z-index: -1; pointer-events: none;
     background: linear-gradient(180deg, rgba(4,5,9,0) 0%, rgba(4,5,9,0.52) 42%, rgba(4,5,9,0.82) 100%);
   }
-  .card[class*="skin-hq_"] .card-foot b { color: #ffffff; }
-  .card[class*="skin-hq_"] .rep-btn { background: rgba(10,8,13,0.72); border: 1px solid rgba(var(--hq-a), 0.55); color: #e8ecf5; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .card[class*="skin-hq_"] .demo-tag, .fcard[class*="skin-hq_"] .demo-tag, .pvcard[class*="skin-hq_"] .demo-tag { background: rgba(10,8,13,0.78); color: #e2e8f0; border-color: rgba(255,255,255,0.14); }
-  [class*="skin-hq_"] .aname { color: #ffffff; text-shadow: 0 2px 10px rgba(0,0,0,0.96), 0 0 18px rgba(0,0,0,0.85); }
-  [class*="skin-hq_"] .atime, [class*="skin-hq_"] .atime-age { color: #e8ecf5; text-shadow: 0 2px 10px rgba(0,0,0,0.96), 0 0 18px rgba(0,0,0,0.85); }
-  [class*="skin-hq_"] .utitle { background: rgba(10,8,13,0.78); color: #c4b5fd; border-color: rgba(167,139,250,0.45); text-shadow: none; }
-  [class*="skin-hq_"] .cat-badge { background: rgba(10,8,13,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  [class*="skin-hq_"] .cat-badge span { text-shadow: 0 2px 10px rgba(0,0,0,0.96); }
-  .card[class*="skin-hq_"] .q-text, .fcard[class*="skin-hq_"] .fq { color: #ffffff; text-shadow: 0 2px 16px rgba(0,0,0,0.96), 0 0 30px rgba(0,0,0,0.82), 0 1px 2px rgba(0,0,0,0.9); }
-  .card[class*="skin-hq_"] .q-sub { color: #e7e9f2; text-shadow: 0 2px 12px rgba(0,0,0,0.96), 0 0 22px rgba(0,0,0,0.8); }
-  .card[class*="skin-hq_"] .img-cap { color: #e7e9f2; }
-  .card[class*="skin-hq_"] .cp.no, .pvcard[class*="skin-hq_"] .cp.no, .post-me[class*="skin-hq_"] .cp.no { background: rgba(14,7,10,0.76); border: 1px solid rgba(251,113,133,0.60); color: #fda4af; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
-  .card[class*="skin-hq_"] .cp.yes, .pvcard[class*="skin-hq_"] .cp.yes, .post-me[class*="skin-hq_"] .cp.yes { background: rgba(5,15,12,0.76); border: 1px solid rgba(52,211,153,0.60); color: #6ee7b7; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
-  /* 피드 카드: 텍스트 뒤 스크림 강화(중앙 radial + 상하 linear) · 하단 컨트롤 다크 유리 */
-  .fcard[class*="skin-hq_"] {
+  .card[class*="skin-hq_"] .card-foot b ,
+  .card[class*="skin-mythic_"] .card-foot b { color: #ffffff; }
+  .card[class*="skin-hq_"] .rep-btn ,
+  .card[class*="skin-mythic_"] .rep-btn { background: rgba(10,8,13,0.72); border: 1px solid rgba(var(--hq-a), 0.55); color: #e8ecf5; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .card[class*="skin-hq_"] .demo-tag,
+  .card[class*="skin-mythic_"] .demo-tag, .fcard[class*="skin-hq_"] .demo-tag, .fcard[class*="skin-mythic_"] .demo-tag, .pvcard[class*="skin-hq_"] .demo-tag , .pvcard[class*="skin-mythic_"] .demo-tag { background: rgba(10,8,13,0.78); color: #e2e8f0; border-color: rgba(255,255,255,0.14); }
+  [class*="skin-hq_"] .aname ,
+  [class*="skin-mythic_"] .aname { color: #ffffff; text-shadow: 0 2px 10px rgba(0,0,0,0.96), 0 0 18px rgba(0,0,0,0.85); }
+  [class*="skin-hq_"] .atime,
+  [class*="skin-mythic_"] .atime, [class*="skin-hq_"] .atime-age , [class*="skin-mythic_"] .atime-age { color: #e8ecf5; text-shadow: 0 2px 10px rgba(0,0,0,0.96), 0 0 18px rgba(0,0,0,0.85); }
+  [class*="skin-hq_"] .utitle ,
+  [class*="skin-mythic_"] .utitle { background: rgba(10,8,13,0.78); color: #c4b5fd; border-color: rgba(167,139,250,0.45); text-shadow: none; }
+  [class*="skin-hq_"] .cat-badge ,
+  [class*="skin-mythic_"] .cat-badge { background: rgba(10,8,13,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  [class*="skin-hq_"] .cat-badge span ,
+  [class*="skin-mythic_"] .cat-badge span { text-shadow: 0 2px 10px rgba(0,0,0,0.96); }
+  .card[class*="skin-hq_"] .q-text,
+  .card[class*="skin-mythic_"] .q-text, .fcard[class*="skin-hq_"] .fq , .fcard[class*="skin-mythic_"] .fq { color: #ffffff; text-shadow: 0 2px 16px rgba(0,0,0,0.96), 0 0 30px rgba(0,0,0,0.82), 0 1px 2px rgba(0,0,0,0.9); }
+  .card[class*="skin-hq_"] .q-sub ,
+  .card[class*="skin-mythic_"] .q-sub { color: #e7e9f2; text-shadow: 0 2px 12px rgba(0,0,0,0.96), 0 0 22px rgba(0,0,0,0.8); }
+  .card[class*="skin-hq_"] .img-cap ,
+  .card[class*="skin-mythic_"] .img-cap { color: #e7e9f2; }
+  .card[class*="skin-hq_"] .cp.no,
+  .card[class*="skin-mythic_"] .cp.no, .pvcard[class*="skin-hq_"] .cp.no, .pvcard[class*="skin-mythic_"] .cp.no, .post-me[class*="skin-hq_"] .cp.no , .post-me[class*="skin-mythic_"] .cp.no { background: rgba(14,7,10,0.76); border: 1px solid rgba(251,113,133,0.60); color: #fda4af; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+  .card[class*="skin-hq_"] .cp.yes,
+  .card[class*="skin-mythic_"] .cp.yes, .pvcard[class*="skin-hq_"] .cp.yes, .pvcard[class*="skin-mythic_"] .cp.yes, .post-me[class*="skin-hq_"] .cp.yes , .post-me[class*="skin-mythic_"] .cp.yes { background: rgba(5,15,12,0.76); border: 1px solid rgba(52,211,153,0.60); color: #6ee7b7; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+  
+  .fcard[class*="skin-hq_"] ,
+  
+  .fcard[class*="skin-mythic_"] {
     background-image:
       radial-gradient(ellipse 84% 66% at 50% 50%, rgba(5,5,9,0.70) 0%, rgba(5,5,9,0.55) 52%, rgba(5,5,9,0.20) 100%),
       linear-gradient(180deg, rgba(5,5,9,0.58) 0%, rgba(5,5,9,0.18) 30%, rgba(5,5,9,0.28) 62%, rgba(5,5,9,0.80) 100%),
@@ -4060,26 +4082,46 @@
     background-size: cover, cover, cover;
     background-position: center, center, center 44%;
   }
-  .fcard[class*="skin-hq_"] .fhead, .fcard[class*="skin-hq_"] .fmeta-t { color: #e2e8f0; text-shadow: 0 1px 8px rgba(0,0,0,0.92); }
-  .fcard[class*="skin-hq_"] .fhead b { color: #ffffff; }
-  .fcard[class*="skin-hq_"] .fbar { background: rgba(255,255,255,0.14); }
-  .fcard[class*="skin-hq_"] .fage-i { background: rgba(10,8,13,0.56); border-color: rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .fcard[class*="skin-hq_"] .fage-i.me { border-color: rgba(34,211,238,0.55); background: rgba(34,211,238,0.12); }
-  .fcard[class*="skin-hq_"] .fage-t { color: #cbd5e1; }
-  .fcard[class*="skin-hq_"] .fage-t b { color: #f8fafc; }
-  .fcard[class*="skin-hq_"] .fage-i.me .fage-t b { color: #67e8f9; }
-  .fcard[class*="skin-hq_"] .fage-bar { background: rgba(251,113,133,0.22); }
-  .fcard[class*="skin-hq_"] .ffoot { color: #e2e8f0; }
-  .fcard[class*="skin-hq_"] .ffoot .fbtn { background: rgba(10,8,13,0.62); border: 1px solid rgba(255,255,255,0.16); color: #f1f5f9; }
-  .fcard[class*="skin-hq_"] .ffoot .fbtn.gold { background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.52); color: #fde68a; }
-  .fcard[class*="skin-hq_"] .pstat { background: rgba(10,8,13,0.62); border-color: rgba(34,211,238,0.34); color: #a5f3fc; }
-  .fcard[class*="skin-hq_"] .pstat.closed { color: #e2e8f0; border-color: rgba(255,255,255,0.16); }
-  .fcard[class*="skin-hq_"] .pstat.lock { color: #cbd5e1; border-color: rgba(255,255,255,0.20); }
-  .fcard[class*="skin-hq_"] .ftap { color: #67e8f9; }
-  .fcard[class*="skin-hq_"] .qv-btn.no { background: rgba(14,7,10,0.72); border: 1.5px solid rgba(251,113,133,0.62); color: #fda4af; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .fcard[class*="skin-hq_"] .qv-btn.yes { background: rgba(5,15,12,0.72); border: 1.5px solid rgba(52,211,153,0.62); color: #6ee7b7; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  /* 상점 실시간 미리보기 카드 · 올리기 미리보기 · 친구 1:1 비교 카드 */
-  .pvcard[class*="skin-hq_"] {
+  .fcard[class*="skin-hq_"] .fhead,
+  .fcard[class*="skin-mythic_"] .fhead, .fcard[class*="skin-hq_"] .fmeta-t , .fcard[class*="skin-mythic_"] .fmeta-t { color: #e2e8f0; text-shadow: 0 1px 8px rgba(0,0,0,0.92); }
+  .fcard[class*="skin-hq_"] .fhead b ,
+  .fcard[class*="skin-mythic_"] .fhead b { color: #ffffff; }
+  .fcard[class*="skin-hq_"] .fbar ,
+  .fcard[class*="skin-mythic_"] .fbar { background: rgba(255,255,255,0.14); }
+  .fcard[class*="skin-hq_"] .fage-i ,
+  .fcard[class*="skin-mythic_"] .fage-i { background: rgba(10,8,13,0.56); border-color: rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .fcard[class*="skin-hq_"] .fage-i.me ,
+  .fcard[class*="skin-mythic_"] .fage-i.me { border-color: rgba(34,211,238,0.55); background: rgba(34,211,238,0.12); }
+  .fcard[class*="skin-hq_"] .fage-t ,
+  .fcard[class*="skin-mythic_"] .fage-t { color: #cbd5e1; }
+  .fcard[class*="skin-hq_"] .fage-t b ,
+  .fcard[class*="skin-mythic_"] .fage-t b { color: #f8fafc; }
+  .fcard[class*="skin-hq_"] .fage-i.me .fage-t b ,
+  .fcard[class*="skin-mythic_"] .fage-i.me .fage-t b { color: #67e8f9; }
+  .fcard[class*="skin-hq_"] .fage-bar ,
+  .fcard[class*="skin-mythic_"] .fage-bar { background: rgba(251,113,133,0.22); }
+  .fcard[class*="skin-hq_"] .ffoot ,
+  .fcard[class*="skin-mythic_"] .ffoot { color: #e2e8f0; }
+  .fcard[class*="skin-hq_"] .ffoot .fbtn ,
+  .fcard[class*="skin-mythic_"] .ffoot .fbtn { background: rgba(10,8,13,0.62); border: 1px solid rgba(255,255,255,0.16); color: #f1f5f9; }
+  .fcard[class*="skin-hq_"] .ffoot .fbtn.gold ,
+  .fcard[class*="skin-mythic_"] .ffoot .fbtn.gold { background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.52); color: #fde68a; }
+  .fcard[class*="skin-hq_"] .pstat ,
+  .fcard[class*="skin-mythic_"] .pstat { background: rgba(10,8,13,0.62); border-color: rgba(34,211,238,0.34); color: #a5f3fc; }
+  .fcard[class*="skin-hq_"] .pstat.closed ,
+  .fcard[class*="skin-mythic_"] .pstat.closed { color: #e2e8f0; border-color: rgba(255,255,255,0.16); }
+  .fcard[class*="skin-hq_"] .pstat.lock ,
+  .fcard[class*="skin-mythic_"] .pstat.lock { color: #cbd5e1; border-color: rgba(255,255,255,0.20); }
+  .fcard[class*="skin-hq_"] .ftap ,
+  .fcard[class*="skin-mythic_"] .ftap { color: #67e8f9; }
+  .fcard[class*="skin-hq_"] .qv-btn.no ,
+  .fcard[class*="skin-mythic_"] .qv-btn.no { background: rgba(14,7,10,0.72); border: 1.5px solid rgba(251,113,133,0.62); color: #fda4af; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .fcard[class*="skin-hq_"] .qv-btn.yes ,
+  .fcard[class*="skin-mythic_"] .qv-btn.yes { background: rgba(5,15,12,0.72); border: 1.5px solid rgba(52,211,153,0.62); color: #6ee7b7; box-shadow: 0 4px 12px rgba(0,0,0,0.40); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  
+  .pvcard[class*="skin-hq_"] ,
+  
+  .pvcard[class*="skin-mythic_"] {
     position: relative;
     background-image:
       radial-gradient(ellipse 66% 60% at 50% 46%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 50%, rgba(6,5,10,0) 84%),
@@ -4088,10 +4130,14 @@
     background-size: cover, cover, cover;
     background-position: center, center, center 22%;
   }
-  .pvcard[class*="skin-hq_"] .pv-q { color: #ffffff; text-shadow: 0 2px 14px rgba(0,0,0,0.96), 0 0 24px rgba(0,0,0,0.8); }
-  .pvcard[class*="skin-hq_"] .pv-foot { color: #e2e8f0; border-top-color: rgba(255,255,255,0.14); }
-  .pvcard[class*="skin-hq_"] .pv-foot b { color: #ffffff; }
-  .fr-card[class*="skin-hq_"] {
+  .pvcard[class*="skin-hq_"] .pv-q ,
+  .pvcard[class*="skin-mythic_"] .pv-q { color: #ffffff; text-shadow: 0 2px 14px rgba(0,0,0,0.96), 0 0 24px rgba(0,0,0,0.8); }
+  .pvcard[class*="skin-hq_"] .pv-foot ,
+  .pvcard[class*="skin-mythic_"] .pv-foot { color: #e2e8f0; border-top-color: rgba(255,255,255,0.14); }
+  .pvcard[class*="skin-hq_"] .pv-foot b ,
+  .pvcard[class*="skin-mythic_"] .pv-foot b { color: #ffffff; }
+  .fr-card[class*="skin-hq_"] ,
+  .fr-card[class*="skin-mythic_"] {
     background-image:
       radial-gradient(ellipse 70% 62% at 50% 48%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 52%, rgba(6,5,10,0) 86%),
       linear-gradient(180deg, rgba(5,5,9,0.62) 0%, rgba(5,5,9,0.24) 30%, rgba(5,5,9,0.30) 64%, rgba(5,5,9,0.80) 100%),
@@ -4099,16 +4145,25 @@
     background-size: cover, cover, cover;
     background-position: center, center, center 30%;
   }
-  .fr-card[class*="skin-hq_"] .fr-tag { color: #fde68a; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
-  .fr-card[class*="skin-hq_"] .fr-q { text-shadow: 0 2px 16px rgba(0,0,0,0.96), 0 0 28px rgba(0,0,0,0.82); }
-  .fr-card[class*="skin-hq_"] .fr-sub, .fr-card[class*="skin-hq_"] .fr-hint { color: #e2e8f0; text-shadow: 0 1px 8px rgba(0,0,0,0.92); }
-  .fr-card[class*="skin-hq_"] .fr-vl { background: rgba(10,8,13,0.62); border-color: rgba(255,255,255,0.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .fr-card[class*="skin-hq_"] .fr-vl span { color: #cbd5e1; }
-  .fr-card[class*="skin-hq_"] .fr-vl em { color: #e2e8f0; }
-  .fr-card[class*="skin-hq_"] .fr-verdict.same { background: rgba(6,30,24,0.80); color: #a7f3d0; }
-  .fr-card[class*="skin-hq_"] .fr-verdict.diff { background: rgba(40,10,16,0.80); color: #fecdd3; }
-  .fr-card[class*="skin-hq_"] .fr-line { color: #e2e8f0; }
-  /* 질문자 스킨 미니 배지 (탭 → 꾸미기 상점 해당 스킨으로) */
+  .fr-card[class*="skin-hq_"] .fr-tag ,
+  .fr-card[class*="skin-mythic_"] .fr-tag { color: #fde68a; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+  .fr-card[class*="skin-hq_"] .fr-q ,
+  .fr-card[class*="skin-mythic_"] .fr-q { text-shadow: 0 2px 16px rgba(0,0,0,0.96), 0 0 28px rgba(0,0,0,0.82); }
+  .fr-card[class*="skin-hq_"] .fr-sub,
+  .fr-card[class*="skin-mythic_"] .fr-sub, .fr-card[class*="skin-hq_"] .fr-hint , .fr-card[class*="skin-mythic_"] .fr-hint { color: #e2e8f0; text-shadow: 0 1px 8px rgba(0,0,0,0.92); }
+  .fr-card[class*="skin-hq_"] .fr-vl ,
+  .fr-card[class*="skin-mythic_"] .fr-vl { background: rgba(10,8,13,0.62); border-color: rgba(255,255,255,0.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .fr-card[class*="skin-hq_"] .fr-vl span ,
+  .fr-card[class*="skin-mythic_"] .fr-vl span { color: #cbd5e1; }
+  .fr-card[class*="skin-hq_"] .fr-vl em ,
+  .fr-card[class*="skin-mythic_"] .fr-vl em { color: #e2e8f0; }
+  .fr-card[class*="skin-hq_"] .fr-verdict.same ,
+  .fr-card[class*="skin-mythic_"] .fr-verdict.same { background: rgba(6,30,24,0.80); color: #a7f3d0; }
+  .fr-card[class*="skin-hq_"] .fr-verdict.diff ,
+  .fr-card[class*="skin-mythic_"] .fr-verdict.diff { background: rgba(40,10,16,0.80); color: #fecdd3; }
+  .fr-card[class*="skin-hq_"] .fr-line ,
+  .fr-card[class*="skin-mythic_"] .fr-line { color: #e2e8f0; }
+  
   .sk-line { display: flex; align-items: center; margin-top: 6px; }
   .sk-line-deck { padding: 0 18px; margin: -2px 0 2px; position: relative; z-index: 3; }
   .sk-badge { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(10,8,13,0.80); color: #e6ebf5; font: inherit; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -4124,9 +4179,10 @@
   .sk-bd-ti { font-size: 9px; font-weight: 900; letter-spacing: 0.04em; padding-left: 5px; margin-left: 1px; border-left: 1px solid rgba(255,255,255,0.22); color: #fde68a; }
   .sk-badge.sk-sig { border-color: rgba(var(--hq-a, 236,204,136), 0.64); box-shadow: 0 0 14px rgba(var(--hq-a, 236,204,136), 0.18), 0 4px 12px rgba(0,0,0,0.45); }
   .sk-badge.sk-sig .sk-bd-ico { color: #fde68a; }
-  /* 올리기 미리보기(.post-me) — 실제 카드처럼 (아트 배경 + 질문 + 선택지) */
+  
   .post-me { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 11px 12px 10px; border-radius: 16px; background: #131622; border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.30); text-align: left; }
-  .post-me[class*="skin-hq_"] {
+  .post-me[class*="skin-hq_"] ,
+  .post-me[class*="skin-mythic_"] {
     background-image:
       radial-gradient(ellipse 70% 62% at 50% 48%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 52%, rgba(6,5,10,0) 86%),
       linear-gradient(180deg, rgba(5,5,9,0.60) 0%, rgba(5,5,9,0.22) 30%, rgba(5,5,9,0.28) 64%, rgba(5,5,9,0.80) 100%),
@@ -4138,7 +4194,8 @@
   .post-me .pm-who { flex: 1; min-width: 0; }
   .post-me .pm-who .aname-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .post-me .pm-q { margin: 0; font-size: 16px; font-weight: 900; line-height: 1.36; letter-spacing: -0.02em; color: #f8fafc; word-break: keep-all; }
-  .post-me[class*="skin-hq_"] .pm-q { color: #ffffff; text-shadow: 0 2px 14px rgba(0,0,0,0.96), 0 0 24px rgba(0,0,0,0.8); }
+  .post-me[class*="skin-hq_"] .pm-q ,
+  .post-me[class*="skin-mythic_"] .pm-q { color: #ffffff; text-shadow: 0 2px 14px rgba(0,0,0,0.96), 0 0 24px rgba(0,0,0,0.8); }
   .post-me .pm-choice { display: flex; gap: 8px; }
   .post-me .pm-choice .cp { flex: 1; padding: 8px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 900; text-align: center; }
   .post-me .pm-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10px; font-weight: 700; color: #9aa5b8; }
@@ -4146,7 +4203,7 @@
   .post-me .pm-foot .ico { width: 12px; height: 12px; }
   .post-me .post-me-tag { font-size: 9.5px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.14); background: rgba(10,8,13,0.62); border-radius: 999px; padding: 3px 8px; white-space: nowrap; text-shadow: none; }
   .post-me .sk-line { margin-top: 0; }
-  /* 상점 — 시그니처 HQ 밴드 (썸네일 12종 + 시그니처 미니 배지) */
+  
   .hq-band { border-radius: 18px; padding: 10px 10px 11px; background: linear-gradient(180deg, rgba(236,204,136,0.10) 0%, rgba(10,11,18,0) 100%), #0c0d15; border: 1px solid rgba(236,204,136,0.34); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 24px rgba(0,0,0,0.34); display: flex; flex-direction: column; gap: 8px; }
   .hq-band-h { display: flex; align-items: center; gap: 6px; padding: 2px 3px 0; color: #fde68a; font-size: 12px; font-weight: 900; letter-spacing: -0.01em; }
   .hq-band-h .hq-cr { display: inline-flex; width: 16px; height: 16px; color: #fcd34d; }
@@ -4167,7 +4224,7 @@
     .sitem.hq-flash { animation: none; outline: 2px solid rgba(253,230,138,0.9); }
   }
 
-  /* ===== r58: 슥틱 상점 — 카드스킨 탭(기본) · 주제별 가로 스와이프 선반(Horizontal Shelf) · 세로 무한 스크롤 제거 ===== */
+  
   .shop-jump { padding: 6px 0 5px; gap: 5px; }
   .sjt { min-height: 42px; font-size: 12px; }
   .shop-filter { padding: 0; gap: 6px; }
@@ -4206,6 +4263,90 @@
     .sjt { min-height: 42px; font-size: 11.5px; }
     .sft { min-height: 30px; font-size: 10px; }
     .sft b { font-size: 9.5px; }
+  }
+
+  /* ===== r59: 4단계 등급(기본·에픽·시그니처·신화) · 신화 움직이는 카드스킨 · 귀족 문장 9종 ===== */
+  .skin-mythic_sakura { --hq-img: url("skins/mythic_01.webp"); --hq-a: 240,170,196; --hq-s: 0.44; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
+  .skin-mythic_swan { --hq-img: url("skins/mythic_02.webp"); --hq-a: 236,204,136; --hq-s: 0.44; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
+  .skin-mythic_nebula { --hq-img: url("skins/mythic_03.webp"); --hq-a: 150,150,255; --hq-s: 0.46; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
+
+  /* 신화 카드스킨 — 움직이는 영상 루프(포스터 WebP 위). prefers-reduced-motion 이면 영상 숨김 → 포스터 정지 */
+  .skin-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; z-index: 0; border-radius: inherit; }
+  .skin-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg, rgba(5,5,9,0.90) 0%, rgba(5,5,9,0.86) 12%, rgba(5,5,9,0.58) 26%, rgba(5,5,9,0.34) 42%, rgba(5,5,9,0.36) 60%, rgba(5,5,9,0.62) 76%, rgba(5,5,9,0.90) 90%, rgba(5,5,9,0.94) 100%); }
+  .card[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim) { z-index: 3; }
+  .fcard[class*="skin-mythic_"], .pvcard[class*="skin-mythic_"], .post-me[class*="skin-mythic_"], .fr-card[class*="skin-mythic_"], .result-pop[class*="skin-mythic_"] { position: relative; overflow: hidden; }
+  .fcard[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim), .pvcard[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim), .post-me[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim), .fr-card[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim) { position: relative; z-index: 3; }
+  .result-pop[class*="skin-mythic_"] { background: linear-gradient(180deg, rgba(6,6,10,0.70) 0%, rgba(6,6,10,0.82) 100%), var(--hq-img) center / cover no-repeat #08070b; }
+  .result-pop[class*="skin-mythic_"] > * { z-index: 3; }
+  .sprev.sprev-hq[class*="skin-mythic_"] { overflow: hidden; }
+  /* 등급 배지 컬러 — 기본 slate · 에픽 violet · 시그니처 champagne gold · 신화 rose gold (어두운 불투명 바탕으로 WCAG AA 확보) */
+  .tier-chip { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 999px; font-size: 9px; font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; border: 1px solid transparent; flex: 0 0 auto; }
+  .tier-chip.t-basic { color: #e2e8f0; background: #1b2434; }
+  .tier-chip.t-epic { color: #ede9fe; background: #241d44; }
+  .tier-chip.t-sig { color: #fef3c7; background: #2c2416; }
+  .tier-chip.t-myth { color: #ffe4f0; background: #2e1724; }
+  .sk-badge { background: rgba(10,8,13,0.94); }
+  .sk-badge.sk-myth { border-color: rgba(249,168,212,0.42); box-shadow: 0 0 14px rgba(249,168,212,0.18), 0 4px 12px rgba(0,0,0,0.45); }
+  .sk-badge.sk-myth .sk-bd-ico { color: #fbcfe8; }
+  .sk-badge.sk-myth .sk-bd-ti { color: #ffe4f0; }
+  .sk-badge.sk-epic { border-color: rgba(196,181,253,0.42); }
+  .sk-badge.sk-epic .sk-bd-ico { color: #c4b5fd; }
+  .sk-badge.sk-epic .sk-bd-ti { color: #ddd6fe; }
+  .sk-badge.sk-basic { border-color: rgba(148,163,184,0.40); }
+  .sk-badge.sk-basic .sk-bd-ti { color: #cbd5e1; }
+  .sk-line { gap: 5px; flex-wrap: wrap; row-gap: 4px; }
+  /* 신화 선반 밴드 */
+  .myth-band { border-radius: 18px; padding: 10px 10px 11px; background: linear-gradient(180deg, rgba(249,168,212,0.12) 0%, rgba(236,204,136,0.06) 46%, rgba(10,11,18,0) 100%), #0d0b14; border: 1px solid rgba(249,196,170,0.42); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 24px rgba(0,0,0,0.36); display: flex; flex-direction: column; gap: 8px; }
+  .myth-band-h .myth-cr { display: inline-flex; width: 16px; height: 16px; color: #f9c7a0; }
+  .myth-band-h .myth-cr .ico { width: 16px; height: 16px; }
+  .myth-band .shelf-t { color: #ffe4d6; }
+  .myth-band .shelf-more { color: #e5c9b8; }
+  .hq-tag.myth-tag { background: #150d16; border-color: rgba(249,168,212,0.38); color: #ffe4f0; }
+  .sitem-myth { background: #120d18; border-color: rgba(249,168,212,0.30); animation: mythAura 3.4s ease-in-out infinite; }
+  .sitem-myth.eq { border-color: rgba(110,231,183,0.6); background: #0f1a1a; }
+  .sitem-myth::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; background: linear-gradient(115deg, transparent 34%, rgba(255,236,196,0.20) 48%, rgba(255,214,150,0.04) 55%, transparent 64%); background-size: 260% 100%; background-position: 130% 0; animation: mythSweep 4.6s ease-in-out infinite; }
+  @keyframes mythSweep { 0%, 55% { background-position: 130% 0; } 85%, 100% { background-position: -60% 0; } }
+  @keyframes mythAura { 0%, 100% { box-shadow: 0 0 0 0 rgba(249,168,212,0.0), 0 8px 18px rgba(0,0,0,0.42); } 50% { box-shadow: 0 0 16px 0 rgba(249,196,170,0.38), 0 8px 18px rgba(0,0,0,0.42); } }
+  /* 이미지 캐릭터(시그니처·신화) — 원형 크롭 img */
+  .avatar .av-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; pointer-events: none; }
+  .sitem .sprev .avatar.av-big { width: 58px; height: 58px; }
+  .sprev.sprev-tall { height: 84px; }
+  .pv-meta .av-img { width: 15px; height: 15px; border-radius: 50%; object-fit: cover; }
+  /* 이미지 테두리(시그니처·신화) — ::after 링 오버레이 · 중앙 투명 */
+
+  .avatar.frame-fr_hq_01 { --fr-img: url("skins/fr_hq_01.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-fr_hq_01::after { content: ""; position: absolute; left: 50%; top: 50%; width: 143.6%; height: 143.6%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; }
+  .avatar.frame-fr_hq_02 { --fr-img: url("skins/fr_hq_02.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-fr_hq_02::after { content: ""; position: absolute; left: 50%; top: 50%; width: 160.3%; height: 160.3%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; }
+  .avatar.frame-fr_hq_03 { --fr-img: url("skins/fr_hq_03.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-fr_hq_03::after { content: ""; position: absolute; left: 50%; top: 50%; width: 160.3%; height: 160.3%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; }
+  .avatar.frame-fr_hq_04 { --fr-img: url("skins/fr_hq_04.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-fr_hq_04::after { content: ""; position: absolute; left: 50%; top: 50%; width: 154.7%; height: 154.7%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; }
+  .avatar.frame-fr_hq_05 { --fr-img: url("skins/fr_hq_05.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-fr_hq_05::after { content: ""; position: absolute; left: 50%; top: 50%; width: 202.8%; height: 202.8%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; }
+  .avatar.frame-fr_hq_06 { --fr-img: url("skins/fr_hq_06.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-fr_hq_06::after { content: ""; position: absolute; left: 50%; top: 50%; width: 158.2%; height: 158.2%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; }
+  .avatar.frame-mythic_fr_01 { --fr-img: url("skins/mythic_fr_01.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_01::after { content: ""; position: absolute; left: 50%; top: 50%; width: 165.2%; height: 165.2%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlow 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_02 { --fr-img: url("skins/mythic_fr_02.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_02::after { content: ""; position: absolute; left: 50%; top: 50%; width: 187.5%; height: 187.5%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlow 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_03 { --fr-img: url("skins/mythic_fr_03.webp"); position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_03::after { content: ""; position: absolute; left: 50%; top: 50%; width: 193.8%; height: 193.8%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlow 3.6s ease-in-out infinite; }
+  @keyframes mythSpin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+  @keyframes mythGlow { 0%, 100% { filter: drop-shadow(0 0 1px rgba(236,204,136,0.35)); } 50% { filter: drop-shadow(0 0 5px rgba(236,204,136,0.80)); } }
+  /* 신화 귀족 문장 캐릭터 — 대각선 골드 광택 스윕 + 황금 오라 펄스 */
+  .avatar[class*="av-mythic_av_"] { position: relative; animation: mythAuraAv 3.2s ease-in-out infinite; }
+  .avatar[class*="av-mythic_av_"]::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 32%, rgba(255,240,204,0.40) 48%, transparent 64%); background-size: 260% 100%; background-position: 130% 0; animation: mythAvatarSweep 3.8s ease-in-out infinite; }
+  @keyframes mythAvatarSweep { 0%, 48% { background-position: 130% 0; } 82%, 100% { background-position: -60% 0; } }
+  @keyframes mythAuraAv { 0%, 100% { box-shadow: 0 0 0 1px rgba(236,204,136,0.30), 0 0 6px rgba(236,204,136,0.16); } 50% { box-shadow: 0 0 0 1px rgba(236,204,136,0.55), 0 0 14px rgba(236,204,136,0.42); } }
+  /* 친구 1:1 비교 카드 — 질문자 공유 캐릭터/도장 */
+  .fr-skv { display: flex; align-items: center; gap: 8px; }
+  .fr-skv .avatar { width: 40px; height: 40px; }
+  .fr-skv .fr-stamp { width: 120px; height: 60px; border-radius: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    .skin-vid { display: none !important; }
+    .sitem-myth, .sitem-myth::after, .avatar[class*="av-mythic_av_"], .avatar[class*="av-mythic_av_"]::before, .avatar[class*="frame-mythic_"]::after { animation: none !important; }
+    .avatar[class*="frame-mythic_"]::after { transform: translate(-50%,-50%) rotate(0deg) !important; }
   }
 </style>
 </head>
@@ -5230,8 +5371,15 @@
         { t: "c", cx: 32, cy: 8, r: 1.2, f: "#fde68a" }
       ] }
   };
+  // r59: 시그니처 HQ 캐릭터 6종 + 신화 귀족 문장 캐릭터 3종 — skins/*.webp 이미지 (원형 크롭 · SVG 대신 <img>)
+  const AV_IMG = {
+    av_hq_01: { accent: "255,150,96" }, av_hq_02: { accent: "196,214,255" }, av_hq_03: { accent: "64,224,200" },
+    av_hq_04: { accent: "150,205,255" }, av_hq_05: { accent: "255,196,112" }, av_hq_06: { accent: "196,146,255" },
+    mythic_av_01: { accent: "232,196,120" }, mythic_av_02: { accent: "150,190,255" }, mythic_av_03: { accent: "130,205,155" }
+  };
   function normAvatarKey(v) {
     if (v && AVATAR_DEFS[v]) return v;
+    if (v && AV_IMG[v]) return v;
     if (v && LEGACY_AVATAR[v]) return LEGACY_AVATAR[v];
     return "smile";
   }
@@ -5240,13 +5388,16 @@
   function cardAvatarKey(c) {
     if (!c) return "smile";
     if (c.icon && AVATAR_DEFS[c.icon]) return c.icon;
+    if (c.icon && AV_IMG[c.icon]) return c.icon;
     if (c.icon && LEGACY_AVATAR[c.icon]) return LEGACY_AVATAR[c.icon];
     const s = String(c.author || c.id || "s"); let h = 0;
     for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
     return SEED_AVATAR_KEYS[h % SEED_AVATAR_KEYS.length];
   }
   function avatarSVG(key) {
-    const k = normAvatarKey(key), def = AVATAR_DEFS[k], G = def.g || {};
+    const k = normAvatarKey(key);
+    if (AV_IMG[k]) return `<img class="av-img" data-av="${k}" src="${skinsUrl(k + ".webp")}" alt="" draggable="false" decoding="async">`; // r59: 이미지 캐릭터(시그니처·신화)
+    const def = AVATAR_DEFS[k], G = def.g || {};
     let defs = "";
     for (const gid of Object.keys(G)) {
       const g = G[gid], id = `av-${k}-${gid}`;
@@ -5272,7 +5423,15 @@
   }
   function avatarHTML(key, extra = "") { const k = normAvatarKey(key); return `<span class="avatar av-${k} ${extra}">${avatarSVG(k)}</span>`; }
   function drawAvatar(ctx, key, cx, cy, r) {
-    const k = normAvatarKey(key), def = AVATAR_DEFS[k], G = def.g || {};
+    const k = normAvatarKey(key);
+    if (AV_IMG[k]) { // r59: 이미지 캐릭터 — 공유 카드 Canvas 원형 크롭
+      const img = getAssetImg(k + ".webp");
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath();
+      if (img) { ctx.clip(); ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2); }
+      else { ctx.fillStyle = `rgba(${AV_IMG[k].accent || "236,204,136"},0.22)`; ctx.fill(); }
+      ctx.restore(); return;
+    }
+    const def = AVATAR_DEFS[k], G = def.g || {};
     const sc = (r * 2) / 64, gm = {};
     for (const gid of Object.keys(G)) {
       const g = G[gid];
@@ -5372,9 +5531,19 @@
     { id: "hq_07", name: "아이스 크리스탈", price: 100, hq: true, accent: "170,220,255", scrim: 0.42, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(170,220,255,0.30) 0%, rgba(170,220,255,0.08) 48%, #08070b 100%)", bd: "rgba(170,220,255,0.62)", sw: "0 0 18px rgba(170,220,255,0.26), inset 0 0 14px rgba(170,220,255,0.12)" },
     { id: "hq_08", name: "아메티스트", price: 100, hq: true, accent: "200,150,255", scrim: 0.6, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(200,150,255,0.30) 0%, rgba(200,150,255,0.08) 48%, #08070b 100%)", bd: "rgba(200,150,255,0.62)", sw: "0 0 18px rgba(200,150,255,0.26), inset 0 0 14px rgba(200,150,255,0.12)" },
     { id: "hq_09", name: "네온 홀로그램", price: 100, hq: true, accent: "180,210,240", scrim: 0.34, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(180,210,240,0.30) 0%, rgba(180,210,240,0.08) 48%, #08070b 100%)", bd: "rgba(180,210,240,0.62)", sw: "0 0 18px rgba(180,210,240,0.26), inset 0 0 14px rgba(180,210,240,0.12)" },
-    { id: "hq_10", name: "블랙 마블 골드", price: 100, hq: true, accent: "236,204,136", scrim: 0.52, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(236,204,136,0.30) 0%, rgba(236,204,136,0.08) 48%, #08070b 100%)", bd: "rgba(236,204,136,0.62)", sw: "0 0 18px rgba(236,204,136,0.26), inset 0 0 14px rgba(236,204,136,0.12)" }
+    { id: "hq_10", name: "블랙 마블 골드", price: 100, hq: true, accent: "236,204,136", scrim: 0.52, lbl: "SIGNATURE", bg: "radial-gradient(120% 90% at 50% 42%, rgba(236,204,136,0.30) 0%, rgba(236,204,136,0.08) 48%, #08070b 100%)", bd: "rgba(236,204,136,0.62)", sw: "0 0 18px rgba(236,204,136,0.26), inset 0 0 14px rgba(236,204,136,0.12)" },
+    // r59 신화(MYTHIC) 카드스킨 3종 — 움직이는 영상 루프(skins/mythic_0N.mp4) + 포스터 WebP(skins/mythic_0N.webp) 폴백. 에픽·시그니처와 겹침 0
+    { id: "mythic_sakura", name: "밤 벚꽃 & 샴페인 골드", price: 220, mythic: true, accent: "240,170,196", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_01.mp4", poster: "mythic_01.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(240,170,196,0.30) 0%, rgba(240,170,196,0.08) 48%, #08070b 100%)", bd: "rgba(240,170,196,0.62)", sw: "0 0 18px rgba(240,170,196,0.28), inset 0 0 14px rgba(240,170,196,0.12)" },
+    { id: "mythic_swan", name: "블랙스완 깃털 & 골드", price: 240, mythic: true, accent: "236,204,136", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_02.mp4", poster: "mythic_02.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(236,204,136,0.30) 0%, rgba(236,204,136,0.08) 48%, #08070b 100%)", bd: "rgba(236,204,136,0.62)", sw: "0 0 18px rgba(236,204,136,0.28), inset 0 0 14px rgba(236,204,136,0.12)" },
+    { id: "mythic_nebula", name: "갤럭시 성운 & 별똥별", price: 260, mythic: true, accent: "150,150,255", scrim: 0.46, lbl: "MYTHIC", vid: "mythic_03.mp4", poster: "mythic_03.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(150,150,255,0.30) 0%, rgba(150,150,255,0.08) 48%, #08070b 100%)", bd: "rgba(150,150,255,0.62)", sw: "0 0 18px rgba(150,150,255,0.28), inset 0 0 14px rgba(150,150,255,0.12)" }
   ];
-  const SHOP_AVATARS = AVATAR_KEYS.map(id => ({ id, name: AVATAR_DEFS[id].name, price: AVATAR_DEFS[id].price }));
+  const SHOP_AVATARS = AVATAR_KEYS.map(id => ({ id, name: AVATAR_DEFS[id].name, price: AVATAR_DEFS[id].price })).concat([
+    // r59 시그니처 HQ 캐릭터 6종 (skins/av_hq_0N.webp · 100~120 코인)
+    { id: "av_hq_01", name: "임페리얼 피닉스", price: 110 }, { id: "av_hq_02", name: "로열 백조", price: 100 }, { id: "av_hq_03", name: "옵시디언 드래곤", price: 120 },
+    { id: "av_hq_04", name: "셀레스티얼 울프", price: 110 }, { id: "av_hq_05", name: "골든 모나크", price: 120 }, { id: "av_hq_06", name: "아메티스트 캣", price: 110 },
+    // r59 신화 귀족 문장 캐릭터 3종 (skins/mythic_av_0N.webp · 180~220 코인)
+    { id: "mythic_av_01", name: "로열 그리핀 크레스트", price: 180 }, { id: "mythic_av_02", name: "플뢰르드리스 소버린", price: 200 }, { id: "mythic_av_03", name: "임페리얼 라이온 쉴드", price: 220 }
+  ]);
   const SHOP_FRAMES = [
     { id: "default", name: "기본 링", price: 0, cls: "" }, { id: "gold", name: "골드 아우라", price: 5, cls: "frame-gold" },
     { id: "mint", name: "민트 링", price: 5, cls: "frame-mint" }, { id: "fire", name: "불꽃 테두리", price: 7, cls: "frame-fire" },
@@ -5388,7 +5557,14 @@
     { id: "cobalt", name: "코발트 이중 링", price: 26, cls: "frame-cobalt" }, { id: "nova", name: "노바 버스트 링", price: 28, cls: "frame-nova" },
     { id: "lunar", name: "루나 실버 링", price: 20, cls: "frame-lunar" }, { id: "solar", name: "솔라 골드 링", price: 24, cls: "frame-solar" },
     { id: "frost", name: "프로스트 링", price: 18, cls: "frame-frost" }, { id: "obsidian", name: "옵시디언 링", price: 22, cls: "frame-obsidian" },
-    { id: "neon", name: "트리플 네온 링", price: 30, cls: "frame-neon" }, { id: "eclipse", name: "이클립스 크라운 링", price: 34, cls: "frame-eclipse" }
+    { id: "neon", name: "트리플 네온 링", price: 30, cls: "frame-neon" }, { id: "eclipse", name: "이클립스 크라운 링", price: 34, cls: "frame-eclipse" },
+    // r59 시그니처 HQ 테두리 6종 (skins/fr_hq_0N.webp · 256 RGBA 투명 마스크 · 100~120 코인)
+    { id: "fr_hq_01", name: "샴페인 골드 월계관", price: 110, cls: "frame-fr_hq_01", img: true, rimg: 1.436 }, { id: "fr_hq_02", name: "로즈골드 버건디 로즈", price: 100, cls: "frame-fr_hq_02", img: true, rimg: 1.603 },
+    { id: "fr_hq_03", name: "블랙다이아 프리즘 링", price: 120, cls: "frame-fr_hq_03", img: true, rimg: 1.603 }, { id: "fr_hq_04", name: "에메랄드 로열 링", price: 110, cls: "frame-fr_hq_04", img: true, rimg: 1.547 },
+    { id: "fr_hq_05", name: "아이스 크리스탈 헤일로", price: 120, cls: "frame-fr_hq_05", img: true, rimg: 2.028 }, { id: "fr_hq_06", name: "크림슨 엠버 링", price: 110, cls: "frame-fr_hq_06", img: true, rimg: 1.582 },
+    // r59 신화 귀족 문장 테두리 3종 (skins/mythic_fr_0N.webp · 중앙 투명 원형 마스크 · 200~220 코인 · 느린 회전 + 빛번짐 펄스)
+    { id: "mythic_fr_01", name: "바로크 아칸서스 골드 링", price: 200, cls: "frame-mythic_fr_01", img: true, rimg: 1.652 }, { id: "mythic_fr_02", name: "로열 사파이어 인장 링", price: 200, cls: "frame-mythic_fr_02", img: true, rimg: 1.875 },
+    { id: "mythic_fr_03", name: "크림슨 벨벳 문장 링", price: 220, cls: "frame-mythic_fr_03", img: true, rimg: 1.938 }
   ];
   const SHOP_STAMPS = [
     { id: "rect", name: "클래식 사각", price: 0, lbl: "RECT" },
@@ -5414,7 +5590,18 @@
     { id: "pixel", name: "픽셀 글리치", price: 20, lbl: "PIXEL" },
     { id: "sun", name: "솔라 리프", price: 26, lbl: "SOLAR" },
     { id: "anchor", name: "앵커 크레스트", price: 24, lbl: "ANCHOR" },
-    { id: "apex", name: "에이펙스 크라운", price: 32, lbl: "APEX" }
+    { id: "apex", name: "에이펙스 크라운", price: 32, lbl: "APEX" },
+    // r59 시그니처 HQ 도장 6종 (skins/st_hq_0N.webp · 중앙 여백에 YES/NO 합성 · 100~120 코인)
+    { id: "st_hq_01", name: "샴페인 골드 로열 왁스 실", price: 100, lbl: "SIGNATURE", img: true, cx: 517.12, cy: 561.15, r: 179.2, wf: 0.82, accent: "236,204,136" },
+    { id: "st_hq_02", name: "크림슨 루비 임페리얼 실", price: 110, lbl: "SIGNATURE", img: true, cx: 510.98, cy: 584.7, r: 211.46, wf: 0.82, accent: "226,122,134" },
+    { id: "st_hq_03", name: "블랙다이아 프리즘 쉴드", price: 110, lbl: "SIGNATURE", img: true, cx: 512, cy: 573.44, r: 194.56, wf: 0.82, accent: "110,220,255" },
+    { id: "st_hq_04", name: "에메랄드 로열 크라운 실", price: 120, lbl: "SIGNATURE", img: true, cx: 510.98, cy: 625.66, r: 177.15, wf: 0.82, accent: "86,214,160" },
+    { id: "st_hq_05", name: "아이스 크리스탈 발키리 실", price: 120, lbl: "SIGNATURE", img: true, cx: 510.98, cy: 565.25, r: 182.78, wf: 0.82, accent: "170,220,255" },
+    { id: "st_hq_06", name: "로즈골드 진주 코르사주 실", price: 100, lbl: "SIGNATURE", img: true, cx: 512, cy: 583.68, r: 170.5, wf: 0.82, accent: "240,150,175" },
+    // r59 신화 귀족 문장 도장 3종 (skins/mythic_st_0N.webp · 180~220 코인)
+    { id: "mythic_st_01", name: "그랜드 플뢰르드리스 왁스 실", price: 180, lbl: "MYTHIC", img: true, cx: 501, cy: 631, r: 199.8, wf: 0.80, accent: "240,206,132" },
+    { id: "mythic_st_02", name: "아르모리얼 크라운 실드 실", price: 200, lbl: "MYTHIC", img: true, cx: 529, cy: 533, r: 136.0, wf: 0.80, accent: "226,196,140" },
+    { id: "mythic_st_03", name: "임페리얼 루비 문장 왁스 실", price: 220, lbl: "MYTHIC", img: true, cx: 511.7, cy: 525.7, r: 254.3, wf: 0.80, accent: "235,112,122" }
   ];
   // r36: 도장 미리보기 라디얼 틴트 (신규 10종) — drawStampPreview 전용
   const SEAL_TINT = { hex: "rgba(34,211,238,0.14)", gem: "rgba(103,232,249,0.16)", burst: "rgba(251,191,36,0.16)", laurel: "rgba(52,211,153,0.14)", twin: "rgba(167,139,250,0.16)", shield: "rgba(34,211,238,0.16)", inf: "rgba(244,114,182,0.16)", orbit: "rgba(56,189,248,0.16)", tri: "rgba(167,139,250,0.18)", prismst: "rgba(196,181,253,0.20)", star: "rgba(251,191,36,0.18)", wave: "rgba(34,211,238,0.16)", bolt: "rgba(251,191,36,0.18)", luna: "rgba(203,213,225,0.16)", bloom: "rgba(244,114,182,0.16)", compass: "rgba(56,189,248,0.16)", pixel: "rgba(52,211,153,0.16)", sun: "rgba(251,146,60,0.18)", anchor: "rgba(167,139,250,0.16)", apex: "rgba(253,230,138,0.20)" };
@@ -5452,7 +5639,10 @@
     hq_07: { top: "#242d38", mid: "#191e27", c1: "rgb(170,220,255)", c2: "rgb(105,136,158)", c3: "rgb(202,233,255)", g1: "rgba(170,220,255,0.65)", g2: "rgba(105,136,158,0.55)", g3: "rgba(202,233,255,0.46)", inn: "rgba(202,233,255,0.42)" },
     hq_08: { top: "#2a2138", mid: "#1c1727", c1: "rgb(200,150,255)", c2: "rgb(124,93,158)", c3: "rgb(221,190,255)", g1: "rgba(200,150,255,0.65)", g2: "rgba(124,93,158,0.55)", g3: "rgba(221,190,255,0.46)", inn: "rgba(221,190,255,0.42)" },
     hq_09: { top: "#262c35", mid: "#1a1d25", c1: "rgb(180,210,240)", c2: "rgb(112,130,149)", c3: "rgb(208,227,246)", g1: "rgba(180,210,240,0.65)", g2: "rgba(112,130,149,0.55)", g3: "rgba(208,227,246,0.46)", inn: "rgba(208,227,246,0.42)" },
-    hq_10: { top: "#302a22", mid: "#201d1a", c1: "rgb(236,204,136)", c2: "rgb(146,126,84)", c3: "rgb(243,223,181)", g1: "rgba(236,204,136,0.65)", g2: "rgba(146,126,84,0.55)", g3: "rgba(243,223,181,0.46)", inn: "rgba(243,223,181,0.42)" }
+    hq_10: { top: "#302a22", mid: "#201d1a", c1: "rgb(236,204,136)", c2: "rgb(146,126,84)", c3: "rgb(243,223,181)", g1: "rgba(236,204,136,0.65)", g2: "rgba(146,126,84,0.55)", g3: "rgba(243,223,181,0.46)", inn: "rgba(243,223,181,0.42)" },
+    mythic_sakura: { top: "#2a1c26", mid: "#1b1320", c1: "rgb(240,170,196)", c2: "rgb(149,105,122)", c3: "rgb(246,202,221)", g1: "rgba(240,170,196,0.65)", g2: "rgba(149,105,122,0.55)", g3: "rgba(246,202,221,0.46)", inn: "rgba(246,202,221,0.42)" },
+    mythic_swan: { top: "#302a22", mid: "#201d1a", c1: "rgb(236,204,136)", c2: "rgb(146,126,84)", c3: "rgb(243,223,181)", g1: "rgba(236,204,136,0.65)", g2: "rgba(146,126,84,0.55)", g3: "rgba(243,223,181,0.46)", inn: "rgba(243,223,181,0.42)" },
+    mythic_nebula: { top: "#1e2138", mid: "#151627", c1: "rgb(150,150,255)", c2: "rgb(93,93,158)", c3: "rgb(190,190,255)", g1: "rgba(150,150,255,0.65)", g2: "rgba(93,93,158,0.55)", g3: "rgba(190,190,255,0.46)", inn: "rgba(190,190,255,0.42)" }
   };
   // r36: 720 도장 아바타 링 — 테두리 16종 링 색(FRAME_RING) + 2차 링(FRAME_RING2)
   const FRAME_RING = { gold: "#fbbf24", mint: "#34d399", fire: "#fb923c", prism: "#a78bfa", stardust: "#38bdf8", cyan: "#22d3ee", violet: "#a78bfa", rose: "#fb7185", laser: "#34d399", duo: "#22d3ee", aurora: "#a78bfa", chrome: "#e2e8f0", geo: "#c4b5fd", amber: "#fbbf24", carbon: "#94a3b8", plasma: "#f472b6", jade: "#34d399", cobalt: "#38bdf8", nova: "#fb923c", lunar: "#cbd5e1", solar: "#fbbf24", frost: "#bae6fd", obsidian: "#64748b", neon: "#22d3ee", eclipse: "#fde68a" };
@@ -6411,12 +6601,72 @@
   const frameCls = id => (SHOP_FRAMES.find(x => x.id === id) || {}).cls || "";
   const skinClsOf = id => { const s = id || shop.eqSkin || "default"; return s !== "default" ? `skin-${s}` : ""; };
 
-  // ===== r57: 질문자 스킨 공유 — 압축 JSON {f,b,s,hq} · 화이트리스트 ID만 · 512B 이내 (XSS/임의 CSS 주입 원천 차단) =====
+  // ===== r57→r59: 질문자 스킨 공유 — 압축 JSON {f,b,s,hq,m,a} · 화이트리스트 ID만 · 512B 이내 (XSS/임의 CSS 주입 원천 차단) =====
   const HQ_SKINS = SHOP_SKINS.filter(s => s.hq);
+  const ART_SKINS = SHOP_SKINS.filter(s => s.hq || s.mythic);
+  const MYTHIC_SKINS = SHOP_SKINS.filter(s => s.mythic);
   const SKIN_ID_SET = new Set(SHOP_SKINS.map(s => s.id));
   const FRAME_ID_SET = new Set(SHOP_FRAMES.map(f => f.id));
   const STAMP_ID_SET = new Set(SHOP_STAMPS.map(s => s.id));
+  const AVATAR_ID_SET = new Set(SHOP_AVATARS.map(a => a.id));
   const HQ_ID_SET = new Set(HQ_SKINS.map(s => s.id));
+  const MYTHIC_SKIN_SET = new Set(MYTHIC_SKINS.map(s => s.id));
+  const IMG_FRAMES = SHOP_FRAMES.filter(f => f.img);
+  const STAMP_ART = {};
+  SHOP_STAMPS.forEach(st => { if (st.img) STAMP_ART[st.id] = st; });
+
+  // ---- r59: 에셋 경로(상대 우선 · 미니앱 샌드박스 실패 시 GitHub Pages 절대 URL) ----
+  let HQ_ABS_MODE = false;
+  function skinsUrl(file) { return (HQ_ABS_MODE ? HQ_ASSET_BASE_ABS : "skins/") + file; }
+  const _ASSET_IMGS = {};
+  function getAssetImg(file) {
+    let im = _ASSET_IMGS[file];
+    if (!im) {
+      im = new Image();
+      im.onload = () => { try { redrawAllStamps(); } catch (_) {} };
+      im.onerror = () => { if (!im._absTry) { im._absTry = 1; try { hqUseAbsAssets(); } catch (_) {} im.src = HQ_ASSET_BASE_ABS + file; } };
+      im.src = skinsUrl(file);
+      _ASSET_IMGS[file] = im;
+    }
+    return (im.complete && im.naturalWidth) ? im : null;
+  }
+  function redrawAllStamps() {
+    document.querySelectorAll("canvas[data-seal]").forEach(cv => { try { drawStampPreview(cv, cv.dataset.seal); } catch (_) {} });
+    try { drawResultSeal(); } catch (_) {}
+  }
+  function preloadSkinsAssets() {
+    try {
+      Object.keys(STAMP_ART).forEach(id => getAssetImg(id + ".webp"));
+      Object.keys(AV_IMG).forEach(id => getAssetImg(id + ".webp"));
+      IMG_FRAMES.forEach(f => getAssetImg(f.id + ".webp"));
+    } catch (_) {}
+  }
+  function skinVidHTML(skinId, auto, scrim) {
+    const s = SHOP_SKINS.find(x => x.id === skinId);
+    if (!s || !s.mythic) return "";
+    return `<video class="skin-vid" muted loop playsinline preload="metadata" poster="${skinsUrl(s.poster)}" aria-hidden="true"${auto ? " autoplay" : ""}><source src="${skinsUrl(s.vid)}" type="video/mp4"></video>` + (scrim === false ? "" : `<i class="skin-scrim" aria-hidden="true"></i>`);
+  }
+  // r59: 신화 영상 루프 — 화면 안·현재 덱 카드·활성 탭일 때만 재생 (과부하 방지 · reduced-motion 이면 정지)
+  function syncSkinVideos() {
+    const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    document.querySelectorAll("video.skin-vid").forEach(v => {
+      const r = v.getBoundingClientRect();
+      const vis = r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+      const dk = v.closest(".card");
+      const behind = dk && (dk.classList.contains("behind") || dk.classList.contains("behind2"));
+      const vw = v.closest(".view");
+      const viewOn = !vw || vw.classList.contains("on");
+      const on = vis && viewOn && !behind && !reduce;
+      if (on) { if (v.paused) { try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } }
+      else { try { v.pause(); } catch (_) {} }
+    });
+  }
+  let _skvRaf = 0;
+  function skinVidsSoon() {
+    if (_skvRaf) return;
+    _skvRaf = requestAnimationFrame(() => { _skvRaf = 0; try { syncSkinVideos(); } catch (_) {} setTimeout(() => { try { syncSkinVideos(); } catch (_) {} }, 260); });
+  }
+
   function normSharedSkin(raw) {
     if (!raw) return null;
     let o = raw;
@@ -6425,11 +6675,13 @@
     try { if (JSON.stringify(o).length > 512) return null; } catch (_) { return null; }
     const out = {};
     const hq = (typeof o.hq === "string" && HQ_ID_SET.has(o.hq)) ? o.hq : "";
+    const m = (typeof o.m === "string" && MYTHIC_SKIN_SET.has(o.m)) ? o.m : "";
     const bRaw = (typeof o.b === "string" && SKIN_ID_SET.has(o.b) && o.b !== "default") ? o.b : "";
-    const sid = hq || bRaw;
-    if (sid) { out.b = sid; if (HQ_ID_SET.has(sid)) out.hq = sid; }
+    const sid = m || hq || bRaw;
+    if (sid) { out.b = sid; if (HQ_ID_SET.has(sid)) out.hq = sid; if (MYTHIC_SKIN_SET.has(sid)) out.m = sid; }
     if (typeof o.f === "string" && FRAME_ID_SET.has(o.f) && o.f !== "default") out.f = o.f;
     if (typeof o.s === "string" && STAMP_ID_SET.has(o.s) && o.s !== "rect") out.s = o.s;
+    if (typeof o.a === "string" && AVATAR_ID_SET.has(o.a) && o.a !== "smile") out.a = o.a;
     return Object.keys(out).length ? out : null;
   }
   function mySharedSkin() {
@@ -6438,41 +6690,65 @@
     if (shop.eqSkin && shop.eqSkin !== "default" && SKIN_ID_SET.has(shop.eqSkin)) {
       o.b = shop.eqSkin;
       if (HQ_ID_SET.has(shop.eqSkin)) o.hq = shop.eqSkin;
+      if (MYTHIC_SKIN_SET.has(shop.eqSkin)) o.m = shop.eqSkin;
     }
     if (shop.eqStamp && shop.eqStamp !== "rect" && STAMP_ID_SET.has(shop.eqStamp)) o.s = shop.eqStamp;
+    if (shop.eqAvatar && shop.eqAvatar !== "smile" && AVATAR_ID_SET.has(shop.eqAvatar)) o.a = shop.eqAvatar;
     return o;
   }
   const cardSharedSkin = c => normSharedSkin(c && c.skin);
-  const sharedSkinId = c => { const sh = cardSharedSkin(c); return sh ? (sh.hq || sh.b || "") : ""; };
+  const sharedSkinId = c => { const sh = cardSharedSkin(c); return sh ? (sh.m || sh.hq || sh.b || "") : ""; };
+
+  // ---- r59: 등급 배지 (기본·에픽·시그니처·신화 · 카드스킨/캐릭터/테두리/도장 공통) ----
+  function shopItemBadge(t, id, tap) {
+    const pool = t === "skins" ? SHOP_SKINS : (t === "avatars" ? SHOP_AVATARS : (t === "frames" ? SHOP_FRAMES : SHOP_STAMPS));
+    const it = pool.find(x => x.id === id); if (!it) return "";
+    const tr = tierOf(t, id), ic = tierIcoName(tr), tc = tierBadgeCls(tr);
+    const inner = `${ic ? `<span class="sk-bd-ico" aria-hidden="true">${ico(ic)}</span>` : `<span class="sk-bd-dot" aria-hidden="true"></span>`}<span class="sk-bd-nm">${esc(it.name)}</span><span class="sk-bd-ti">${TIER_LABEL[tr] || "기본"}</span>`;
+    if (!tap) return `<span class="sk-badge sk-static${tc}">${inner}</span>`;
+    return `<button class="sk-badge${tc}" data-skjump="${esc(t)}:${esc(id)}" type="button" aria-label="${esc(it.name)} ${TIER_LABEL[tr] || "기본"} · 꾸미기 상점에서 보기" title="꾸미기 상점에서 보기">${inner}</button>`;
+  }
   function skinBadgeMarkup(sid, tap) {
     if (!sid || !SKIN_ID_SET.has(sid) || sid === "default") return "";
-    const s = SHOP_SKINS.find(x => x.id === sid); if (!s) return "";
-    const tier = s.hq ? "시그니처" : (s.price >= 40 ? "에픽" : (s.price >= 15 ? "레어" : "일반"));
-    const ic = s.hq ? "crown" : (s.price >= 40 ? "gem" : (s.price >= 15 ? "sparkles" : ""));
-    const inner = `${ic ? `<span class="sk-bd-ico" aria-hidden="true">${ico(ic)}</span>` : `<span class="sk-bd-dot" aria-hidden="true"></span>`}<span class="sk-bd-nm">${esc(s.name)}</span><span class="sk-bd-ti">${tier}</span>`;
-    if (!tap) return `<span class="sk-badge sk-static${s.hq ? " sk-sig" : ""}">${inner}</span>`;
-    return `<button class="sk-badge${s.hq ? " sk-sig" : ""}" data-skjump="${esc(s.id)}" type="button" aria-label="${esc(s.name)} ${tier} 스킨 · 꾸미기 상점에서 보기" title="꾸미기 상점에서 보기">${inner}</button>`;
+    return shopItemBadge("skins", sid, tap);
   }
+  const sharedBadges = (sk, tap) => {
+    if (!sk) return "";
+    const out = [];
+    const sid = sk.m || sk.hq || sk.b || "";
+    if (sid && SKIN_ID_SET.has(sid)) out.push(shopItemBadge("skins", sid, tap));
+    // 캐릭터·테두리·도장은 시그니처·신화(프리미엄 공유)만 배지로 노출
+    if (sk.a && (tierOf("avatars", sk.a) === "sig" || tierOf("avatars", sk.a) === "mythic")) out.push(shopItemBadge("avatars", sk.a, tap));
+    if (sk.f && (tierOf("frames", sk.f) === "sig" || tierOf("frames", sk.f) === "mythic")) out.push(shopItemBadge("frames", sk.f, tap));
+    if (sk.s && (tierOf("stamps", sk.s) === "sig" || tierOf("stamps", sk.s) === "mythic")) out.push(shopItemBadge("stamps", sk.s, tap));
+    return out.join("");
+  };
   function skinBadgeBtn(c) {
-    if (!c || isOwnPost(c)) return ""; // 남의 카드에 붙은 유료·HQ 스킨만 배지 표시
-    return skinBadgeMarkup(sharedSkinId(c), true);
+    if (!c || isOwnPost(c)) return ""; // 남의 카드에 붙은 공유 꾸미기만 배지 표시
+    return sharedBadges(cardSharedSkin(c), true);
   }
-  function openShopSkin(id) {
-    if (!SKIN_ID_SET.has(id)) return;
+  // r59: 배지 탭 → 해당 카테고리 탭 · 선반 자동 가로 중앙 스크롤 + 플래시
+  function openShopItem(sku) {
+    let t = "skins", id = String(sku || "");
+    if (id.indexOf(":") > 0) { const p = id.split(":"); t = p[0]; id = p[1]; }
+    const catOf = { skins: "skins", avatars: "chars", frames: "frames", stamps: "stamps" };
+    if (!catOf[t] || !SKIN_ID_SET.has(id) && t === "skins") return;
     try { haptic(8); } catch (_) {}
-    shopCat = "skins"; // r58: 카드스킨 탭의 해당 주제 선반으로 자동 이동 (기본 진입 탭 = 카드스킨)
-    if (!shopStatusPass("skins", id, shop.skins.includes(id))) shopStatus = "all"; // 상태 필터가 타일을 숨기면 전체로 복귀
+    shopCat = catOf[t] || "skins";
+    if (!shopStatusPass(t, id, (shop[t] || []).includes(id))) shopStatus = "all"; // 상태 필터가 타일을 숨기면 전체로 복귀
     showTab("shop");
     const go = () => {
-      const tile = document.querySelector(`#shopList .sitem[data-sku="skins:${id}"]`);
+      const tile = document.querySelector(`#shopList .sitem[data-sku="${t}:${id}"]`);
       if (!tile) return;
       try { tile.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); } catch (_) {}
       tile.classList.add("hq-flash");
-      clearTimeout(openShopSkin._t);
-      openShopSkin._t = setTimeout(() => tile.classList.remove("hq-flash"), 1900);
+      clearTimeout(openShopItem._t);
+      openShopItem._t = setTimeout(() => tile.classList.remove("hq-flash"), 1900);
     };
     requestAnimationFrame(() => setTimeout(go, 60));
   }
+  function openShopSkin(id) { if (!SKIN_ID_SET.has(id)) return; openShopItem("skins:" + id); }
+  function openShopSku(sku) { openShopItem(sku); }
 
   function getStats() {
     let resolved = 0, hits = 0;
@@ -6556,6 +6832,7 @@
     if (tab === "hot") renderHot();
     if (tab === "shop") renderShop();
     if (tab === "me") renderMe();
+    skinVidsSoon(); // r59: 활성 탭 영상만 재생
   }
 
   function enterRoom(room, cat = "전체") {
@@ -6735,11 +7012,13 @@
     const skin = authorSkin || shop.eqSkin || "default";
     const skinCls = skin !== "default" ? `skin-${skin}` : "";
     const skBadge = skinBadgeBtn(c);
-    const avKey = isMine ? normAvatarKey(shop.eqAvatar) : cardAvatarKey(c);
-    const fr = isMine ? frameCls(shop.eqFrame) : "";
+    const skShare = cardSharedSkin(c); // r59: 질문자 공유 캐릭터(a)·테두리(f)도 남의 카드에 적용
+    const avKey = isMine ? normAvatarKey(shop.eqAvatar) : ((skShare && skShare.a) || cardAvatarKey(c));
+    const fr = isMine ? frameCls(shop.eqFrame) : ((skShare && skShare.f) ? frameCls(skShare.f) : "");
     const ut = isMine ? meta.myTitle : (c.title || "");
     return `
       <article class="card ${skinCls} ${cls}" data-id="${esc(c.id)}" data-skin="${esc(skin)}">
+        ${skinVidHTML(skin, true)}
         <div class="stamp yes">${esc(c.yesLbl || "YES")}</div>
         <div class="stamp no">${esc(c.noLbl || "NO")}</div>
         <div class="card-top">
@@ -6888,7 +7167,7 @@
     });
     stage.querySelectorAll("[data-skjump]").forEach(btn => { // r57: 덱 카드 스킨 미니 배지 탭 → 꾸미기 상점 해당 스킨으로 (카드 스와이프와 분리)
       btn.addEventListener("pointerdown", e => e.stopPropagation());
-      btn.onclick = e => { e.stopPropagation(); openShopSkin(btn.dataset.skjump); };
+      btn.onclick = e => { e.stopPropagation(); openShopSku(btn.dataset.skjump); };
     });
     const top = stage.querySelector(".card:not(.behind):not(.behind2)");
     if (top) {
@@ -6900,6 +7179,7 @@
       }
       attachSwipe(top, slice[0]);
     }
+    skinVidsSoon(); // r59: 신화 영상은 맨 위 카드만 재생
   }
 
   // 패스(건너뛰기): 투표·콤보·코인 변화 없이 카드만 덱 맨 뒤로 보낸다 (위로 쓱 또는 패스 버튼/↑ 키)
@@ -8118,8 +8398,9 @@
     const feedSkin = sharedSk || (minePost ? (shop.eqSkin || "default") : "default");
     const skinCls = feedSkin !== "default" ? `skin-${feedSkin}` : "";
     const skBadge = skinBadgeBtn(c);
-    const avKey = minePost ? normAvatarKey(shop.eqAvatar) : cardAvatarKey(c);
-    const avFr = minePost ? frameCls(shop.eqFrame) : "";
+    const skShare = cardSharedSkin(c); // r59: 공유 캐릭터(a)·테두리(f)
+    const avKey = minePost ? normAvatarKey(shop.eqAvatar) : ((skShare && skShare.a) || cardAvatarKey(c));
+    const avFr = minePost ? frameCls(shop.eqFrame) : ((skShare && skShare.f) ? frameCls(skShare.f) : "");
     const whoTitle = minePost ? meta.myTitle : (c.title || "");
     const closed = isClosedPost(c);
     const liveOwn = isLiveOwnPost(c);
@@ -8143,6 +8424,7 @@
     // r32: 피드 퀵 투표 — 아직 투표하지 않은 남의 카드 하단(마감 전 본인 질문·마감된 내 질문 제외 규칙 준수)
     const quickRow = (!my && !minePost) ? `<div class="qv-row" role="group" aria-label="빠른 투표"><button class="qv-btn no" data-qv="no" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(noLbl)}" aria-label="${esc(noLbl)} 바로 투표">${ico("arrow-left")}<span class="qv-lbl">${esc(noLbl)}</span></button><button class="qv-btn yes" data-qv="yes" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(yesLbl)}" aria-label="${esc(yesLbl)} 바로 투표"><span class="qv-lbl">${esc(yesLbl)}</span>${ico("arrow-right")}</button></div>` : "";
     return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(feedSkin)}">
+      ${skinVidHTML(feedSkin, true)}
       <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span class="fmeta">${catJumpBadge(c.cat)}<span class="fmeta-t">${headRight}</span></span></div>
       ${skBadge ? `<div class="sk-line">${skBadge}</div>` : ""}
       <p class="fq">${esc(c.q)}</p>
@@ -8156,7 +8438,7 @@
   }
   function bindHotCards(root) {
     root.querySelectorAll("[data-catjump]").forEach(b => b.onclick = e => { e.stopPropagation(); const cj = b.dataset.catjump; enterRoom("전체", cj); toast(`${cj} 방으로 이동했어요`); }); // r46: 피드 주제 배지 탭 → 해당 주제 방 원탭 입장(카드 도장 탭과 분리)
-    root.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSkin(b.dataset.skjump); }); // r57: 피드 카드 스킨 미니 배지 탭 → 꾸미기 상점 해당 스킨으로
+    root.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSku(b.dataset.skjump); }); // r57→r59: 공유 스킨·캐릭터·테두리·도장 배지 탭 → 꾸미기 상점 해당 탭·선반으로
     root.querySelectorAll("[data-qv]").forEach(b => b.onclick = e => { e.stopPropagation(); quickVote(b.dataset.qid, b.dataset.qv); }); // r32: 피드 퀵 투표
     root.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => openComments(b.dataset.cm));
     root.querySelectorAll("[data-frep]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.frep); if (c) openReport({ kind: "card", cardId: c.id, commentId: "", author: c.author, author_key: c.author_key || "" }); });
@@ -8282,7 +8564,10 @@
       ctx.save();
       ctx.translate(cv.width / 2, cv.height / 2 + 2);
       ctx.scale(0.92, 0.92);
-      drawShareSeal(ctx, 0, 0, shop.eqStamp || "rect", (lastResult && lastResult.side) || "yes", 0);
+      // r59: 질문자가 공유한 도장(s) 우선 → 없으면 내 장착 도장
+      const rsh = lastResult && lastResult.card ? cardSharedSkin(lastResult.card) : null;
+      const rstamp = (rsh && rsh.s) || shop.eqStamp || "rect";
+      drawShareSeal(ctx, 0, 0, rstamp, (lastResult && lastResult.side) || "yes", 0);
       ctx.restore();
     } catch {}
   }
@@ -8316,11 +8601,12 @@
     const ageTxt = ageV === "전체" ? "전 연령" : ageV;
     const qShow = qv.trim() || "내 질문이 이 카드로 피드에 올라가요";
     const badge = skinBadgeMarkup(skinId, false);
-    el.innerHTML = `<div class="pm-top"><div class="avatar av-${pk} ${frameCls(shop.eqFrame)}">${avatarSVG(pk)}</div><div class="pm-who"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(ageTxt)} · ${esc(eqSkin.name)} · ${esc(eqFrame.name)}</div></div><span class="post-me-tag">이 카드로 올라가요</span></div>
+    el.innerHTML = `${skinVidHTML(skinId, true)}<div class="pm-top"><div class="avatar av-${pk} ${frameCls(shop.eqFrame)}">${avatarSVG(pk)}</div><div class="pm-who"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(ageTxt)} · ${esc(eqSkin.name)} · ${esc(eqFrame.name)}</div></div><span class="post-me-tag">이 카드로 올라가요</span></div>
       ${badge ? `<div class="sk-line">${badge}</div>` : ""}
       <p class="pm-q">${esc(qShow)}</p>
       <div class="pm-choice"><div class="cp no">← ${esc(noV)}</div><div class="cp yes">${esc(yesV)} →</div></div>
       <div class="pm-foot"><span>${ico("users")}친구들 피드 · 투표 덱에 이렇게 보여요</span></div>`;
+    skinVidsSoon();
   }
   // Mini canvas preview of the 3 equipped stamp styles (reuses the share-card seal renderer)
   function drawStampPreview(cv, style) {
@@ -8328,7 +8614,8 @@
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
     const bg = ctx.createRadialGradient(W / 2, H * 0.5, 4, W / 2, H * 0.5, W * 0.46);
-    bg.addColorStop(0, style === "gold" ? "rgba(251,191,36,0.16)" : (style === "crown" ? "rgba(139,92,246,0.20)" : (SEAL_TINT[style] || "rgba(34,211,238,0.12)")));
+    const art = STAMP_ART[style];
+    bg.addColorStop(0, art ? `rgba(${art.accent || "236,204,136"},0.18)` : (style === "gold" ? "rgba(251,191,36,0.16)" : (style === "crown" ? "rgba(139,92,246,0.20)" : (SEAL_TINT[style] || "rgba(34,211,238,0.12)"))));
     bg.addColorStop(1, "rgba(19,22,34,0)");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     ctx.save();
@@ -8362,38 +8649,51 @@
   let shopCat = "skins"; // r58: 꾸미기 카테고리 탭 (기본 진입 = 카드스킨 · 주제별 선반으로 끊기)
   let shopNewKept = new Set(); // r48: NEW 필터에서 방금 구매한 신상(보유 전환 직후 이번 목록에만 유지 · 재필터 시 제외 · 새 저장 키 0)
   const SHOP_NEW = {
-    skins: ["plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial"],
-    avatars: ["comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "valkyrie", "titan", "eclipse"],
-    frames: ["plasma", "jade", "cobalt", "nova", "lunar", "solar", "frost", "obsidian", "neon", "eclipse"],
-    stamps: ["star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "sun", "anchor", "apex"]
+    skins: ["plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial", "mythic_sakura", "mythic_swan", "mythic_nebula"], // r59: 신화 3 추가
+    avatars: ["comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "valkyrie", "titan", "eclipse", "av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06", "mythic_av_01", "mythic_av_02", "mythic_av_03"],
+    frames: ["plasma", "jade", "cobalt", "nova", "lunar", "solar", "frost", "obsidian", "neon", "eclipse", "fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03"],
+    stamps: ["star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "sun", "anchor", "apex", "st_hq_01", "st_hq_02", "st_hq_03", "st_hq_04", "st_hq_05", "st_hq_06", "mythic_st_01", "mythic_st_02", "mythic_st_03"]
   };
   const SHOP_FILTERS = [["all", "전체"], ["owned", "보유"], ["unowned", "미보유"], ["new", "NEW"]];
   // r58: 상점 카테고리 탭(카드스킨·캐릭터·테두리·도장) + 주제별 가로 스와이프 선반 정의
   const SHOP_CAT_DEFS = [["skins", "카드스킨", "layers"], ["chars", "캐릭터", "smile"], ["frames", "테두리", "circle"], ["stamps", "도장", "stamp"]];
   const SHOP_CAT_TYPE = { skins: "skins", chars: "avatars", frames: "frames", stamps: "stamps" };
   const SHOP_CAT_SEC = { skins: "shopSecSkins", chars: "shopSecChars", frames: "shopSecFrames", stamps: "shopSecStamps" };
+  // r59: 꾸미기 상점 4단계 등급 선반 — 모든 카테고리 [신화 → 시그니처 → 에픽 → 기본] 순 · 아이템 중복 0 · 모든 기존 아이템 보존
   const SHOP_SHELF_DEFS = {
     skins: [
-      { key: "hq", name: "시그니처 HQ", ico: "crown", hq: true, ids: [] },
-      { key: "epic", name: "에픽 · 홀로", ico: "sparkles", ids: ["indigo", "amber", "jade", "frost", "carbon", "moon", "cobalt", "plasma", "galaxy", "velvet", "solar", "chrome", "celestial", "prism"] },
-      { key: "classic", name: "기본 · 클래식", ico: "palette", ids: ["default", "gold", "holo", "mint", "nordic", "rosegold", "royal", "pulse", "cyan", "violet", "crimson", "emerald", "arctic", "sakura"] }
+      { key: "mythic", name: "신화 · 움직이는 전용", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_sakura", "mythic_swan", "mythic_nebula"] },
+      { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", id: "shopHqBand", ids: ["hq_rose", "hq_champagne", "hq_01", "hq_02", "hq_03", "hq_04", "hq_05", "hq_06", "hq_07", "hq_08", "hq_09", "hq_10"] },
+      { key: "epic", name: "에픽 · 홀로", ico: "sparkles", tier: "epic", ids: ["indigo", "amber", "jade", "frost", "carbon", "moon", "cobalt", "plasma", "galaxy", "velvet", "solar", "chrome", "celestial", "prism"] },
+      { key: "basic", name: "기본 · 클래식", ico: "palette", tier: "basic", id: "shopRegSkins", ids: ["default", "gold", "holo", "mint", "nordic", "rosegold", "royal", "pulse", "cyan", "violet", "crimson", "emerald", "arctic", "sakura"] }
     ],
     chars: [
-      { key: "classic", name: "클래식 · 데일리", ico: "smile", ids: ["smile", "fox", "capy", "penguin", "panda"] },
-      { key: "royal", name: "로열 · 신화", ico: "crown", ids: ["crown", "phoenix", "knight", "dragon", "ronin", "swan", "valkyrie", "titan", "monarch", "eclipse"] },
-      { key: "neon", name: "네온 · 다크", ico: "zap", ids: ["wolf", "panther", "owl", "tiger", "comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter"] }
+      { key: "mythic", name: "신화 · 귀족 문장", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_av_01", "mythic_av_02", "mythic_av_03"] },
+      { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06"] },
+      { key: "epic", name: "에픽 · 로열 & 네온", ico: "sparkles", tier: "epic", ids: ["crown", "phoenix", "knight", "dragon", "ronin", "swan", "valkyrie", "titan", "monarch", "eclipse", "wolf", "panther", "owl", "tiger", "comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter"] },
+      { key: "basic", name: "기본 · 데일리", ico: "smile", tier: "basic", ids: ["smile", "fox", "capy", "penguin", "panda"] }
     ],
     frames: [
-      { key: "classic", name: "클래식 · 네온", ico: "circle", ids: ["default", "gold", "mint", "fire", "prism", "stardust", "cyan", "violet", "rose", "laser", "chrome"] },
-      { key: "aurora", name: "오로라 · 스펙트럼", ico: "sparkles", ids: ["duo", "geo", "aurora", "amber", "jade", "lunar", "solar", "frost", "obsidian"] },
-      { key: "epic", name: "에픽 · 크라운", ico: "crown", ids: ["carbon", "plasma", "cobalt", "nova", "neon", "eclipse"] }
+      { key: "mythic", name: "신화 · 귀족 문장", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_fr_01", "mythic_fr_02", "mythic_fr_03"] },
+      { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06"] },
+      { key: "epic", name: "에픽 · 오로라 & 크라운", ico: "sparkles", tier: "epic", ids: ["duo", "geo", "aurora", "amber", "jade", "lunar", "solar", "frost", "obsidian", "carbon", "plasma", "cobalt", "nova", "neon", "eclipse"] },
+      { key: "basic", name: "기본 · 클래식", ico: "circle", tier: "basic", ids: ["default", "gold", "mint", "fire", "prism", "stardust", "cyan", "violet", "rose", "laser", "chrome"] }
     ],
     stamps: [
-      { key: "classic", name: "클래식 · 엠블럼", ico: "stamp", ids: ["rect", "circle", "gold", "crown", "hex", "burst", "twin", "gem", "laurel", "inf"] },
-      { key: "neon", name: "네온 · 오브", ico: "zap", ids: ["shield", "orbit", "tri", "star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "anchor"] },
-      { key: "epic", name: "에픽 · 크라운", ico: "crown", ids: ["prismst", "sun", "apex"] }
+      { key: "mythic", name: "신화 · 귀족 문장", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_st_01", "mythic_st_02", "mythic_st_03"] },
+      { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["st_hq_01", "st_hq_02", "st_hq_03", "st_hq_04", "st_hq_05", "st_hq_06"] },
+      { key: "epic", name: "에픽 · 네온 & 크라운", ico: "zap", tier: "epic", ids: ["shield", "orbit", "tri", "star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "anchor", "prismst", "sun", "apex"] },
+      { key: "basic", name: "기본 · 엠블럼", ico: "stamp", tier: "basic", ids: ["rect", "circle", "gold", "crown", "hex", "burst", "twin", "gem", "laurel", "inf"] }
     ]
   };
+  // r59: 4단계 등급 메타데이터 — 아이템 등급은 선반 정의에서 자동 파생(단일 소스 · 겹침 0)
+  const TIER_LABEL = { basic: "기본", epic: "에픽", sig: "시그니처", mythic: "신화" };
+  const TIER_CLS = { basic: "t-basic", epic: "t-epic", sig: "t-sig", mythic: "t-myth" };
+  const ITEM_TIER = { skins: {}, avatars: {}, frames: {}, stamps: {} };
+  ["skins", "chars", "frames", "stamps"].forEach(cat => { const tk = SHOP_CAT_TYPE[cat]; (SHOP_SHELF_DEFS[cat] || []).forEach(sh => sh.ids.forEach(id => { ITEM_TIER[tk][id] = sh.tier; })); });
+  const tierOf = (t, id) => (ITEM_TIER[t] && ITEM_TIER[t][id]) || "basic";
+  const tierBadgeCls = tr => tr === "mythic" ? " sk-myth" : (tr === "sig" ? " sk-sig" : (tr === "epic" ? " sk-epic" : " sk-basic"));
+  const tierIcoName = tr => tr === "mythic" ? "crown" : (tr === "sig" ? "crown" : (tr === "epic" ? "gem" : ""));
   const shopIsNew = (t, id) => SHOP_NEW[t].includes(id);
   // r48: NEW = "새로 추가된 미보유 신상" 기준 — 이미 보유한 신상은 NEW 태그·NEW 카운트에서 제외(기존 sseuk3_shop 보유 목록 자동 계산 · 새 키 0)
   const shopNewLeft = (t, id) => shopIsNew(t, id) && !shop[t].includes(id);
@@ -8438,33 +8738,51 @@
     const filterHTML = `<div class="shop-filter" id="shopFilter" role="tablist" aria-label="꾸미기 상태 필터" data-active="${shopStatus}">${SHOP_FILTERS.map(([k, lb]) => `<button class="sft${shopStatus === k ? " on" : ""}" data-shop-filter="${k}" type="button" role="tab" aria-selected="${shopStatus === k ? "true" : "false"}">${lb} <b>${cnt[k]}</b></button>`).join("")}</div>`;
     const tabsHTML = `<div class="shop-jump" id="shopJump" role="tablist" aria-label="꾸미기 카테고리" data-active="${shopCat}">${SHOP_CAT_DEFS.map(([k, lb]) => `<button class="sjt${shopCat === k ? " on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${shopCat === k ? "true" : "false"}">${lb}</button>`).join("")}</div>`;
 
-    // r58: 타일 마크업 (r57 그대로 · HQ 아트 비율 유지)
-    const skinTile = s => s.hq
-      ? `<div class="sitem sitem-hq ${shop.eqSkin === s.id ? "eq" : ""}" data-sku="skins:${s.id}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}<span class="hq-tag" aria-hidden="true">${ico("crown")}시그니처</span><div class="sprev sprev-hq skin-${s.id}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"></div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`
-      : `<div class="sitem ${shop.eqSkin === s.id ? "eq" : ""}" data-sku="skins:${s.id}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}<div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};${s.sw ? `box-shadow:${s.sw};` : ""}font-size:13px;">${s.lbl}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), shop.eqSkin === s.id)}</div>`;
-    const avTile = a => `<div class="sitem ${shop.eqAvatar === a.id ? "eq" : ""}" data-sku="avatars:${a.id}"${newAttr("avatars", a.id)}>${newTag("avatars", a.id)}<div class="sprev sprev-av"><div class="avatar av-${a.id}">${avatarSVG(a.id)}</div></div><div class="sname">${esc(a.name)}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), shop.eqAvatar === a.id)}</div>`;
-    const frTile = f => `<div class="sitem ${shop.eqFrame === f.id ? "eq" : ""}" data-sku="frames:${f.id}"${newAttr("frames", f.id)}>${newTag("frames", f.id)}<div class="sprev sprev-av"><div class="avatar av-${eqAvKey} ${f.cls}">${avatarSVG(eqAvKey)}</div></div><div class="sname">${esc(f.name)}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), shop.eqFrame === f.id)}</div>`;
-    const stTile = st => `<div class="sitem ${shop.eqStamp === st.id ? "eq" : ""}" data-sku="stamps:${st.id}"${newAttr("stamps", st.id)}>${newTag("stamps", st.id)}<canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${st.name} 도장 미리보기"></canvas><div class="sname">${esc(st.name)}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), shop.eqStamp === st.id)}</div>`;
+    // r59: 타일 마크업 — 4단계 등급 배지·아트 타일 + 신화 움직이는 카드스킨(영상 루프)
+    const tierTag = tr => tr === "mythic"
+      ? `<span class="hq-tag myth-tag" aria-hidden="true">${ico("crown")}신화</span>`
+      : (tr === "sig" ? `<span class="hq-tag" aria-hidden="true">${ico("crown")}시그니처</span>` : "");
+    const artCls = tr => tr === "mythic" ? "sitem-hq sitem-myth " : (tr === "sig" ? "sitem-hq " : "");
+    const skinTile = s => {
+      const tr = tierOf("skins", s.id), eq = shop.eqSkin === s.id;
+      if (s.mythic) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}${tierTag(tr)}<div class="sprev sprev-hq skin-${s.id}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);">${skinVidHTML(s.id, true, false)}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
+      if (s.hq) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}${tierTag(tr)}<div class="sprev sprev-hq skin-${s.id}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"></div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
+      return `<div class="sitem ${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}<div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};${s.sw ? `box-shadow:${s.sw};` : ""}font-size:13px;">${s.lbl}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
+    };
+    const avTile = a => {
+      const tr = tierOf("avatars", a.id), eq = shop.eqAvatar === a.id, img = !!AV_IMG[a.id];
+      return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="avatars:${a.id}" data-tier="${tr}"${newAttr("avatars", a.id)}>${newTag("avatars", a.id)}${tierTag(tr)}<div class="sprev sprev-av${img ? " sprev-tall" : ""}"><div class="avatar av-${a.id}${img ? " av-big" : ""}">${avatarSVG(a.id)}</div></div><div class="sname">${esc(a.name)}</div>${buyBtn("avatars", a.id, a.price, shop.avatars.includes(a.id), eq)}</div>`;
+    };
+    const frTile = f => {
+      const tr = tierOf("frames", f.id), eq = shop.eqFrame === f.id, img = !!f.img;
+      return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="frames:${f.id}" data-tier="${tr}"${newAttr("frames", f.id)}>${newTag("frames", f.id)}${tierTag(tr)}<div class="sprev sprev-av${img ? " sprev-tall" : ""}"><div class="avatar av-${eqAvKey} ${f.cls}">${avatarSVG(eqAvKey)}</div></div><div class="sname">${esc(f.name)}</div>${buyBtn("frames", f.id, f.price, shop.frames.includes(f.id), eq)}</div>`;
+    };
+    const stTile = st => {
+      const tr = tierOf("stamps", st.id), eq = shop.eqStamp === st.id;
+      return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="stamps:${st.id}" data-tier="${tr}"${newAttr("stamps", st.id)}>${newTag("stamps", st.id)}${tierTag(tr)}<canvas class="stamp-prev" data-seal="${st.id}" width="240" height="120" aria-label="${esc(st.name)} 도장 미리보기"></canvas><div class="sname">${esc(st.name)}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), eq)}</div>`;
+    };
     const tileOf = (cat, x) => cat === "skins" ? skinTile(x) : (cat === "chars" ? avTile(x) : (cat === "frames" ? frTile(x) : stTile(x)));
 
-    // r58: 현재 탭의 주제별 선반만 렌더 (다른 카테고리·다른 주제는 DOM 0 → 세로 무한 스크롤 벽 제거)
+    // r59: 현재 탭의 4단계 등급 선반만 렌더 (신화 → 시그니처 → 에픽 → 기본 순 · 아이템 겹침 0)
     const tKey = SHOP_CAT_TYPE[shopCat];
     const pool = shopCatPool();
     const defs = SHOP_SHELF_DEFS[shopCat] || [];
     let visTotal = 0;
     const shelfParts = [];
     defs.forEach(sh => {
-      const items = sh.hq ? SHOP_SKINS.filter(s => s.hq) : sh.ids.map(id => pool.find(x => x.id === id)).filter(Boolean);
+      const items = sh.ids.map(id => pool.find(x => x.id === id)).filter(Boolean);
       const vis = items.filter(x => pass(tKey, x.id, (shop[tKey] || []).includes(x.id)));
       if (!vis.length) return;
       visTotal += vis.length;
-      const shelfId = sh.hq ? ` id="shopHqBand"` : (shopCat === "skins" && sh.key === "classic" ? ` id="shopRegSkins"` : "");
-      const headInner = sh.hq
-        ? `<span class="hq-cr" aria-hidden="true">${ico(sh.ico)}</span><b class="shelf-t">${sh.name}</b><span class="hq-sub shelf-more">${vis.length}종 · <span class="arr" aria-hidden="true">→</span></span>`
-        : `<b class="shelf-t"><span class="shelf-ico" aria-hidden="true">${ico(sh.ico)}</span>${sh.name}</b><span class="shelf-more">${vis.length}종 · <span class="arr" aria-hidden="true">→</span></span>`;
-      shelfParts.push(`<div class="${sh.hq ? "hq-band " : ""}shelf"${shelfId} data-shelf="${shopCat}-${sh.key}" data-count="${vis.length}">
-        <div class="${sh.hq ? "hq-band-h " : ""}shelf-h">${headInner}</div>
-        <div class="shelf-rail${sh.hq ? " hq-rail" : ""}" role="group" aria-label="${esc(sh.name)} ${vis.length}종 가로 목록">${vis.map(x => tileOf(shopCat, x)).join("")}</div>
+      const band = sh.band || "";
+      const shelfId = sh.id ? ` id="${sh.id}"` : "";
+      const chip = `<span class="tier-chip ${TIER_CLS[sh.tier] || "t-basic"}">${TIER_LABEL[sh.tier] || "기본"}</span>`;
+      const headInner = band
+        ? `<span class="${band === "myth" ? "myth-cr" : "hq-cr"}" aria-hidden="true">${ico(sh.ico)}</span><b class="shelf-t">${sh.name}</b>${chip}<span class="hq-sub shelf-more">${vis.length}종 · <span class="arr" aria-hidden="true">→</span></span>`
+        : `<b class="shelf-t"><span class="shelf-ico" aria-hidden="true">${ico(sh.ico)}</span>${sh.name}</b>${chip}<span class="shelf-more">${vis.length}종 · <span class="arr" aria-hidden="true">→</span></span>`;
+      shelfParts.push(`<div class="${band === "myth" ? "myth-band " : (band === "hq" ? "hq-band " : "")}shelf"${shelfId} data-shelf="${shopCat}-${sh.key}" data-tier="${sh.tier}" data-count="${vis.length}">
+        <div class="${band === "myth" ? "myth-band-h " : (band === "hq" ? "hq-band-h " : "")}shelf-h">${headInner}</div>
+        <div class="shelf-rail${band ? " hq-rail" : ""}" role="group" aria-label="${esc(sh.name)} ${vis.length}종 가로 목록">${vis.map(x => tileOf(shopCat, x)).join("")}</div>
       </div>`);
     });
     const catDef = SHOP_CAT_DEFS.find(x => x[0] === shopCat) || SHOP_CAT_DEFS[0];
@@ -8480,6 +8798,7 @@
         <div class="shop-live-head"><span>v2.0 풀세트 미리보기</span><span class="demo-tag">실시간</span></div>
         <div class="shop-live-sub">내 질문 카드 · 투표 카드 · 결과 화면에 이렇게 적용돼요</div>
         <article class="pvcard ${skinCls}" id="shopPvCard">
+          ${skinVidHTML(shop.eqSkin, true)}
           <div class="pv-top"><div class="pv-author"><div class="avatar av-${eqAvKey} ${frameCls(shop.eqFrame)}" id="shopPvAvatar">${avatarSVG(eqAvKey)}</div><div style="min-width:0;"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle" id="shopPvTitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(meta.myAge)} · ${esc(eqSkin.name)}</div></div></div></div>
           <p class="pv-q">이 질문, 남들은 YES라고 할까 NO라고 할까?</p>
           <div class="choice-preview"><div class="cp no">← NO</div><div class="cp yes">YES →</div></div>
@@ -8487,8 +8806,9 @@
         </article>
         <button class="pv-stamp" id="shopPvStamp" type="button" aria-label="지금 장착한 조합으로 결과 도장 크게 보기"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span><span class="pv-tap-hint">탭해서 크게 보기 ${ico("arrow-right")}</span></div></button>
       </div>
-      <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>116종</b> — 카드스킨 <b>40종</b>(<b>시그니처 HQ 12종</b> + 네온 28종) · 캐릭터 <b>26종</b> · 테두리 <b>26종</b> · 도장 <b>24종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
+      <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>146종</b> — 카드스킨 <b>43종</b>(<b>신화 3종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>35종</b> · 테두리 <b>35종</b> · 도장 <b>33종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
+    skinVidsSoon(); // r59: 신화 영상은 화면 안 타일·미리보기만 재생
     el.querySelectorAll("[data-shop-jump]").forEach(b => b.onclick = () => jumpShopTo(b.dataset.shopJump)); // r58: 카테고리 탭 — 한 주제만 표시
     el.querySelectorAll("[data-shop-filter]").forEach(b => b.onclick = () => {
       if (shopStatus === b.dataset.shopFilter) return;
@@ -8697,11 +9017,45 @@
     return lines;
   }
   // Equipped stamp style seal: rect(클래식 사각) / circle(인감 원형) / gold(골드 엠블럼)
+  // r59: 이미지 도장(시그니처 HQ·신화 귀족 문장) — 116 단위 아트 + 중앙 여백에 YES/NO 그라데이션 합성
+  function drawStampArt(ctx, art, side, word) {
+    const S = 116, k = S / 1024;
+    const img = getAssetImg(art.id + ".webp");
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (img) {
+      ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 10;
+      ctx.drawImage(img, -S / 2, -S / 2, S, S);
+    } else {
+      ctx.fillStyle = "rgba(12,10,16,0.90)"; ctx.strokeStyle = `rgba(${art.accent || "236,204,136"},0.9)`; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, S / 2 - 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+    const cx = (art.cx - 512) * k, cy = (art.cy - 512) * k, hr = art.r * k;
+    const targetW = hr * 2 * (art.wf || 0.80);
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `900 100px ${CV_FONT}`;
+    const w100 = ctx.measureText("YES").width || 200;
+    const fs = Math.max(8, 100 * targetW / w100);
+    ctx.font = `900 ${fs}px ${CV_FONT}`;
+    ctx.lineJoin = "round"; ctx.lineWidth = Math.max(1.4, fs * 0.13);
+    ctx.strokeStyle = side === "yes" ? "rgba(2,26,18,0.94)" : "rgba(40,4,14,0.94)";
+    ctx.strokeText(word, cx, cy);
+    const g = ctx.createLinearGradient(0, cy - fs * 0.5, 0, cy + fs * 0.5);
+    if (side === "yes") { g.addColorStop(0, "#d1fae5"); g.addColorStop(0.5, "#34d399"); g.addColorStop(1, "#0b9a6b"); }
+    else { g.addColorStop(0, "#ffe4e6"); g.addColorStop(0.5, "#fb7185"); g.addColorStop(1, "#be123c"); }
+    ctx.fillStyle = g;
+    ctx.shadowColor = side === "yes" ? "rgba(52,211,153,0.55)" : "rgba(251,113,133,0.55)"; ctx.shadowBlur = fs * 0.18;
+    ctx.fillText(word, cx, cy);
+    ctx.restore();
+  }
   function drawShareSeal(ctx, x, y, style, side, rot) {
     const col = style === "gold" ? "#fcd34d" : (side === "yes" ? "#34d399" : "#fb7185");
     const word = side === "yes" ? "YES" : "NO";
     ctx.save();
     ctx.translate(x, y); ctx.rotate(rot);
+    if (STAMP_ART[style]) { drawStampArt(ctx, STAMP_ART[style], side, word); ctx.restore(); return; } // r59: 시그니처·신화 이미지 도장
     ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 10;
     ctx.strokeStyle = col; ctx.fillStyle = col; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     if (style === "crown") {
@@ -9128,6 +9482,8 @@
     ctx.restore();
     ctx.save();
     drawAvatar(ctx, shop.eqAvatar, avX, avY, avR - 3.5);
+    const frImgDef = SHOP_FRAMES.find(f => f.id === shop.eqFrame && f.img); // r59: 이미지 테두리(시그니처·신화) 오버레이
+    if (frImgDef) { const fim = getAssetImg(frImgDef.id + ".webp"); if (fim) { const fd = (avR - 3.5) * 2 * (frImgDef.rimg || 1.6); ctx.drawImage(fim, avX - fd / 2, avY - fd / 2, fd, fd); } }
     ctx.restore();
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     const authorName = card.author || "익명";
@@ -10240,13 +10596,17 @@
   function renderFriend() {
     const d = Friend.data; const host = document.getElementById("friendBody"); if (!host || !d) return;
     if (!Friend.mySide) {
-      const cskId = d.sk ? (d.sk.hq || d.sk.b || "") : "";
+      const cnSk = normSharedSkin(d.sk);
+      const cskId = cnSk ? (cnSk.m || cnSk.hq || cnSk.b || "") : "";
       const cskCls = cskId ? " skin-" + cskId : "";
-      const cskBadge = skinBadgeMarkup(cskId, true);
+      const cskBadge = sharedBadges(cnSk, true);
+      const cskAv = cnSk && cnSk.a ? `<div class="fr-skv"><div class="avatar av-${esc(cnSk.a)} ${cnSk.f ? frameCls(cnSk.f) : ""}">${avatarSVG(cnSk.a)}</div>${cnSk.s ? `<canvas class="stamp-prev fr-stamp" data-seal="${esc(cnSk.s)}" width="160" height="80" aria-label="질문자 도장 미리보기"></canvas>` : ""}</div>` : "";
       host.innerHTML = `
         <div class="fr-card${cskCls}" id="frCard" data-cat="${esc(d.cat)}" data-skin="${esc(cskId || "default")}">
+          ${skinVidHTML(cskId, true)}
           <div class="fr-tag">${ico("send")}친구가 물어본 질문 · 1장만</div>
           ${cskBadge ? `<div class="sk-line">${cskBadge}</div>` : ""}
+          ${cskAv}
           <p class="fr-q">${esc(d.q)}</p>
           ${d.sub ? `<p class="fr-sub">${esc(d.sub)}</p>` : ""}
           <div class="fr-hint">${ico("pointer")}카드를 좌우로 넘기거나 아래 버튼을 눌러 골라 주세요</div>
@@ -10256,7 +10616,9 @@
           <button class="fr-btn yes" id="frYes" type="button">${esc(d.yes)} →</button>
         </div>
         <button class="btn-sub" id="frSkip" type="button">방 목록으로</button>`;
-      host.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSkin(b.dataset.skjump); });
+      host.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSku(b.dataset.skjump); });
+      host.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
+      skinVidsSoon();
       document.getElementById("frNo").onclick = () => friendChoose("no");
       document.getElementById("frYes").onclick = () => friendChoose("yes");
       document.getElementById("frSkip").onclick = () => leaveFriend();
@@ -10266,13 +10628,17 @@
     const m = Friend.mySide, f = d.side;
     const mTxt = m === "yes" ? d.yes : d.no, fTxt = f === "yes" ? d.yes : d.no;
     const same = !!f && f === m;
-    const fskId = d.sk ? (d.sk.hq || d.sk.b || "") : "";
+    const fskObj = normSharedSkin(d.sk);
+    const fskId = fskObj ? (fskObj.m || fskObj.hq || fskObj.b || "") : "";
     const fskCls = fskId ? " skin-" + fskId : "";
-    const fskBadge = skinBadgeMarkup(fskId, true);
+    const fskBadge = sharedBadges(fskObj, true);
+    const fskAv = fskObj && fskObj.a ? `<div class="fr-skv"><div class="avatar av-${esc(fskObj.a)} ${fskObj.f ? frameCls(fskObj.f) : ""}">${avatarSVG(fskObj.a)}</div>${fskObj.s ? `<canvas class="stamp-prev fr-stamp" data-seal="${esc(fskObj.s)}" width="160" height="80" aria-label="질문자 도장 미리보기"></canvas>` : ""}</div>` : "";
     host.innerHTML = `
       <div class="fr-card done${fskCls}" id="frCompare" data-mine="${esc(m)}" data-friend="${esc(f || "")}" data-same="${same ? "1" : "0"}" data-skin="${esc(fskId || "default")}">
+        ${skinVidHTML(fskId, true)}
         <div class="fr-tag">${ico("users")}1:1 비교</div>
         ${fskBadge ? `<div class="sk-line">${fskBadge}</div>` : ""}
+        ${fskAv}
         <p class="fr-q">${esc(d.q)}</p>
         <div class="fr-versus">
           <div class="fr-vl mine"><span>너</span><b class="${esc(m)}">${m === "yes" ? "YES" : "NO"}</b><em>${esc(mTxt)}</em></div>
@@ -10285,7 +10651,9 @@
       <button class="btn-main" id="frAskBack" type="button">${ico("send")}나도 친구에게 물어보기</button>
       <button class="btn-sub" id="frAgain" type="button">내 선택 다시 하기</button>
       <button class="btn-sub" id="frSkip2" type="button">방 목록으로</button>`;
-    host.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSkin(b.dataset.skjump); });
+    host.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSku(b.dataset.skjump); });
+    host.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
+    skinVidsSoon();
     document.getElementById("frAskBack").onclick = () => {
       const link = buildFriendLink({ id: d.id, q: d.q, sub: d.sub, noLbl: d.no, yesLbl: d.yes, cat: d.cat, skin: d.sk }, Friend.mySide);
       if (!link) { toast("공유 링크를 만들지 못했어요"); return; }
@@ -10619,10 +10987,20 @@
   const HQ_ASSET_BASE_ABS = "https://2sellia.github.io/Kangtong-plaza/sseuk/skins/";
   function hqUseAbsAssets() {
     if (document.getElementById("hqAbsCss")) return;
+    HQ_ABS_MODE = true; // r59: 이미지 캐릭터·영상·도장까지 절대 URL 로 전환
     try {
       const st = document.createElement("style"); st.id = "hqAbsCss";
-      st.textContent = HQ_SKINS.map(s => `.skin-${s.id}{--hq-img:url("${HQ_ASSET_BASE_ABS}${s.id}.webp")}`).join("\n");
+      const parts = [];
+      ART_SKINS.forEach(s => { parts.push(`.skin-${s.id}{--hq-img:url("${HQ_ASSET_BASE_ABS}${s.hq ? s.id + ".webp" : s.poster}")}`); });
+      IMG_FRAMES.forEach(f => { parts.push(`.avatar.frame-${f.id}{--fr-img:url("${HQ_ASSET_BASE_ABS}${f.id}.webp")}`); });
+      st.textContent = parts.join("\n");
       document.head.appendChild(st);
+    } catch (_) {}
+    try {
+      document.querySelectorAll("img.av-img").forEach(im => { if (im.dataset && im.dataset.av && !im.dataset.abs) { im.dataset.abs = "1"; im.src = HQ_ASSET_BASE_ABS + im.dataset.av + ".webp"; } });
+      Object.keys(_ASSET_IMGS).forEach(file => { const im = _ASSET_IMGS[file]; if (im && !im._absTry) { im._absTry = 1; im.src = HQ_ASSET_BASE_ABS + file; } });
+      document.querySelectorAll("video.skin-vid source").forEach(sc => { if (!sc.dataset.abs) { sc.dataset.abs = "1"; sc.src = HQ_ASSET_BASE_ABS + sc.src.split("/").pop(); const v = sc.parentNode; if (v && v.load) v.load(); } });
+      document.querySelectorAll("video.skin-vid[poster]").forEach(v => { if (!v.dataset.absP) { v.dataset.absP = "1"; v.poster = HQ_ASSET_BASE_ABS + v.poster.split("/").pop(); } });
     } catch (_) {}
   }
   function hqAssetBoot() {
@@ -10664,6 +11042,7 @@
     renderNotiBadge();
     bgmBoot(); // r56: 선택형 BGM (기본 OFF · 카드/시트 바인딩)
     hqAssetBoot(); // r57: 시그니처 HQ 상대경로 에셋 프로브 → 실패 시 절대 URL 자동 전환(그래도 차단되면 CSS 다크 폴백)
+    window.addEventListener("scroll", skinVidsSoon, { passive: true, capture: true }); // r59: 스크롤 시 신화 영상 재생 범위 갱신
     if (Server.configured()) serverInit();
     if (friendBoot()) return;
     checkClosedNotices();
