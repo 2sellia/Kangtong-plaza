@@ -3304,6 +3304,23 @@
   .cp.drag-dim { opacity: 0.16; filter: saturate(0.35); transform: scale(0.96); }
   .card.sw-dragging { overflow: visible; }
   @media (prefers-reduced-motion: reduce) { .cp { transition: none; } }
+  /* ===== r43: (1) 피드 콤보 다음 마일스톤 보너스 미리보기 — 구간별 네온 배지 (2) 연속 미션 14일·30일 마일스톤 + 전설의 꾸준함 ===== */
+  /* 다음 마일스톤 보너스 배지 — 5 시안 · 10 바이올렛 · 15 앰버 골드 · 20+ 3색/골드 하이라이트 · 다크 배경 대비 WCAG AA(4.5:1+) */
+  .feed-streak-row .fs-next {
+    flex: 0 1 auto; min-width: 0; display: inline-block;
+    padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.44);
+    font-size: 9.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    color: #cbd5e1; background: rgba(148, 163, 184, 0.10);
+    box-shadow: 0 0 10px rgba(148, 163, 184, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .feed-streak-row .fs-next:empty { display: none; }
+  .feed-streak-row .fs-next.t5 { color: #a5f3fc; border-color: rgba(34, 211, 238, 0.62); background: rgba(34, 211, 238, 0.12); box-shadow: 0 0 12px rgba(34, 211, 238, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  .feed-streak-row .fs-next.t10 { color: #ddd6fe; border-color: rgba(167, 139, 250, 0.66); background: rgba(167, 139, 250, 0.14); box-shadow: 0 0 12px rgba(167, 139, 250, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  .feed-streak-row .fs-next.t15 { color: #fde68a; border-color: rgba(251, 191, 36, 0.64); background: rgba(251, 146, 60, 0.14); box-shadow: 0 0 12px rgba(251, 191, 36, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  .feed-streak-row .fs-next.t20 { color: #fef3c7; border-color: rgba(251, 191, 36, 0.74); background: linear-gradient(110deg, rgba(34, 211, 238, 0.18) 0%, rgba(167, 139, 250, 0.20) 50%, rgba(251, 191, 36, 0.24) 100%); box-shadow: 0 0 14px rgba(251, 191, 36, 0.40), 0 0 22px rgba(34, 211, 238, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+  .feed-streak-row .fs-next.is-paid { color: #cbd5e1; border-color: rgba(148, 163, 184, 0.46); background: rgba(148, 163, 184, 0.10); box-shadow: 0 0 8px rgba(148, 163, 184, 0.14); }
+  .feed-streak-row .fs-next.is-paid::after { content: " · 수령됨"; color: #cbd5e1; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -4169,7 +4186,8 @@
     { id: "best_advisor", name: "베스트 조언가", icon: "award", cond: "댓글 5회 작성", check: s => s.comments >= 5 },
     { id: "full_collector", name: "풀세트 컬렉터", icon: "bag", cond: "꾸미기 아이템 10개 보유", check: s => s.owned >= 10 },
     { id: "mission_clearer", name: "미션 클리어러", icon: "target", cond: "오늘의 10문제 올클리어 달성", check: s => s.missionCleared },
-    { id: "streak_keeper", name: "끈기왕", icon: "flame", cond: "연속 3일 미션 올클리어 달성", check: s => s.streakTitleUnlocked }
+    { id: "streak_keeper", name: "끈기왕", icon: "flame", cond: "연속 3일 미션 올클리어 달성", check: s => s.streakTitleUnlocked },
+    { id: "legend_streak", name: "전설의 꾸준함", icon: "crown", cond: "연속 14일 미션 올클리어 달성", check: s => s.legendStreakUnlocked }
   ];
 
   const SEED_CARDS = [
@@ -4343,10 +4361,15 @@
   if (typeof meta.missionReward3 !== "boolean") meta.missionReward3 = false; // r41: 연속 3일 미션 올클리어 +2 코인 지급 여부 (기존 sseuk3_meta 안 · 새 키 0 · 자정 리셋에서도 false 로 되돌리지 않음)
   if (typeof meta.missionReward7 !== "boolean") meta.missionReward7 = false; // r41: 연속 7일 미션 올클리어 +5 코인 지급 여부 (기존 sseuk3_meta 안 · 새 키 0)
   if (typeof meta.streakTitleUnlocked !== "boolean") meta.streakTitleUnlocked = false; // r41: 끈기왕 칭호 해금 기억 (연속 3일 올클리어 · 영구 유지 · 기존 sseuk3_meta 안)
-  if (meta.missionStreak >= 3 && (!meta.streakTitleUnlocked || !meta.missionReward3 || (meta.missionStreak >= 7 && !meta.missionReward7))) { // r41: 이미 연속 3일(7일) 이상 달성한 레거시 데이터 — 칭호만 소급 인정(코인 소급 지급 없음)
+  if (typeof meta.missionReward14 !== "boolean") meta.missionReward14 = false; // r43: 연속 14일 미션 올클리어 +8 코인 지급 여부 (기존 sseuk3_meta 안 · 새 키 0 · 자정 리셋에서도 false 로 되돌리지 않음)
+  if (typeof meta.missionReward30 !== "boolean") meta.missionReward30 = false; // r43: 연속 30일 미션 올클리어 +15 코인 지급 여부 (기존 sseuk3_meta 안 · 새 키 0)
+  if (typeof meta.legendStreakUnlocked !== "boolean") meta.legendStreakUnlocked = false; // r43: 전설의 꾸준함 칭호 해금 기억 (연속 14일 올클리어 · 영구 유지 · 기존 sseuk3_meta 안)
+  if (meta.missionStreak >= 3 && (!meta.streakTitleUnlocked || !meta.missionReward3 || (meta.missionStreak >= 7 && !meta.missionReward7) || (meta.missionStreak >= 14 && (!meta.missionReward14 || !meta.legendStreakUnlocked)) || (meta.missionStreak >= 30 && !meta.missionReward30))) { // r41→r43: 이미 연속 3/7/14/30일 이상 달성한 레거시 데이터 — 칭호·플래그만 소급 인정(코인 소급 지급 없음)
     meta.streakTitleUnlocked = true;
     meta.missionReward3 = true;
     if (meta.missionStreak >= 7) meta.missionReward7 = true;
+    if (meta.missionStreak >= 14) { meta.missionReward14 = true; meta.legendStreakUnlocked = true; }
+    if (meta.missionStreak >= 30) meta.missionReward30 = true;
     sv(LS_M, meta);
   }
   // ===== r38: 오늘의 미션 2단계 — 오늘의 5문제(+5) → 오늘의 10문제(+3) · 날짜가 바뀌면 같은 meta 안에서 자동 리셋 =====
@@ -4382,14 +4405,17 @@
   // r41: 연속 3일 첫 달성 +2 코인 + [끈기왕] 칭호 해금 · 연속 7일 첫 달성 +5 코인 (missionReward3/7 로 1회만 · 자정 리셋과 무관하게 유지)
   function updateMissionStreak() {
     const today = dailyDateKey(), yest = dailyShiftKey(-1);
-    if (meta.missionLastDate === today) { lastMissionMilestone = { streak: meta.missionStreak, bonusCoins: 0, milestoneDay: 0, titleUnlocked: false }; return lastMissionMilestone; } // 당일 중복 증가 0
+    if (meta.missionLastDate === today) { lastMissionMilestone = { streak: meta.missionStreak, bonusCoins: 0, milestoneDay: 0, titleUnlocked: false, legendUnlocked: false }; return lastMissionMilestone; } // 당일 중복 증가 0
     if (meta.missionLastDate === yest) meta.missionStreak = Math.max(1, meta.missionStreak || 0) + 1; // 어제에 이어 오늘 달성 → +1
     else meta.missionStreak = 1; // 첫 달성 또는 하루 이상 공백 → 1부터
     meta.missionLastDate = today;
-    const res = { streak: meta.missionStreak, bonusCoins: 0, milestoneDay: 0, titleUnlocked: false };
+    const res = { streak: meta.missionStreak, bonusCoins: 0, milestoneDay: 0, titleUnlocked: false, legendUnlocked: false };
     if (meta.missionStreak >= 3 && !meta.missionReward3) { meta.missionReward3 = true; res.bonusCoins += 2; res.milestoneDay = 3; } // r41: 연속 3일 마일스톤 +2 코인
     if (meta.missionStreak >= 7 && !meta.missionReward7) { meta.missionReward7 = true; res.bonusCoins += 5; res.milestoneDay = 7; } // r41: 연속 7일 마일스톤 +5 코인
+    if (meta.missionStreak >= 14 && !meta.missionReward14) { meta.missionReward14 = true; res.bonusCoins += 8; res.milestoneDay = 14; } // r43: 연속 14일 마일스톤 +8 코인
+    if (meta.missionStreak >= 30 && !meta.missionReward30) { meta.missionReward30 = true; res.bonusCoins += 15; res.milestoneDay = 30; } // r43: 연속 30일 마일스톤 +15 코인
     if (meta.missionStreak >= 3 && !meta.streakTitleUnlocked) { meta.streakTitleUnlocked = true; res.titleUnlocked = true; } // r41: 끈기왕 칭호 해금
+    if (meta.missionStreak >= 14 && !meta.legendStreakUnlocked) { meta.legendStreakUnlocked = true; res.legendUnlocked = true; } // r43: 전설의 꾸준함 칭호 해금(연속 14일)
     if (res.bonusCoins > 0) { meta.coins += res.bonusCoins; meta.coinsEarned = (meta.coinsEarned || 0) + res.bonusCoins; } // r41: 마일스톤 보너스 코인 적립
     lastMissionMilestone = res;
     return res;
@@ -4402,6 +4428,7 @@
     if (m && m.streak === n) {
       if (m.bonusCoins > 0) suf += ` · 보너스 +${m.bonusCoins} 코인`;
       if (m.titleUnlocked) suf += " · [끈기왕] 칭호 해금";
+      if (m.legendUnlocked) suf += " · [전설의 꾸준함] 칭호 해금";
     }
     return suf;
   }
@@ -4970,7 +4997,7 @@
     let majHits = 0;
     votedCards.forEach(c => { const cnt = getCounts(c); const maj = cnt.yes >= cnt.no ? "yes" : "no"; if (votes[c.id] === maj) majHits++; });
     const majPct = votedCards.length ? Math.round((majHits / votedCards.length) * 100) : 0;
-    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, comments: cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear(), missionCleared: !!meta.missionCleared, streakTitleUnlocked: !!meta.streakTitleUnlocked };
+    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, comments: cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear(), missionCleared: !!meta.missionCleared, streakTitleUnlocked: !!meta.streakTitleUnlocked, legendStreakUnlocked: !!meta.legendStreakUnlocked };
     const unlocked = TITLE_DEFS.filter(t => t.check(base)).length;
     return { ...base, votedN: votedCards.length, yesN, noN, yesPct, topCat, topCatN, majPct, unlocked, titleTotal: TITLE_DEFS.length };
   }
@@ -5584,20 +5611,32 @@
     const pct = Math.round(((n - base) / 5) * 100);
     return { mode: "next", pct: Math.max(0, Math.min(100, pct)), cap: `${next}연속까지 ${next - n}` };
   }
+  // ===== r43: 피드 콤보 다음 마일스톤 보너스 미리보기 — 실제 지급 함수(streakPayRule)를 그대로 써서 표기와 지급 코인이 1원도 어긋나지 않게 =====
+  //  · 다음 5단위 마일스톤(next) · 실제 지급량(pay) · 구간 색(tier): 5 시안(t5) · 10 바이올렛(t10) · 15 앰버 골드(t15) · 20+ 3색/골드(t20)
+  //  · 되돌리기 등으로 그 마일스톤을 이미 받아 다음 차례가 무지급이면(next <= streakPaid) state "paid" · data-pay 0 · '수령됨' 표시
+  function feedNextMilestone(n, paidBefore) {
+    const next = (Math.floor(n / 5) + 1) * 5;
+    const paid = Math.max(0, Number(paidBefore) || 0);
+    const tier = next >= 20 ? "t20" : (next === 15 ? "t15" : (next === 10 ? "t10" : "t5"));
+    const already = next <= paid; // streakPayRule 의 milestone > paidBefore 조건과 동일
+    const pay = already ? 0 : streakPayRule(next, paid).pay; // 이번 연속에서 실제로 다음 차례에 지급될 코인
+    const tariff = streakPayRule(next, -1).pay; // 그 마일스톤의 정가(5·15·25… +1 코인 · 10·20·30… +2 코인) — 미리보기 문구용
+    return { next, pay, tariff, tier, paid: already, state: already ? "paid" : "next",
+      label: `${next}연속에서 +${tariff} 코인`, aria: `${next}연속 보너스 +${tariff} 코인${already ? " · 이미 수령함" : ""}` };
+  }
   function feedStreakHTML(bump = false) {
     const n = Math.max(0, combo || 0);
     const show = n >= 2;
     const tier = streakChipTier(n);
     const best = Math.max(meta.bestCombo || 0, n); // r39: 내 최고 콤보(meta.bestCombo · 되돌려도 줄지 않는 최대 기록)
     const isBest = show && n >= 3 && n === best; // r39: combo === meta.bestCombo && combo >= 3 → NEW BEST 배지
-    const next = (Math.floor(n / 5) + 1) * 5;
-    const nextPay = next % 10 === 0 ? 2 : 1;
+    const nm = feedNextMilestone(n, meta.streakPaid || 0); // r43: 다음 마일스톤 보너스 미리보기(실제 streakPayRule 과 같은 지급량·구간 색)
     const pg = feedComboProg(n, best); // r40: 콤보 미니 진행 바 비율·캡션
     return `<div class="feed-streak-row" id="feedStreakRow" data-streak="${n}" data-tier="${tier}"${show ? "" : " hidden"} data-best="${best}" data-newbest="${isBest ? "1" : "0"}">
       <div class="fs-top">
       <span class="feed-streak ${tier}${bump ? " bump" : ""}" id="feedStreakChip" aria-label="현재 ${n}연속 콤보 · 최고 ${best}연속">${ico("flame")}<span class="fs-n">${n}연속</span><span class="fs-best" id="feedStreakBest">최고 ${best}</span></span>
       <span class="fs-newbest" id="feedNewBest"${isBest ? "" : " hidden"}>${ico("sparkles")}<span>NEW BEST</span></span>
-      <span class="fs-next" id="feedStreakNext">${show ? `${next}연속에서 +${nextPay} 코인` : ""}</span>
+      <span class="fs-next ${nm.tier}${nm.paid ? " is-paid" : ""}" id="feedStreakNext" data-next="${nm.next}" data-pay="${nm.pay}" data-tone="${nm.tier}" data-state="${nm.state}" aria-label="${nm.aria}">${show ? nm.label : ""}</span>
       </div>
       <div class="fs-prog" id="feedStreakProg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pg.pct}" aria-label="콤보 진행 ${pg.pct}% · ${pg.cap}" data-mode="${pg.mode}" data-pct="${pg.pct}"><div class="fs-prog-track"><div class="fs-prog-fill" id="feedStreakProgFill" style="width:${pg.pct}%"></div></div><span class="fs-prog-cap" id="feedStreakProgCap">${pg.cap}</span></div>
     </div>`;
