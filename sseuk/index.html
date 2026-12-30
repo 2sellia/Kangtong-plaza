@@ -3916,6 +3916,45 @@
     .pv-stamp { transition: none; }
     .pv-stamp:active { transform: none; }
   }
+  /* ===== r55 [사용자 선택 #25396]: 로비 9방·주제·전체 핫방 카드 '2번 미세 리니어 틴트' — 내부 원형 블러/radial 그라데이션 제거 → 세로 리니어 틴트 + 얇은 1px 색 테두리 유지 + r53 터치 펄스(::after) 유지 ===== */
+  #view-lobby .room-card,
+  #view-lobby .topic-card,
+  #view-lobby .room-card.wide,
+  #view-lobby .topic-card.wide {
+    background: linear-gradient(180deg, #1b2033 0%, #10131e 100%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.38);
+  }
+  #view-lobby .room-card.wide { animation: none; }
+  #view-lobby .room-card.wide:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.42), 0 0 24px rgba(34, 211, 238, 0.40), 0 0 42px rgba(168, 85, 247, 0.26); }
+  #view-lobby .room-ico.room-ico-neon,
+  #view-lobby .room-card.wide .room-ico,
+  #view-lobby .topic-ico {
+    box-shadow: none;
+  }
+  #view-lobby .room-ico.room-ico-neon .ico,
+  #view-lobby .room-card.wide .room-ico .ico,
+  #view-lobby .topic-ico .ico {
+    filter: none;
+  }
+  /* r55 [스티어 #25419]: 칭호·나 탭 '내 기록 백업 · 복원' 카드 + 백업/복원 시트 (r47 다크 네이비 1px 헤어라인) */
+  .backup-card { background: #131622; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 13px 14px 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.30); display: flex; flex-direction: column; gap: 8px; }
+  .backup-head { display: flex; align-items: center; gap: 9px; }
+  .backup-ico { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #67e8f9; background: rgba(34, 211, 238, 0.10); border: 1px solid rgba(34, 211, 238, 0.30); }
+  .backup-ico .ico { width: 17px; height: 17px; }
+  .backup-title { font-size: 14px; font-weight: 900; letter-spacing: -0.02em; color: #f8fafc; }
+  .backup-desc { margin: 0; font-size: 11.5px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: #9aa5b8; word-break: keep-all; }
+  .backup-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .backup-acts .btn-main, .backup-acts .btn-sub { min-height: 44px; padding: 0 8px; border-radius: 12px; font-size: 12.5px; white-space: nowrap; }
+  .bk-help { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.45; color: #9aa5b8; word-break: keep-all; }
+  .bk-ta { min-height: 124px; resize: vertical; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.5; word-break: break-all; }
+  .bk-err { margin: 0; font-size: 11.5px; font-weight: 800; line-height: 1.4; color: #fda4af; }
+  .bk-err[hidden] { display: none; }
+  .backup-sheet .btn-main, .backup-sheet .btn-sub { width: 100%; }
+  @media (max-width: 350px) {
+    .backup-acts { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -4171,6 +4210,29 @@
     <button class="btn-main" id="flCopy" type="button"><span class="ic" data-ico="copy"></span>링크 복사하기</button>
     <button class="btn-sub fl-next" id="flNextBtn" type="button" hidden>모달 닫고 다음 질문 →</button>
     <button class="btn-sub" id="flCloseBtn" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- r55: 내 기록 복원 시트 (SSEUK1: 코드 붙여넣기) -->
+<div class="backdrop" id="backupRestoreModal">
+  <div class="sheet backup-sheet">
+    <div class="grab"></div>
+    <div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="replay"></span>내 기록 복원</h2><button class="icon-btn" id="closeBackupRestore" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <p class="bk-help">백업 코드를 붙여넣고 복원하기를 누르면 이 기기의 슥틱 기록이 그대로 되살아나요.</p>
+    <textarea class="ta bk-ta" id="bkCodeInput" placeholder="SSEUK1:..." aria-label="백업 코드 붙여넣기" spellcheck="false" autocomplete="off"></textarea>
+    <p class="bk-err" id="bkRestoreMsg" role="alert" hidden></p>
+    <button class="btn-main" id="bkRestoreSubmit" type="button">복원하기</button>
+    <button class="btn-sub" id="bkRestoreCancel" type="button">닫기</button>
+  </div>
+</div>
+<!-- r55: 백업 코드 복사 실패 시 자동 선택 텍스트 영역 폴백 -->
+<div class="backdrop" id="backupCodeModal">
+  <div class="sheet backup-sheet">
+    <div class="grab"></div>
+    <div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="copy"></span>백업 코드</h2><button class="icon-btn" id="closeBackupCode" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <p class="bk-help">클립보드 복사가 막혀 있어요 · 아래 코드를 길게 눌러 전체 선택 후 복사해 주세요.</p>
+    <textarea class="ta bk-ta" id="bkCodeOut" readonly aria-label="백업 코드" spellcheck="false"></textarea>
+    <button class="btn-sub" id="bkCodeCloseBtn" type="button">닫기</button>
   </div>
 </div>
 
@@ -8103,7 +8165,17 @@
       <div class="hot-chips title-filters" role="tablist" aria-label="칭호 필터">
         ${TFILTERS.map(f => `<button class="hchip ${titleFilter === f.id ? "on" : ""}" data-tfilter="${f.id}" type="button" role="tab" aria-selected="${titleFilter === f.id}">${f.label} <b>${f.n}</b></button>`).join("")}
       </div>
-      <div class="title-grid" id="titleGrid">${shownTitles.length ? shownTitles.map(({ t, ok }) => { const eq = meta.myTitle === t.name; return `<button class="tbadge ${ok ? "unlocked" : ""} ${eq ? "eq" : ""}" ${ok ? `data-t="${t.name}"` : "disabled"} data-title-state="${ok ? "unlocked" : "locked"}" type="button" style="opacity:${ok ? 1 : 0.6}"><div class="tb-n">${ico(t.icon)}<span>${t.name}</span>${eq ? `<span class="tb-eq">${ico("check")}</span>` : ""}</div><div class="tb-c">${t.cond}</div></button>`; }).join("") : `<div class="hot-empty" style="grid-column:1/-1;">${titleFilter === "unlocked" ? "아직 해금한 칭호가 없어요 · 방에서 한 장 넘겨 보세요" : "미해금 칭호가 없어요 · 모든 칭호를 해금했어요"}</div>`}</div>`;
+      <div class="title-grid" id="titleGrid">${shownTitles.length ? shownTitles.map(({ t, ok }) => { const eq = meta.myTitle === t.name; return `<button class="tbadge ${ok ? "unlocked" : ""} ${eq ? "eq" : ""}" ${ok ? `data-t="${t.name}"` : "disabled"} data-title-state="${ok ? "unlocked" : "locked"}" type="button" style="opacity:${ok ? 1 : 0.6}"><div class="tb-n">${ico(t.icon)}<span>${t.name}</span>${eq ? `<span class="tb-eq">${ico("check")}</span>` : ""}</div><div class="tb-c">${t.cond}</div></button>`; }).join("") : `<div class="hot-empty" style="grid-column:1/-1;">${titleFilter === "unlocked" ? "아직 해금한 칭호가 없어요 · 방에서 한 장 넘겨 보세요" : "미해금 칭호가 없어요 · 모든 칭호를 해금했어요"}</div>`}</div>
+      <div class="backup-card" id="backupCard" aria-label="내 기록 백업 · 복원">
+        <div class="backup-head"><span class="backup-ico" aria-hidden="true">${ico("replay")}</span><div class="backup-title">내 기록 백업 · 복원</div></div>
+        <p class="backup-desc">폰을 바꾸거나 브라우저 초기화 전에 코드를 복사해 두면 그대로 복원돼요</p>
+        <div class="backup-acts">
+          <button class="btn-main" id="bkCopyBtn" type="button">${ico("copy")}백업 코드 복사</button>
+          <button class="btn-sub" id="bkRestoreBtn" type="button">${ico("replay")}코드로 복원</button>
+        </div>
+      </div>`;
+    const bkCopyBtn = document.getElementById("bkCopyBtn"); if (bkCopyBtn) bkCopyBtn.onclick = copyBackupCode;
+    const bkRestoreBtn = document.getElementById("bkRestoreBtn"); if (bkRestoreBtn) bkRestoreBtn.onclick = openBackupRestoreModal;
     el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); });
     el.querySelectorAll("[data-tfilter]").forEach(b => b.onclick = () => { titleFilter = b.dataset.tfilter; renderMe(); });
     el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { meta.myTitle = b.dataset.t; sv(LS_M, meta); renderMe(); toast(`[${meta.myTitle}] 장착`); });
@@ -9159,7 +9231,7 @@
   };
   function closeOpenOverlay() {
     let closed = false;
-    ["shareModal", "cmModal", "postModal", "policyModal", "finalModal", "notiModal", "friendLinkModal"].forEach(id => {
+    ["shareModal", "cmModal", "postModal", "policyModal", "finalModal", "notiModal", "friendLinkModal", "backupRestoreModal", "backupCodeModal"].forEach(id => {
       const m = document.getElementById(id);
       if (m && m.classList.contains("on")) { m.classList.remove("on"); closed = true; }
     });
@@ -9250,6 +9322,7 @@
       winner: (it && (it.winner === "yes" || it.winner === "no")) ? it.winner : null,
       split: Object.keys(sp).length === 4 ? sp : null,
       comment_count: srvNum(it && it.comment_count, 0), mine: !!(it && it.mine),
+      my_vote: (it && (it.my_vote === "yes" || it.my_vote === "no")) ? it.my_vote : null,
       comments: [], boosted: false, resolved: null, img: null, ago: "방금"
     };
   }
@@ -9321,7 +9394,10 @@
       if (r && r.server_time) this.skewMs = Date.parse(r.server_time) - Date.now();
       this.lastFeedAt = Date.now();
       let changed = false;
-      this.feed.forEach(c => { if (c.my_vote && votes[c.id] !== c.my_vote) { votes[c.id] = c.my_vote; changed = true; } });
+      this.feed.forEach(c => {
+        const mv = (c.my_vote === "yes" || c.my_vote === "no") ? c.my_vote : null;
+        if (mv && votes[c.id] !== mv) votes[c.id] = mv, changed = true;
+      });
       if (changed) sv(LS_V, votes);
       _cardsCache = null;
       return this.feed;
@@ -9733,6 +9809,125 @@
     document.getElementById("frSkip2").onclick = () => leaveFriend();
   }
 
+  // ---- r55 [스티어 #25419]: 내 기록 백업 / 복원 코드 (SSEUK1: · 기존 sseuk3_* 9종만 · 새 localStorage 키 0) ----
+  const BK_KEYS = [LS_V, LS_P, LS_C, LS_M, LS_H, LS_S, LS_CONSENT, LS_HIDE, LS_BLOCK];
+  const BK_PREFIX = "SSEUK1:";
+  const BK_BAD = "올바른 SSEUK1: 백업 코드가 아니에요";
+  function bkShapeOk(k, v) {
+    if (k === LS_P || k === LS_H || k === LS_HIDE || k === LS_BLOCK) return Array.isArray(v);
+    return !!v && typeof v === "object" && !Array.isArray(v);
+  }
+  function buildBackupCode() {
+    const data = {};
+    BK_KEYS.forEach(k => { try { const raw = localStorage.getItem(k); if (raw !== null) data[k] = raw; } catch (_) {} });
+    if (!Object.keys(data).length) return "";
+    try {
+      const payload = { v: 1, ts: Date.now(), app: "sseuktik", data };
+      const bytes = new TextEncoder().encode(JSON.stringify(payload));
+      let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return BK_PREFIX + btoa(bin);
+    } catch (_) { return ""; }
+  }
+  function parseBackupCode(raw) {
+    try {
+      const code = String(raw == null ? "" : raw).trim();
+      if (!code || code.length > 800000 || code.indexOf(BK_PREFIX) !== 0) return null;
+      const b64 = code.slice(BK_PREFIX.length).replace(/\s+/g, "");
+      if (!b64 || b64.length % 4 === 1 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) return null;
+      const bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const d = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+      if (!d || d.v !== 1 || d.app !== "sseuktik" || !d.data || typeof d.data !== "object" || Array.isArray(d.data)) return null;
+      const keys = Object.keys(d.data);
+      if (!keys.length) return null;
+      for (const k of keys) {
+        if (BK_KEYS.indexOf(k) < 0) return null;
+        if (typeof d.data[k] !== "string" || d.data[k].length > 400000) return null;
+        const parsed = JSON.parse(d.data[k]);
+        if (!bkShapeOk(k, parsed)) return null;
+      }
+      return d;
+    } catch (_) { return null; }
+  }
+  function bkSetMsg(msg) {
+    const el = document.getElementById("bkRestoreMsg");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.hidden = !msg;
+  }
+  function bkReloadState() {
+    votes = ld(LS_V, {}); if (!votes || typeof votes !== "object" || Array.isArray(votes)) votes = {};
+    userPosts = ld(LS_P, []); if (!Array.isArray(userPosts)) userPosts = [];
+    userCms = ld(LS_C, {}); if (!userCms || typeof userCms !== "object" || Array.isArray(userCms)) userCms = {};
+    consent = ld(LS_CONSENT, null);
+    hiddenIds = ld(LS_HIDE, null); if (!Array.isArray(hiddenIds)) hiddenIds = ld(LS_H, []); if (!Array.isArray(hiddenIds)) hiddenIds = [];
+    blockedAuthors = ld(LS_BLOCK, []); if (!Array.isArray(blockedAuthors)) blockedAuthors = [];
+    const dm = { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, sfxVol: 1, bestCombo: 0, comboBonus: 0, allClearClaimed: false, feedTopic: "전체", feedSort: "default", streak: 0 };
+    const gm = ld(LS_M, {}); meta = Object.assign({}, dm, (gm && typeof gm === "object" && !Array.isArray(gm)) ? gm : {});
+    if (typeof meta.sfxVol !== "number" || !isFinite(meta.sfxVol)) meta.sfxVol = 1;
+    meta.sfxVol = Math.max(0, Math.min(1, meta.sfxVol));
+    if (typeof meta.streak !== "number" || !isFinite(meta.streak) || meta.streak < 0) meta.streak = 0;
+    if (CATS.indexOf(meta.feedTopic) < 0) meta.feedTopic = "전체";
+    if (["default", "popular", "close"].indexOf(meta.feedSort) < 0) meta.feedSort = "default";
+    const ds = { skins: ["default"], eqSkin: "default", avatars: ["smile"], eqAvatar: "smile", frames: ["default"], eqFrame: "default", stamps: ["rect"], eqStamp: "rect" };
+    const gs = ld(LS_S, {}); shop = Object.assign({}, ds, (gs && typeof gs === "object" && !Array.isArray(gs)) ? gs : {});
+    ["skins", "avatars", "frames", "stamps"].forEach(k => { if (!Array.isArray(shop[k]) || !shop[k].length) shop[k] = ds[k].slice(); });
+    combo = meta.streak || 0; bestCombo = 0; history = []; lastResult = null; currentCardId = null;
+    passedOrder = []; holdMode = false; roomBestBonus = 0; hotTopic = meta.feedTopic; hotSort = meta.feedSort; titleFilter = "all";
+    _cardsCache = null;
+  }
+  function restoreBackupCode(raw) {
+    const d = parseBackupCode(raw);
+    if (!d) { bkSetMsg(BK_BAD); toast(BK_BAD); return false; }
+    const prev = {}; BK_KEYS.forEach(k => { try { prev[k] = localStorage.getItem(k); } catch (_) {} });
+    try {
+      BK_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+      Object.keys(d.data).forEach(k => localStorage.setItem(k, d.data[k]));
+    } catch (_) {
+      BK_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (__) {} });
+      BK_KEYS.forEach(k => { if (prev[k] !== null && prev[k] !== undefined) { try { localStorage.setItem(k, prev[k]); } catch (__) {} } });
+      bkSetMsg(BK_BAD); toast(BK_BAD); return false;
+    }
+    bkReloadState();
+    updateHeader();
+    document.getElementById("backupRestoreModal").classList.remove("on");
+    showTab("me");
+    try { renderNotiBadge(); } catch (_) {}
+    toast("내 기록을 복원했어요!");
+    return true;
+  }
+  function openBackupRestoreModal() {
+    const inp = document.getElementById("bkCodeInput"); if (inp) inp.value = "";
+    bkSetMsg("");
+    const m = document.getElementById("backupRestoreModal"); if (m) m.classList.add("on");
+    setTimeout(() => { try { const i = document.getElementById("bkCodeInput"); if (i) i.focus(); } catch (_) {} }, 60);
+  }
+  function closeBackupRestoreModal() { const m = document.getElementById("backupRestoreModal"); if (m) m.classList.remove("on"); }
+  function showBackupCodeFallback(code) {
+    const ta = document.getElementById("bkCodeOut"); if (ta) ta.value = code;
+    const m = document.getElementById("backupCodeModal"); if (m) m.classList.add("on");
+    setTimeout(() => { try { const t = document.getElementById("bkCodeOut"); if (t) { t.focus(); t.select(); t.setSelectionRange(0, t.value.length); } } catch (_) {} }, 60);
+  }
+  function bkLegacyCopy(txt) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+      const ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch (_) { return false; }
+  }
+  function copyBackupCode() {
+    const code = buildBackupCode();
+    if (!code) { toast("저장된 기록이 없어요 · 먼저 한 장 넘겨 보세요"); return; }
+    const done = () => toast("백업 코드를 복사했어요 · 메모장에 저장해 두세요");
+    const fallback = () => showBackupCodeFallback(code);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(() => { if (bkLegacyCopy(code)) done(); else fallback(); });
+      return;
+    }
+    if (bkLegacyCopy(code)) done(); else fallback();
+  }
+
   // ---- E3: 알림 센터(종 아이콘) + 코인 부스트 ----
   const Noti = { read: [], seen: {} };
   function notiLoad() {
@@ -9806,6 +10001,14 @@
     const flb = document.getElementById("flCloseBtn"); if (flb) flb.onclick = () => document.getElementById("friendLinkModal").classList.remove("on");
     const flx = document.getElementById("closeFriendLink"); if (flx) flx.onclick = () => document.getElementById("friendLinkModal").classList.remove("on");
     const flm = document.getElementById("friendLinkModal"); if (flm) flm.addEventListener("click", e => { if (e.target === flm) flm.classList.remove("on"); });
+    // r55: 내 기록 백업/복원 모달 바인딩
+    const bcrX = document.getElementById("closeBackupRestore"); if (bcrX) bcrX.onclick = closeBackupRestoreModal;
+    const bcrC = document.getElementById("bkRestoreCancel"); if (bcrC) bcrC.onclick = closeBackupRestoreModal;
+    const bcrS = document.getElementById("bkRestoreSubmit"); if (bcrS) bcrS.onclick = () => restoreBackupCode(document.getElementById("bkCodeInput").value);
+    const bcrM = document.getElementById("backupRestoreModal"); if (bcrM) bcrM.addEventListener("click", e => { if (e.target === bcrM) closeBackupRestoreModal(); });
+    const bccX = document.getElementById("closeBackupCode"); if (bccX) bccX.onclick = () => document.getElementById("backupCodeModal").classList.remove("on");
+    const bccC = document.getElementById("bkCodeCloseBtn"); if (bccC) bccC.onclick = () => document.getElementById("backupCodeModal").classList.remove("on");
+    const bccM = document.getElementById("backupCodeModal"); if (bccM) bccM.addEventListener("click", e => { if (e.target === bccM) bccM.classList.remove("on"); });
     // r53: '모달 닫고 다음 질문 →' — 친구 링크 모달을 닫고 결과 카드의 다음 질문 버튼과 같은 동선으로 이어 간다
     const flnBtn = document.getElementById("flNextBtn");
     if (flnBtn) flnBtn.onclick = () => {
