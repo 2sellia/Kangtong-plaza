@@ -4269,6 +4269,9 @@
   .skin-mythic_sakura { --hq-img: url("skins/mythic_01.webp"); --hq-a: 240,170,196; --hq-s: 0.44; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
   .skin-mythic_swan { --hq-img: url("skins/mythic_02.webp"); --hq-a: 236,204,136; --hq-s: 0.44; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
   .skin-mythic_nebula { --hq-img: url("skins/mythic_03.webp"); --hq-a: 150,150,255; --hq-s: 0.46; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
+  .skin-mythic_fleur { --hq-img: url("skins/mythic_04_sapphire.webp"); --hq-a: 126,164,235; --hq-s: 0.44; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
+  .skin-mythic_griffin { --hq-img: url("skins/mythic_05_griffin.webp"); --hq-a: 232,196,120; --hq-s: 0.44; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
+  .skin-mythic_burgundy { --hq-img: url("skins/mythic_06_burgundy.webp"); --hq-a: 214,122,128; --hq-s: 0.44; --hq-s2: 0.32; --hq-p0: 0.92; --hq-p1: 0.76; --hq-p2: 0.42; }
 
   /* 신화 카드스킨 — 움직이는 영상 루프(포스터 WebP 위). prefers-reduced-motion 이면 영상 숨김 → 포스터 정지 */
   .skin-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; z-index: 0; border-radius: inherit; }
@@ -4348,6 +4351,8 @@
     .sitem-myth, .sitem-myth::after, .avatar[class*="av-mythic_av_"], .avatar[class*="av-mythic_av_"]::before, .avatar[class*="frame-mythic_"]::after { animation: none !important; }
     .avatar[class*="frame-mythic_"]::after { transform: translate(-50%,-50%) rotate(0deg) !important; }
   }
+  /* ===== r60: 귀족 문장 신화 카드스킨 3종 · 상점 아이템 제목 한글 어절 유지 ===== */
+  .sitem .sname { word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -5535,7 +5540,11 @@
     // r59 신화(MYTHIC) 카드스킨 3종 — 움직이는 영상 루프(skins/mythic_0N.mp4) + 포스터 WebP(skins/mythic_0N.webp) 폴백. 에픽·시그니처와 겹침 0
     { id: "mythic_sakura", name: "밤 벚꽃 & 샴페인 골드", price: 220, mythic: true, accent: "240,170,196", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_01.mp4", poster: "mythic_01.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(240,170,196,0.30) 0%, rgba(240,170,196,0.08) 48%, #08070b 100%)", bd: "rgba(240,170,196,0.62)", sw: "0 0 18px rgba(240,170,196,0.28), inset 0 0 14px rgba(240,170,196,0.12)" },
     { id: "mythic_swan", name: "블랙스완 깃털 & 골드", price: 240, mythic: true, accent: "236,204,136", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_02.mp4", poster: "mythic_02.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(236,204,136,0.30) 0%, rgba(236,204,136,0.08) 48%, #08070b 100%)", bd: "rgba(236,204,136,0.62)", sw: "0 0 18px rgba(236,204,136,0.28), inset 0 0 14px rgba(236,204,136,0.12)" },
-    { id: "mythic_nebula", name: "갤럭시 성운 & 별똥별", price: 260, mythic: true, accent: "150,150,255", scrim: 0.46, lbl: "MYTHIC", vid: "mythic_03.mp4", poster: "mythic_03.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(150,150,255,0.30) 0%, rgba(150,150,255,0.08) 48%, #08070b 100%)", bd: "rgba(150,150,255,0.62)", sw: "0 0 18px rgba(150,150,255,0.28), inset 0 0 14px rgba(150,150,255,0.12)" }
+    { id: "mythic_nebula", name: "갤럭시 성운 & 별똥별", price: 260, mythic: true, accent: "150,150,255", scrim: 0.46, lbl: "MYTHIC", vid: "mythic_03.mp4", poster: "mythic_03.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(150,150,255,0.30) 0%, rgba(150,150,255,0.08) 48%, #08070b 100%)", bd: "rgba(150,150,255,0.62)", sw: "0 0 18px rgba(150,150,255,0.28), inset 0 0 14px rgba(150,150,255,0.12)" },
+    // r60 신화(MYTHIC) 귀족 문장 카드스킨 3종 — 움직이는 영상 루프(skins/mythic_04~06.mp4) + 포스터 WebP(skins/mythic_04~06.webp) 폴백. 기존 카드스킨과 ID 겹침 0
+    { id: "mythic_fleur", name: "로열 플뢰르드리스 & 사파이어", price: 250, mythic: true, accent: "126,164,235", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_04_sapphire.mp4", poster: "mythic_04_sapphire.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(126,164,235,0.30) 0%, rgba(126,164,235,0.08) 48%, #08070b 100%)", bd: "rgba(126,164,235,0.62)", sw: "0 0 18px rgba(126,164,235,0.28), inset 0 0 14px rgba(126,164,235,0.12)" },
+    { id: "mythic_griffin", name: "그랜드 그리핀 크레스트 골드", price: 280, mythic: true, accent: "232,196,120", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_05_griffin.mp4", poster: "mythic_05_griffin.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(232,196,120,0.30) 0%, rgba(232,196,120,0.08) 48%, #08070b 100%)", bd: "rgba(232,196,120,0.62)", sw: "0 0 18px rgba(232,196,120,0.28), inset 0 0 14px rgba(232,196,120,0.12)" },
+    { id: "mythic_burgundy", name: "임페리얼 버건디 왁스 & 로즈골드", price: 260, mythic: true, accent: "214,122,128", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_06_burgundy.mp4", poster: "mythic_06_burgundy.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(214,122,128,0.30) 0%, rgba(214,122,128,0.08) 48%, #08070b 100%)", bd: "rgba(214,122,128,0.62)", sw: "0 0 18px rgba(214,122,128,0.28), inset 0 0 14px rgba(214,122,128,0.12)" }
   ];
   const SHOP_AVATARS = AVATAR_KEYS.map(id => ({ id, name: AVATAR_DEFS[id].name, price: AVATAR_DEFS[id].price })).concat([
     // r59 시그니처 HQ 캐릭터 6종 (skins/av_hq_0N.webp · 100~120 코인)
@@ -5642,7 +5651,10 @@
     hq_10: { top: "#302a22", mid: "#201d1a", c1: "rgb(236,204,136)", c2: "rgb(146,126,84)", c3: "rgb(243,223,181)", g1: "rgba(236,204,136,0.65)", g2: "rgba(146,126,84,0.55)", g3: "rgba(243,223,181,0.46)", inn: "rgba(243,223,181,0.42)" },
     mythic_sakura: { top: "#2a1c26", mid: "#1b1320", c1: "rgb(240,170,196)", c2: "rgb(149,105,122)", c3: "rgb(246,202,221)", g1: "rgba(240,170,196,0.65)", g2: "rgba(149,105,122,0.55)", g3: "rgba(246,202,221,0.46)", inn: "rgba(246,202,221,0.42)" },
     mythic_swan: { top: "#302a22", mid: "#201d1a", c1: "rgb(236,204,136)", c2: "rgb(146,126,84)", c3: "rgb(243,223,181)", g1: "rgba(236,204,136,0.65)", g2: "rgba(146,126,84,0.55)", g3: "rgba(243,223,181,0.46)", inn: "rgba(243,223,181,0.42)" },
-    mythic_nebula: { top: "#1e2138", mid: "#151627", c1: "rgb(150,150,255)", c2: "rgb(93,93,158)", c3: "rgb(190,190,255)", g1: "rgba(150,150,255,0.65)", g2: "rgba(93,93,158,0.55)", g3: "rgba(190,190,255,0.46)", inn: "rgba(190,190,255,0.42)" }
+    mythic_nebula: { top: "#1e2138", mid: "#151627", c1: "rgb(150,150,255)", c2: "rgb(93,93,158)", c3: "rgb(190,190,255)", g1: "rgba(150,150,255,0.65)", g2: "rgba(93,93,158,0.55)", g3: "rgba(190,190,255,0.46)", inn: "rgba(190,190,255,0.42)" },
+    mythic_fleur: { top: "#1a2238", mid: "#121829", c1: "rgb(126,164,235)", c2: "rgb(78,102,148)", c3: "rgb(176,202,246)", g1: "rgba(126,164,235,0.65)", g2: "rgba(78,102,148,0.55)", g3: "rgba(176,202,246,0.46)", inn: "rgba(176,202,246,0.42)" },
+    mythic_griffin: { top: "#302a22", mid: "#201d1a", c1: "rgb(232,196,120)", c2: "rgb(144,122,75)", c3: "rgb(242,221,176)", g1: "rgba(232,196,120,0.65)", g2: "rgba(144,122,75,0.55)", g3: "rgba(242,221,176,0.46)", inn: "rgba(242,221,176,0.42)" },
+    mythic_burgundy: { top: "#2e1a1d", mid: "#1f1316", c1: "rgb(214,122,128)", c2: "rgb(132,73,80)", c3: "rgb(235,178,182)", g1: "rgba(214,122,128,0.65)", g2: "rgba(132,73,80,0.55)", g3: "rgba(235,178,182,0.46)", inn: "rgba(235,178,182,0.42)" }
   };
   // r36: 720 도장 아바타 링 — 테두리 16종 링 색(FRAME_RING) + 2차 링(FRAME_RING2)
   const FRAME_RING = { gold: "#fbbf24", mint: "#34d399", fire: "#fb923c", prism: "#a78bfa", stardust: "#38bdf8", cyan: "#22d3ee", violet: "#a78bfa", rose: "#fb7185", laser: "#34d399", duo: "#22d3ee", aurora: "#a78bfa", chrome: "#e2e8f0", geo: "#c4b5fd", amber: "#fbbf24", carbon: "#94a3b8", plasma: "#f472b6", jade: "#34d399", cobalt: "#38bdf8", nova: "#fb923c", lunar: "#cbd5e1", solar: "#fbbf24", frost: "#bae6fd", obsidian: "#64748b", neon: "#22d3ee", eclipse: "#fde68a" };
@@ -8649,7 +8661,7 @@
   let shopCat = "skins"; // r58: 꾸미기 카테고리 탭 (기본 진입 = 카드스킨 · 주제별 선반으로 끊기)
   let shopNewKept = new Set(); // r48: NEW 필터에서 방금 구매한 신상(보유 전환 직후 이번 목록에만 유지 · 재필터 시 제외 · 새 저장 키 0)
   const SHOP_NEW = {
-    skins: ["plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial", "mythic_sakura", "mythic_swan", "mythic_nebula"], // r59: 신화 3 추가
+    skins: ["plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"], // r59: 신화 3 + r60: 귀족 문장 신화 3 추가
     avatars: ["comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "valkyrie", "titan", "eclipse", "av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06", "mythic_av_01", "mythic_av_02", "mythic_av_03"],
     frames: ["plasma", "jade", "cobalt", "nova", "lunar", "solar", "frost", "obsidian", "neon", "eclipse", "fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03"],
     stamps: ["star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "sun", "anchor", "apex", "st_hq_01", "st_hq_02", "st_hq_03", "st_hq_04", "st_hq_05", "st_hq_06", "mythic_st_01", "mythic_st_02", "mythic_st_03"]
@@ -8662,7 +8674,7 @@
   // r59: 꾸미기 상점 4단계 등급 선반 — 모든 카테고리 [신화 → 시그니처 → 에픽 → 기본] 순 · 아이템 중복 0 · 모든 기존 아이템 보존
   const SHOP_SHELF_DEFS = {
     skins: [
-      { key: "mythic", name: "신화 · 움직이는 전용", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_sakura", "mythic_swan", "mythic_nebula"] },
+      { key: "mythic", name: "신화 · 움직이는 전용", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", id: "shopHqBand", ids: ["hq_rose", "hq_champagne", "hq_01", "hq_02", "hq_03", "hq_04", "hq_05", "hq_06", "hq_07", "hq_08", "hq_09", "hq_10"] },
       { key: "epic", name: "에픽 · 홀로", ico: "sparkles", tier: "epic", ids: ["indigo", "amber", "jade", "frost", "carbon", "moon", "cobalt", "plasma", "galaxy", "velvet", "solar", "chrome", "celestial", "prism"] },
       { key: "basic", name: "기본 · 클래식", ico: "palette", tier: "basic", id: "shopRegSkins", ids: ["default", "gold", "holo", "mint", "nordic", "rosegold", "royal", "pulse", "cyan", "violet", "crimson", "emerald", "arctic", "sakura"] }
@@ -8806,7 +8818,7 @@
         </article>
         <button class="pv-stamp" id="shopPvStamp" type="button" aria-label="지금 장착한 조합으로 결과 도장 크게 보기"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span><span class="pv-tap-hint">탭해서 크게 보기 ${ico("arrow-right")}</span></div></button>
       </div>
-      <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>146종</b> — 카드스킨 <b>43종</b>(<b>신화 3종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>35종</b> · 테두리 <b>35종</b> · 도장 <b>33종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
+      <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>149종</b> — 카드스킨 <b>46종</b>(<b>신화 6종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>35종</b> · 테두리 <b>35종</b> · 도장 <b>33종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
     skinVidsSoon(); // r59: 신화 영상은 화면 안 타일·미리보기만 재생
     el.querySelectorAll("[data-shop-jump]").forEach(b => b.onclick = () => jumpShopTo(b.dataset.shopJump)); // r58: 카테고리 탭 — 한 주제만 표시
