@@ -3255,6 +3255,34 @@
   .daily-mini .daily-streak .ico { width: 9px; height: 9px; color: #fdba74; filter: drop-shadow(0 0 3px rgba(251, 146, 60, 0.90)); }
   .daily-mini .daily-streak .ds-n { color: #fde68a; font-weight: 900; }
   .daily-mini.done .daily-streak { background: rgba(251, 146, 60, 0.18); border-color: rgba(251, 191, 36, 0.66); box-shadow: 0 0 14px rgba(251, 191, 36, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+  /* ===== r41: (1) 연속 3·7일 미션 마일스톤 + 끈기왕 칭호 (2) 피드 진행 바 마일스톤 펄스 · 덱 결과 NEW BEST 배지/스파크 ===== */
+  .feed-streak-row .fs-prog.is-milestone { animation: fsProgPulse 0.65s ease-out; }
+  .feed-streak-row .fs-prog.is-milestone .fs-prog-fill { box-shadow: 0 0 12px rgba(253, 230, 138, 0.95), 0 0 22px rgba(34, 211, 238, 0.62), 0 0 32px rgba(167, 139, 250, 0.44); }
+  @keyframes fsProgPulse {
+    0% { filter: brightness(1); }
+    32% { filter: brightness(1.75); }
+    100% { filter: brightness(1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .feed-streak-row .fs-prog.is-milestone { animation: none !important; } }
+  .rp-badges { position: relative; }
+  .rp-badge.newbest {
+    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.20), rgba(167, 139, 250, 0.24) 55%, rgba(253, 230, 138, 0.22));
+    color: #fef9c3; border: 1px solid rgba(253, 230, 138, 0.72); font-weight: 900;
+    box-shadow: 0 0 14px rgba(253, 230, 138, 0.40), 0 0 24px rgba(34, 211, 238, 0.24);
+  }
+  .rp-badge.newbest .ic { width: 12px; height: 12px; }
+  .rp-badge.newbest .ico { width: 12px; height: 12px; color: #fde68a; }
+  .rp-badge.newbest.pop { animation: bonusPop 0.42s cubic-bezier(.2, 1.5, .3, 1); }
+  .rp-nbfx { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: visible; }
+  .rp-nbspk { position: absolute; left: var(--fx); top: var(--fy); width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c), 0 0 12px var(--c); opacity: 0; animation: rpNbSparkFly 0.62s cubic-bezier(.16, .84, .3, 1) var(--dl, 0ms) forwards; }
+  @keyframes rpNbSparkFly {
+    0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+    18% { opacity: 1; }
+    62% { opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rp-badge.newbest.pop { animation: none !important; } .rp-nbfx { display: none !important; } .rp-nbspk { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -3323,6 +3351,7 @@
         <div class="rp-badges">
           <span class="rp-badge win" id="rpBadge">다수파 적중</span>
           <span class="rp-badge coin">+1 쓱코인</span>
+          <span class="rp-badge newbest" id="rpNewBestBadge" style="display:none;"><span class="ic" data-ico="sparkles"></span><span>NEW BEST</span></span>
           <span class="rp-badge combobonus" id="rpComboBadge" style="display:none;">+1 콤보 보너스</span>
           <span class="rp-badge dailywon" id="rpDailyBadge" style="display:none;">오늘의 5문제 완주 +5코인</span>
           <span class="rp-badge allclearwon" id="rpAllClearBadge" style="display:none;">4방 올클리어 +5코인</span>
@@ -4118,7 +4147,8 @@
     { id: "topic_master", name: "토픽 마스터", icon: "grid", cond: "5개 주제 전부 완주", check: s => s.catAll },
     { id: "best_advisor", name: "베스트 조언가", icon: "award", cond: "댓글 5회 작성", check: s => s.comments >= 5 },
     { id: "full_collector", name: "풀세트 컬렉터", icon: "bag", cond: "꾸미기 아이템 10개 보유", check: s => s.owned >= 10 },
-    { id: "mission_clearer", name: "미션 클리어러", icon: "target", cond: "오늘의 10문제 올클리어 달성", check: s => s.missionCleared }
+    { id: "mission_clearer", name: "미션 클리어러", icon: "target", cond: "오늘의 10문제 올클리어 달성", check: s => s.missionCleared },
+    { id: "streak_keeper", name: "끈기왕", icon: "flame", cond: "연속 3일 미션 올클리어 달성", check: s => s.streakTitleUnlocked }
   ];
 
   const SEED_CARDS = [
@@ -4289,6 +4319,15 @@
   if (typeof meta.missionStreak !== "number" || !isFinite(meta.missionStreak) || meta.missionStreak < 0) meta.missionStreak = 0; // r40: 오늘의 10문제 연속 올클리어 일수 (기존 sseuk3_meta 안 · 새 키 0)
   meta.missionStreak = Math.floor(meta.missionStreak);
   if (typeof meta.missionLastDate !== "string") meta.missionLastDate = ""; // r40: 마지막 10/10 올클리어 날짜 키(YYYY-MM-DD) — 기존 sseuk3_meta 안(새 키 0)
+  if (typeof meta.missionReward3 !== "boolean") meta.missionReward3 = false; // r41: 연속 3일 미션 올클리어 +2 코인 지급 여부 (기존 sseuk3_meta 안 · 새 키 0 · 자정 리셋에서도 false 로 되돌리지 않음)
+  if (typeof meta.missionReward7 !== "boolean") meta.missionReward7 = false; // r41: 연속 7일 미션 올클리어 +5 코인 지급 여부 (기존 sseuk3_meta 안 · 새 키 0)
+  if (typeof meta.streakTitleUnlocked !== "boolean") meta.streakTitleUnlocked = false; // r41: 끈기왕 칭호 해금 기억 (연속 3일 올클리어 · 영구 유지 · 기존 sseuk3_meta 안)
+  if (meta.missionStreak >= 3 && (!meta.streakTitleUnlocked || !meta.missionReward3 || (meta.missionStreak >= 7 && !meta.missionReward7))) { // r41: 이미 연속 3일(7일) 이상 달성한 레거시 데이터 — 칭호만 소급 인정(코인 소급 지급 없음)
+    meta.streakTitleUnlocked = true;
+    meta.missionReward3 = true;
+    if (meta.missionStreak >= 7) meta.missionReward7 = true;
+    sv(LS_M, meta);
+  }
   // ===== r38: 오늘의 미션 2단계 — 오늘의 5문제(+5) → 오늘의 10문제(+3) · 날짜가 바뀌면 같은 meta 안에서 자동 리셋 =====
   const DAILY_STAGE1 = 5, DAILY_STAGE1_PAY = 5;   // 오늘의 5문제: +5 코인
   const DAILY_STAGE2 = 10, DAILY_STAGE2_PAY = 3;  // 오늘의 10문제: 2차 +3 코인
@@ -4317,16 +4356,34 @@
     }
     return false;
   }
-  // ===== r40: 오늘의 10문제 연속 올클리어 스트릭 — 10/10 달성 순간 1회만 호출(undoQuickVote 는 건드리지 않음 · 기존 sseuk3_meta 안) =====
+  let lastMissionMilestone = null; // r41: 방금 updateMissionStreak() 가 지급한 마일스톤 결과(토스트 접미용 · 저장 안 함)
+  // ===== r40/r41: 오늘의 10문제 연속 올클리어 스트릭 — 10/10 달성 순간 1회만 호출(undoQuickVote 는 건드리지 않음 · 기존 sseuk3_meta 안) =====
+  // r41: 연속 3일 첫 달성 +2 코인 + [끈기왕] 칭호 해금 · 연속 7일 첫 달성 +5 코인 (missionReward3/7 로 1회만 · 자정 리셋과 무관하게 유지)
   function updateMissionStreak() {
     const today = dailyDateKey(), yest = dailyShiftKey(-1);
-    if (meta.missionLastDate === today) return meta.missionStreak; // 당일 중복 증가 0
+    if (meta.missionLastDate === today) { lastMissionMilestone = { streak: meta.missionStreak, bonusCoins: 0, milestoneDay: 0, titleUnlocked: false }; return lastMissionMilestone; } // 당일 중복 증가 0
     if (meta.missionLastDate === yest) meta.missionStreak = Math.max(1, meta.missionStreak || 0) + 1; // 어제에 이어 오늘 달성 → +1
     else meta.missionStreak = 1; // 첫 달성 또는 하루 이상 공백 → 1부터
     meta.missionLastDate = today;
-    return meta.missionStreak;
+    const res = { streak: meta.missionStreak, bonusCoins: 0, milestoneDay: 0, titleUnlocked: false };
+    if (meta.missionStreak >= 3 && !meta.missionReward3) { meta.missionReward3 = true; res.bonusCoins += 2; res.milestoneDay = 3; } // r41: 연속 3일 마일스톤 +2 코인
+    if (meta.missionStreak >= 7 && !meta.missionReward7) { meta.missionReward7 = true; res.bonusCoins += 5; res.milestoneDay = 7; } // r41: 연속 7일 마일스톤 +5 코인
+    if (meta.missionStreak >= 3 && !meta.streakTitleUnlocked) { meta.streakTitleUnlocked = true; res.titleUnlocked = true; } // r41: 끈기왕 칭호 해금
+    if (res.bonusCoins > 0) { meta.coins += res.bonusCoins; meta.coinsEarned = (meta.coinsEarned || 0) + res.bonusCoins; } // r41: 마일스톤 보너스 코인 적립
+    lastMissionMilestone = res;
+    return res;
   }
-  function missionStreakSuffix() { return (meta.missionStreak || 0) >= 2 ? ` · 연속 ${meta.missionStreak}일 올클리어` : ""; } // r40: 연속 2일 이상일 때만 토스트에 덧붙임
+  function missionStreakSuffix() { // r40: 연속 2일 이상일 때만 토스트에 덧붙임 · r41: 3일/7일 마일스톤 보너스·칭호 해금 문구까지
+    const n = meta.missionStreak || 0;
+    if (n < 2) return "";
+    let suf = ` · 연속 ${n}일 올클리어`;
+    const m = lastMissionMilestone;
+    if (m && m.streak === n) {
+      if (m.bonusCoins > 0) suf += ` · 보너스 +${m.bonusCoins} 코인`;
+      if (m.titleUnlocked) suf += " · [끈기왕] 칭호 해금";
+    }
+    return suf;
+  }
   function appendMissionStreakToToast() { // r40: 덱 결과 토스트(기존 문구 보존) 끝에 연속 일수를 덧붙임
     const suf = missionStreakSuffix(); if (!suf) return;
     const t = document.getElementById("toast");
@@ -4892,7 +4949,7 @@
     let majHits = 0;
     votedCards.forEach(c => { const cnt = getCounts(c); const maj = cnt.yes >= cnt.no ? "yes" : "no"; if (votes[c.id] === maj) majHits++; });
     const majPct = votedCards.length ? Math.round((majHits / votedCards.length) * 100) : 0;
-    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, comments: cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear(), missionCleared: !!meta.missionCleared };
+    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, comments: cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear(), missionCleared: !!meta.missionCleared, streakTitleUnlocked: !!meta.streakTitleUnlocked };
     const unlocked = TITLE_DEFS.filter(t => t.check(base)).length;
     return { ...base, votedN: votedCards.length, yesN, noN, yesPct, topCat, topCatN, majPct, unlocked, titleTotal: TITLE_DEFS.length };
   }
@@ -5511,6 +5568,16 @@
     row.appendChild(fx);
     feedSparkTimer = setTimeout(() => { const cur = document.getElementById("feedNewBestFx"); if (cur) cur.remove(); }, 660);
   }
+  // ===== r41: 피드 콤보 미니 진행 바 5/10/15/20 구간 달성 순간 네온 글로우 펄스 1회 (.fs-prog.is-milestone · fsProgPulse 0.65s · prefers-reduced-motion 정지) =====
+  let feedProgPulseTimer = 0;
+  function pulseFeedMilestone() {
+    if (reducedMotion()) return; // r41: prefers-reduced-motion 이면 펄스 정지
+    const pg = document.getElementById("feedStreakProg"); if (!pg) return;
+    pg.classList.remove("is-milestone"); void pg.offsetWidth;
+    pg.classList.add("is-milestone");
+    clearTimeout(feedProgPulseTimer);
+    feedProgPulseTimer = setTimeout(() => { const cur = document.getElementById("feedStreakProg"); if (cur) cur.classList.remove("is-milestone"); }, 700);
+  }
   function commitVote(card, side, el) {
     if (!card || votes[card.id]) return;
     if (isClosedPost(card)) { toast("마감된 질문이에요 · 투표할 수 없어요"); return; } // 24시간 지난 내 질문은 투표 불가
@@ -5519,6 +5586,7 @@
     const prevBest = meta.bestCombo || 0;
     combo += 1; if (combo > bestCombo) bestCombo = combo;
     if (combo > prevBest) meta.bestCombo = combo;
+    const newBestHit = combo >= 3 && combo === (meta.bestCombo || 0) && combo > prevBest; // r41: 덱 결과 화면 NEW BEST 배지·스파크 — 새 최고 기록 갱신 순간에만
     meta.streak = combo; // r37: 공용 연속 카운터 공유(피드 퀵 투표와 동일 카운터·동일 규칙)
     // Combo reward loop: every 5th consecutive swipe pays once per milestone per room streak — 5, 15, 25… = +1 코인,
     // 10, 20, 30… = +2 코인 (콤보 황제). r37: 공용 규칙 streakPayRule(5/10/15/20) · roomBestBonus(방별)와 meta.streakPaid(연속 공용) 중 큰 쪽 기준.
@@ -5593,7 +5661,7 @@
     if (allClearPay) toast(`4방 올클리어 +5 코인 · [올라운더] 칭호 해금`);
     if (catClearPay) toast(`전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금`);
     // r23: 결과 화면 등장 대기 400ms → 540ms (비행 720ms·중앙 이펙트가 확실히 보이는 템포)
-    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay, bonus10, missionUnlock), 540);
+    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay, bonus10, missionUnlock, newBestHit), 540);
   }
 
   // r32: 피드 퀵 투표 — 카드에서 1탭으로 투표(코인·오늘의 5문제·올클리어·칭호 조건 일괄 반영) → 카드만 바로 결과 바 + 내 픽 배지로 전환
@@ -5767,13 +5835,33 @@
     refreshRecentViewed();
     refreshHotCounts();
     refreshFeedStreak(true); // r37: 연속 콤보 네온 미니 칩 즉시 갱신(streak >= 2)
+    if (combo > 0 && combo % 5 === 0) pulseFeedMilestone(); // r41: 5/10/15/20 콤보 보너스 구간 달성 순간 진행 바 네온 펄스 1회
     if (newBestHit) spawnFeedNewBestSpark(); // r40: NEW BEST 새 표시/갱신 순간 미니 축하 스파크 버스트 1회
     qvUndoStack.push({ id: card.id, side, comboPay, comboAt: combo }); // r39: 최근 최대 3건 실행취소 스택(최신이 배열 끝)
     if (qvUndoStack.length > QV_UNDO_MAX) qvUndoStack = qvUndoStack.slice(-QV_UNDO_MAX);
     renderQvUndoBar(); // r35→r39: 3.2초 실행취소 스낵바 표시 — 스택 2건 이상이면 (남은 취소 N) 미니 카운트
   }
 
-  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0, bonus10 = 0, missionUnlock = false) {
+  // ===== r41: 덱 결과 화면(#resultPop) NEW BEST 미니 스파크 버스트 — 7개 인라인 DOM/CSS 파티클 · 0.66s 자동 제거 · prefers-reduced-motion 정지 · 외부 리소스 0 =====
+  let resultSparkTimer = 0;
+  function spawnResultNewBestSpark() {
+    if (reducedMotion()) return; // r41: prefers-reduced-motion 이면 스파크 정지
+    const wrap = document.querySelector("#resultPop .rp-badges"), nb = document.getElementById("rpNewBestBadge");
+    if (!wrap || !nb || nb.style.display === "none") return;
+    const old = document.getElementById("rpNewBestFx"); if (old) old.remove();
+    clearTimeout(resultSparkTimer);
+    const wr = wrap.getBoundingClientRect(), br = nb.getBoundingClientRect();
+    const fx = document.createElement("div");
+    fx.className = "rp-nbfx"; fx.id = "rpNewBestFx"; fx.setAttribute("aria-hidden", "true");
+    fx.style.setProperty("--fx", Math.round(br.left + br.width / 2 - wr.left) + "px");
+    fx.style.setProperty("--fy", Math.round(br.top + br.height / 2 - wr.top) + "px");
+    const cols = ["#22d3ee", "#fde68a", "#a78bfa", "#22d3ee", "#fde68a", "#a78bfa", "#fde68a"];
+    const dirs = [[-26, -12], [-10, -22], [12, -22], [26, -12], [-24, 10], [24, 10], [0, 20]];
+    fx.innerHTML = dirs.map((d, i) => `<i class="rp-nbspk" style="--dx:${d[0]}px;--dy:${d[1]}px;--c:${cols[i]};--dl:${(i % 3) * 30}ms"></i>`).join("");
+    wrap.appendChild(fx);
+    resultSparkTimer = setTimeout(() => { const cur = document.getElementById("rpNewBestFx"); if (cur) cur.remove(); }, 660);
+  }
+  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0, bonus10 = 0, missionUnlock = false, newBest = false) {
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
     const myPct = side === "yes" ? yesPct : noPct;
@@ -5829,6 +5917,12 @@
       void cb.offsetWidth;
       if (comboPay) cb.classList.add("pop");
     }
+    const nbb = document.getElementById("rpNewBestBadge"); // r41: 덱 결과 화면 NEW BEST 배지 — 새 최고 콤보 갱신 순간에만 표시
+    if (nbb) {
+      nbb.style.display = newBest ? "inline-flex" : "none";
+      nbb.classList.remove("pop");
+      if (newBest) { void nbb.offsetWidth; nbb.classList.add("pop"); }
+    }
     const db = document.getElementById("rpDailyBadge");
     if (db) {
       const showDaily = bonus || bonus10; // r38: 5/5 완주(+5) · 10/10 올클리어(+3) 배지
@@ -5864,12 +5958,15 @@
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
     rpSyncNoscroll(); // r24: 한 화면이면 .rp-noscroll(touch-action: none) 부착, 스크롤 필요하면 pan-y 유지
+    if (newBest) spawnResultNewBestSpark(); // r41: NEW BEST 달성 순간 미니 스파크 버스트 1회(0.66s 자동 제거)
     if (bonus10 && !allClearPay && !catClearPay) toast("오늘 미션 올클리어! · 보너스 +3 코인" + (missionUnlock ? " · [미션 클리어러] 칭호 해금" : "")); // r38→r39: 10/10 2차 보너스 + 칭호 첫 해금 안내
     if (bonus10 && !allClearPay && !catClearPay) appendMissionStreakToToast(); // r40: 연속 2일 이상이면 토스트 끝에 ' · 연속 N일 올클리어' 덧붙임
     else if (bonus && !allClearPay && !catClearPay) toast("오늘의 5문제 완주 · 보너스 +5 코인");
   }
   const hideResult = () => {
     clearTimeout(rpSnapTimer);
+    clearTimeout(resultSparkTimer); // r41: 결과 NEW BEST 스파크 잔여 정리
+    const rfxOld = document.getElementById("rpNewBestFx"); if (rfxOld) rfxOld.remove();
     rpDrag = null; rpAdvancing = false;
     resultPopEl.classList.remove("on", "rp-dragging", "rp-snap", "rp-thresh", "rp-nopop", "rp-noscroll");
     resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; resultPopEl.style.transition = "";
