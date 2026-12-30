@@ -4186,6 +4186,272 @@
   .fcard { background: #0c0d15; }
   .qv-btn.no { border-color: #ffe1e6; box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.70), 0 0 4px rgba(251, 113, 133, 0.90), 0 0 12px rgba(251, 113, 133, 0.45); }
   .qv-btn.yes { border-color: #dcffee; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.70), 0 0 4px rgba(52, 211, 153, 0.90), 0 0 12px rgba(52, 211, 153, 0.45); }
+  /* ===== r51 [사용자 스티어 #24936]: OLED Pure Black + Ultra-Vivid Pure Neon (진짜 형광 네온사인) — 전 화면 순흑 매트 + 순백 코어 + 100% 형광 9색 타이트 3단 글로우 ===== */
+  /* (1) OLED 순흑 캔버스 — 광역 안개 제거(라디얼 0.02~0.03), 순흑 매트 월 */
+  :root { --bg: #000000; --bg-2: #010103; }
+  html, body { background: #000000; }
+  .glow-bg {
+    background:
+      radial-gradient(90% 40% at 50% -12%, rgba(0, 245, 255, 0.03) 0%, rgba(0, 245, 255, 0) 60%),
+      radial-gradient(70% 34% at 100% -2%, rgba(191, 0, 255, 0.02) 0%, rgba(191, 0, 255, 0) 58%),
+      #000000;
+    background-color: #000000;
+  }
+  .glow-yes { background: radial-gradient(circle at 95% 50%, rgba(0, 255, 136, 0.16), transparent 58%); }
+  .glow-no  { background: radial-gradient(circle at 5% 50%,  rgba(255, 45, 105, 0.16), transparent 58%); }
+  .edge-flash.yes { background: linear-gradient(to left, rgba(0, 255, 136, 0.55) 0%, rgba(0, 255, 136, 0.16) 13%, rgba(0, 255, 136, 0) 44%); box-shadow: inset -26px 0 48px -12px rgba(0, 255, 136, 0.60); }
+  .edge-flash.no  { background: linear-gradient(to right, rgba(255, 45, 105, 0.55) 0%, rgba(255, 45, 105, 0.16) 13%, rgba(255, 45, 105, 0) 44%); box-shadow: inset 26px 0 48px -12px rgba(255, 45, 105, 0.60); }
+
+  /* (2) 헤더 — 순백 간판 + 일렉트릭 시안 타이트 네온 */
+  .brand-k { color: #ffffff; text-shadow: 0 0 4px #ffffff, 0 0 10px #00f5ff, 0 0 20px rgba(0, 245, 255, 0.75); }
+  .brand-e { color: #ffffff; text-shadow: 0 0 4px #ffffff, 0 0 10px #00f5ff, 0 0 20px rgba(0, 245, 255, 0.75); }
+  .pill { background: #000000; border: 1px solid #ffffff; color: #ffd600; box-shadow: inset 0 0 4px rgba(255, 214, 0, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(255, 214, 0, 0.95), 0 0 16px rgba(255, 214, 0, 0.55); }
+  .pill .ico { color: #ffd600; }
+  .icon-btn { background: #020204; border: 1px solid rgba(255, 255, 255, 0.60); color: #ffffff; }
+  .icon-btn:active { background: rgba(0, 245, 255, 0.14); }
+
+  /* (3) 로비 9방 — 순흑 #040408 솔리드 + 순백 2px 코어 + 100% 형광 9색 타이트 3단 글로우 */
+  .room-card { background: #040408; }
+  .room-cnt .ico { color: inherit; }
+  .room-card.wide {
+    background: #040408;
+    box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.72);
+    animation: neonPulse 3.8s ease-in-out infinite;
+  }
+  .room-card.wide::before { background: linear-gradient(135deg, #00f5ff 0%, #ffffff 18%, #bf00ff 50%, #ffffff 74%, #ff2d85 100%); }
+  @keyframes neonPulse {
+    0%, 100% { box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.70); }
+    50% { box-shadow: inset 0 0 6px rgba(0, 245, 255, 1), 0 0 4px #ffffff, 0 0 12px rgba(0, 245, 255, 1), 0 0 26px rgba(0, 245, 255, 0.90); }
+  }
+  .room-card.wide .room-ico { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 14px rgba(191, 0, 255, 0.72); }
+  .room-card.wide .room-ico .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(0, 245, 255, 1)) drop-shadow(0 0 10px rgba(0, 245, 255, 0.85)); }
+  .room-card.wide .room-name { color: #ffffff; text-shadow: 0 0 4px rgba(0, 245, 255, 1), 0 0 10px rgba(0, 245, 255, 0.85); }
+  .room-card.wide .room-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(0, 245, 255, 0.95), 0 0 10px rgba(0, 245, 255, 0.72); }
+  .room-card[data-neon="10"]:not(.wide):not(.cleared) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.72);
+  }
+  .room-card[data-neon="10"] .room-ico-neon { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 14px rgba(0, 245, 255, 0.72); }
+  .room-card[data-neon="10"] .room-ico-neon .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(0, 245, 255, 1)) drop-shadow(0 0 10px rgba(0, 245, 255, 0.85)); }
+  .room-card[data-neon="10"] .room-name { color: #ffffff; text-shadow: 0 0 4px rgba(0, 245, 255, 1), 0 0 10px rgba(0, 245, 255, 0.85); }
+  .room-card[data-neon="10"]:not(.cleared) .room-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(0, 245, 255, 0.95), 0 0 10px rgba(0, 245, 255, 0.72); }
+  .room-card[data-neon="20"]:not(.wide):not(.cleared) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(191, 0, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(191, 0, 255, 1), 0 0 18px rgba(191, 0, 255, 0.72);
+  }
+  .room-card[data-neon="20"] .room-ico-neon { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(191, 0, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(191, 0, 255, 1), 0 0 14px rgba(191, 0, 255, 0.72); }
+  .room-card[data-neon="20"] .room-ico-neon .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(191, 0, 255, 1)) drop-shadow(0 0 10px rgba(191, 0, 255, 0.85)); }
+  .room-card[data-neon="20"] .room-name { color: #ffffff; text-shadow: 0 0 4px rgba(191, 0, 255, 1), 0 0 10px rgba(191, 0, 255, 0.85); }
+  .room-card[data-neon="20"]:not(.cleared) .room-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(191, 0, 255, 0.95), 0 0 10px rgba(191, 0, 255, 0.72); }
+  .room-card[data-neon="30"]:not(.wide):not(.cleared) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(255, 214, 0, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(255, 214, 0, 1), 0 0 18px rgba(255, 214, 0, 0.72);
+  }
+  .room-card[data-neon="30"] .room-ico-neon { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(255, 214, 0, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(255, 214, 0, 1), 0 0 14px rgba(255, 214, 0, 0.72); }
+  .room-card[data-neon="30"] .room-ico-neon .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(255, 214, 0, 1)) drop-shadow(0 0 10px rgba(255, 214, 0, 0.85)); }
+  .room-card[data-neon="30"] .room-name { color: #ffffff; text-shadow: 0 0 4px rgba(255, 214, 0, 1), 0 0 10px rgba(255, 214, 0, 0.85); }
+  .room-card[data-neon="30"]:not(.cleared) .room-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(255, 214, 0, 0.95), 0 0 10px rgba(255, 214, 0, 0.72); }
+  .room-card[data-neon="40"]:not(.wide):not(.cleared) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(255, 45, 133, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(255, 45, 133, 1), 0 0 18px rgba(255, 45, 133, 0.72);
+  }
+  .room-card[data-neon="40"] .room-ico-neon { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(255, 45, 133, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(255, 45, 133, 1), 0 0 14px rgba(255, 45, 133, 0.72); }
+  .room-card[data-neon="40"] .room-ico-neon .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(255, 45, 133, 1)) drop-shadow(0 0 10px rgba(255, 45, 133, 0.85)); }
+  .room-card[data-neon="40"] .room-name { color: #ffffff; text-shadow: 0 0 4px rgba(255, 45, 133, 1), 0 0 10px rgba(255, 45, 133, 0.85); }
+  .room-card[data-neon="40"]:not(.cleared) .room-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(255, 45, 133, 0.95), 0 0 10px rgba(255, 45, 133, 0.72); }
+  .room-card.cleared:not(.wide) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(0, 255, 102, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 102, 1), 0 0 18px rgba(0, 255, 102, 0.72);
+  }
+  .room-card.cleared .room-cnt { color: #00ff66; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(0, 255, 102, 0.95), 0 0 10px rgba(0, 255, 102, 0.72); }
+  .room-card.cleared .room-ico { color: #ffffff; background: #000000; border-color: #ffffff; }
+
+  /* (4) 주제 5방 — 순흑 #040408 + 순백 2px 코어 + 주제 순색 형광 */
+  .topic-card { background: #040408; }
+  .topic-card[data-neon="lime"]:not(.cleared):not(.wide) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(132, 255, 0, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(132, 255, 0, 1), 0 0 18px rgba(132, 255, 0, 0.72);
+  }
+  .topic-card[data-neon="lime"] .topic-ico { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(132, 255, 0, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(132, 255, 0, 1), 0 0 14px rgba(132, 255, 0, 0.72); }
+  .topic-card[data-neon="lime"] .topic-ico .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(132, 255, 0, 1)) drop-shadow(0 0 10px rgba(132, 255, 0, 0.85)); }
+  .topic-card[data-neon="lime"] .topic-name { color: #ffffff; text-shadow: 0 0 4px rgba(132, 255, 0, 1), 0 0 10px rgba(132, 255, 0, 0.85); }
+  .topic-card[data-neon="lime"]:not(.cleared) .topic-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(132, 255, 0, 0.95), 0 0 10px rgba(132, 255, 0, 0.72); }
+  .topic-card[data-neon="lime"] .topic-prog-fill { background: #84ff00; box-shadow: 0 0 4px rgba(132, 255, 0, 1), 0 0 10px rgba(132, 255, 0, 0.72); }
+  .topic-card[data-neon="orchid"]:not(.cleared):not(.wide) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(255, 0, 247, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(255, 0, 247, 1), 0 0 18px rgba(255, 0, 247, 0.72);
+  }
+  .topic-card[data-neon="orchid"] .topic-ico { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(255, 0, 247, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(255, 0, 247, 1), 0 0 14px rgba(255, 0, 247, 0.72); }
+  .topic-card[data-neon="orchid"] .topic-ico .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(255, 0, 247, 1)) drop-shadow(0 0 10px rgba(255, 0, 247, 0.85)); }
+  .topic-card[data-neon="orchid"] .topic-name { color: #ffffff; text-shadow: 0 0 4px rgba(255, 0, 247, 1), 0 0 10px rgba(255, 0, 247, 0.85); }
+  .topic-card[data-neon="orchid"]:not(.cleared) .topic-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(255, 0, 247, 0.95), 0 0 10px rgba(255, 0, 247, 0.72); }
+  .topic-card[data-neon="orchid"] .topic-prog-fill { background: #ff00f7; box-shadow: 0 0 4px rgba(255, 0, 247, 1), 0 0 10px rgba(255, 0, 247, 0.72); }
+  .topic-card[data-neon="blue"]:not(.cleared):not(.wide) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(30, 120, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(30, 120, 255, 1), 0 0 18px rgba(30, 120, 255, 0.72);
+  }
+  .topic-card[data-neon="blue"] .topic-ico { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(30, 120, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(30, 120, 255, 1), 0 0 14px rgba(30, 120, 255, 0.72); }
+  .topic-card[data-neon="blue"] .topic-ico .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(30, 120, 255, 1)) drop-shadow(0 0 10px rgba(30, 120, 255, 0.85)); }
+  .topic-card[data-neon="blue"] .topic-name { color: #ffffff; text-shadow: 0 0 4px rgba(30, 120, 255, 1), 0 0 10px rgba(30, 120, 255, 0.85); }
+  .topic-card[data-neon="blue"]:not(.cleared) .topic-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(30, 120, 255, 0.95), 0 0 10px rgba(30, 120, 255, 0.72); }
+  .topic-card[data-neon="blue"] .topic-prog-fill { background: #1e78ff; box-shadow: 0 0 4px rgba(30, 120, 255, 1), 0 0 10px rgba(30, 120, 255, 0.72); }
+  .topic-card[data-neon="orange"]:not(.cleared):not(.wide) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(255, 102, 0, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(255, 102, 0, 1), 0 0 18px rgba(255, 102, 0, 0.72);
+  }
+  .topic-card[data-neon="orange"] .topic-ico { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(255, 102, 0, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(255, 102, 0, 1), 0 0 14px rgba(255, 102, 0, 0.72); }
+  .topic-card[data-neon="orange"] .topic-ico .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(255, 102, 0, 1)) drop-shadow(0 0 10px rgba(255, 102, 0, 0.85)); }
+  .topic-card[data-neon="orange"] .topic-name { color: #ffffff; text-shadow: 0 0 4px rgba(255, 102, 0, 1), 0 0 10px rgba(255, 102, 0, 0.85); }
+  .topic-card[data-neon="orange"]:not(.cleared) .topic-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(255, 102, 0, 0.95), 0 0 10px rgba(255, 102, 0, 0.72); }
+  .topic-card[data-neon="orange"] .topic-prog-fill { background: #ff6600; box-shadow: 0 0 4px rgba(255, 102, 0, 1), 0 0 10px rgba(255, 102, 0, 0.72); }
+  .topic-card[data-neon="mint"]:not(.cleared):not(.wide) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(0, 255, 102, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 102, 1), 0 0 18px rgba(0, 255, 102, 0.72);
+  }
+  .topic-card[data-neon="mint"] .topic-ico { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 255, 102, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 102, 1), 0 0 14px rgba(0, 255, 102, 0.72); }
+  .topic-card[data-neon="mint"] .topic-ico .ico { filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px rgba(0, 255, 102, 1)) drop-shadow(0 0 10px rgba(0, 255, 102, 0.85)); }
+  .topic-card[data-neon="mint"] .topic-name { color: #ffffff; text-shadow: 0 0 4px rgba(0, 255, 102, 1), 0 0 10px rgba(0, 255, 102, 0.85); }
+  .topic-card[data-neon="mint"]:not(.cleared) .topic-cnt { color: #ffffff; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(0, 255, 102, 0.95), 0 0 10px rgba(0, 255, 102, 0.72); }
+  .topic-card[data-neon="mint"] .topic-prog-fill { background: #00ff66; box-shadow: 0 0 4px rgba(0, 255, 102, 1), 0 0 10px rgba(0, 255, 102, 0.72); }
+  .topic-card.wide:not(.cleared) {
+    background: #040408;
+    border-color: transparent;
+    box-shadow: inset 0 0 4px rgba(0, 255, 102, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 102, 1), 0 0 18px rgba(0, 255, 102, 0.72);
+  }
+  .topic-card.wide::before { background: linear-gradient(135deg, #84ff00 0%, #ffffff 16%, #1e78ff 50%, #ffffff 76%, #00ff66 100%); }
+  .topic-card.cleared:not(.wide) {
+    background: #040408;
+    border-color: #ffffff;
+    box-shadow: inset 0 0 4px rgba(0, 255, 102, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 102, 1), 0 0 18px rgba(0, 255, 102, 0.72);
+  }
+  .topic-card.cleared .topic-cnt { color: #00ff66; background: #000000; border-color: #ffffff; box-shadow: 0 0 4px rgba(0, 255, 102, 0.95), 0 0 10px rgba(0, 255, 102, 0.72); }
+  .topic-card.cleared .topic-prog-fill { background: linear-gradient(90deg, #00ff66 0%, #b6ffd6 100%); box-shadow: 0 0 4px rgba(0, 255, 102, 1), 0 0 10px rgba(0, 255, 102, 0.72); }
+
+  /* (5) 덱 — 순흑 #040408 카드 + 순백 2px 헤어라인 + 순백 NO/YES 2px 링 */
+  .card { background-color: #040408; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.70), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.62), 0 16px 40px rgba(0, 0, 0, 0.70); }
+  .card[data-skin="default"]:not(.behind):not(.behind2)::after { padding: 2px; background: linear-gradient(135deg, #00f5ff 0%, #ffffff 16%, #bf00ff 50%, #ffffff 78%, #ff2d85 100%); }
+  .cp.no { color: #ff96ad; background: rgba(255, 45, 105, 0.14); border-color: #ffffff; box-shadow: inset 0 0 4px rgba(255, 45, 105, 0.70), 0 0 3px #ffffff, 0 0 8px rgba(255, 45, 105, 1), 0 0 14px rgba(255, 45, 105, 0.72); }
+  .cp.yes { color: #00ff88; background: rgba(0, 255, 136, 0.14); border-color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 255, 136, 0.70), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 136, 1), 0 0 14px rgba(0, 255, 136, 0.72); }
+  .act-no { border-width: 2px; border-color: #ffffff; color: #ff2d69; background: rgba(255, 45, 105, 0.12); box-shadow: inset 0 0 8px rgba(255, 45, 105, 0.45), 0 0 3px #ffffff, 0 0 8px rgba(255, 45, 105, 1), 0 0 18px rgba(255, 45, 105, 0.72); }
+  .act-yes { border-width: 2px; border-color: #ffffff; color: #00ff88; background: rgba(0, 255, 136, 0.12); box-shadow: inset 0 0 8px rgba(0, 255, 136, 0.45), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 136, 1), 0 0 18px rgba(0, 255, 136, 0.72); }
+  .act-sm, .act-pass { background: #040408; border-color: rgba(255, 255, 255, 0.35); color: #e2e8f0; }
+
+  /* (6) 결과 카드 — 순흑 #040408 + 순백 2px 테두리 + YES 형광 에메랄드(0,255,136) / NO 형광 코랄핑크(255,45,105) */
+  .result-pop { background-color: #040408; border: 2px solid #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.95), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.72); }
+  .mychoice, .mychoice.yes { --mc: #ffffff; --mc-rgb: 0, 255, 136; --mc-glow: rgba(0, 255, 136, 0.60); --mc-glow-strong: rgba(0, 255, 136, 1); --mc-in: rgba(0, 255, 136, 0.22); --mc-in-strong: rgba(0, 255, 136, 0.42); --mc-ring: rgba(0, 255, 136, 0.55); color: #ffffff; border-width: 2px; border-color: #ffffff; background: linear-gradient(135deg, rgba(0, 255, 136, 0.22), rgba(0, 255, 136, 0.06)); box-shadow: inset 0 0 4px rgba(0, 255, 136, 0.75), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 136, 1), 0 0 16px rgba(0, 255, 136, 0.72); text-shadow: 0 0 4px rgba(0, 255, 136, 0.95), 0 0 10px rgba(0, 255, 136, 0.70); }
+  .mychoice.no { --mc: #ffffff; --mc-rgb: 255, 45, 105; --mc-glow: rgba(255, 45, 105, 0.60); --mc-glow-strong: rgba(255, 45, 105, 1); --mc-in: rgba(255, 45, 105, 0.22); --mc-in-strong: rgba(255, 45, 105, 0.42); --mc-ring: rgba(255, 45, 105, 0.55); color: #ffffff; border-width: 2px; border-color: #ffffff; background: linear-gradient(135deg, rgba(255, 45, 105, 0.22), rgba(255, 45, 105, 0.06)); box-shadow: inset 0 0 4px rgba(255, 45, 105, 0.75), 0 0 3px #ffffff, 0 0 8px rgba(255, 45, 105, 1), 0 0 16px rgba(255, 45, 105, 0.72); text-shadow: 0 0 4px rgba(255, 45, 105, 0.95), 0 0 10px rgba(255, 45, 105, 0.70); }
+  @keyframes myChoicePulse {
+    0%, 100% { box-shadow: inset 0 0 4px rgba(var(--mc-rgb), 0.75), 0 0 3px #ffffff, 0 0 8px rgba(var(--mc-rgb), 1), 0 0 16px rgba(var(--mc-rgb), 0.72); }
+    25% { box-shadow: inset 0 0 8px rgba(var(--mc-rgb), 0.95), 0 0 4px #ffffff, 0 0 12px rgba(var(--mc-rgb), 1), 0 0 30px rgba(var(--mc-rgb), 0.90), 0 0 0 4px var(--mc-ring); }
+    50% { box-shadow: inset 0 0 4px rgba(var(--mc-rgb), 0.75), 0 0 3px #ffffff, 0 0 8px rgba(var(--mc-rgb), 1), 0 0 16px rgba(var(--mc-rgb), 0.72); }
+    75% { box-shadow: inset 0 0 7px rgba(var(--mc-rgb), 0.90), 0 0 4px #ffffff, 0 0 12px rgba(var(--mc-rgb), 1), 0 0 26px rgba(var(--mc-rgb), 0.86), 0 0 0 4px var(--mc-ring); }
+  }
+  .result-pop .rp-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .result-pop .rp-actions .btn-sub { flex: 0 1 auto; min-width: 0; padding: 0 9px; gap: 4px; white-space: nowrap; background: #040408; border: 1px solid #ffffff; color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.45), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 0.85), 0 0 14px rgba(0, 245, 255, 0.40); }
+  .result-pop .rp-actions .btn-sub .ico { width: 14px; height: 14px; }
+  .result-pop .rp-actions .rp-friend { flex: 1 1 auto; }
+  .result-pop .rp-actions .btn-main.rp-full { flex: 1 1 100%; color: #000000; background: linear-gradient(135deg, #00f5ff 0%, #2e8bff 100%); box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.72); }
+  /* 결과 카드 2px 순백 테두리 보정 — 1px→2px 늘어난 만큼 패딩을 줄여 390·360 한 화면 수납 유지 */
+  @media (min-height: 761px) { .result-pop { padding: 11px 16px; } }
+  @media (min-height: 661px) and (max-height: 760px) { .result-pop { padding: 9px 13px; } }
+  @media (max-height: 660px) { .result-pop { padding: 10px 12px 7px; } }
+
+  /* (7) 하단 네비 — #000000 블랙 + 순백 활성 탭 + 형광 시안 2단 글로우 */
+  .nav { background: #000000; border-top: 1px solid rgba(255, 255, 255, 0.80); box-shadow: 0 -1px 5px rgba(0, 245, 255, 0.80), 0 -1px 16px rgba(0, 245, 255, 0.45), 0 -8px 24px rgba(0, 0, 0, 0.70); }
+  .nb.on .ni { color: #ffffff; filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 5px rgba(0, 245, 255, 1)) drop-shadow(0 0 10px rgba(0, 245, 255, 0.80)); }
+  .nb.on::after { background-color: #ffffff; box-shadow: 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 16px rgba(0, 245, 255, 0.72); }
+  .nb.post-btn .ni { background: linear-gradient(135deg, #00f5ff 0%, #bf00ff 52%, #ff2d85 100%); color: #040408; box-shadow: 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(191, 0, 255, 0.72), inset 0 0 0 1.5px #ffffff; }
+
+  /* (8) 피드 — 순백 코어 + 100% 형광 9색 타이트 글로우 · 비활성 주제 칩은 #08080e 다크 + 원색 1px 테두리 */
+  .feed-notice .fn-btn { border: 1px solid #ffffff; background: #040408; box-shadow: inset 0 0 4px rgba(255, 214, 0, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(255, 214, 0, 1), 0 0 16px rgba(255, 214, 0, 0.60); }
+  .feed-notice .fn-more p { background: #040408; border: 1px solid rgba(255, 255, 255, 0.60); box-shadow: inset 0 0 4px rgba(255, 214, 0, 0.25); }
+  .tchip { background: #08080e; border-color: rgba(255, 255, 255, 0.28); color: #cbd5e1; }
+  .tchip[data-neon="cyan"] { color: #00f5ff; border-color: rgba(0, 245, 255, 0.85); background: #08080e; }
+  .tchip[data-neon="lime"] { color: #84ff00; border-color: rgba(132, 255, 0, 0.85); background: #08080e; }
+  .tchip[data-neon="orchid"] { color: #ff00f7; border-color: rgba(255, 0, 247, 0.85); background: #08080e; }
+  .tchip[data-neon="blue"] { color: #1e78ff; border-color: rgba(30, 120, 255, 0.85); background: #08080e; }
+  .tchip[data-neon="orange"] { color: #ff6600; border-color: rgba(255, 102, 0, 0.85); background: #08080e; }
+  .tchip[data-neon="mint"] { color: #00ff66; border-color: rgba(0, 255, 102, 0.85); background: #08080e; }
+  .tchip.on[data-neon="cyan"] { color: #040408; background: #00f5ff; border-color: #ffffff; box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.72); }
+  .tchip.on[data-neon="lime"] { color: #040408; background: #84ff00; border-color: #ffffff; box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(132, 255, 0, 1), 0 0 18px rgba(132, 255, 0, 0.72); }
+  .tchip.on[data-neon="orchid"] { color: #040408; background: #ff00f7; border-color: #ffffff; box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(255, 0, 247, 1), 0 0 18px rgba(255, 0, 247, 0.72); }
+  .tchip.on[data-neon="blue"] { color: #040408; background: #1e78ff; border-color: #ffffff; box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(30, 120, 255, 1), 0 0 18px rgba(30, 120, 255, 0.72); }
+  .tchip.on[data-neon="orange"] { color: #040408; background: #ff6600; border-color: #ffffff; box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(255, 102, 0, 1), 0 0 18px rgba(255, 102, 0, 0.72); }
+  .tchip.on[data-neon="mint"] { color: #040408; background: #00ff66; border-color: #ffffff; box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 102, 1), 0 0 18px rgba(0, 255, 102, 0.72); }
+  .feed-topic-go[data-neon="lime"] { border-color: #ffffff; background: linear-gradient(110deg, rgba(132, 255, 0, 0.22) 0%, rgba(132, 255, 0, 0.05) 100%); color: #ffffff; box-shadow: inset 0 0 4px rgba(132, 255, 0, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(132, 255, 0, 1), 0 0 18px rgba(132, 255, 0, 0.62); }
+  .feed-topic-go[data-neon="orchid"] { border-color: #ffffff; background: linear-gradient(110deg, rgba(255, 0, 247, 0.22) 0%, rgba(255, 0, 247, 0.05) 100%); color: #ffffff; box-shadow: inset 0 0 4px rgba(255, 0, 247, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(255, 0, 247, 1), 0 0 18px rgba(255, 0, 247, 0.62); }
+  .feed-topic-go[data-neon="blue"] { border-color: #ffffff; background: linear-gradient(110deg, rgba(30, 120, 255, 0.22) 0%, rgba(30, 120, 255, 0.05) 100%); color: #ffffff; box-shadow: inset 0 0 4px rgba(30, 120, 255, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(30, 120, 255, 1), 0 0 18px rgba(30, 120, 255, 0.62); }
+  .feed-topic-go[data-neon="orange"] { border-color: #ffffff; background: linear-gradient(110deg, rgba(255, 102, 0, 0.22) 0%, rgba(255, 102, 0, 0.05) 100%); color: #ffffff; box-shadow: inset 0 0 4px rgba(255, 102, 0, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(255, 102, 0, 1), 0 0 18px rgba(255, 102, 0, 0.62); }
+  .feed-topic-go[data-neon="mint"] { border-color: #ffffff; background: linear-gradient(110deg, rgba(0, 255, 102, 0.22) 0%, rgba(0, 255, 102, 0.05) 100%); color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 255, 102, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 102, 1), 0 0 18px rgba(0, 255, 102, 0.62); }
+  .fcard { background: #040408; border: 1px solid rgba(255, 255, 255, 0.78); box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.28), 0 0 3px rgba(255, 255, 255, 0.85), 0 0 8px rgba(0, 245, 255, 0.75), 0 0 16px rgba(0, 245, 255, 0.32); }
+  .qv-btn.no { border-color: #ffffff; background: rgba(255, 45, 105, 0.14); color: #ff5c86; box-shadow: inset 0 0 4px rgba(255, 45, 105, 0.60), 0 0 3px #ffffff, 0 0 8px rgba(255, 45, 105, 1), 0 0 12px rgba(255, 45, 105, 0.60); }
+  .qv-btn.yes { border-color: #ffffff; background: rgba(0, 255, 136, 0.14); color: #00ff88; box-shadow: inset 0 0 4px rgba(0, 255, 136, 0.60), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 136, 1), 0 0 12px rgba(0, 255, 136, 0.60); }
+  .hsearch-x { width: 36px; height: 36px; min-width: 36px; margin-right: 3px; padding: 0; border-radius: 999px; color: #ffffff; background: #08080e; border: 1px solid #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.45), 0 0 3px rgba(255, 255, 255, 0.85), 0 0 8px rgba(0, 245, 255, 0.85); }
+  .hsearch-x .ico { width: 14px; height: 14px; }
+  .hsearch-x:active { transform: scale(0.94); }
+
+  /* (9) 꾸미기 상점 — OLED 블랙 + 화이트 코어 네온 (활성 필터 pill · 장착 중 카드 · 미리보기 카드) */
+  .shop-jump { background: #000000; }
+  .sjt { background: #08080e; border: 1px solid rgba(255, 255, 255, 0.30); color: #cbd5e1; }
+  .sjt.on { background: #00f5ff; border-color: #ffffff; color: #040408; font-weight: 900; box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 16px rgba(0, 245, 255, 0.70); }
+  .shop-live { background: #040408; border: 2px solid #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.60), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.62); }
+  .shop-live-head { color: #ffffff; }
+  .pvcard { background: #040408; border: 1px solid #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.45), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 0.85), 0 0 16px rgba(0, 245, 255, 0.40); }
+  .sitem { background: #040408; border: 1px solid rgba(255, 255, 255, 0.55); }
+  .sitem.eq { border: 2px solid #ffffff; background: #040408; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.75), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.70); }
+  .sitem.eq .sprev { border-color: #ffffff; }
+  .sitem.eq .sprev.sprev-av { background: radial-gradient(120% 92% at 50% 36%, rgba(0, 245, 255, 0.20) 0%, rgba(0, 245, 255, 0.05) 48%, rgba(0, 245, 255, 0.015) 100%), #000000; border-color: #ffffff; }
+  .sitem.eq .stamp-prev { border-color: #ffffff; }
+  .sprice.equipped { color: #ffffff; background: rgba(0, 245, 255, 0.16); border-color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.50), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 0.85); }
+  .sft { background: #08080e; border-color: rgba(255, 255, 255, 0.30); color: #cbd5e1; }
+  .sft.on { background: rgba(0, 245, 255, 0.20); border-color: #ffffff; color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.70), inset 0 0 0 1px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.70); }
+  .sft.on b { color: #ffffff; }
+  .sft[data-shop-filter="new"] { color: #ffb3fb; }
+  .sft[data-shop-filter="new"].on { background: linear-gradient(120deg, rgba(0, 245, 255, 0.22) 0%, rgba(255, 0, 247, 0.24) 100%); border-color: #ffffff; color: #ffffff; box-shadow: inset 0 0 0 1px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(255, 0, 247, 1), 0 0 18px rgba(255, 0, 247, 0.72); }
+
+  /* (10) 칭호·나 · 내 질문 — OLED 블랙 + 화이트 코어 네온 (내 질문 활성 pill · mq 카드 · 부스트/결과 버튼) */
+  .jury-card, .me-dash, .av-card, .haptic-row { background: #040408; border-color: rgba(255, 255, 255, 0.70); box-shadow: inset 0 0 4px rgba(191, 0, 255, 0.35), 0 0 3px rgba(255, 255, 255, 0.85), 0 0 8px rgba(191, 0, 255, 0.65), 0 0 16px rgba(191, 0, 255, 0.28); }
+  .me-subs .hchip { background: #08080e; border-color: rgba(255, 255, 255, 0.30); color: #cbd5e1; }
+  .me-subs .hchip.on { color: #040408; background: #00f5ff; border-color: #ffffff; box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 18px rgba(0, 245, 255, 0.72); }
+  .mq-dash { background: #040408; border: 1.5px solid #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(0, 245, 255, 1), 0 0 16px rgba(0, 245, 255, 0.55); }
+  .mq-dash-head b { color: #00f5ff; }
+  .mq-box { background: #08080e; border-color: rgba(255, 255, 255, 0.28); }
+  .mq-best b { color: #00ff88; }
+  .mq-card { background: #040408; border: 1px solid rgba(255, 255, 255, 0.78); box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.32), 0 0 3px rgba(255, 255, 255, 0.85), 0 0 8px rgba(0, 245, 255, 0.80), 0 0 16px rgba(0, 245, 255, 0.32); }
+  .mq-card.boosted { border: 2px solid #ffffff; box-shadow: inset 0 0 4px rgba(255, 214, 0, 0.75), 0 0 3px #ffffff, 0 0 8px rgba(255, 214, 0, 1), 0 0 18px rgba(255, 214, 0, 0.70); }
+  .mq-card.closed { border-color: rgba(255, 255, 255, 0.40); box-shadow: none; }
+  .mq-state.live { background: rgba(0, 245, 255, 0.16); color: #00f5ff; box-shadow: 0 0 6px rgba(0, 245, 255, 0.65); }
+  .mq-state.closed { background: #08080e; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.35); }
+  .mq-boost-tag { background: rgba(255, 214, 0, 0.16); color: #ffd600; box-shadow: 0 0 6px rgba(255, 214, 0, 0.60); }
+  .mq-acts .fbtn { background: #08080e; border: 1px solid rgba(255, 255, 255, 0.72); color: #ffffff; box-shadow: inset 0 0 4px rgba(0, 245, 255, 0.30), 0 0 3px rgba(255, 255, 255, 0.80), 0 0 8px rgba(0, 245, 255, 0.70); }
+  .mq-acts .fbtn[data-mq-boost], .mq-acts .fbtn[data-mq-final] { background: rgba(255, 214, 0, 0.14); border-color: #ffffff; color: #ffd600; box-shadow: inset 0 0 4px rgba(255, 214, 0, 0.55), 0 0 3px #ffffff, 0 0 8px rgba(255, 214, 0, 1), 0 0 14px rgba(255, 214, 0, 0.55); }
+  .mq-acts .fbtn[data-mq-del] { color: #ff5c86; border-color: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 4px rgba(255, 45, 105, 0.35), 0 0 3px rgba(255, 255, 255, 0.80), 0 0 8px rgba(255, 45, 105, 0.70); }
+  .fl-box, .noti-item, .noti-empty, .qcn { background: #040408; border-color: rgba(255, 255, 255, 0.55); }
+  .sheet { background: #040408; border: 1px solid #ffffff; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.70), 0 0 8px rgba(0, 245, 255, 0.90), 0 0 18px rgba(0, 245, 255, 0.50); }
+  .backdrop { background: rgba(0, 0, 0, 0.72); }
+  .toast { background: rgba(4, 4, 8, 0.96); border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 6px rgba(0, 245, 255, 0.60); }
+  /* (11) 결과·로비·피드 잔여 회색 서피스 정리 — 순흑 #08080e + 화이트 헤어라인 */
+  .split-box { background: #08080e; border-color: rgba(255, 255, 255, 0.22); }
+  .rp-bar { background: #08080e; }
+  .cat-clear { background: #040408; border-color: rgba(255, 255, 255, 0.55); }
+  .cat-clear.complete { border-color: #ffffff; background: rgba(0, 255, 102, 0.10); box-shadow: inset 0 0 4px rgba(0, 255, 102, 0.60), 0 0 3px #ffffff, 0 0 8px rgba(0, 255, 102, 1), 0 0 16px rgba(0, 255, 102, 0.60); }
+  .cat-clear.complete .cc-rew { color: #00ff66; }
+  .topic-prog-track { background: rgba(255, 255, 255, 0.12); }
+  .rp-badge.rare, .rp-badge.closedbadge { background: #08080e; border-color: rgba(255, 255, 255, 0.30); color: #e2e8f0; }
+  @media (prefers-reduced-motion: reduce) {
+    .room-card.wide { animation: none; }
+    .hsearch-x:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -4278,6 +4544,7 @@
         <div class="rp-actions">
           <button class="btn-sub" id="rpCommentBtn" type="button"><span class="ic" data-ico="message"></span>댓글</button>
           <button class="btn-sub" id="rpShareImgBtn" type="button"><span class="ic" data-ico="image"></span>결과 도장</button>
+          <button class="btn-sub rp-friend" id="rpFriendBtn" type="button"><span class="ic" data-ico="send"></span>친구에게 물어보기</button>
           <button class="btn-main rp-full" id="rpNextBtn" type="button">다음 질문 →</button>
         </div>
         <div class="rp-hint" id="rpSwipeHint">← → 스와이프로 다음 질문</div>
@@ -7491,6 +7758,7 @@
   document.getElementById("rpNextBtn").onclick = () => { hideResult(); renderDeck(); };
   document.getElementById("rpCommentBtn").onclick = () => lastResult && openComments(lastResult.card.id);
   document.getElementById("rpShareImgBtn").onclick = () => lastResult && openShareModal(lastResult);
+  document.getElementById("rpFriendBtn").onclick = () => lastResult && openFriendLinkFor(lastResult.card.id); // r51: 결과 카드에서 친구 1:1 비교 링크 원탭(기존 buildFriendLink·모달·복사 그대로 재사용)
 
   // 결과 오버레이 스와이프 (r24 — 버튼 위에서도 스와이프 100% 동작 · 투표 카드 .card 스와이프와 100% 동일한 손맛)
   // · 드래그: .card와 같은 swipeDragTf(dx, dy) = translate3d(dx, dy*0.32, 0) rotate(dx*0.06deg) · 엣지 글로우 #glowYes/#glowNo = min(1, p*1.05)
@@ -8049,7 +8317,7 @@
       <div class="hsearch" role="search">
         <span class="hsearch-ico" aria-hidden="true">${ico("search")}</span>
         <input class="hsearch-inp" id="hotSearch" type="text" maxlength="30" placeholder="질문 · 작성자 · 제목 검색" value="${esc(hotSearch)}" aria-label="피드 검색" autocomplete="off" />
-        <button class="hsearch-x" id="hotClear" type="button" aria-label="검색어 지우기" style="display:${kw ? "inline-flex" : "none"};">×</button>
+        <button class="hsearch-x" id="hotClear" type="button" aria-label="검색어 지우기" style="display:${kw ? "inline-flex" : "none"};">${ico("x")}</button>
       </div>
       ${recentChipsHTML()}
       ${infoHTML(kw)}
