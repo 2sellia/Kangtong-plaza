@@ -3617,6 +3617,39 @@
     .topic-card.is-soon .topic-prog-fill { animation: none; }
     button.feed-streak:active { transform: none; }
   }
+
+  /* ===== r46: (1) 피드 카드 주제 배지 = 버튼형 숏컷(탭 → 해당 주제 방 원탭 입장) (2) 로비 완주 임박 1줄 추천 숏컷 배너 ===== */
+  /* (1) 피드 카드 전용 — button.cat-jump 리셋 + 미세한 눌림 피드백 + 미니 화살표 · 덱 카드 .cat-badge(span)는 표시 전용 그대로 */
+  button.cat-jump { font-family: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; appearance: none; -webkit-appearance: none; flex: 0 0 auto; }
+  button.cat-jump:active { transform: scale(0.93); filter: brightness(1.28); }
+  button.cat-jump .cj-arw { display: inline-flex; align-items: center; margin-left: -1px; opacity: 0.85; }
+  button.cat-jump .cj-arw .ico { width: 8px; height: 8px; stroke-width: 2.8; }
+  /* (2) 로비 주제 완주 트래커 바로 아래 — 완주 임박 1줄 추천 숏컷 배너(주제 고유 네온 컬러) */
+  .cat-soon-hint {
+    display: flex; align-items: center; gap: 7px; width: 100%; min-height: 40px; margin: -5px 0 0; padding: 9px 12px;
+    border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.42); background: rgba(148, 163, 184, 0.10); color: #e2e8f0;
+    font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; text-align: left;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; word-break: keep-all;
+  }
+  .cat-soon-hint:active { transform: scale(0.985); filter: brightness(1.18); }
+  .cat-soon-hint .csh-ico { display: inline-flex; align-items: center; flex: 0 0 auto; }
+  .cat-soon-hint .csh-ico .ico { width: 15px; height: 15px; }
+  .cat-soon-hint .csh-txt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat-soon-hint .csh-txt b { font-weight: 900; }
+  .cat-soon-hint .csh-left { color: #ffffff; font-variant-numeric: tabular-nums; }
+  .cat-soon-hint .csh-arw { display: inline-flex; align-items: center; flex: 0 0 auto; opacity: 0.92; }
+  .cat-soon-hint .csh-arw .ico { width: 13px; height: 13px; }
+  .cat-soon-hint[data-neon="lime"] { border-color: rgba(163, 230, 53, 0.58); background: linear-gradient(110deg, rgba(163, 230, 53, 0.18) 0%, rgba(163, 230, 53, 0.06) 100%); color: #d9f99d; box-shadow: 0 0 16px rgba(163, 230, 53, 0.20); }
+  .cat-soon-hint[data-neon="orchid"] { border-color: rgba(232, 121, 249, 0.60); background: linear-gradient(110deg, rgba(232, 121, 249, 0.18) 0%, rgba(232, 121, 249, 0.06) 100%); color: #f5d0fe; box-shadow: 0 0 16px rgba(232, 121, 249, 0.22); }
+  .cat-soon-hint[data-neon="blue"] { border-color: rgba(96, 165, 250, 0.62); background: linear-gradient(110deg, rgba(96, 165, 250, 0.18) 0%, rgba(96, 165, 250, 0.06) 100%); color: #bfdbfe; box-shadow: 0 0 16px rgba(59, 130, 246, 0.22); }
+  .cat-soon-hint[data-neon="orange"] { border-color: rgba(251, 146, 60, 0.60); background: linear-gradient(110deg, rgba(251, 146, 60, 0.18) 0%, rgba(251, 146, 60, 0.06) 100%); color: #fed7aa; box-shadow: 0 0 16px rgba(249, 115, 22, 0.22); }
+  .cat-soon-hint[data-neon="mint"] { border-color: rgba(52, 211, 153, 0.58); background: linear-gradient(110deg, rgba(52, 211, 153, 0.18) 0%, rgba(52, 211, 153, 0.06) 100%); color: #a7f3d0; box-shadow: 0 0 16px rgba(52, 211, 153, 0.20); }
+  @media (max-width: 380px) {
+    .cat-soon-hint { font-size: 11.5px; padding: 8px 10px; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button.cat-jump:active, .cat-soon-hint:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -4605,6 +4638,12 @@
     const tm = CAT_TOPIC[cat];
     if (!tm) return esc(cat || "");
     return `<span class="cat-badge" data-neon="${tm.neon}">${catIcon(cat)}<span>${esc(cat)}</span></span>`;
+  }
+  // r46: 피드 카드 전용 주제 배지 버튼 — 탭하면 해당 주제 방 덱으로 원탭 입장(덱 카드의 catBadge 는 표시 전용 유지)
+  function catJumpBadge(cat) {
+    const tm = CAT_TOPIC[cat];
+    if (!tm) return esc(cat || "");
+    return `<button type="button" class="cat-badge cat-jump" data-catjump="${esc(cat)}" data-neon="${tm.neon}" aria-label="${esc(cat)} 방 바로 입장" title="${esc(cat)} 방 바로 입장">${catIcon(cat)}<span>${esc(cat)}</span><span class="cj-arw" aria-hidden="true">${ico("chevron-right")}</span></button>`;
   }
   // r43: 로비 '주제별 바로 입장' 네온 카드 메타 — 주제별 고유 색·1줄 키워드 부제 (5번째 일상은 와이드 카드)
   const CAT_TOPIC = {
@@ -5677,6 +5716,16 @@
             <span class="daily-rew">+5 코인</span>
             ${streakBadge}
           </div>`;
+    // r46: 로비 '주제 완주' 트래커 바로 아래 — 완주 임박(20~23/24) 주제 중 가장 가까운(남은 장 최소) 1개 추천 숏컷 · 임박 0개·5/5 올클리어(catAll) 시 숨김
+    let catSoon = null;
+    if (!catAll) {
+      CATS.slice(1).forEach(c => {
+        const sc = getScopeCards("전체", c);
+        const dn = sc.filter(x => !!votes[x.id]).length;
+        const left = sc.length - dn;
+        if (sc.length > 0 && dn >= sc.length - 4 && left > 0 && (!catSoon || left < catSoon.left)) catSoon = { c, left, tm: CAT_TOPIC[c] || { neon: "cyan", desc: "" } };
+      });
+    }
     document.getElementById("lobbyBody").innerHTML = `
       <div class="lobby-hero">
         <h1 class="lobby-h">어느 방에서 볼까요?</h1>
@@ -5718,6 +5767,7 @@
         <span class="cc-rew" id="catRew">${catClaimed ? "보상 완료" : "+5 코인"}</span>
         <span class="cc-dots" aria-hidden="true">${catSt.map(x => `<i class="cc-dot ${x.cleared ? "done" : ""}" data-cat-clear="${esc(x.c)}">${x.cleared ? ico("check") : ""}</i>`).join("")}</span>
       </div>
+      ${catSoon ? `<button class="cat-soon-hint" id="catSoonHint" data-soonjump="${esc(catSoon.c)}" data-neon="${catSoon.tm.neon}" data-left="${catSoon.left}" type="button" aria-label="거의 다 왔어요 · ${esc(catSoon.c)} ${catSoon.left}장 남음 · ${esc(catSoon.c)} 방 바로 입장"><span class="csh-ico" aria-hidden="true">${catIcon(catSoon.c)}</span><span class="csh-txt">거의 다 왔어요 · <b>${esc(catSoon.c)}</b> <b class="csh-left">${catSoon.left}장 남음</b></span><span class="csh-arw" aria-hidden="true">${ico("arrow-right")}</span></button>` : ""}
       <div class="cat-lobby-grid" id="catLobbyGrid" role="group" aria-label="주제별 바로 입장">
         ${CATS.slice(1).map((c, ci) => {
           const scopedCards = getScopeCards("전체", c);
@@ -5745,6 +5795,7 @@
     `;
     document.querySelectorAll("[data-room]").forEach(b => b.onclick = () => enterRoom(b.dataset.room, "전체"));
     document.querySelectorAll("[data-catroom]").forEach(b => b.onclick = () => enterRoom("전체", b.dataset.catroom));
+    document.querySelectorAll("[data-soonjump]").forEach(b => b.onclick = () => enterRoom("전체", b.dataset.soonjump)); // r46: 완주 임박 1줄 추천 숏컷 → 해당 주제 방 바로 입장
     document.querySelectorAll("[data-doc-open]").forEach(b => b.onclick = () => openPolicy(b.dataset.docOpen));
   }
 
@@ -7129,7 +7180,7 @@
     // r32: 피드 퀵 투표 — 아직 투표하지 않은 남의 카드 하단(마감 전 본인 질문·마감된 내 질문 제외 규칙 준수)
     const quickRow = (!my && !minePost) ? `<div class="qv-row" role="group" aria-label="빠른 투표"><button class="qv-btn no" data-qv="no" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(noLbl)}" aria-label="${esc(noLbl)} 바로 투표">${ico("arrow-left")}<span class="qv-lbl">${esc(noLbl)}</span></button><button class="qv-btn yes" data-qv="yes" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(yesLbl)}" aria-label="${esc(yesLbl)} 바로 투표"><span class="qv-lbl">${esc(yesLbl)}</span>${ico("arrow-right")}</button></div>` : "";
     return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(minePost ? shop.eqSkin : "default")}">
-      <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span class="fmeta">${catBadge(c.cat)}<span class="fmeta-t">${headRight}</span></span></div>
+      <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span class="fmeta">${catJumpBadge(c.cat)}<span class="fmeta-t">${headRight}</span></span></div>
       <p class="fq">${esc(c.q)}</p>
       ${statLine}
       ${pickRow}
@@ -7140,6 +7191,7 @@
     </div>`;
   }
   function bindHotCards(root) {
+    root.querySelectorAll("[data-catjump]").forEach(b => b.onclick = e => { e.stopPropagation(); const cj = b.dataset.catjump; enterRoom("전체", cj); toast(`${cj} 방으로 이동했어요`); }); // r46: 피드 주제 배지 탭 → 해당 주제 방 원탭 입장(카드 도장 탭과 분리)
     root.querySelectorAll("[data-qv]").forEach(b => b.onclick = e => { e.stopPropagation(); quickVote(b.dataset.qid, b.dataset.qv); }); // r32: 피드 퀵 투표
     root.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => openComments(b.dataset.cm));
     root.querySelectorAll("[data-frep]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.frep); if (c) openReport({ kind: "card", cardId: c.id, author: c.author }); });
