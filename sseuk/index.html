@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>쓱 · SSEUK</title>
+<title>슥틱 · SSEUKTIK</title>
 <style>
   :root {
     --bg: #f7f8fa;
@@ -2493,7 +2493,7 @@
   .edge-flash.yes { background: linear-gradient(to left, rgba(52,211,153,0.56) 0%, rgba(52,211,153,0.18) 13%, rgba(52,211,153,0) 44%); box-shadow: inset -26px 0 48px -12px rgba(52,211,153,0.60); }
   .edge-flash.no  { background: linear-gradient(to right, rgba(251,113,133,0.56) 0%, rgba(251,113,133,0.18) 13%, rgba(251,113,133,0) 44%); box-shadow: inset 26px 0 48px -12px rgba(251,113,133,0.60); }
 
-  /* 로고 — 쓱 은은한 화이트-시안 광채 · SSEUK 시안 네온 text-shadow */
+  /* 로고 — 슥틱 은은한 화이트-시안 광채 · SSEUKTIK 시안 네온 text-shadow */
   .brand-k { color: #f8fafc; text-shadow: 0 0 12px rgba(224, 242, 254, 0.55), 0 0 26px rgba(34, 211, 238, 0.35); }
   .brand-e { color: #22d3ee; text-shadow: 0 0 10px rgba(34, 211, 238, 0.80), 0 0 22px rgba(34, 211, 238, 0.45); }
   .pill { box-shadow: 0 0 16px rgba(251, 191, 36, 0.22); }
@@ -3875,6 +3875,106 @@
   }
   /* ===== r48c [사용자 스티어 #24542]: 로비 상단 3덩어리 제거 → 헤더 바로 아래 전체 핫방부터 (상단 여백 8~12px 정돈) ===== */
   #view-lobby .lobby { padding-top: 10px; gap: 11px; }
+  /* ===== r49: 서버 배지 · 알림 센터 · 내 질문 대시보드 · 친구 1:1 비교 · 마감 알림 카드 ===== */
+  .srv-badge { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding: 0 5px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; border: 1px solid rgba(253,224,71,0.5); background: rgba(15,23,42,0.82); color: #fde68a; align-self: center; flex-shrink: 0; }
+  .srv-badge .sb-short { display: none; }
+  .srv-badge.on { border-color: rgba(110,231,183,0.55); color: #6ee7b7; }
+  .srv-badge.off { border-color: rgba(253,164,175,0.6); color: #fecdd3; }
+  #btnNoti { position: relative; }
+  .hdr-right .icon-btn, .hdr-right .hdr-me { min-width: 34px; }
+  .hdr-right { gap: 4px; }
+  .hdr-right .pill { padding: 0 8px; }
+  .brand { gap: 4px; align-items: center; }
+  .brand-k { font-size: 22px; white-space: nowrap; flex-shrink: 0; }
+  .brand-e { font-size: 8.5px; letter-spacing: 0.02em; white-space: nowrap; }
+  .noti-badge { position: absolute; top: 2px; right: 2px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 999px; background: #be123c; color: #ffffff; font-size: 9px; font-weight: 900; line-height: 15px; text-align: center; display: none; pointer-events: none; }
+  .noti-badge.on { display: block; }
+  .me-subs { margin: 0 0 10px; }
+  .mq-dash { background: #0f1526; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 12px 12px 11px; margin: 0 0 10px; }
+  .mq-dash-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; color: #f8fafc; margin-bottom: 9px; }
+  .mq-dash-head span { display: inline-flex; align-items: center; gap: 5px; }
+  .mq-dash-head b { color: #67e8f9; }
+  .mq-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .mq-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 8px 4px; text-align: center; min-width: 0; }
+  .mq-box b { display: block; font-size: 15px; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+  .mq-box span { display: block; font-size: 9.5px; font-weight: 700; color: #cbd5e1; margin-top: 2px; white-space: nowrap; }
+  .mq-best { display: flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 11px; line-height: 1.45; color: #e2e8f0; word-break: keep-all; overflow-wrap: anywhere; }
+  .mq-best b { color: #6ee7b7; }
+  .mq-note { display: flex; align-items: center; gap: 5px; margin-top: 7px; font-size: 10.5px; font-weight: 700; color: #fde68a; }
+  .mq-list { display: flex; flex-direction: column; gap: 9px; }
+  .mq-card { background: #0f1526; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 11px 12px 10px; }
+  .mq-card.boosted { border-color: rgba(253,224,71,0.6); }
+  .mq-card.closed { border-color: rgba(148,163,184,0.4); }
+  .mq-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mq-state { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+  .mq-state.live { background: rgba(34,211,238,0.16); color: #67e8f9; }
+  .mq-state.closed { background: rgba(148,163,184,0.2); color: #e2e8f0; }
+  .mq-boost-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(253,224,71,0.16); color: #fde68a; }
+  .mq-meta { margin-left: auto; font-size: 10px; font-weight: 700; color: #94a3b8; }
+  .mq-q { font-size: 13.5px; font-weight: 800; line-height: 1.4; color: #f8fafc; margin: 8px 0 5px; word-break: keep-all; overflow-wrap: anywhere; }
+  .mq-info { font-size: 11px; font-weight: 700; color: #cbd5e1; line-height: 1.45; }
+  .mq-info b { color: #f8fafc; }
+  .mq-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .mq-acts .fbtn { min-height: 34px; padding: 0 10px; font-size: 11px; border-radius: 999px; }
+  .mq-acts .fbtn.mq-del { color: #fecdd3; border-color: rgba(253,164,175,0.45); }
+  .noti-list { display: flex; flex-direction: column; gap: 7px; padding: 2px 0 10px; max-height: 54vh; overflow-y: auto; }
+  .noti-item { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 10px 11px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: #0f1526; color: #e2e8f0; }
+  .noti-item.unread { border-color: rgba(34,211,238,0.6); }
+  .noti-ic { width: 30px; height: 30px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: rgba(34,211,238,0.16); color: #67e8f9; flex-shrink: 0; }
+  .noti-ic .ico { width: 17px; height: 17px; }
+  .noti-tx { flex: 1; min-width: 0; }
+  .noti-tt { display: block; font-size: 12.5px; font-weight: 800; color: #f8fafc; line-height: 1.35; }
+  .noti-sub { display: block; font-size: 11px; color: #cbd5e1; margin-top: 2px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .noti-empty { text-align: center; padding: 22px 8px; font-size: 12px; color: #cbd5e1; background: #0f1526; border-radius: 14px; border: 1px dashed rgba(255,255,255,0.18); }
+  .qcn { position: fixed; left: 12px; right: 12px; top: 54px; z-index: 46; display: none; background: #0f1526; color: #e2e8f0; border: 1px solid rgba(34,211,238,0.65); border-radius: 16px; padding: 11px 12px 11px 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.55); }
+  .qcn.on { display: block; }
+  .qcn-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .qcn-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: #67e8f9; }
+  .qcn-x { min-width: 30px; min-height: 30px; }
+  .qcn-title { font-size: 14px; font-weight: 900; color: #f8fafc; margin-top: 3px; line-height: 1.35; }
+  .qcn-q { font-size: 11.5px; color: #cbd5e1; margin: 3px 0 8px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qcn-go { width: 100%; min-height: 38px; font-size: 12.5px; }
+  .fl-box { background: #0f1526; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 11px 12px; font-size: 11.5px; line-height: 1.5; }
+  .fl-input { width: 100%; margin-top: 8px; padding: 9px 10px; border-radius: 10px; border: 1px solid rgba(34,211,238,0.45); background: #0a1020; color: #e2e8f0; font-size: 11px; font-weight: 600; }
+  .fl-len { margin-top: 5px; font-size: 10px; color: #94a3b8; }
+  .fr-wrap { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 22px; display: flex; flex-direction: column; gap: 11px; }
+  .fr-card { background: #0f1526; color: #e2e8f0; border: 1px solid rgba(34,211,238,0.45); border-radius: 20px; padding: 16px 15px 14px; min-height: 230px; display: flex; flex-direction: column; justify-content: center; }
+  .fr-card.done { justify-content: flex-start; }
+  .fr-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: #67e8f9; margin-bottom: 10px; }
+  .fr-q { font-size: 19px; font-weight: 900; line-height: 1.38; color: #f8fafc; word-break: keep-all; overflow-wrap: anywhere; }
+  .fr-sub { font-size: 13px; font-weight: 600; color: #cbd5e1; margin-top: 9px; line-height: 1.5; word-break: keep-all; }
+  .fr-hint { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; font-size: 11px; font-weight: 700; color: #94a3b8; }
+  .fr-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fr-btn { min-height: 50px; border-radius: 16px; font-size: 14px; font-weight: 900; border: 1px solid; padding: 0 8px; }
+  .fr-btn.no { background: #3f0d12; border-color: rgba(253,164,175,0.55); color: #fecdd3; }
+  .fr-btn.yes { background: #052e2b; border-color: rgba(110,231,183,0.55); color: #a7f3d0; }
+  .fr-versus { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 14px; }
+  .fr-vl { border-radius: 14px; padding: 10px 6px; text-align: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); min-width: 0; }
+  .fr-vl span { display: block; font-size: 10.5px; font-weight: 800; color: #94a3b8; }
+  .fr-vl b { display: block; font-size: 18px; font-weight: 900; line-height: 1.25; }
+  .fr-vl b.yes { color: #6ee7b7; }
+  .fr-vl b.no { color: #fda4af; }
+  .fr-vl b.none { color: #94a3b8; }
+  .fr-vl em { display: block; font-style: normal; font-size: 11px; font-weight: 700; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fr-vs { font-size: 11px; font-weight: 900; color: #94a3b8; }
+  .fr-verdict { margin-top: 11px; font-size: 12px; font-weight: 800; padding: 8px 10px; border-radius: 12px; line-height: 1.4; }
+  .fr-verdict.same { background: rgba(110,231,183,0.14); color: #a7f3d0; }
+  .fr-verdict.diff { background: rgba(253,164,175,0.14); color: #fecdd3; }
+  .fr-line { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 11.5px; color: #e2e8f0; }
+  .fr-line b { color: #f8fafc; }
+  @media (max-width: 380px) {
+    .hdr { padding: 11px 8px 6px; gap: 4px; }
+    .hdr-right { gap: 3px; }
+    .hdr-right .icon-btn, .hdr-right .hdr-me { min-width: 32px; }
+    .hdr-right .pill { padding: 0 7px; gap: 3px; }
+    .brand { gap: 3px; }
+    .brand-k { font-size: 20px; letter-spacing: -0.04em; }
+    .brand-e { font-size: 8px; letter-spacing: 0.01em; }
+    .srv-badge { padding: 0 4px; font-size: 8.5px; height: 18px; }
+    .mq-box b { font-size: 13.5px; }
+    .mq-box span { font-size: 8.5px; }
+    .fr-q { font-size: 17px; }
+  }
 </style>
 </head>
 <body>
@@ -3887,14 +3987,16 @@
 <div class="app" id="appRoot">
   <header class="hdr">
     <div class="brand">
-      <span class="brand-k">쓱</span>
-      <span class="brand-e">SSEUK</span>
+      <span class="brand-k">슥틱</span>
+      <span class="brand-e">SSEUKTIK</span>
+      <span class="srv-badge local" id="srvBadge" role="status" aria-label="체험 모드"><span class="sb-long">체험 모드</span><span class="sb-short">체험</span></span>
     </div>
     <div class="hdr-right">
       <button class="hdr-me" id="btnMeMini" type="button" title="칭호·나" aria-label="내 칭호·나 열기"><span class="avatar hdr-av av-smile" id="hdrAvatar"></span></button>
       <button class="icon-btn" id="btnPolicy" type="button" title="약관·정책·내 기기 관리" aria-label="약관·정책·내 기기 관리"><span class="ic" data-ico="file-text"></span></button>
       <button class="icon-btn" id="btnSound" type="button" title="효과음" aria-label="효과음 켜기/끄기"><span class="ic" data-ico="volume"></span></button>
-      <button class="pill" id="coinPill" type="button" title="쓱코인"><span class="ic" data-ico="coin"></span><span id="coinCnt">12</span></button>
+      <button class="icon-btn" id="btnNoti" type="button" title="알림 센터" aria-label="알림 센터"><span class="ic" data-ico="bell"></span><span class="noti-badge" id="notiBadge">0</span></button>
+      <button class="pill" id="coinPill" type="button" title="슥틱코인"><span class="ic" data-ico="coin"></span><span id="coinCnt">12</span></button>
     </div>
   </header>
 
@@ -3942,7 +4044,7 @@
         <div class="mychoice yes" id="myChoice"><span>내 선택: YES</span></div>
         <div class="rp-badges">
           <span class="rp-badge win" id="rpBadge">다수파 적중</span>
-          <span class="rp-badge coin">+1 쓱코인</span>
+          <span class="rp-badge coin">+1 슥틱코인</span>
           <span class="rp-badge newbest" id="rpNewBestBadge" style="display:none;"><span class="ic" data-ico="sparkles"></span><span>NEW BEST</span></span>
           <span class="rp-badge combobonus" id="rpComboBadge" style="display:none;">+1 콤보 보너스</span>
           <span class="rp-badge dailywon" id="rpDailyBadge" style="display:none;">오늘의 5문제 완주 +5코인</span>
@@ -3986,6 +4088,9 @@
   <section class="view" id="view-hot"><div class="scroll-view" id="hotList"></div></section>
   <section class="view" id="view-shop"><div class="scroll-view" id="shopList"></div></section>
   <section class="view" id="view-me"><div class="scroll-view" id="meList"></div></section>
+
+  <!-- r49 E2: 친구 1:1 비교(링크로만 여는 1장 화면) -->
+  <section class="view" id="view-friend"><div class="fr-wrap" id="friendBody"></div></section>
 
   <nav class="nav">
     <button class="nb on" data-tab="lobby" type="button"><span class="ni"><span class="ic" data-ico="home"></span></span><span>방 선택</span></button>
@@ -4071,7 +4176,7 @@
     <ul class="consent-list">
       <li>욕설·비방, 성적·불쾌한 내용, 개인정보, 광고·도배, 선거·정치 글은 금지돼요.</li>
       <li>신고하면 <b>이 기기에서</b> 숨겨지고, 작성자 차단도 할 수 있어요.</li>
-      <li>쓱코인은 무료 적립·앱 안 전용이라 현금 환전·양도·상품권 구매는 안 돼요.</li>
+      <li>슥틱코인은 무료 적립·앱 안 전용이라 현금 환전·양도·상품권 구매는 안 돼요.</li>
       <li>이 앱은 <b>만 14세 미만은 이용할 수 없어요.</b></li>
     </ul>
     <p class="consent-fine">버튼을 누르면 만 14세 이상이며 운영정책·이용약관·개인정보처리방침에 동의하는 것으로 봐요.</p>
@@ -4085,7 +4190,7 @@
   <div class="sheet">
     <div class="grab"></div>
     <div class="sh-head"><h2 class="sh-t">신고 · 숨기기</h2><button class="icon-btn" id="closeReport" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
-    <p class="rep-note">지금은 체험판이라 <b>이 기기에서만</b> 숨겨져요. 서버가 생기면 실제 신고 접수로 바뀌어요.</p>
+    <p class="rep-note" id="repNote">지금은 체험판이라 <b>이 기기에서만</b> 숨겨져요. 서버가 생기면 실제 신고 접수로 바뀌어요.</p>
     <p class="rep-who" id="repWho"></p>
     <div class="fld"><label>신고 사유 (하나만 고르기)</label>
       <div class="rep-reasons" id="repReasons">
@@ -4098,6 +4203,39 @@
     <button class="btn-main" id="repHideBtn" type="button">이 기기에서 숨기기</button>
     <button class="btn-sub" id="repBlockBtn" type="button">이 작성자 차단</button>
   </div>
+</div>
+
+<!-- r49 E3: 알림 센터 시트 -->
+<div class="backdrop" id="notiModal">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="bell"></span>알림 센터</h2><button class="icon-btn" id="closeNoti" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <div class="noti-list" id="notiBody"></div>
+    <button class="btn-sub" id="notiReadAll" type="button">모두 읽음</button>
+  </div>
+</div>
+
+<!-- r49 E2: 친구에게 물어보기 링크 시트 -->
+<div class="backdrop" id="friendLinkModal">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="send"></span>친구에게 물어보기</h2><button class="icon-btn" id="closeFriendLink" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <div class="fl-box">
+      <p id="flWho">친구가 이 링크를 열면 질문 1장이 떠요 · 서버 없이 링크에 답이 담겨 왕복해요</p>
+      <input class="fl-input" id="flInput" type="text" readonly aria-label="친구에게 보낼 링크" value="" />
+      <div class="fl-len" id="flLen"></div>
+    </div>
+    <button class="btn-main" id="flCopy" type="button"><span class="ic" data-ico="copy"></span>링크 복사하기</button>
+    <button class="btn-sub" id="flCloseBtn" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- r49 E1: 내 질문 마감 결과 알림 카드(한 번만 뜸 · 헤더 아래 고정) -->
+<div class="qcn" id="qClosedNotice" role="status" aria-live="polite">
+  <div class="qcn-top"><span class="qcn-tag"><span class="ic" data-ico="bell"></span>내 질문 마감</span><button class="icon-btn qcn-x" id="qcnClose" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+  <div class="qcn-title" id="qcnTitle"></div>
+  <div class="qcn-q" id="qcnQ"></div>
+  <button class="btn-main qcn-go" id="qcnGo" type="button">결과 보기</button>
 </div>
 
 <!-- POLICY / TERMS / PRIVACY / MANAGE SHEET -->
@@ -4148,6 +4286,11 @@
 (() => {
   const CATS = ["전체", "소비", "카톡/연애", "직장", "인간관계", "일상"];
   const BANNED = ["대통령","국회의원","투표율","지지율","후보","당선","개새끼","씨발","병신","010-","주민번호"];
+  // ===== r49 A: 서버 연결 설정 — 여기 두 값만 채우면 서버 모드가 켜집니다 ==============
+  //  url : Supabase Project URL (예: "https:" + "//내프로젝트.supabase.co", 끝에 / 없이)
+  //  key : 공개돼도 안전한 Publishable key (또는 옛 anon key). service_role / sb_secret 비밀 키는 절대 금지.
+  //  비어 있으면 외부 요청 0건 · 지금 체험판(localStorage) 그대로 동작합니다.
+  const SSEUK_SERVER = { url: "", key: "", pollMs: 12000, timeoutMs: 3000 };
   // NOTE(컴플라이언스): 지금은 서버·계정이 없는 체험판이라 콘텐츠 필터와 신고는 클라이언트(이 기기)에서만 동작한다.
   // 서버가 생기면 서버 측 금지어 필터 · 운영자 신고 큐 · 실제 이용제한으로 교체/이중화할 것.
   const hasBanned = (...parts) => {
@@ -4211,7 +4354,11 @@
     heart: '<path d="M12 20s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 7.5 2.8C19.5 15.6 12 20 12 20Z"/>',
     briefcase: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3.5 12.5h17"/>',
     coffee: '<path d="M4.5 9.5h12v5a4.5 4.5 0 0 1-9 0v-5Z"/><path d="M16.5 10.5H18a2.5 2.5 0 0 1 0 5h-1.6"/><path d="M8 3.5v2.5M11.5 3.5v2.5M15 3.5v2.5"/><path d="M4 21h13"/>',
-    pointer: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5.2 1.2a2 2 0 0 1 1.5 2.2l-.7 3.6a3 3 0 0 1-2.9 2.4h-3.4a3 3 0 0 1-2.2-1l-3.6-3.8a1.4 1.4 0 0 1 2-2l1.1 1V11Z"/>'
+    pointer: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5.2 1.2a2 2 0 0 1 1.5 2.2l-.7 3.6a3 3 0 0 1-2.9 2.4h-3.4a3 3 0 0 1-2.2-1l-3.6-3.8a1.4 1.4 0 0 1 2-2l1.1 1V11Z"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15L6 16.5Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    send: '<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8.5L2 8.5 21 3Z"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    trash: '<path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10.5 11v5M13.5 11v5"/>'
   };
   function ico(name, cls = "") {
     const body = ICONS[name] || ICONS.circle;
@@ -5000,7 +5147,7 @@
     { id: "judge10", name: "동네 대법관", icon: "scale", cond: "투표 10회 달성", check: s => s.votes >= 10 },
     { id: "combo_master", name: "콤보 장인", icon: "flame", cond: "5연속 콤보 달성", check: s => s.bestCombo >= 5 },
     { id: "combo_emperor", name: "콤보 황제", icon: "crown", cond: "10연속 콤보 달성", check: s => s.bestCombo >= 10 },
-    { id: "rich", name: "쓱코인 부자", icon: "wallet", cond: "누적 보유 15코인", check: s => s.coins >= 15 },
+    { id: "rich", name: "슥틱코인 부자", icon: "wallet", cond: "누적 보유 15코인", check: s => s.coins >= 15 },
     { id: "all_rounder", name: "올라운더", icon: "badge-check", cond: "4개 방 올클리어", check: s => s.allClear },
     { id: "shop_master", name: "꾸미기 마스터", icon: "gem", cond: "꾸미기 아이템 5개 보유", check: s => s.owned >= 5 },
     { id: "chatter", name: "질문 수다쟁이", icon: "message", cond: "질문 3개 올리기", check: s => s.posts >= 3 },
@@ -5136,7 +5283,127 @@
     { id: "s117", cat: "인간관계", age: "30대", icon: "🍼", author: "육아맞춤", title: "고민 해결사", ago: "9분 전", q: "친구 부부가 '주말에 우리 애 좀 봐 줄래?'라고 한다. 토요일 저녁 약속이 있다. 봐 준다?", sub: "한 번 봐 주면 계속 부탁할 것 같음. 친구는 정말 급한 사정.", noLbl: "약속 있다", yesLbl: "봐 준다", yes: 483, no: 476, split: { "10대": 44, "20대": 50, "30대": 53, "40대+": 49 }, comments: [{ a: "익명_분당", title: "열혈 답변왕", side: "no", t: "한 번은 괜찮아도 습관이 되면 힘들어요. 대신 대안을 알려 주세요." }] },
     { id: "s118", cat: "소비", age: "40대+", icon: "🛠️", author: "보일러교체", title: "동네 대법관", ago: "6분 전", q: "20년 쓴 보일러에서 소음이 난다. 수리 15만 원 vs 교체 120만 원. 일단 수리한다?", sub: "수리 기사는 '2년 더 가면 다행'이라고 함. 이번 겨울은 버텨야 함.", noLbl: "일단 수리", yesLbl: "바로 교체", yes: 512, no: 461, resolved: "yes", split: { "10대": 48, "20대": 51, "30대": 54, "40대+": 57 }, comments: [{ a: "익명_대구", title: "질문 메이커", side: "yes", t: "수리비 15만 원이면 교체하는 게 낫습니다. 겨울에 고장 나면 더 비싸요." }] },
     { id: "s119", cat: "직장", age: "40대+", icon: "📊", author: "연말평가앞", title: "열혈 답변왕", ago: "8분 전", q: "후배가 실적을 내 이름으로 올려도 된다고 했지만, 내가 짠 게 80%다. 이름을 밝힌다?", sub: "팀 성과는 잘 나옴. 조용히 있으면 윗선은 후배가 한 줄 안다.", noLbl: "조용히 지킨다", yesLbl: "이름을 밝힌다", yes: 447, no: 508, split: { "10대": 45, "20대": 48, "30대": 52, "40대+": 55 }, comments: [{ a: "익명_일산", title: "촉 신내림", side: "yes", t: "'같이 한 거라 잘됐다'고 한마디만 해도 충분히 전달돼요." }] },
-    { id: "s120", cat: "카톡/연애", age: "40대+", icon: "🎤", author: "부부노래방", title: "신입 배심원", ago: "10분 전", q: "배우자가 '오늘 끝나고 2차 가자'고 한다. 내일 아침 일찍 일어나야 하는데 따라간다?", sub: "친구 부부도 같이 감. 분위기 좋아서 혼자 빠지면 어색함.", noLbl: "먼저 귀가", yesLbl: "같이 간다", yes: 489, no: 472, split: { "10대": 47, "20대": 51, "30대": 49, "40대+": 45 }, comments: [{ a: "익명_제주", title: "열혈 답변왕", side: "no", t: "'내일 일찍 나가야 해서' 한마디면 돼요. 배우자도 이해해요." }] }
+    { id: "s120", cat: "카톡/연애", age: "40대+", icon: "🎤", author: "부부노래방", title: "신입 배심원", ago: "10분 전", q: "배우자가 '오늘 끝나고 2차 가자'고 한다. 내일 아침 일찍 일어나야 하는데 따라간다?", sub: "친구 부부도 같이 감. 분위기 좋아서 혼자 빠지면 어색함.", noLbl: "먼저 귀가", yesLbl: "같이 간다", yes: 489, no: 472, split: { "10대": 47, "20대": 51, "30대": 49, "40대+": 45 }, comments: [{ a: "익명_제주", title: "열혈 답변왕", side: "no", t: "'내일 일찍 나가야 해서' 한마디면 돼요. 배우자도 이해해요." }] },
+    { id: "s121", cat: "소비", age: "10대", icon: "🛍️", author: "쫀득찐빵", title: "신입 배심원", ago: "2분 전", q: "용돈 5만 원 남았는데 친구가 오늘 노래방 가자고 한다. 간다?", sub: "이번 주말까지 쓸 돈은 1만 원뿐. 친구 생일이기도 함.", noLbl: "참는다", yesLbl: "간다", yes: 86, no: 274, resolved: "no", split: { "10대": 27, "20대": 34, "30대": 15, "40대+": 22 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "생일은 다음 주에 따로 챙겨 주고 오늘은 참는 게 나아요." }] },
+    { id: "s122", cat: "소비", age: "10대", icon: "🖊️", author: "월요일의눈물", title: "고민 해결사", ago: "9분 전", q: "문구점에서 3천 원짜리 신상 펜이 눈에 들어온다. 산다?", sub: "지금 쓰는 펜이 두 자루나 있음. 근데 디자인이 너무 예쁨.", noLbl: "그냥 본다", yesLbl: "산다", yes: 169, no: 244, split: { "10대": 47, "20대": 48, "30대": 35, "40대+": 36 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "3천 원이면 급식 후 디저트가 사라져요. 참아요." }] },
+    { id: "s123", cat: "소비", age: "10대", icon: "🎮", author: "새벽배달러", title: "꾸미기 장인", ago: "16분 전", q: "친구가 같이 산 게임 아이템 값을 정산하자고 한다. 1만 5천 원 낸다?", sub: "이번 달 이미 2만 원을 썼음. 다음 주 급식비는 남겨 뒀음.", noLbl: "안 낸다", yesLbl: "낸다", yes: 270, no: 196, resolved: "yes", split: { "10대": 67, "20대": 62, "30대": 55, "40대+": 50 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "yes", t: "같이 산 거면 같이 내는 게 맞죠." }] },
+    { id: "s124", cat: "소비", age: "10대", icon: "👟", author: "구름빵집", title: "질문 메이커", ago: "23분 전", q: "중고로 산 운동화가 안 맞는다. 반값에 다시 판다?", sub: "택은 이미 뗐고 교환도 안 됨. 신으면 발이 아픔.", noLbl: "그냥 신는다", yesLbl: "다시 판다", yes: 389, no: 130, split: { "10대": 87, "20대": 76, "30대": 75, "40대+": 64 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "아픈 신발은 몇 번 신어도 안 길들여져요." }] },
+    { id: "s125", cat: "소비", age: "10대", icon: "🍪", author: "학식평론가", title: "촉 신내림", ago: "30분 전", q: "편의점 1+1 행사에 안 땡기는 과자가 보인다. 두 개 집는다?", sub: "하나만 사도 되는데 1+1이라 손이 감. 용돈 받은 날은 방금 지남.", noLbl: "하나만", yesLbl: "두 개", yes: 229, no: 343, split: { "10대": 55, "20대": 38, "30대": 43, "40대+": 26 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "1+1은 원하는 게 있을 때만 이득이에요." }] },
+    { id: "s126", cat: "소비", age: "10대", icon: "🎁", author: "알바천국1년차", title: "열혈 답변왕", ago: "37분 전", q: "친구 생일 선물: 2만 원 텀블러 vs 5천 원 키링?", sub: "친구가 아끼는 물건이 따로 있음. 내 돈은 넉넉하지 않음.", noLbl: "키링", yesLbl: "텀블러", yes: 356, no: 269, resolved: "yes", split: { "10대": 62, "20대": 65, "30대": 50, "40대+": 53 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "마음은 텀블러인데 5천 원 키링도 충분히 성의 있어요." }] },
+    { id: "s127", cat: "카톡/연애", age: "10대", icon: "💬", author: "단체방구석", title: "동네 대법관", ago: "44분 전", q: "좋아하는 애가 우리 반 단톡에만 말을 건다. 개인 카톡을 보낸다?", sub: "답장은 늘 빠른 편. 먼저 보낸 적은 아직 없음.", noLbl: "참는다", yesLbl: "보낸다", yes: 502, no: 176, split: { "10대": 82, "20대": 79, "30대": 70, "40대+": 67 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "단톡에서만 말 걸면 개인적으로는 관심 없는 척이에요." }] },
+    { id: "s128", cat: "카톡/연애", age: "10대", icon: "✏️", author: "숙제지옥", title: "신입 배심원", ago: "51분 전", q: "짝이 내 노트에 낙서를 그려 놨다. 웃으면서 넘어간다?", sub: "짝은 장난스러운 얼굴로 지켜보는 중. 지우개로 지울 수도 있음.", noLbl: "따진다", yesLbl: "웃어준다", yes: 285, no: 446, resolved: "no", split: { "10대": 50, "20대": 41, "30대": 38, "40대+": 29 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "yes", t: "장난인 거 같은데 웃어 주면 분위기가 풀려요." }] },
+    { id: "s129", cat: "카톡/연애", age: "10대", icon: "📚", author: "용돈기입장", title: "고민 해결사", ago: "2분 전", q: "수행평가 조 짜기에서 좋아하는 애가 같은 조 하자고 한다. 좋다고 한다?", sub: "성적은 둘 다 상관없고, 다른 친구가 먼저 조를 제안함.", noLbl: "다른 조", yesLbl: "좋다고", yes: 439, no: 345, split: { "10대": 70, "20대": 55, "30대": 58, "40대+": 43 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "같은 조 하면 말 걸 기회가 훨씬 많아져요." }] },
+    { id: "s130", cat: "카톡/연애", age: "10대", icon: "📱", author: "이어폰찾기", title: "꾸미기 장인", ago: "9분 전", q: "SNS에 좋아하는 애랑 찍은 사진이 올라갔다. 알림을 켜 둔다?", sub: "좋아요를 누를지 10분째 고민 중. 아직 서로 맞팔로우는 함.", noLbl: "그냥 둔다", yesLbl: "켜 둔다", yes: 611, no: 226, split: { "10대": 77, "20대": 82, "30대": 65, "40대+": 70 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "알림 켜 두면 계속 신경 쓰여서 더 피곤해요." }] },
+    { id: "s131", cat: "카톡/연애", age: "10대", icon: "🌙", author: "편의점야식", title: "질문 메이커", ago: "16분 전", q: "좋아하는 애가 '학원 끝나고 뭐 해?'라고 묻는다. 집에 간다고 답한다?", sub: "숙제가 밀려 있지만 같이 걷고 싶은 마음이 더 큼.", noLbl: "집에 간다", yesLbl: "시간 된다", yes: 338, no: 552, resolved: "no", split: { "10대": 45, "20대": 44, "30대": 33, "40대+": 32 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "같이 걷는 10분이 거의 데이트예요." }] },
+    { id: "s132", cat: "카톡/연애", age: "10대", icon: "😳", author: "떡볶이지수", title: "촉 신내림", ago: "23분 전", q: "좋아하는 애 앞에서 친구가 내 촌스러운 별명을 부른다. 화를 낸다?", sub: "별명이 좀 촌스러움. 좋아하는 애가 웃고 있음.", noLbl: "무시한다", yesLbl: "따진다", yes: 222, no: 181, split: { "10대": 65, "20대": 58, "30대": 53, "40대+": 46 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "그 자리에서 화내면 더 어색해져요." }] },
+    { id: "s133", cat: "직장", age: "10대", icon: "🏪", author: "시험기간카페", title: "열혈 답변왕", ago: "30분 전", q: "편의점 알바 첫날, 손님 계산을 잘못했다. 그냥 보낸다?", sub: "손님은 이미 나가려 함. 차액은 5천 원.", noLbl: "다시 부른다", yesLbl: "보낸다", yes: 328, no: 128, resolved: "yes", split: { "10대": 85, "20대": 72, "30대": 73, "40대+": 60 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "첫날일수록 정직하게 말하는 게 나아요." }] },
+    { id: "s134", cat: "직장", age: "10대", icon: "🥤", author: "교복주머니", title: "동네 대법관", ago: "37분 전", q: "카페 알바 중 친구가 와서 음료를 서비스로 달라고 한다. 준다?", sub: "사장님은 자리에 없음. 재료는 아무도 안 셈.", noLbl: "안 준다", yesLbl: "준다", yes: 188, no: 321, split: { "10대": 40, "20대": 47, "30대": 28, "40대+": 35 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "서비스는 내 것도 아니에요. 사장님께 물어봐야 해요." }] },
+    { id: "s135", cat: "직장", age: "10대", icon: "🗓️", author: "체육시간싫어", title: "신입 배심원", ago: "44분 전", q: "알바 일정표에 내 이름이 빠졌다. 그냥 근무를 나간다?", sub: "문자로 물어보니 답이 없음. 내일 발표 준비도 해야 함.", noLbl: "안 나간다", yesLbl: "나간다", yes: 303, no: 259, split: { "10대": 60, "20대": 61, "30대": 48, "40대+": 49 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "답이 없으면 안 나가는 게 맞아요." }] },
+    { id: "s136", cat: "직장", age: "10대", icon: "🍔", author: "독서실단골", title: "고민 해결사", ago: "51분 전", q: "패스트푸드 알바 중 주문이 밀렸다. 쉬는 시간에 일을 돕는다?", sub: "매니저가 '좀만 도와줄 수 있어?'라고 함. 쉬는 시간은 30분.", noLbl: "안 한다", yesLbl: "돕는다", yes: 437, no: 178, resolved: "yes", split: { "10대": 80, "20대": 75, "30대": 68, "40대+": 63 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "한 번 도와주면 다음에도 부탁하는 경우가 많아요." }] },
+    { id: "s137", cat: "직장", age: "10대", icon: "🏫", author: "첫월급의추억", title: "꾸미기 장인", ago: "2분 전", q: "학원 조교 알바, 원생이 숙제를 안 해 왔다. 부모님께 알린다?", sub: "원생이 '오늘만 봐 달라'고 빈다. 다음 주가 시험.", noLbl: "한 번 봐준다", yesLbl: "알린다", yes: 240, no: 428, split: { "10대": 48, "20대": 37, "30대": 36, "40대+": 25 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "시험 전이면 알려 주는 게 원생에게도 나아요." }] },
+    { id: "s138", cat: "직장", age: "10대", icon: "🛵", author: "자취생활2년", title: "질문 메이커", ago: "9분 전", q: "배달 알바 중 비가 쏟아진다. 주문이 한 건 더 잡힌다. 받는다?", sub: "우비는 있음. 비가 더 세질 예정이고 지금은 밤 11시.", noLbl: "거절한다", yesLbl: "받는다", yes: 382, no: 339, resolved: "yes", split: { "10대": 68, "20대": 51, "30대": 56, "40대+": 39 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "밤 11시 폭우면 사고 위험이 커요." }] },
+    { id: "s139", cat: "인간관계", age: "10대", icon: "✏️", author: "중고거래장인", title: "촉 신내림", ago: "16분 전", q: "친구가 내 필통을 빌려 간 뒤 잃어버렸다. 같은 걸로 사 오라고 한다?", sub: "친구는 미안하다며 용돈도 없다고 함. 필통은 1만 원.", noLbl: "그냥 넘긴다", yesLbl: "사 오라고", yes: 542, no: 232, split: { "10대": 75, "20대": 78, "30대": 63, "40대+": 66 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "친구가 미안해하니 다음에 조심하자고 하면 돼요." }] },
+    { id: "s140", cat: "인간관계", age: "10대", icon: "📸", author: "배달앱중독", title: "열혈 답변왕", ago: "23분 전", q: "단체 대화방에 친구가 내 어릴 적 사진을 올렸다. 삭제를 요청한다?", sub: "다들 웃고 난 분위기. 사진은 꽤 촌스러움.", noLbl: "같이 웃는다", yesLbl: "지워 달라고", yes: 289, no: 538, split: { "10대": 43, "20대": 40, "30대": 31, "40대+": 28 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "부탁해서 지우는 건 기분 나쁜 일이 아니에요." }] },
+    { id: "s141", cat: "인간관계", age: "10대", icon: "🗣️", author: "충동구매러", title: "동네 대법관", ago: "30분 전", q: "친구가 다른 친구 흉을 본다. 같이 맞장구친다?", sub: "둘 다 내가 아끼는 친구. 흉의 내용은 별거 아님.", noLbl: "말을 돌린다", yesLbl: "맞장구친다", yes: 458, no: 422, resolved: "yes", split: { "10대": 63, "20대": 54, "30대": 51, "40대+": 42 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "나중에 내 얘기도 흉으로 돌아와요." }] },
+    { id: "s142", cat: "인간관계", age: "10대", icon: "📝", author: "월세의무게", title: "신입 배심원", ago: "37분 전", q: "모둠 숙제인데 아무도 안 한다. 내가 다 해 간다?", sub: "발표는 내일. 조원들은 바쁘다고 말만 함.", noLbl: "조원을 깨운다", yesLbl: "혼자 한다", yes: 271, no: 122, split: { "10대": 83, "20대": 68, "30대": 71, "40대+": 56 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "혼자 하면 혼자 다 한 걸로 기억돼요." }] },
+    { id: "s143", cat: "인간관계", age: "10대", icon: "🧥", author: "카페인충전", title: "고민 해결사", ago: "44분 전", q: "친구가 내 옷을 빌려 입고 잃어버렸다. 화를 낸다?", sub: "그 옷은 추억이 있는 옷이라 아쉬움. 친구는 사과하는 중.", noLbl: "괜찮다고", yesLbl: "화를 낸다", yes: 152, no: 294, resolved: "no", split: { "10대": 38, "20대": 43, "30대": 26, "40대+": 31 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "화내기보다는 다시는 안 빌려주면 돼요." }] },
+    { id: "s144", cat: "인간관계", age: "10대", icon: "🍱", author: "이직고민중", title: "꾸미기 장인", ago: "51분 전", q: "새 학기 첫날, 점심을 혼자 먹어야 할 것 같다. 반 친구한테 같이 먹자고 한다?", sub: "아는 친구는 다른 반. 어색한 분위기.", noLbl: "혼자 먹는다", yesLbl: "말을 건다", yes: 254, no: 245, split: { "10대": 58, "20대": 57, "30대": 46, "40대+": 45 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "첫날은 다들 새로워서 말 한마디가 잘 통해요." }] },
+    { id: "s145", cat: "일상", age: "10대", icon: "🍦", author: "사수와후배", title: "질문 메이커", ago: "2분 전", q: "급식에 민트초코 아이스크림이 나왔다. 도전한다?", sub: "친구들은 반반으로 나뉘어 있음. 메뉴는 하나만 줌.", noLbl: "안 먹는다", yesLbl: "도전한다", yes: 375, no: 177, split: { "10대": 78, "20대": 71, "30대": 66, "40대+": 59 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "남겨서 버리면 더 아까워요." }] },
+    { id: "s146", cat: "일상", age: "10대", icon: "🔋", author: "점심메뉴고민", title: "촉 신내림", ago: "9분 전", q: "아침에 핸드폰 배터리가 5%다. 학교에 보조배터리를 가져간다?", sub: "가방이 무거워짐. 점심때까지 충전할 곳은 없음.", noLbl: "그냥 간다", yesLbl: "챙겨 간다", yes: 200, no: 405, resolved: "no", split: { "10대": 46, "20대": 33, "30대": 34, "40대+": 21 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "점심때 폰이 꺼지면 진짜 답답해요." }] },
+    { id: "s147", cat: "일상", age: "10대", icon: "📺", author: "회의실끝자리", title: "열혈 답변왕", ago: "16분 전", q: "야자 끝나고 최애 가수가 다시보기를 올렸다. 본다?", sub: "내일 첫 수업이 7시 30분. 영상은 40분짜리.", noLbl: "내일 본다", yesLbl: "본다", yes: 336, no: 322, split: { "10대": 54, "20대": 61, "30대": 42, "40대+": 49 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "내일 아침이 7시 30분이면 오늘은 참아야 해요." }] },
+    { id: "s148", cat: "일상", age: "10대", icon: "🌃", author: "퇴근길지하철", title: "동네 대법관", ago: "23분 전", q: "새벽에 친구가 같이 게임하자고 깨운다. 일어난다?", sub: "내일은 토요일이고 아침에 이불 빨래를 해야 함.", noLbl: "잔다", yesLbl: "일어난다", yes: 476, no: 235, resolved: "yes", split: { "10대": 73, "20대": 74, "30대": 61, "40대+": 62 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "주말 아침을 버리게 돼요." }] },
+    { id: "s149", cat: "일상", age: "10대", icon: "🥦", author: "야근수당꿈", title: "신입 배심원", ago: "30분 전", q: "급식에 낯선 색 채소가 식판에 올라왔다. 남긴다?", sub: "먹어 본 적 없는 색. 친구는 먹어 봤다고 함.", noLbl: "남긴다", yesLbl: "먹어본다", yes: 244, no: 520, split: { "10대": 41, "20대": 36, "30대": 29, "40대+": 24 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "한 점만 먹어 보고 결정해도 되잖아요." }] },
+    { id: "s150", cat: "일상", age: "10대", icon: "🧹", author: "동기모임꾼", title: "고민 해결사", ago: "37분 전", q: "주말에 할 일이 없다. 방을 정리한다?", sub: "책상이 너무 어지러워서 찾을 걸 못 찾음. 해야 할 건 복습.", noLbl: "복습한다", yesLbl: "정리한다", yes: 400, no: 417, split: { "10대": 61, "20대": 50, "30대": 49, "40대+": 38 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "정리하고 나면 복습도 더 잘 돼요." }] },
+    { id: "s151", cat: "소비", age: "20대", icon: "✈️", author: "생일깜빡러", title: "꾸미기 장인", ago: "44분 전", q: "월급 10만 원 남은 달이다. 친구가 항공권 30만 원 특가라며 같이 가자고 한다. 간다?", sub: "통장은 텅 비고 카드도 있음. 친구는 다음 주까지 입금하라고 함.", noLbl: "다음에", yesLbl: "간다", yes: 574, no: 296, resolved: "yes", split: { "10대": 81, "20대": 64, "30대": 69, "40대+": 52 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "남은 월급이 10만 원이면 다음에 가요." }] },
+    { id: "s152", cat: "소비", age: "20대", icon: "🤖", author: "축의금정석", title: "질문 메이커", ago: "51분 전", q: "자취방에 20만 원짜리 로봇청소기 특가가 떴다. 산다?", sub: "빨래·설거지도 귀찮은 편. 이번 달은 통장이 빡빡함.", noLbl: "참는다", yesLbl: "산다", yes: 119, no: 264, split: { "10대": 36, "20대": 39, "30대": 24, "40대+": 27 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "이번 달이 빡빡하면 다음 특가를 노려요." }] },
+    { id: "s153", cat: "소비", age: "20대", icon: "🥤", author: "소개팅준비중", title: "촉 신내림", ago: "2분 전", q: "배달 최소 주문을 채우려고 5천 원짜리 음료를 추가한다?", sub: "배달비까지 고민 중. 음료는 딱히 안 땡김.", noLbl: "안 추가", yesLbl: "추가한다", yes: 209, no: 227, resolved: "no", split: { "10대": 56, "20대": 53, "30대": 44, "40대+": 41 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "안 땡기는 음료를 추가하면 오히려 손해예요." }] },
+    { id: "s154", cat: "소비", age: "20대", icon: "☕", author: "썸의경계", title: "열혈 답변왕", ago: "9분 전", q: "약속 시간까지 30분 남았다. 카페에서 음료를 사서 기다린다?", sub: "바로 앞에 편의점이 있고, 친구는 20분 늦는다고 함.", noLbl: "편의점서 기다려", yesLbl: "카페 간다", yes: 318, no: 171, split: { "10대": 76, "20대": 67, "30대": 64, "40대+": 55 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "편의점 음료가 훨씬 저렴해요." }] },
+    { id: "s155", cat: "소비", age: "20대", icon: "🎂", author: "답장기다림", title: "동네 대법관", ago: "16분 전", q: "친구가 '내 생일 파티 더치페이'라고 했다. 당연히 낸다?", sub: "1인당 5만 원. 나는 부르지도 않은 자리 비용을 나누는 중.", noLbl: "반대한다", yesLbl: "낸다", yes: 163, no: 379, split: { "10대": 44, "20대": 29, "30대": 32, "40대+": 17 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "부른 사람이 계산하는 게 맞죠." }] },
+    { id: "s156", cat: "소비", age: "20대", icon: "⌨️", author: "읽씹전문가", title: "신입 배심원", ago: "23분 전", q: "중고로 15만 원짜리 키보드를 샀는데 키 하나가 안 눌린다. 환불을 요구한다?", sub: "판매자는 '직거래 환불 불가'라고 써 뒀음. 키 하나만 빠짐.", noLbl: "서로 맞춘다", yesLbl: "환불 요구", yes: 280, no: 315, resolved: "no", split: { "10대": 51, "20대": 56, "30대": 39, "40대+": 44 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "하자 고지가 없었으면 말할 수 있어요." }] },
+    { id: "s157", cat: "카톡/연애", age: "20대", icon: "💸", author: "헤어진지한달", title: "고민 해결사", ago: "30분 전", q: "소개팅 상대가 첫 약속 비용을 정확히 반반 내자고 한다. 그대로 낸다?", sub: "총 8만 원. 다음에 또 만날 마음은 있음.", noLbl: "내가 낸다", yesLbl: "반반 낸다", yes: 415, no: 233, split: { "10대": 71, "20대": 70, "30대": 59, "40대+": 58 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "반반이 서로 편하고 다음 약속도 자연스러워요." }] },
+    { id: "s158", cat: "카톡/연애", age: "20대", icon: "📵", author: "연애상담가", title: "꾸미기 장인", ago: "37분 전", q: "썸 타는 사람이 '나 지금 바빠'라고 하고 하루째 조용하다. 먼저 연락한다?", sub: "마지막 카톡은 내가 보낸 '보고 싶다'임. 읽음 표시는 남음.", noLbl: "기다린다", yesLbl: "연락한다", yes: 203, no: 498, resolved: "no", split: { "10대": 39, "20대": 32, "30대": 27, "40대+": 20 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "읽고 답이 없으면 조금 기다려 보세요." }] },
+    { id: "s159", cat: "카톡/연애", age: "20대", icon: "🎮", author: "결혼5년차", title: "질문 메이커", ago: "44분 전", q: "애인이 '왜 답장이 늦어?'라고 묻는다. 변명한다?", sub: "사실은 게임 중이었음. 빠른 답장이 가능했던 상황임.", noLbl: "솔직히 말함", yesLbl: "변명한다", yes: 347, no: 407, split: { "10대": 59, "20대": 46, "30대": 47, "40대+": 34 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "술술 말하면 다 들통나요." }] },
+    { id: "s160", cat: "카톡/연애", age: "20대", icon: "🧾", author: "기념일알람", title: "촉 신내림", ago: "51분 전", q: "데이트 비용을 매번 내가 내고 있다. 이번에는 말해 본다?", sub: "사귄 지 3개월. 상대는 오늘도 계산을 기다리는 눈치.", noLbl: "그냥 낸다", yesLbl: "말해본다", yes: 508, no: 299, split: { "10대": 66, "20대": 73, "30대": 54, "40대+": 61 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "말 안 하면 계속 내 차례가 돼요." }] },
+    { id: "s161", cat: "카톡/연애", age: "20대", icon: "💔", author: "배우자탓하기", title: "열혈 답변왕", ago: "2분 전", q: "좋아하던 사람이 다른 애한테 고백을 받았다. 축하해 준다?", sub: "그 애는 내 마음을 알고 있음. 나는 같은 과.", noLbl: "멀리 한다", yesLbl: "축하해 준다", yes: 241, no: 619, resolved: "no", split: { "10대": 34, "20대": 35, "30대": 22, "40대+": 23 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "내 감정을 지키는 시간이 먼저 필요해요." }] },
+    { id: "s162", cat: "카톡/연애", age: "20대", icon: "📞", author: "아이학원비", title: "동네 대법관", ago: "9분 전", q: "헤어진 지 6개월 된 전 애인이 생일 축하한다고 연락한다. 답장한다?", sub: "지금은 썸 타는 사람이 있음.", noLbl: "무시한다", yesLbl: "답장한다", yes: 168, no: 205, split: { "10대": 54, "20대": 49, "30대": 42, "40대+": 37 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "지금 썸 타는 사람이 있으면 답장은 안 하는 게 맞아요." }] },
+    { id: "s163", cat: "직장", age: "20대", icon: "🍶", author: "부모님병원비", title: "신입 배심원", ago: "16분 전", q: "첫 회식에서 상사가 내 술잔을 계속 채운다. 거절한다?", sub: "내일 아침 9시에 발표. 자리에 없던 동료가 대신 마셔 줌.", noLbl: "마신다", yesLbl: "거절한다", yes: 264, no: 162, resolved: "yes", split: { "10대": 74, "20대": 63, "30대": 62, "40대+": 51 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "yes", t: "내일 발표면 무슨 수를 써서라도 거절해요." }] },
+    { id: "s164", cat: "직장", age: "20대", icon: "🍽️", author: "동창모임주의", title: "고민 해결사", ago: "23분 전", q: "새 회사 첫 월급날, 밥을 사겠다는 동기에게 내가 계산한다?", sub: "동기는 한 달 먼저 입사함. 지갑에는 5만 원권 한 장.", noLbl: "동기가 낸다", yesLbl: "내가 낸다", yes: 129, no: 350, split: { "10대": 42, "20대": 25, "30대": 30, "40대+": 13 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "먼저 입사한 동기가 사는 게 순리예요." }] },
+    { id: "s165", cat: "직장", age: "20대", icon: "💡", author: "이웃소음신고", title: "꾸미기 장인", ago: "30분 전", q: "사수가 내 아이디어를 회의에서 자기 것처럼 발표한다. 회의 중에 말한다?", sub: "팀장은 만족스러운 표정. 회의는 2분 남음.", noLbl: "회의 후 말함", yesLbl: "지금 말한다", yes: 234, no: 298, split: { "10대": 49, "20대": 52, "30대": 37, "40대+": 40 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "회의 중에 끊으면 분위기가 어색해져요." }] },
+    { id: "s166", cat: "직장", age: "20대", icon: "🍜", author: "친구돈빌림", title: "질문 메이커", ago: "37분 전", q: "점심 메뉴를 팀에서 항상 내가 정한다. 오늘은 패스한다?", sub: "다들 '아무거나 괜찮아요'라고만 함. 나는 메뉴 고르는 게 피곤함.", noLbl: "또 고른다", yesLbl: "패스한다", yes: 357, no: 228, resolved: "yes", split: { "10대": 69, "20대": 66, "30대": 57, "40대+": 54 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "막내가 늘 고르는 것도 지키는 게 있어요." }] },
+    { id: "s167", cat: "직장", age: "20대", icon: "🐞", author: "학부모단톡방", title: "촉 신내림", ago: "44분 전", q: "동료가 내 실수로 고객이 화냈다고 나를 탓한다. 바로 반박한다?", sub: "실수는 내가 맞음. 하지만 동료가 확인을 안 한 부분도 큼.", noLbl: "개선한다", yesLbl: "반박한다", yes: 166, no: 472, split: { "10대": 37, "20대": 28, "30대": 25, "40대+": 16 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "감정으로 반박하면 오히려 내가 이상한 사람 돼요." }] },
+    { id: "s168", cat: "직장", age: "20대", icon: "🚪", author: "형제간정산", title: "열혈 답변왕", ago: "51분 전", q: "이직하고 싶은데 3개월째 고민 중이다. 그만둔다?", sub: "이번 달 카드값도 아직 안 냄. 다음 달에 휴가가 있음.", noLbl: "더 다닌다", yesLbl: "그만둔다", yes: 297, no: 394, resolved: "no", split: { "10대": 57, "20대": 42, "30대": 45, "40대+": 30 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "휴가를 쓰고 나서 결정해도 늦지 않아요." }] },
+    { id: "s169", cat: "인간관계", age: "20대", icon: "🧦", author: "텃밭지기", title: "동네 대법관", ago: "2분 전", q: "같은 옷을 매일 입는 룸메이트가 있다. 말해 준다?", sub: "냄새는 아님. 새 옷을 안 샀음. 말하면 상처받을 것 같음.", noLbl: "모른 척", yesLbl: "말해준다", yes: 446, no: 298, split: { "10대": 64, "20대": 69, "30대": 52, "40대+": 57 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "본인이 불편하지 않으면 말 안 하는 게 나아요." }] },
+    { id: "s170", cat: "인간관계", age: "20대", icon: "💵", author: "주말등산러", title: "신입 배심원", ago: "9분 전", q: "친구가 내 지갑에서 돈을 가져갔다. 화를 낸다?", sub: "금액은 2만 원. 친구는 그냥 쓰고 다음에 갚겠다고 함.", noLbl: "그냥 넘긴다", yesLbl: "화를 낸다", yes: 199, no: 598, split: { "10대": 32, "20대": 31, "30대": 20, "40대+": 19 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "지갑을 몰래 여는 건 넘기면 안 돼요." }] },
+    { id: "s171", cat: "인간관계", age: "20대", icon: "💼", author: "휴게소호두과자", title: "고민 해결사", ago: "16분 전", q: "동기 모임에서 만난 사람이 내 연봉을 묻는다. 말해 준다?", sub: "분위기가 좋아서 괜히 틀 수도 없음. 다들 서로 묻는 중.", noLbl: "둘러댄다", yesLbl: "말한다", yes: 357, no: 493, resolved: "no", split: { "10대": 52, "20대": 45, "30대": 40, "40대+": 33 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "연봉은 적당히 웃으며 넘기는 게 국룰이에요." }] },
+    { id: "s172", cat: "인간관계", age: "20대", icon: "🍽️", author: "새가전설명서", title: "꾸미기 장인", ago: "23분 전", q: "룸메이트가 설거지를 안 하는 날이 늘었다. 메모를 남긴다?", sub: "나도 바쁜 편. 모처럼 잊고 넘기면 마음이 편할 것 같음.", noLbl: "대화한다", yesLbl: "메모한다", yes: 214, no: 149, split: { "10대": 72, "20대": 59, "30대": 60, "40대+": 47 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "메모는 종종 싸움 씨앗이 돼요." }] },
+    { id: "s173", cat: "인간관계", age: "20대", icon: "🎈", author: "아침형인간", title: "질문 메이커", ago: "30분 전", q: "친구가 내 생일을 깜빡했다. 서운하다고 말한다?", sub: "친구는 시험 기간. 다음 주에 보자고 약속은 잡혀 있음.", noLbl: "넘긴다", yesLbl: "말한다", yes: 100, no: 316, resolved: "no", split: { "10대": 27, "20대": 34, "30대": 15, "40대+": 22 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "다음 주에 만나면 충분히 풀려요." }] },
+    { id: "s174", cat: "인간관계", age: "20대", icon: "🌙", author: "냉장고정리왕", title: "촉 신내림", ago: "37분 전", q: "동네 친구가 새벽까지 전화를 걸어 고민을 털어놓는다. 받아 준다?", sub: "내일 출근은 8시. 연락은 일주일에 세 번쯤 됨.", noLbl: "안 받는다", yesLbl: "받아준다", yes: 192, no: 277, split: { "10대": 47, "20대": 48, "30대": 35, "40대+": 36 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "내일 출근이 8시면 문자로 내일 얘기하자고요." }] },
+    { id: "s175", cat: "일상", age: "20대", icon: "🏠", author: "설거지내일", title: "열혈 답변왕", ago: "44분 전", q: "자취방 월세가 다음 달 오른다. 이사 간다?", sub: "이사 비용은 40만 원 선. 이 집은 수리도 자주 필요함.", noLbl: "그냥 산다", yesLbl: "이사 간다", yes: 303, no: 219, split: { "10대": 67, "20대": 62, "30대": 55, "40대+": 50 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "수리까지 자주 필요하면 옮기는 게 나아요." }] },
+    { id: "s176", cat: "일상", age: "20대", icon: "🍳", author: "이사갈까말까", title: "동네 대법관", ago: "51분 전", q: "설거지가 8개 쌓였다. 아침에 한다 vs 밤에 한다?", sub: "피곤해서 지금 하긴 싫음.", noLbl: "아침에 한다", yesLbl: "밤에 한다", yes: 431, no: 144, resolved: "yes", split: { "10대": 87, "20대": 76, "30대": 75, "40대+": 64 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "밤에 하면 자는 동안 불안해서 아침에 해요." }] },
+    { id: "s177", cat: "일상", age: "20대", icon: "🚇", author: "구독경제출신", title: "신입 배심원", ago: "2분 전", q: "퇴근 지하철 막차, 두 정거장 남았는데 자리가 났다. 앉는다?", sub: "다리는 터질 것 같음. 앉으면 바로 일어나기 바쁨.", noLbl: "선다", yesLbl: "앉는다", yes: 251, no: 377, split: { "10대": 55, "20대": 38, "30대": 43, "40대+": 26 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "두 정거장이라도 앉으면 다리가 살아요." }] },
+    { id: "s178", cat: "일상", age: "20대", icon: "🥩", author: "카드값두둥", title: "고민 해결사", ago: "9분 전", q: "냉동실에 3개월 묵은 고기가 있다. 먹는다?", sub: "색은 멀쩡해 보임. 유통기한은 지났고 오늘 치킨도 시켜 놓음.", noLbl: "버린다", yesLbl: "먹는다", yes: 388, no: 293, resolved: "yes", split: { "10대": 62, "20대": 65, "30대": 50, "40대+": 53 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "3개월 지났으면 그냥 버려요." }] },
+    { id: "s179", cat: "일상", age: "20대", icon: "🏋️", author: "명절선물고민", title: "꾸미기 장인", ago: "16분 전", q: "알람 6시에 맞춰 헬스를 가기로 했다. 오늘은 쉰다?", sub: "가방까지 싸 뒀음. 지난주에 세 번 갔음.", noLbl: "간다", yesLbl: "쉰다", yes: 543, no: 191, split: { "10대": 82, "20대": 79, "30대": 70, "40대+": 67 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "지난주 세 번 갔으면 하루 쉬어도 돼요." }] },
+    { id: "s180", cat: "일상", age: "20대", icon: "🍲", author: "보험료체크", title: "질문 메이커", ago: "23분 전", q: "사 온 반찬이 맛있는데 혼자 다 먹기 아깝다. 친구에게 나눠 준다?", sub: "친구 집은 5분 거리. 냉장고에 이미 반찬이 많음.", noLbl: "다 먹는다", yesLbl: "나눠준다", yes: 307, no: 480, split: { "10대": 50, "20대": 41, "30대": 38, "40대+": 29 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "5분 거리면 나눠 주고 같이 먹어요." }] },
+    { id: "s181", cat: "소비", age: "30대", icon: "💳", author: "연금저축꿈", title: "촉 신내림", ago: "30분 전", q: "카드값 200만 원이 찍혔다. 이번 달은 소비를 줄인다?", sub: "지난달 배달·구독·쇼핑이 다 겹쳤음. 적금은 하나도 안 들었음.", noLbl: "그대로 쓴다", yesLbl: "줄인다", yes: 470, no: 370, resolved: "yes", split: { "10대": 70, "20대": 55, "30대": 58, "40대+": 43 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "다음 달도 똑같이 찍혀요. 지금 줄여야 해요." }] },
+    { id: "s182", cat: "소비", age: "30대", icon: "👟", author: "주말대청소", title: "열혈 답변왕", ago: "37분 전", q: "동료가 50만 원짜리 신상 운동화 공동구매를 제안한다. 참여한다?", sub: "신발장에 안 신은 두 켤레가 있음. 공구는 오늘 마감임.", noLbl: "참는다", yesLbl: "참여한다", yes: 652, no: 241, split: { "10대": 77, "20대": 82, "30대": 65, "40대+": 70 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "안 신은 두 켤레가 있으면 참아요." }] },
+    { id: "s183", cat: "소비", age: "30대", icon: "📺", author: "반찬나눔러", title: "동네 대법관", ago: "44분 전", q: "구독 서비스가 달에 4만 원이다. 하나를 끊는다?", sub: "셋 중 하나는 거의 안 씀. 안 쓰는 걸 잘 고르면 딱임.", noLbl: "유지한다", yesLbl: "끊는다", yes: 154, no: 252, resolved: "no", split: { "10대": 45, "20대": 44, "30대": 33, "40대+": 32 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "yes", t: "안 쓰는 구독 하나만 끊어도 커피값이에요." }] },
+    { id: "s184", cat: "소비", age: "30대", icon: "🎁", author: "약국단골", title: "신입 배심원", ago: "51분 전", q: "부모님 생신 선물: 30만 원 가방 vs 10만 원 상품권?", sub: "가방은 취향을 맞물지. 상품권은 무난함.", noLbl: "상품권", yesLbl: "가방", yes: 252, no: 207, split: { "10대": 65, "20대": 58, "30대": 53, "40대+": 46 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "취향을 모르면 상품권이 실패가 없어요." }] },
+    { id: "s185", cat: "소비", age: "30대", icon: "🧊", author: "동네산책러", title: "고민 해결사", ago: "2분 전", q: "15년 쓴 냉장고를 180만 원 대형으로 바꾼다?", sub: "지금 냉장고는 아직 돌아감. 카드 할부는 6개월 가능.", noLbl: "더 쓴다", yesLbl: "바꾼다", yes: 369, no: 143, split: { "10대": 85, "20대": 72, "30대": 73, "40대+": 60 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "15년이면 언제 고장 날지 모르죠." }] },
+    { id: "s186", cat: "소비", age: "30대", icon: "🧺", author: "새벽감성", title: "꾸미기 장인", ago: "9분 전", q: "친구가 '내가 만든 부업 상품 사 줘'라고 한다. 30만 원을 쓴다?", sub: "물건은 나도 쓰긴 함. 다만 나한테 필요하진 않음.", noLbl: "좀 더 있다가", yesLbl: "산다", yes: 209, no: 356, resolved: "no", split: { "10대": 40, "20대": 47, "30대": 28, "40대+": 35 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "필요 없는 걸 30만 원에 살 정도는 아니에요." }] },
+    { id: "s187", cat: "카톡/연애", age: "30대", icon: "💍", author: "야식참기", title: "질문 메이커", ago: "16분 전", q: "결혼기념일, 배우자가 '선물은 생략하고 저축하자'고 한다. 따른다?", sub: "미리 사 둔 선물은 없음. 통장 잔고는 빠듯함.", noLbl: "선물 받는다", yesLbl: "따른다", yes: 334, no: 284, split: { "10대": 60, "20대": 61, "30대": 48, "40대+": 49 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "기념일은 돈이 아니라 마음이에요." }] },
+    { id: "s188", cat: "카톡/연애", age: "30대", icon: "🍻", author: "로봇청소기dream", title: "촉 신내림", ago: "23분 전", q: "애인의 친구 모임에 초대받았다. 첫 대면이 어색할 것 같은데 간다?", sub: "모임은 6명. 내일은 주말.", noLbl: "다음에", yesLbl: "간다", yes: 476, no: 195, resolved: "yes", split: { "10대": 80, "20대": 75, "30대": 68, "40대+": 63 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "yes", t: "한 번 나가면 다음부터는 편해져요." }] },
+    { id: "s189", cat: "카톡/연애", age: "30대", icon: "📵", author: "신상펜집착", title: "열혈 답변왕", ago: "30분 전", q: "배우자 폰에 낯선 번호로 8통이 찍혀 있다. 물어본다?", sub: "화면엔 '수신 거부한 번호'로만 표시됨. 물어보면 싸울 것 같음.", noLbl: "그냥 둔다", yesLbl: "물어본다", yes: 261, no: 463, split: { "10대": 48, "20대": 37, "30대": 36, "40대+": 25 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "혼자 끙끙대면 더 커져요. 편하게 물어보세요." }] },
+    { id: "s190", cat: "카톡/연애", age: "30대", icon: "🍽️", author: "게임스킨고민", title: "동네 대법관", ago: "37분 전", q: "소개팅 상대가 '오늘은 각자 내자'라고 한다. 내가 더 낸다?", sub: "1/N으로 정확히 나눠도 상관없는 사이라고 답이 빠름.", noLbl: "반반", yesLbl: "내가 낸다", yes: 412, no: 365, split: { "10대": 68, "20대": 51, "30대": 56, "40대+": 39 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "상대가 반반을 원하면 따라가는 게 편해요." }] },
+    { id: "s191", cat: "카톡/연애", age: "30대", icon: "💌", author: "운동화중고", title: "신입 배심원", ago: "44분 전", q: "헤어진 전 애인이 결혼한다는 소식을 들었다. 축하 메시지를 보낸다?", sub: "마음은 정리됐고 이제는 잘 지내는 사이.", noLbl: "보내지 않는다", yesLbl: "보낸다", yes: 581, no: 249, resolved: "yes", split: { "10대": 75, "20대": 78, "30대": 63, "40대+": 66 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "굳이 안 해도 후회 없는 사이예요." }] },
+    { id: "s192", cat: "카톡/연애", age: "30대", icon: "🎂", author: "편의점1+1", title: "고민 해결사", ago: "51분 전", q: "애인이 내 생일을 잊고 그냥 지나갔다. 다음 날 말해 준다?", sub: "어제 하루 동안 생일 연락은 없었음. 오늘은 만나기로 되어 있음.", noLbl: "그냥 넘긴다", yesLbl: "말한다", yes: 309, no: 574, split: { "10대": 43, "20대": 40, "30대": 31, "40대+": 28 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "서운한 건 말해야 다음에 안 또 잊어요." }] },
+    { id: "s193", cat: "직장", age: "30대", icon: "🍽️", author: "문구점구경", title: "꾸미기 장인", ago: "2분 전", q: "오늘 거래처 회식 자리가 있는데 배우자와 저녁 약속이 있다. 회식에 간다?", sub: "약속은 한 달 전에 잡은 것. 상사는 '오늘 꼭 오라'고 함.", noLbl: "저녁 약속", yesLbl: "회식 간다", yes: 206, no: 190, resolved: "yes", split: { "10대": 63, "20대": 54, "30대": 51, "40대+": 42 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "한 달 전 약속은 지키는 게 집안 화목에 좋아요." }] },
+    { id: "s194", cat: "직장", age: "30대", icon: "📊", author: "급식평가단", title: "질문 메이커", ago: "9분 전", q: "내가 한 일이 발표 자료에서 이름 없이 '팀 성과'로만 나온다. 이름을 넣어 달라고 한다?", sub: "자료엔 이미 다른 팀원 이름들은 있음. 다만 내 이름만 빠졌음.", noLbl: "그냥 둔다", yesLbl: "넣어달라", yes: 310, no: 139, split: { "10대": 83, "20대": 68, "30대": 71, "40대+": 56 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "이름 한 줄이 평가에 큰 차이를 만들어요." }] },
+    { id: "s195", cat: "직장", age: "30대", icon: "📄", author: "노래방갈까", title: "촉 신내림", ago: "16분 전", q: "후배가 내 보고서를 베껴 냈다가 걸렸다. 짚어 준다?", sub: "후배는 '몰랐다'고 함. 팀장이 나에게 어떻게 할지 물어봄.", noLbl: "조용히 넘긴다", yesLbl: "짚어준다", yes: 171, no: 331, split: { "10대": 38, "20대": 43, "30대": 26, "40대+": 31 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "한 번 짚어 줘야 다음에 안 그래요." }] },
+    { id: "s196", cat: "직장", age: "30대", icon: "💰", author: "PC방의유혹", title: "열혈 답변왕", ago: "23분 전", q: "이직 오퍼가 내가 원하던 금액보다 100만 원 적다. 더 요구한다?", sub: "시장 연봉은 지금보다 조금 높음. 이직은 번거로움.", noLbl: "받는다", yesLbl: "요구한다", yes: 283, no: 272, resolved: "yes", split: { "10대": 58, "20대": 57, "30대": 46, "40대+": 45 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "말 안 하면 절대 안 올려 줘요." }] },
+    { id: "s197", cat: "직장", age: "30대", icon: "🏠", author: "야자끝영상", title: "동네 대법관", ago: "30분 전", q: "재택을 주 2회로 줄여 달라고 회사에 제안한다?", sub: "다들 불만인 분위기. 다만 팀장은 반대할 입장.", noLbl: "그냥 둔다", yesLbl: "제안한다", yes: 413, no: 195, split: { "10대": 78, "20대": 71, "30대": 66, "40대+": 59 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "팀장이 반대면 모인 사람만 손해 보는 분위기가 돼요." }] },
+    { id: "s198", cat: "직장", age: "30대", icon: "🕗", author: "알람다섯개", title: "신입 배심원", ago: "37분 전", q: "매일 30분 더 일하는 동료와 내가 비교된다. 나도 남는다?", sub: "내 업무는 아직 끝나지 않았음. 오늘 끝나면 내일로 넘어감.", noLbl: "칼퇴한다", yesLbl: "남는다", yes: 218, no: 443, resolved: "no", split: { "10대": 46, "20대": 33, "30대": 34, "40대+": 21 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "남아도 일이 줄어드는 건 아니에요." }] },
+    { id: "s199", cat: "인간관계", age: "30대", icon: "💒", author: "자가용보다버스", title: "고민 해결사", ago: "44분 전", q: "초등학교 동창 결혼식에 초대받았다. 축의금을 10만 원 낸다?", sub: "10년 만에 연락. 결혼식엔 가기 어렵고 축의만 보낼 생각.", noLbl: "5만 원", yesLbl: "10만 원", yes: 364, no: 350, split: { "10대": 54, "20대": 61, "30대": 42, "40대+": 49 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "10년 만이면 5만 원도 충분해요." }] },
+    { id: "s200", cat: "인간관계", age: "30대", icon: "💬", author: "명절고속도로", title: "꾸미기 장인", ago: "51분 전", q: "친구가 모임에서 나와 비교하는 말을 계속 꺼낸다. 그냥 웃는다?", sub: "자꾸 나와 비교하는 듯한 말이 나옴. 기분은 좋지 않음.", noLbl: "그냥 웃는다", yesLbl: "꺼낸다", yes: 514, no: 253, split: { "10대": 73, "20대": 74, "30대": 61, "40대+": 62 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "불편한 걸 편하게 말해 봐야 다음에 안 그래요." }] },
+    { id: "s201", cat: "인간관계", age: "30대", icon: "👪", author: "가계부시작", title: "질문 메이커", ago: "2분 전", q: "학원 동창 모임이 나만 빼고 잡혔다. 물어본다?", sub: "단톡에 올라온 건 우연히 봤음. 직접 초대는 없었음.", noLbl: "모른 척", yesLbl: "물어본다", yes: 262, no: 558, resolved: "no", split: { "10대": 41, "20대": 36, "30대": 29, "40대+": 24 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "굳이 물어보면 서로 어색해져요." }] },
+    { id: "s202", cat: "인간관계", age: "30대", icon: "🏦", author: "적금하나없음", title: "촉 신내림", ago: "9분 전", q: "친구가 500만 원을 빌려 달라고 한다. 빌려 준다?", sub: "기한은 3개월, 이자는 없다고 함. 내 통장엔 600만 원.", noLbl: "거절한다", yesLbl: "빌려준다", yes: 428, no: 445, split: { "10대": 61, "20대": 50, "30대": 49, "40대+": 38 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "통장의 대부분을 빌려주는 건 안 돼요." }] },
+    { id: "s203", cat: "인간관계", age: "30대", icon: "💔", author: "할부6개월", title: "열혈 답변왕", ago: "16분 전", q: "친구 부부가 싸웠다. 한쪽이 내게 하소연을 한다. 편을 든다?", sub: "둘 다 내가 친한 사람. 얘기를 다 들으면 감정이 상함.", noLbl: "듣기만", yesLbl: "편을 든다", yes: 255, no: 131, resolved: "yes", split: { "10대": 81, "20대": 64, "30대": 69, "40대+": 52 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "부부 싸움은 듣기만 하는 게 상책이에요." }] },
+    { id: "s204", cat: "인간관계", age: "30대", icon: "😄", author: "친구부업", title: "동네 대법관", ago: "23분 전", q: "모임에서 나만 모르는 이야기로 웃는다. 아는 척 웃는다?", sub: "다들 나를 빼곤 아는 얘기인 듯. 설명해 줄 분위기는 아님.", noLbl: "묻는다", yesLbl: "웃는다", yes: 136, no: 303, split: { "10대": 36, "20대": 39, "30대": 24, "40대+": 27 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "모르는 건 모른다고 물어보는 게 낫죠." }] },
+    { id: "s205", cat: "일상", age: "30대", icon: "🍺", author: "동네분식집", title: "신입 배심원", ago: "30분 전", q: "퇴근 후 가끔 혼자 한잔한다. 오늘은 그냥 집에 간다?", sub: "집에 가면 설거지가 반쯤 남음. 냉장고엔 먹을 게 없음.", noLbl: "집에 간다", yesLbl: "한잔한다", yes: 236, no: 256, split: { "10대": 56, "20대": 53, "30대": 44, "40대+": 41 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "냉장고가 비었으면 집에 가서 시켜 먹어요." }] },
+    { id: "s206", cat: "일상", age: "30대", icon: "🧽", author: "단골집마감", title: "고민 해결사", ago: "37분 전", q: "주말 아침 11시에 일어났다. 미루던 청소를 오늘 한다?", sub: "거실 바닥에 먼지가 눈에 보임. 내일은 약속이 있음.", noLbl: "내일 한다", yesLbl: "오늘 한다", yes: 354, no: 191, resolved: "yes", split: { "10대": 76, "20대": 67, "30대": 64, "40대+": 55 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "내일 약속이 있으면 오늘이 마지막 기회예요." }] },
+    { id: "s207", cat: "일상", age: "30대", icon: "🤧", author: "헬스3일차", title: "꾸미기 장인", ago: "44분 전", q: "몸살 기운이 있다. 약국에 가서 약을 산다?", sub: "체온은 정상, 콧물은 나고 목이 따갑음. 약값은 5천 원.", noLbl: "버틴다", yesLbl: "약을 산다", yes: 179, no: 419, split: { "10대": 44, "20대": 29, "30대": 32, "40대+": 17 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "5천 원 쓰고 빨리 나아요." }] },
+    { id: "s208", cat: "일상", age: "30대", icon: "🎧", author: "첫출근발표", title: "질문 메이커", ago: "51분 전", q: "잘 쓰던 이어폰 한쪽이 안 들린다. 새로 산다?", sub: "산 지 2년. 수리는 2만 원, 새 제품은 8만 원.", noLbl: "수리한다", yesLbl: "새로 산다", yes: 306, no: 345, resolved: "no", split: { "10대": 51, "20대": 56, "30대": 39, "40대+": 44 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "2만 원이면 수리해서 더 써요." }] },
+    { id: "s209", cat: "일상", age: "30대", icon: "☎️", author: "회식첫잔", title: "촉 신내림", ago: "2분 전", q: "2주째 부모님께 연락을 못 드렸다. 오늘 전화한다?", sub: "마지막 통화는 2주 전. 통화는 매번 20분쯤.", noLbl: "주말에 간다", yesLbl: "오늘 전화", yes: 451, no: 253, split: { "10대": 71, "20대": 70, "30대": 59, "40대+": 58 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "전화 한 통이면 부모님은 금방 좋아지죠." }] },
+    { id: "s210", cat: "일상", age: "30대", icon: "🥟", author: "팀장오전회의", title: "열혈 답변왕", ago: "9분 전", q: "자주 가던 가게가 문을 닫았다. 오늘 저녁은 새 가게에 간다?", sub: "단골집은 어제 마지막 영업. 새 가게는 리뷰가 별로 없음.", noLbl: "편의점에서 산다", yesLbl: "새 가게 간다", yes: 220, no: 537, split: { "10대": 39, "20대": 32, "30대": 27, "40대+": 20 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "리뷰 없는 새 가게는 도박이에요." }] },
+    { id: "s211", cat: "소비", age: "40대+", icon: "🔌", author: "보고서마감일", title: "동네 대법관", ago: "16분 전", q: "오래된 가전제품을 100만 원에 교체할까 고민된다. 올해 바꾼다?", sub: "지금도 작동은 함. 고장 날 조짐이 자꾸 보임.", noLbl: "더 쓴다", yesLbl: "바꾼다", yes: 373, no: 437, resolved: "no", split: { "10대": 59, "20대": 46, "30대": 47, "40대+": 34 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "조짐이 보일 때 바꾸는 게 마음이 편해요." }] },
+    { id: "s212", cat: "소비", age: "40대+", icon: "💻", author: "재택근무희망", title: "신입 배심원", ago: "23분 전", q: "자녀가 '새 노트북이 필요하다'고 한다. 180만 원 vs 90만 원, 비싼 걸로?", sub: "자녀는 과제가 많음. 낮은 사양은 2년을 못 버틴다는 말도 있음.", noLbl: "가성비로", yesLbl: "비싼 걸로", yes: 544, no: 319, split: { "10대": 66, "20대": 73, "30대": 54, "40대+": 61 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "처음엔 가성비로 시작해도 충분해요." }] },
+    { id: "s213", cat: "소비", age: "40대+", icon: "✈️", author: "연봉협상중", title: "고민 해결사", ago: "30분 전", q: "곗돈 400만 원을 드디어 탔다. 그 돈으로 여행을 간다?", sub: "집에 수리할 곳이 두 군데 있음.", noLbl: "수리한다", yesLbl: "여행 간다", yes: 105, no: 271, resolved: "no", split: { "10대": 34, "20대": 35, "30대": 22, "40대+": 23 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "집 수리가 먼저라는 말이 절로 나와요." }] },
+    { id: "s214", cat: "소비", age: "40대+", icon: "🎁", author: "이직오퍼받음", title: "꾸미기 장인", ago: "37분 전", q: "명절 선물 세트를 5만 원 vs 10만 원으로 고민 중이다. 비싼 쪽으로?", sub: "받는 분들은 늘 '안 줘도 된다'고 하심. 근데 다른 가족들은 10만 원짜리를 준비함.", noLbl: "5만 원", yesLbl: "10만 원", yes: 193, no: 236, split: { "10대": 54, "20대": 49, "30대": 42, "40대+": 37 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "받는 분은 크기가 중요치 않아요." }] },
+    { id: "s215", cat: "소비", age: "40대+", icon: "⛽", author: "퇴사할까", title: "질문 메이커", ago: "44분 전", q: "리터당 100원 비싼 가까운 주유소보다 15분 거리 싼 곳이 있다. 멀리 간다?", sub: "가까운 곳은 2분 거리. 한 번 주유하면 5만 원.", noLbl: "가까운 곳", yesLbl: "멀리 간다", yes: 299, no: 183, split: { "10대": 74, "20대": 63, "30대": 62, "40대+": 51 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "15분 왕복이면 오히려 손해예요." }] },
+    { id: "s216", cat: "소비", age: "40대+", icon: "🚕", author: "육아맞춤", title: "촉 신내림", ago: "51분 전", q: "택시비 1만 5천 원, 버스로 40분. 오늘은 택시를 탄다?", sub: "늦은 밤, 물건을 두 개 들고 있음. 내일은 일요일.", noLbl: "버스를 탄다", yesLbl: "택시 탄다", yes: 144, no: 391, resolved: "no", split: { "10대": 42, "20대": 25, "30대": 30, "40대+": 13 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "늦은 밤에 짐까지 들었으면 택시가 맞아요." }] },
+    { id: "s217", cat: "카톡/연애", age: "40대+", icon: "💬", author: "부모님전화", title: "열혈 답변왕", ago: "2분 전", q: "배우자가 요즘 말이 없는 것 같다. 먼저 말을 건다?", sub: "요즘 각자 피곤해 보임. 별일은 아닌 것 같음.", noLbl: "기다린다", yesLbl: "말을 건다", yes: 259, no: 329, split: { "10대": 49, "20대": 52, "30대": 37, "40대+": 40 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "먼저 건네는 한마디가 분위기를 바꿔요." }] },
+    { id: "s218", cat: "카톡/연애", age: "40대+", icon: "🎂", author: "동생결혼식", title: "동네 대법관", ago: "9분 전", q: "배우자 생일 선물을 '뭘 원하는지' 직접 물어본다?", sub: "알아서 사 오는 편이 좋아하는 사람. 한 번 물어보면 부담?", noLbl: "알아서 산다", yesLbl: "물어본다", yes: 391, no: 250, resolved: "yes", split: { "10대": 69, "20대": 66, "30대": 57, "40대+": 54 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "yes", t: "물어보면 실패 확률이 0에 가까워요." }] },
+    { id: "s219", cat: "카톡/연애", age: "40대+", icon: "🤐", author: "친구생일잊음", title: "신입 배심원", ago: "16분 전", q: "배우자와 다투고 3일째 연락이 없다. 내가 먼저 사과한다?", sub: "잘잘못이 반반인 싸움. 둘 다 마음이 상함.", noLbl: "기다린다", yesLbl: "먼저 한다", yes: 180, no: 514, split: { "10대": 37, "20대": 28, "30대": 25, "40대+": 16 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "반반이면 기다려도 됩니다. 먼저 하는 쪽이 계속 짐이 돼요." }] },
+    { id: "s220", cat: "카톡/연애", age: "40대+", icon: "🏖️", author: "모임비교러", title: "고민 해결사", ago: "23분 전", q: "오랜만에 배우자와 둘이 여행을 가기로 했다. 부모님께 아이를 맡긴다?", sub: "아이는 7살. 부모님은 먼 거리에 계심. 여행은 1박 2일.", noLbl: "아이와 함께", yesLbl: "맡긴다", yes: 321, no: 426, split: { "10대": 57, "20대": 42, "30대": 45, "40대+": 30 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "1박 2일이면 부모님도 손주 보는 즐거움이 있어요." }] },
+    { id: "s221", cat: "카톡/연애", age: "40대+", icon: "💐", author: "단톡밀담러", title: "꾸미기 장인", ago: "30분 전", q: "결혼기념일을 서로 까먹었다. 이제라도 말해 본다?", sub: "둘 다 한참 뒤에 생각남. 별 거 아니라고 말할지도.", noLbl: "조용히 넘긴다", yesLbl: "말해 본다", yes: 480, no: 320, resolved: "yes", split: { "10대": 64, "20대": 69, "30대": 52, "40대+": 57 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "웃으며 말해 보면 다음 해엔 안 잊겠죠." }] },
+    { id: "s222", cat: "카톡/연애", age: "40대+", icon: "📺", author: "동네이웃", title: "질문 메이커", ago: "37분 전", q: "배우자가 구독 영상 서비스를 끊자고 한다. 동의한다?", sub: "둘 다 거의 안 본 지 반년. 월 1만 7천 원.", noLbl: "계속 본다", yesLbl: "끊는다", yes: 213, no: 640, split: { "10대": 32, "20대": 31, "30대": 20, "40대+": 19 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "반년을 안 봤으면 끊는 게 맞아요." }] },
+    { id: "s223", cat: "직장", age: "40대+", icon: "📅", author: "거래처선물", title: "촉 신내림", ago: "44분 전", q: "부장님이 장기 미팅을 주말에 하자고 한다. 참석한다?", sub: "토요일 오전 10시. 참석 안 해도 밀릴 일은 없음.", noLbl: "사양한다", yesLbl: "참석한다", yes: 154, no: 212, resolved: "no", split: { "10대": 52, "20대": 45, "30대": 40, "40대+": 33 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "밀릴 일이 없으면 사양하는 게 맞아요." }] },
+    { id: "s224", cat: "직장", age: "40대+", icon: "🔎", author: "정년5년전", title: "열혈 답변왕", ago: "51분 전", q: "후배가 '팀장님 실수 같아요'라고 슬쩍 말한다. 팀장에게 알린다?", sub: "팀장 실수는 보고서 숫자를 잘못 적은 것. 아직 발송 전.", noLbl: "내가 고친다", yesLbl: "알린다", yes: 247, no: 172, split: { "10대": 72, "20대": 59, "30대": 60, "40대+": 47 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "발송 전이면 알려서 바로잡아야 해요." }] },
+    { id: "s225", cat: "직장", age: "40대+", icon: "🔁", author: "주말미팅", title: "동네 대법관", ago: "2분 전", q: "정년이 5년 남았다. 사내 다른 부서로 옮겨 본다?", sub: "지금 자리는 편함. 새 부서는 배울 게 많지만 불확실함.", noLbl: "그대로 간다", yesLbl: "옮겨 본다", yes: 113, no: 359, split: { "10대": 27, "20대": 34, "30대": 15, "40대+": 22 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "5년 남은 시점에선 익숙함도 실력이에요." }] },
+    { id: "s226", cat: "직장", age: "40대+", icon: "📦", author: "회동회장사양", title: "신입 배심원", ago: "9분 전", q: "거래처에서 명절 선물이 왔다. 돌려보낸다?", sub: "5만 원 상당. 규정상 문제는 없지만 찝찝함.", noLbl: "받는다", yesLbl: "돌려보낸다", yes: 215, no: 310, resolved: "no", split: { "10대": 47, "20대": 48, "30대": 35, "40대+": 36 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "no", t: "규정상 문제없으면 받아도 된다는 말이에요." }] },
+    { id: "s227", cat: "직장", age: "40대+", icon: "💵", author: "야근수당밀림", title: "고민 해결사", ago: "16분 전", q: "야근 수당이 두 달째 안 나온다. 인사팀에 말한다?", sub: "다들 참고 있는 분위기. 말하면 손해 볼까 봐 조심스러움.", noLbl: "참는다", yesLbl: "말한다", yes: 335, no: 243, split: { "10대": 67, "20대": 62, "30대": 55, "40대+": 50 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "두 달이면 참아도 다음에도 안 나와요." }] },
+    { id: "s228", cat: "직장", age: "40대+", icon: "⛳", author: "텃밭고추", title: "꾸미기 장인", ago: "23분 전", q: "회사 동호회 회장을 맡아 달라고 한다. 맡는다?", sub: "활동은 월 1회. 회비 관리도 해야 함. 여유는 없음.", noLbl: "사양한다", yesLbl: "맡는다", yes: 473, no: 158, resolved: "yes", split: { "10대": 87, "20대": 76, "30대": 75, "40대+": 64 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "여유가 없으면 사양하는 게 맞아요." }] },
+    { id: "s229", cat: "인간관계", age: "40대+", icon: "🏥", author: "등산모임장", title: "질문 메이커", ago: "30분 전", q: "형제가 부모님 병원비를 반반 내자고 한다. 내 몫이 더 커 보여 따진다?", sub: "형제는 형편이 더 어려움. 부모님은 내게 미안해하심.", noLbl: "그냥 낸다", yesLbl: "따진다", yes: 274, no: 410, split: { "10대": 55, "20대": 38, "30대": 43, "40대+": 26 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "형편이 어려운 형제를 부모님은 더 신경 쓰시지요." }] },
+    { id: "s230", cat: "인간관계", age: "40대+", icon: "💸", author: "가전교체고민", title: "촉 신내림", ago: "37분 전", q: "친구가 빌린 100만 원을 2년째 안 갚는다. 다시 말한다?", sub: "친구는 최근에 차를 바꿨음.", noLbl: "잊는다", yesLbl: "다시 말한다", yes: 420, no: 317, split: { "10대": 62, "20대": 65, "30대": 50, "40대+": 53 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "차를 바꿨으면 말할 때가 됐어요." }] },
+    { id: "s231", cat: "인간관계", age: "40대+", icon: "🏫", author: "자녀노트북", title: "열혈 답변왕", ago: "44분 전", q: "자녀 학원비를 서로 부담한다. 한 달 80만 원, 더 내야 한다고 한다. 꺼낸다?", sub: "둘 다 회사를 다니고 있음.", noLbl: "내가 더 낸다", yesLbl: "꺼낸다", yes: 585, no: 205, resolved: "yes", split: { "10대": 82, "20대": 79, "30대": 70, "40대+": 67 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "금액이 커서 담에 담아 두면 쌓여요." }] },
+    { id: "s232", cat: "인간관계", age: "40대+", icon: "📦", author: "곗돈여행", title: "동네 대법관", ago: "51분 전", q: "이웃이 현관 앞에 짐을 쌓아 둔다. 직접 말한다 vs 관리실에 말한다?", sub: "층간 소음까지 들림. 아직 말이 없는 사이.", noLbl: "직접 말한다", yesLbl: "관리실에 말한다", yes: 329, no: 514, split: { "10대": 50, "20대": 41, "30대": 38, "40대+": 29 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "yes", t: "관리실을 통해 말하면 감정 소모가 덜해요." }] },
+    { id: "s233", cat: "인간관계", age: "40대+", icon: "🎓", author: "명절선물", title: "신입 배심원", ago: "2분 전", q: "친구 자녀가 대학에 붙었다. 축하금을 보낸다?", sub: "친구는 '안 그래도 된다'지만 주변은 다 보내는 분위기.", noLbl: "안 보낸다", yesLbl: "보낸다", yes: 502, no: 394, resolved: "yes", split: { "10대": 70, "20대": 55, "30대": 58, "40대+": 43 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "no", t: "친구가 안 그래도 된다고 하면 마음만 전해요." }] },
+    { id: "s234", cat: "인간관계", age: "40대+", icon: "🔥", author: "주유소비교", title: "고민 해결사", ago: "9분 전", q: "동창 모임에서 민감한 얘기로 분위기가 싸늘해졌다. 말리는 척 나선다?", sub: "친한 친구가 먼저 얘기를 꺼냈음. 아무도 웃지 않음.", noLbl: "조용히 있다", yesLbl: "말린다", yes: 299, no: 110, split: { "10대": 77, "20대": 82, "30대": 65, "40대+": 70 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "yes", t: "빨리 다른 얘기로 돌려야 자리가 안 망가져요." }] },
+    { id: "s235", cat: "일상", age: "40대+", icon: "⏰", author: "택시한잔", title: "꾸미기 장인", ago: "16분 전", q: "주말 아침 6시에 일어났다. 일찍 일어난 김에 운동한다?", sub: "어제는 안 했음. 찬바람이 좋은 편.", noLbl: "늦게 일어난다", yesLbl: "나간다", yes: 176, no: 286, split: { "10대": 45, "20대": 44, "30대": 33, "40대+": 32 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "no", t: "주말은 좀 쉬어야 다음 주가 힘이 나요." }] },
+    { id: "s236", cat: "일상", age: "40대+", icon: "🚶", author: "택시비고민", title: "질문 메이커", ago: "23분 전", q: "날씨가 맑다. 오늘 동네 공원에 1시간 산책을 나간다?", sub: "어제는 못 나갔고 오늘은 날이 맑음.", noLbl: "안 나간다", yesLbl: "나간다", yes: 283, no: 232, resolved: "yes", split: { "10대": 65, "20대": 58, "30대": 53, "40대+": 46 }, comments: [{ a: "익명_마포", title: "고민 해결사", side: "yes", t: "날이 맑으면 1시간이면 몸이 가벼워져요." }] },
+    { id: "s237", cat: "일상", age: "40대+", icon: "🌶️", author: "배우자무관심", title: "촉 신내림", ago: "30분 전", q: "텃밭에 고추가 너무 많이 열렸다. 이웃에게 나눠 준다?", sub: "이웃도 텃밭을 하심. 서로 남아서 처치 곤란.", noLbl: "장아찌 담근다", yesLbl: "나눠준다", yes: 409, no: 159, split: { "10대": 85, "20대": 72, "30대": 73, "40대+": 60 }, comments: [{ a: "익명_대구", title: "촉 신내림", side: "no", t: "이웃도 남는 상황이면 서로 부담이에요." }] },
+    { id: "s238", cat: "일상", age: "40대+", icon: "🥾", author: "기념일까먹음", title: "열혈 답변왕", ago: "37분 전", q: "주말 등산을 간다. 하산 후 국수까지 먹는다?", sub: "코스는 왕복 4시간. 등산 모임 6명이 국수집을 찾음.", noLbl: "바로 하산", yesLbl: "국수까지", yes: 230, no: 391, resolved: "no", split: { "10대": 40, "20대": 47, "30대": 28, "40대+": 35 }, comments: [{ a: "익명_부산", title: "신입 배심원", side: "yes", t: "등산의 마무리는 국수죠." }] },
+    { id: "s239", cat: "일상", age: "40대+", icon: "🍯", author: "영상구독끊기", title: "동네 대법관", ago: "44분 전", q: "고속도로 휴게소에 들렀다. 호두과자 한 판을 산다?", sub: "방금 점심을 먹었음. 아이들이 뒤에서 졸고 있음.", noLbl: "그냥 간다", yesLbl: "산다", yes: 364, no: 310, split: { "10대": 60, "20대": 61, "30대": 48, "40대+": 49 }, comments: [{ a: "익명_청주", title: "열혈 답변왕", side: "no", t: "배부른 상태면 호두과자는 별로예요." }] },
+    { id: "s240", cat: "일상", age: "40대+", icon: "📖", author: "아이맡기러", title: "신입 배심원", ago: "51분 전", q: "새로 산 가전의 설명서를 읽는다 vs 그냥 쓴다. 오늘 읽는다?", sub: "버튼이 열 개가 넘음. 처음 켜는 날.", noLbl: "그냥 쓴다", yesLbl: "읽는다", yes: 516, no: 211, split: { "10대": 80, "20대": 75, "30대": 68, "40대+": 63 }, comments: [{ a: "익명_노원", title: "동네 대법관", side: "yes", t: "설명서 한 번 읽으면 기능 절반을 버리게 돼요." }] },
   ];
 
   // 기존 6개 키는 그대로 유지하고, 컴플라이언스용 키 3종을 추가한다.
@@ -5714,12 +5981,12 @@
   }
   const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
   const isBlockedAuthor = a => !!a && blockedAuthors.includes(a);
-  // 24시간 카운트다운·마감 판정은 사용자가 올린 질문에만 적용한다 (시드 48장은 마감 대상 아님).
-  const isOwnPost = c => !!c && userPosts.some(p => p.id === c.id);
-  const isClosedPost = c => isOwnPost(c) && (Date.now() - (c.createdAt || 0)) >= POST_TTL_MS;
-  const isLiveOwnPost = c => isOwnPost(c) && !isClosedPost(c);
+  // 24시간 카운트다운·마감 판정 — 체험판 내 질문(userPosts)과 서버 카드(_server) 모두 같은 규칙 (r49)
+  const isOwnPost = c => !!c && (c._server ? !!c.mine : userPosts.some(p => p.id === c.id));
+  const isClosedPost = c => !!c && (c._server ? c.state === "closed" : (isOwnPost(c) && (Date.now() - (c.createdAt || 0)) >= POST_TTL_MS));
+  const isLiveOwnPost = c => !!c && (c._server ? c.state === "live" : (isOwnPost(c) && !isClosedPost(c)));
   function remainText(c) {
-    const left = Math.max(0, (c.createdAt || 0) + POST_TTL_MS - Date.now());
+    const left = c._server ? Math.max(0, (c.closesAt || 0) - Server.serverNow()) : Math.max(0, (c.createdAt || 0) + POST_TTL_MS - Date.now());
     const mins = Math.floor(left / 60000);
     if (mins <= 0) return "1분 미만";
     const h = Math.floor(mins / 60), m = mins % 60;
@@ -5727,15 +5994,27 @@
   }
   const allCards = () => {
     if (_cardsCache) return _cardsCache;
-    _cardsCache = [...userPosts, ...SEED_CARDS]
-      .filter(c => !hiddenIds.includes(c.id) && !isBlockedAuthor(c.author))
+    _cardsCache = [...userPosts, ...(Server.mode === "server" ? Server.feed : []), ...SEED_CARDS]
+      .filter(c => !hiddenIds.includes(c.id) && !isBlockedAuthor(c.author) && !(c.author_key && Server.isBlockedKey(c.author_key)))
       .sort((a, b) => (b.boosted ? 1 : 0) - (a.boosted ? 1 : 0));
     return _cardsCache;
   };
   const getCard = id => allCards().find(c => c.id === id);
-  const getCounts = c => ({ yes: (c.yes || 0) + (votes[c.id] === "yes" ? 1 : 0), no: (c.no || 0) + (votes[c.id] === "no" ? 1 : 0) });
-  // 댓글마다 안정적인 키를 붙여 숨김·차단을 적용한다. (내 댓글은 id, 시드 댓글은 순번)
+  const getCounts = c => {
+    if (c && c._server) {
+      if (c.state === "closed") return { yes: Number(c.yes) || 0, no: Number(c.no) || 0 };
+      const y = Math.round((Number(c.pctYes) || 0) * 10);
+      return { yes: y, no: 1000 - y }; // 진행 중 서버 질문은 비율(%)만 공개 — 표 수는 마감 후
+    }
+    return { yes: (c.yes || 0) + (votes[c.id] === "yes" ? 1 : 0), no: (c.no || 0) + (votes[c.id] === "no" ? 1 : 0) };
+  };
+  // 댓글마다 안정적인 키를 붙여 숨김·차단을 적용한다. (내 댓글은 id, 시드 댓글은 순번, 서버 댓글은 cm:srv:<id>)
   function getComments(c) {
+    if (c && c._server) {
+      if (Server.comments[c.id] === undefined) return Array.from({ length: Math.min(99, Number(c.comment_count) || 0) }, (_, i) => ({ _ph: true, _key: "ph:" + i })); // 서버 댓글 미로딩 — 카드 댓글 수만 표시
+      const list = (Server.comments[c.id] || []).map(m => ({ id: m.id, a: m.author, author_key: m.author_key, title: m.title, side: m.side || null, t: m.body, mine: !!m.mine, _key: "cm:srv:" + m.id }));
+      return list.filter(m => !isBlockedAuthor(m.a) && !(m.author_key && Server.isBlockedKey(m.author_key)) && !hiddenIds.includes(m._key));
+    }
     const own = (userCms[c.id] || []).map((m, i) => ({ ...m, _key: `cm:u:${c.id}:${m.id || i}:${String(m.t || "").slice(0, 12)}` }));
     const seed = (c.comments || []).map((m, i) => ({ ...m, _key: `cm:s:${c.id}:${i}` }));
     return [...own, ...seed].filter(m => !isBlockedAuthor(m.a) && !hiddenIds.includes(m._key));
@@ -5877,6 +6156,7 @@
     const ha = document.getElementById("hdrAvatar");
     const hk = normAvatarKey(shop.eqAvatar);
     if (ha) { ha.innerHTML = avatarSVG(hk); ha.className = "avatar hdr-av av-" + hk + " " + frameCls(shop.eqFrame); }
+    try { renderNotiBadge(); } catch (_) {} // r49 E3: 안 읽은 알림 배지
   }
 
   function showTab(tab) {
@@ -6034,7 +6314,7 @@
           <button class="lf-link" data-doc-open="privacy" type="button">개인정보처리방침</button><span class="lf-dot">·</span>
           <button class="lf-link" data-doc-open="policy" type="button">운영정책</button>
         </div>
-        <div class="lf-note">기록은 이 기기에만 저장돼요 · 브라우저 데이터를 지우면 사라져요 · 무광고</div>
+        <div class="lf-note">${Server.mode === "server" ? "서버에 익명으로 저장돼요 · 코인·꾸미기는 이 기기에만 저장 · 무광고" : "기록은 이 기기에만 저장돼요 · 브라우저 데이터를 지우면 사라져요 · 무광고"}</div>
       </div>
     `;
     document.querySelectorAll("[data-room]").forEach(b => b.onclick = () => enterRoom(b.dataset.room, "전체"));
@@ -6089,8 +6369,8 @@
           </div>
         </div>
         <div class="card-foot">
-          <span>참여 <b>${total.toLocaleString()}명</b><span class="demo-tag">예시</span></span>
-          <span>${ico("message")}${getComments(c).length} · 위로 쓱 = 패스</span>
+          ${c._server ? (c.state === "closed" ? `<span>참여 <b>${(Number(c.total) || 0).toLocaleString()}명</b><span class="demo-tag">마감</span></span>` : `<span>참여 <b>진행 중</b> · 마감 후 공개</span>`) : `<span>참여 <b>${total.toLocaleString()}명</b><span class="demo-tag">예시</span></span>`}
+          <span>${ico("message")}${c._server ? (Number(c.comment_count) || 0) : getComments(c).length} · 위로 쓱 = 패스</span>
         </div>
       </article>
     `;
@@ -6208,7 +6488,7 @@
     for (let i = slice.length - 1; i >= 0; i--) stage.insertAdjacentHTML("afterbegin", cardHTML(slice[i], i === 0 ? "" : (i === 1 ? "behind" : "behind2")));
     stage.querySelectorAll("[data-rep]").forEach(btn => {
       btn.addEventListener("pointerdown", e => e.stopPropagation());
-      btn.onclick = e => { e.stopPropagation(); const c = getCard(btn.dataset.rep); openReport({ kind: "card", cardId: btn.dataset.rep, author: c ? c.author : "익명" }); };
+      btn.onclick = e => { e.stopPropagation(); const c = getCard(btn.dataset.rep); openReport({ kind: "card", cardId: btn.dataset.rep, commentId: "", author: c ? c.author : "익명", author_key: c ? (c.author_key || "") : "" }); };
     });
     const top = stage.querySelector(".card:not(.behind):not(.behind2)");
     if (top) {
@@ -6632,7 +6912,7 @@
       const d = side === "yes" ? 1 : -1;
       el.style.transform = swipeFlightTf(d); el.style.opacity = "0";
     }
-    votes[card.id] = side; history.push(card.id);
+    votes[card.id] = side; if (!card._server) history.push(card.id);
     // r26: 최근 본 카드 최대 5장 — meta.recentViewed(기존 sseuk3_meta 내부 · 새 키 0)
     meta.recentViewed = [{ id: card.id, side, at: Date.now() }, ...(Array.isArray(meta.recentViewed) ? meta.recentViewed : []).filter(x => x && x.id !== card.id)].slice(0, 5);
     meta.coins += 1; meta.dailyDone += 1;
@@ -6670,6 +6950,7 @@
     if (allClearPay) toast(`4방 올클리어 +5 코인 · [올라운더] 칭호 해금`);
     if (catClearPay) toast(`전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금`);
     // r23: 결과 화면 등장 대기 400ms → 540ms (비행 720ms·중앙 이펙트가 확실히 보이는 템포)
+    if (card._server) Server.vote(card, side); // r49 A: 서버 카드 투표 → api_vote
     setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay, bonus10, missionUnlock, newBestHit), 540);
   }
 
@@ -6811,6 +7092,7 @@
     if (cx != null && (allClearPay || catClearPay)) goldBurst(cx, cy, true);
     else if (cx != null && (bonus || bonus10) && !comboBonus) goldBurst(cx, cy, false);
     sv(LS_V, votes); sv(LS_M, meta); updateHeader();
+    if (card._server) Server.vote(card, side); // r49 A: 피드 퀵 투표도 서버로
     const gotAnswerKing = Object.keys(votes).length === 5;
     const pickLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
     let tmsg = allClearPay ? "4방 올클리어 +5 코인 · [올라운더] 칭호 해금"
@@ -6850,6 +7132,7 @@
     qvUndoStack.push({ id: card.id, side, comboPay, comboAt: combo }); // r39: 최근 최대 3건 실행취소 스택(최신이 배열 끝)
     if (qvUndoStack.length > QV_UNDO_MAX) qvUndoStack = qvUndoStack.slice(-QV_UNDO_MAX);
     renderQvUndoBar(); // r35→r39: 3.2초 실행취소 스낵바 표시 — 스택 2건 이상이면 (남은 취소 N) 미니 카운트
+    if (card._server) { qvUndoStack.pop(); hideQvUndoBar(); } // r49: 서버에 올라간 표는 되돌릴 수 없어 스택·스낵바에서 제외
   }
 
   // ===== r41: 덱 결과 화면(#resultPop) NEW BEST 미니 스파크 버스트 — 7개 인라인 DOM/CSS 파티클 · 0.66s 자동 제거 · prefers-reduced-motion 정지 · 외부 리소스 0 =====
@@ -6911,7 +7194,7 @@
       void mc.offsetWidth;
       if (!reducedMotion()) mc.classList.add("slam");
     }
-    const sp = card.split || { "10대": Math.min(95, yesPct + 8), "20대": yesPct, "30대": Math.max(5, yesPct - 7), "40대+": Math.max(5, yesPct - 14) };
+    const sp = ageSplitOf(card, yesPct);
     document.getElementById("rpSplit").innerHTML = liveOwn
       ? `<div class="split-title"><span>${ico("users")}나이대별 갈림표</span><span>마감 후 공개</span></div><div class="live-lock">${ico("lock")}24시간이 지나면 최종 결과와 나이대별 갈림표가 공개돼요 · <span data-ttl-id="${esc(card.id)}">남은 시간 ${remainText(card)}</span></div>`
       : `<div class="split-title"><span>${ico("users")}나이대별 갈림표 (YES %)</span><span>내 나이: ${meta.myAge}</span></div>` +
@@ -7307,6 +7590,7 @@
 
   // Hot / Shop / Me
   function ageSplitOf(c, yP) {
+    if (c && c._server) return c.split || { "10대": 0, "20대": 0, "30대": 0, "40대+": 0 };
     return c.split || { "10대": Math.min(95, yP + 8), "20대": yP, "30대": Math.max(5, yP - 7), "40대+": Math.max(5, yP - 14) };
   }
   // 피드 카드 → 결과 도장 즉시 미리보기/공유 (투표한 카드만 · 진행 중인 내 24시간 질문은 기존대로 잠금)
@@ -7431,17 +7715,17 @@
     const avKey = minePost ? normAvatarKey(shop.eqAvatar) : cardAvatarKey(c);
     const avFr = minePost ? frameCls(shop.eqFrame) : "";
     const whoTitle = minePost ? meta.myTitle : (c.title || "");
-    const closed = minePost && isClosedPost(c);
-    const liveOwn = minePost && !closed;
+    const closed = isClosedPost(c);
+    const liveOwn = isLiveOwnPost(c);
     const sharable = !!my && !liveOwn; // 투표한 카드만 카드 영역 탭 → 결과 도장 (진행 중 내 질문은 잠금 유지)
-    const modBtns = minePost ? "" : `<button class="fbtn" data-frep="${esc(c.id)}" type="button" title="신고·숨기기">${ico("flag")}신고</button><button class="fbtn" data-fblock="${esc(c.author)}" type="button" title="이 작성자 차단">${ico("ban")}차단</button>`;
+    const modBtns = minePost ? "" : `<button class="fbtn" data-frep="${esc(c.id)}" type="button" title="신고·숨기기">${ico("flag")}신고</button><button class="fbtn" data-fblock="${esc(c.author)}" data-fblk-key="${esc(c.author_key || "")}" type="button" title="이 작성자 차단">${ico("ban")}차단</button>`;
     // 진행 중(24시간 이내): 현재 비율(%)만 표시 · 참여 수/나이대 갈림표/최종 결과는 공개하지 않음
     const headRight = liveOwn
       ? `${esc(c.age || "전연령")} · 진행 중`
-      : `${esc(c.age || "전연령")} · ${(cnt.yes + cnt.no).toLocaleString()}명 · 예시${closed ? " · 마감됨" : ""}`;
+      : (c._server ? `${esc(c.age || "전연령")} · ${(Number(c.total) || 0).toLocaleString()}명 · 마감됨` : `${esc(c.age || "전연령")} · ${(cnt.yes + cnt.no).toLocaleString()}명 · 예시${closed ? " · 마감됨" : ""}`);
     const statLine = liveOwn
       ? `<div class="pstat">${ico("clock")}진행 중 · <span data-ttl-id="${esc(c.id)}">남은 시간 ${remainText(c)}</span> · 마감 후 최종 결과 공개</div>`
-      : (closed ? `<div class="pstat closed">${ico("lock")}마감됨 · 24시간 종료 · 기기 시각 기준 자동 마감</div>` : "");
+      : (closed ? `<div class="pstat closed">${ico("lock")}마감됨 · 24시간 종료 · ${c._server ? "서버 집계" : "기기 시각 기준 자동 마감"}</div>` : "");
     const ageBlock = liveOwn
       ? `<div class="pstat lock">${ico("lock")}현재 비율(%)만 공개 · 나이대별 갈림표는 24시간 마감 후 공개돼요</div>`
       : `<div class="fage">${["10대", "20대", "30대", "40대+"].map(k => { const v = Math.max(0, Math.min(100, Number(sp[k]) || 0)); const me = k === meta.myAge; return `<div class="fage-i ${me ? "me" : ""}"><div class="fage-t"><span>${k}${me ? "★" : ""}</span><b>${v}%</b></div><div class="fage-bar"><div class="fage-fill" style="width:${v}%"></div></div></div>`; }).join("")}</div>`;
@@ -7467,8 +7751,8 @@
     root.querySelectorAll("[data-catjump]").forEach(b => b.onclick = e => { e.stopPropagation(); const cj = b.dataset.catjump; enterRoom("전체", cj); toast(`${cj} 방으로 이동했어요`); }); // r46: 피드 주제 배지 탭 → 해당 주제 방 원탭 입장(카드 도장 탭과 분리)
     root.querySelectorAll("[data-qv]").forEach(b => b.onclick = e => { e.stopPropagation(); quickVote(b.dataset.qid, b.dataset.qv); }); // r32: 피드 퀵 투표
     root.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => openComments(b.dataset.cm));
-    root.querySelectorAll("[data-frep]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.frep); if (c) openReport({ kind: "card", cardId: c.id, author: c.author }); });
-    root.querySelectorAll("[data-fblock]").forEach(b => b.onclick = () => blockAuthor(b.dataset.fblock));
+    root.querySelectorAll("[data-frep]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.frep); if (c) openReport({ kind: "card", cardId: c.id, commentId: "", author: c.author, author_key: c.author_key || "" }); });
+    root.querySelectorAll("[data-fblock]").forEach(b => b.onclick = () => blockAuthor(b.dataset.fblock, b.dataset.fblkKey || ""));
     root.querySelectorAll("[data-final]").forEach(b => b.onclick = () => openFinal(getCard(b.dataset.final)));
     root.querySelectorAll("[data-share]").forEach(b => b.onclick = () => openShareFor(b.dataset.share));
     root.querySelectorAll(".fcard[data-sharecard]").forEach(cardEl => cardEl.onclick = e => {
@@ -7498,7 +7782,7 @@
     const topicChips = CATS.map(c => ({ id: c, label: c, neon: c === "전체" ? "cyan" : ((CAT_TOPIC[c] || {}).neon || "cyan") }));
     const infoHTML = k => k ? `<div class="hsearch-info" id="hotSearchInfo">${ico("search")} '<b>${esc(k)}</b>' ${hotShown(allCards()).length}건${hotFilter !== "all" ? ` · ${esc(chipLabel)}` : ""}${hotTopic !== "전체" ? ` · ${esc(hotTopic)}` : ""}</div>` : "";
     el.innerHTML = `${recentViewedHTML()}<div class="mvp-note">${ico("ban")}<b>완전 무광고</b> · 팝업 없이 부스트·꾸미기·칭호로만 운영돼요.</div>
-      <div class="mvp-note">${ico("bar-chart")}<b>체험용 예시 결과</b>예요 · 참여 수와 YES/NO %는 실시간 집계가 아니라 예시 값이에요. 내가 올린 질문은 기기 시각 기준 24시간 뒤 자동 마감돼요.</div>
+      <div class="mvp-note">${ico("bar-chart")}${Server.mode === "server" ? "<b>서버 집계</b>예요 · 마감 전엔 비율(%), 24시간 지나면 최종 결과·나이대 갈림표가 공개돼요. 예시 배지가 붙은 카드는 둘러보기용 샘플이에요." : "<b>체험용 예시 결과</b>예요 · 참여 수와 YES/NO %는 실시간 집계가 아니라 예시 값이에요. 내가 올린 질문은 기기 시각 기준 24시간 뒤 자동 마감돼요."}</div>
       <div class="hot-chips" role="tablist" aria-label="피드 필터">
         ${chips.map(ch => `<button class="hchip ${hotFilter === ch.id ? "on" : ""}" data-hf="${ch.id}" type="button" aria-pressed="${hotFilter === ch.id}">${ch.label} <b>${ch.n}</b></button>`).join("")}
       </div>
@@ -7747,6 +8031,7 @@
   }
 
   function renderMe() {
+    if (meSub === "myq") { renderMyQ(); return; } // r49 E1: 내 질문 서브뷰
     const el = document.getElementById("meList"), st = getStats();
     const hapticOn = meta.haptic !== false; // r31: 진동 피드백 토글 (기본 ON · meta.haptic · 새 키 0)
     const volPct = Math.round(sfxVolume() * 100); // r32: 효과음 볼륨 0~100 (meta.sfxVol 기본 1 = 100%)
@@ -7759,7 +8044,7 @@
     const titlePct = titleTotal ? Math.round((unN / titleTotal) * 100) : 0;
     const shownTitles = titleRows.filter(x => titleFilter === "all" ? true : (titleFilter === "unlocked" ? x.ok : !x.ok));
     const TFILTERS = [{ id: "all", label: "전체", n: titleTotal }, { id: "unlocked", label: "해금됨", n: unN }, { id: "locked", label: "미해금", n: lockN }];
-    el.innerHTML = `<div class="fcard mine profile-card ${skinClsOf(shop.eqSkin)}" id="meProfileCard" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar av-${normAvatarKey(shop.eqAvatar)} ${frameCls(shop.eqFrame)}" id="meProfileAvatar" style="width:48px;height:48px;font-size:24px;">${avatarSVG(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>
+    el.innerHTML = meSubTabsHTML() + `<div class="fcard mine profile-card ${skinClsOf(shop.eqSkin)}" id="meProfileCard" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar av-${normAvatarKey(shop.eqAvatar)} ${frameCls(shop.eqFrame)}" id="meProfileAvatar" style="width:48px;height:48px;font-size:24px;">${avatarSVG(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>
       <div class="av-card" id="avCard" data-vol="${volPct}" data-muted="${soundMuted ? "1" : "0"}">
         <div class="av-head">
           <span class="av-ico" aria-hidden="true">${ico("sliders")}</span>
@@ -7847,6 +8132,7 @@
       ensureAudio(); playPop("yes", 1); haptic(14);
       toast(`효과음 미리듣기 · ${Math.round(sfxVolume() * 100)}%`);
     };
+    bindMeSubTabs(el); // r49 E1: 요약·칭호 / 내 질문 전환
   }
 
   // Share Canvas — "결과 도장" card: question title + 내 선택 badge + YES/NO gauge (mine highlighted)
@@ -7917,7 +8203,7 @@
       ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
       ctx.shadowBlur = 0; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, 35, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = col; ctx.font = `900 23px ${CV_FONT}`; ctx.fillText(word, 0, -5);
-      ctx.fillStyle = "#9aa5b8"; ctx.font = `800 10px ${CV_FONT}`; ctx.fillText("쓱 도장", 0, 17);
+      ctx.fillStyle = "#9aa5b8"; ctx.font = `800 10px ${CV_FONT}`; ctx.fillText("슥틱 도장", 0, 17);
     } else if (style === "gold") {
       ctx.lineWidth = 3; ctx.beginPath();
       for (let i = 0; i < 12; i++) { const a = (Math.PI * 2 * i) / 12; ctx.moveTo(Math.cos(a) * 49, Math.sin(a) * 49); ctx.lineTo(Math.cos(a) * 56, Math.sin(a) * 56); }
@@ -8246,7 +8532,7 @@
       ctx.lineWidth = 4.5; rrPath(ctx, -58, -34, 116, 68, 12); ctx.stroke();
       ctx.shadowBlur = 0; ctx.lineWidth = 1.6; rrPath(ctx, -50, -26, 100, 52, 8); ctx.stroke();
       ctx.fillStyle = col; ctx.font = `900 24px ${CV_FONT}`; ctx.fillText(word, 0, -5);
-      ctx.font = `800 9px ${CV_FONT}`; ctx.fillText("SSEUK SEAL", 0, 16);
+      ctx.font = `800 9px ${CV_FONT}`; ctx.fillText("SSEUKTIK SEAL", 0, 16);
     }
     ctx.restore();
   }
@@ -8303,9 +8589,9 @@
     ctx.restore();
     // 3) Brand
     ctx.textAlign = "left"; ctx.fillStyle = "#f8fafc";
-    ctx.font = `900 30px ${CV_FONT}`; ctx.fillText("쓱", CX0, 76);
+    ctx.font = `900 30px ${CV_FONT}`; ctx.fillText("슥틱", CX0, 76);
     ctx.fillStyle = "#9aa5b8";
-    ctx.font = `800 15px ${CV_FONT}`; ctx.fillText("S S E U K  ·  Y E S / N O", CX0 + 38, 74);
+    ctx.font = `800 15px ${CV_FONT}`; ctx.fillText("S S E U K T I K  ·  Y E S / N O", CX0 + 68, 74);
     // 4) Equipped avatar ring + author + title pill + meta line
     const avX = CX0 + 22, avY = 116, avR = 22;
     ctx.save();
@@ -8419,7 +8705,7 @@
     ctx.fillText(yesLine, CX0 + CW, 464);
     if (side === "yes") drawPickPill(CX0 + CW - ctx.measureText(yesLine).width - 56, 442);
     // 9) Age split mini bar chart (10대 / 20대 / 30대 / 40대+, YES %)
-    const sp = card.split || { "10대": Math.min(95, yesPct + 8), "20대": yesPct, "30대": Math.max(5, yesPct - 7), "40대+": Math.max(5, yesPct - 14) };
+    const sp = ageSplitOf(card, yesPct);
     const sx = CX0, sy = 484, sw = CW, sh = 148; // r13: 날짜·콤보 배지 행을 위해 스플릿 박스 148px로 조정
     ctx.fillStyle = "#0f1220"; ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1;
     rrPath(ctx, sx, sy, sw, sh, 18); ctx.fill(); ctx.stroke();
@@ -8477,9 +8763,9 @@
     }
     // 11) Footer
     ctx.textAlign = "left"; ctx.fillStyle = "#9aa5b8"; ctx.font = `700 12.5px ${CV_FONT}`;
-    ctx.fillText("쓱 · SSEUK  |  무광고 1초 YES / NO 스와이프", CX0, 684);
+    ctx.fillText("슥틱 · SSEUKTIK  |  무광고 1초 YES / NO 스와이프", CX0, 684);
     ctx.textAlign = "right"; ctx.fillStyle = "#22d3ee"; ctx.font = `800 12.5px ${CV_FONT}`;
-    ctx.fillText("#쓱 #SSEUK", CX0 + CW, 684);
+    ctx.fillText("#슥틱 #SSEUKTIK", CX0 + CW, 684);
   }
   function openShareModal(res) {
     const { card, side, yesPct, noPct, total } = res;
@@ -8488,14 +8774,14 @@
     const nowD = new Date(), p2 = n => String(n).padStart(2, "0");
     const dateTxt = `${nowD.getFullYear()}.${p2(nowD.getMonth() + 1)}.${p2(nowD.getDate())}`;
     const bestC = Math.max(meta.bestCombo || 0, bestCombo || 0);
-    shareTxt = `[쓱 YES/NO] "${card.q}"\n→ 내 선택: ${myLbl} (${yesLbl} ${yesPct}% vs ${noLbl} ${noPct}% · ${total.toLocaleString()}명 참여·예시)\n${dateTxt}${bestC >= 5 ? ` · ${bestC}연속` : ""}`;
+    shareTxt = `[슥틱 YES/NO] "${card.q}"\n→ 내 선택: ${myLbl} (${yesLbl} ${yesPct}% vs ${noLbl} ${noPct}% · ${total.toLocaleString()}명 참여·예시)\n${dateTxt}${bestC >= 5 ? ` · ${bestC}연속` : ""}`;
     drawShareCanvas(res);
     shareModal.classList.add("on");
   }
   document.getElementById("closeShare").onclick = () => shareModal.classList.remove("on");
   shareModal.addEventListener("click", e => { if (e.target === shareModal) shareModal.classList.remove("on"); });
   document.getElementById("btnCopyShareTxt").onclick = () => { try { const ta = document.createElement("textarea"); ta.value = shareTxt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); toast("문구 복사 완료"); } catch {} };
-  document.getElementById("btnSaveShareImg").onclick = () => { try { const a = document.createElement("a"); a.download = "sseuk-stamp.png"; a.href = document.getElementById("shareCanvas").toDataURL("image/png"); a.click(); toast("도장 이미지 저장"); } catch {} };
+  document.getElementById("btnSaveShareImg").onclick = () => { try { const a = document.createElement("a"); a.download = "sseuktik-stamp.png"; a.href = document.getElementById("shareCanvas").toDataURL("image/png"); a.click(); toast("도장 이미지 저장"); } catch {} };
 
   // Nav & Modals
   document.querySelectorAll(".nb[data-tab]").forEach(b => b.onclick = () => {
@@ -8540,6 +8826,7 @@
     // 글 본문뿐만 아니라 부제·양쪽 라벨·사진 캡션까지 같은 금지어 필터를 거친다.
     if (hasBanned(q, sub, noLbl, yesLbl, imgCap)) { toast("욕설·비방·개인정보·선거 금지어가 있어요"); return; }
     if (!requireConsent(trySubmitPost)) return; // 첫 글 작성 전 1회 동의 시트
+    if (Server.mode === "server") { maybeServerSubmitPost(); return; } // r49 A: 서버 질문 생성(부스트·사진은 체험 모드 전용)
     const wantBoost = document.getElementById("pBoost").checked;
     if (wantBoost && meta.coins < 5) { toast("5 코인이 필요해요"); return; }
     if (wantBoost) { meta.coins -= 5; sv(LS_M, meta); }
@@ -8552,21 +8839,25 @@
   document.getElementById("btnSubmitPost").onclick = trySubmitPost;
 
   const cmModal = document.getElementById("cmModal");
-  function openComments(id) { const c = getCard(id); if (!c) return; cmTargetId = id; document.getElementById("cmQ").textContent = c.q; renderCmList(c); cmModal.classList.add("on"); }
+  function openComments(id) {
+    const c = getCard(id); if (!c) return;
+    cmTargetId = id; document.getElementById("cmQ").textContent = c.q; renderCmList(c); cmModal.classList.add("on");
+    if (c._server && Server.mode === "server") Server.loadComments(id).then(() => { const c2 = getCard(id); if (c2 && cmTargetId === id) renderCmList(c2); }).catch(() => {}); // r49 A: 서버 댓글
+  }
   function renderCmList(c) {
-    const list = getComments(c);
+    const list = getComments(c).filter(m => !m._ph); // r49: 서버 댓글 미로딩 자리표시(_ph)는 목록에서 제외
     document.getElementById("cmList").innerHTML = list.length ? list.map(m => {
-      const own = !m.a || m.a === "나 (익명)";
+      const own = !m.a || m.a === "나 (익명)" || m.mine === true;
       // r25: 내 댓글에는 장착 아바타·테두리·현재 칭호를 즉시 표시
       const cmTitle = own ? meta.myTitle : m.title;
       const cmAv = own ? `<span class="avatar cm-av av-${normAvatarKey(shop.eqAvatar)} ${frameCls(shop.eqFrame)}">${avatarSVG(shop.eqAvatar)}</span>` : "";
-      return `<div class="cm" data-cmkey="${esc(m._key)}"><div class="cm-h"><span class="cm-who">${cmAv}<b>${esc(m.a)}</b> ${cmTitle ? `<span class="utitle">${esc(cmTitle)}</span>` : ""}</span><span class="cm-hr">${m.side ? `<span class="cm-side ${m.side}">${m.side === "yes" ? esc(c.yesLbl) : esc(c.noLbl)}</span>` : ""}<button class="cm-act" data-crep="${esc(m._key)}" type="button" title="신고·숨기기" aria-label="신고·숨기기">${ico("flag")}</button>${own ? "" : `<button class="cm-act" data-cblk="${esc(m.a)}" type="button" title="이 작성자 차단" aria-label="이 작성자 차단">${ico("ban")}</button>`}</span></div><p class="cm-t">${esc(m.t)}</p></div>`;
+      return `<div class="cm" data-cmkey="${esc(m._key)}"><div class="cm-h"><span class="cm-who">${cmAv}<b>${esc(m.a)}</b> ${cmTitle ? `<span class="utitle">${esc(cmTitle)}</span>` : ""}</span><span class="cm-hr">${m.side ? `<span class="cm-side ${m.side}">${m.side === "yes" ? esc(c.yesLbl) : esc(c.noLbl)}</span>` : ""}<button class="cm-act" data-crep="${esc(m._key)}" type="button" title="신고·숨기기" aria-label="신고·숨기기">${ico("flag")}</button>${own ? "" : `<button class="cm-act" data-cblk="${esc(m.a)}" data-cblk-key="${esc(m.author_key || "")}" type="button" title="이 작성자 차단" aria-label="이 작성자 차단">${ico("ban")}</button>`}</span></div><p class="cm-t">${esc(m.t)}</p></div>`;
     }).join("") : `<div class="q-sub" style="text-align:center;padding:20px 0;">첫 한줄 생각을 남겨 보세요</div>`;
     document.querySelectorAll("#cmList [data-crep]").forEach(b => b.onclick = () => {
       const m = getComments(c).find(x => x._key === b.dataset.crep);
-      openReport({ kind: "comment", cardId: c.id, cmKey: b.dataset.crep, author: m ? m.a : "익명" });
+      openReport({ kind: "comment", cardId: c.id, cmKey: b.dataset.crep, commentId: (m && m.id) ? m.id : "", author: m ? m.a : "익명", author_key: m ? (m.author_key || "") : "" });
     });
-    document.querySelectorAll("#cmList [data-cblk]").forEach(b => b.onclick = () => blockAuthor(b.dataset.cblk));
+    document.querySelectorAll("#cmList [data-cblk]").forEach(b => b.onclick = () => blockAuthor(b.dataset.cblk, b.dataset.cblkKey || ""));
   }
   document.getElementById("closeCm").onclick = () => cmModal.classList.remove("on");
   cmModal.addEventListener("click", e => { if (e.target === cmModal) cmModal.classList.remove("on"); });
@@ -8578,6 +8869,7 @@
     const nickname = "나 (익명)";
     if (hasBanned(nickname, txt)) { toast("욕설·비방·개인정보·광고 금지어가 있어요"); return; }
     if (!requireConsent(trySendComment)) return; // 첫 댓글 작성 전 1회 동의 시트
+    if (c._server && Server.mode === "server") { serverSendComment(c, txt); return; } // r49 A: 서버 댓글
     if (!userCms[cmTargetId]) userCms[cmTargetId] = [];
     userCms[cmTargetId].unshift({ id: "c_" + Date.now().toString(36), a: nickname, title: meta.myTitle, side: votes[cmTargetId] || null, t: txt });
     sv(LS_C, userCms); inp.value = ""; renderCmList(c); toast("댓글을 등록했어요");
@@ -8635,7 +8927,14 @@
   }
   // 서버 도입 시: 이 함수 안에서 운영자 신고 큐(예: api/report 로 전송)로 보내도록 교체한다.
   // 지금은 서버가 없어 기록만 남기고, 실제 숨김은 이 기기 localStorage에서만 처리한다.
-  function submitReport(target, reason) {
+  async function submitReport(target, reason) {
+    // r49 C: 서버 모드 + 서버 글(uuid)이면 api_report 로 실제 접수. 체험판·시드·네트워크 실패는 기기 숨김만.
+    if (Server.mode === "server" && target && isUuid(target.cardId)) {
+      const tId = target.kind === "card" ? target.cardId : (isUuid(target.commentId) ? target.commentId : "");
+      if (!isUuid(tId)) return { serverQueued: false, localOnly: true, reason, kind: target.kind, id: target.cardId, cmKey: target.cmKey || null, author: target.author || "", at: new Date().toISOString() };
+      const r = await Server.rpc("api_report", { p_target_type: target.kind === "card" ? "question" : "comment", p_target_id: tId, p_reason: reason, p_note: "" });
+      return { serverQueued: true, already: !!(r && r.already), hidden: !!(r && r.hidden) };
+    }
     return { serverQueued: false, localOnly: true, reason, kind: target.kind, id: target.cardId, cmKey: target.cmKey || null, author: target.author || "", at: new Date().toISOString() };
   }
   document.querySelectorAll("#repReasons .rep-r").forEach(b => b.onclick = () => {
@@ -8644,10 +8943,11 @@
   });
   document.getElementById("closeReport").onclick = closeReport;
   reportModal.addEventListener("click", e => { if (e.target === reportModal) closeReport(); });
-  document.getElementById("repHideBtn").onclick = () => {
+  document.getElementById("repHideBtn").onclick = async () => {
     const t = reportTarget; if (!t) return;
     if (!reportReason) { toast("신고 사유를 먼저 골라 주세요"); return; }
-    submitReport(t, reportReason);
+    let rep = { serverQueued: false }; let failed = false;
+    try { rep = await submitReport(t, reportReason); } catch (e) { failed = true; rep = { serverQueued: false }; }
     if (t.kind === "card") { if (!hiddenIds.includes(t.cardId)) hiddenIds.push(t.cardId); }
     else if (t.cmKey && !hiddenIds.includes(t.cmKey)) hiddenIds.push(t.cmKey);
     saveHidden();
@@ -8656,40 +8956,55 @@
       const c = getCard(cmTargetId);
       if (c) renderCmList(c); else cmModal.classList.remove("on");
     }
+    if (Server.mode === "server" && rep.serverQueued) {
+      if (rep.hidden && t.kind === "card") Server.refreshFeed().then(() => refreshViews()).catch(() => {}); // 3명 누적 숨김 → 서버 피드 새로고침
+      refreshViews();
+      toast(rep.hidden ? "신고 접수 · 운영자 확인 중이에요 · 목록에서 숨겼어요" : (rep.already ? "이미 접수된 신고예요 · 이 기기에서도 숨겼어요" : "신고 접수됐어요 · 운영자가 확인해요"));
+      return;
+    }
     refreshViews();
-    toast("숨김 처리했어요 · 이 기기에서만");
+    if (failed) toast("신고를 서버로 못 보냈어요 · 이 기기에서만 숨겼어요");
+    else if (Server.mode === "server") toast("숨김 처리했어요 · 신고 접수는 연결되면 다시 시도돼요");
+    else toast("숨김 처리했어요 · 이 기기에서만");
   };
-  document.getElementById("repBlockBtn").onclick = () => {
+  document.getElementById("repBlockBtn").onclick = async () => {
     const t = reportTarget; if (!t) return;
-    if (reportReason) submitReport(t, reportReason);
-    const author = t.author;
+    if (reportReason) { try { await submitReport(t, reportReason); } catch (_) {} }
+    const author = t.author, akey = t.author_key || "";
     closeReport();
-    blockAuthor(author);
+    blockAuthor(author, akey);
   };
-  function blockAuthor(author) {
-    if (!author) return;
+  function blockAuthor(author, authorKey) {
+    if (!author && !authorKey) return;
     if (author === "나 (익명)") { toast("내 닉네임은 차단할 수 없어요"); return; }
-    if (!blockedAuthors.includes(author)) blockedAuthors.push(author);
+    if (author && !blockedAuthors.includes(author)) blockedAuthors.push(author);
     saveBlocked();
+    if (authorKey) {
+      const list = Server.blockedList();
+      if (!list.some(e => e.k === authorKey)) { list.push({ k: authorKey, n: author || "" }); Server.saveBlockedList(list); }
+      if (Server.mode === "server") Server.rpc("api_block_author", { p_author_key: authorKey }).catch(() => { Server.enqueue({ kind: "block", key: authorKey, at: Date.now() }); });
+    }
+    _cardsCache = null; // 차단 즉시 목록에서 제거
     if (document.getElementById("cmModal").classList.contains("on")) {
       const c = getCard(cmTargetId);
       if (c) renderCmList(c); else cmModal.classList.remove("on");
     }
     refreshViews();
-    toast(`'${author}' 차단했어요 · 내 기기에서만`);
+    toast(Server.mode === "server" ? "차단했어요 · 이 기기와 내 피드에서 안 보여요" : (author ? `'${author}' 차단했어요 · 내 기기에서만` : "차단했어요 · 내 기기에서만"));
   }
   function blockAuthorFromKey(author) { blockAuthor(author); }
   function refreshViews() {
     if (document.getElementById("view-hot").classList.contains("on")) renderHot();
     if (document.getElementById("view-swipe").classList.contains("on")) renderDeck();
     if (document.getElementById("view-lobby").classList.contains("on")) renderLobby();
+    if (document.getElementById("view-me").classList.contains("on") && meSub === "myq") renderMyQ(); // r49 E1
   }
 
   // ---- 3) 약관 · 개인정보처리방침 · 운영정책 · 내 기기 관리 ----
   function docTermsHTML() {
-    return `<p class="doc-meta">시행일 2026-12-29 · 버전 1.0 · 쓱(SSEUK)</p>
-      <h3>1. 서비스</h3><p>쓱(SSEUK)은 YES/NO 질문에 투표하고 한 줄 생각(댓글)을 남기는 체험형 커뮤니티 앱이에요. 지금은 계정과 서버 없이 <b>이 기기에서만</b> 동작해요.</p>
-      <h3>2. 쓱코인</h3><ul>
+    return `<p class="doc-meta">시행일 2026-12-29 · 버전 1.0 · 슥틱(SSEUKTIK)</p>
+      <h3>1. 서비스</h3><p>슥틱(SSEUKTIK)은 YES/NO 질문에 투표하고 한 줄 생각(댓글)을 남기는 체험형 커뮤니티 앱이에요. 지금은 계정과 서버 없이 <b>이 기기에서만</b> 동작해요.</p>
+      <h3>2. 슥틱코인</h3><ul>
         <li>투표·연속 콤보·오늘의 5문제로 <b>무료 적립</b>만 돼요. 구매·충전은 없어요.</li>
         <li>앱 안의 꾸미기·부스트에만 쓸 수 있어요.</li>
         <li><b>현금 환전·출금·양도·제3자 상품권·쿠폰 구매는 안 돼요.</b></li>
@@ -8702,11 +9017,11 @@
       <a class="doc-full" href="${FULL_PAGE.terms}" target="_blank" rel="noopener">이용약관 전체 보기 ↗</a>`;
   }
   function docPrivacyHTML() {
-    return `<p class="doc-meta">시행일 2026-12-29 · 버전 1.0 · 쓱(SSEUK)</p>
+    return (Server.mode === "server" ? `<p class="doc-meta" id="prvServerNote">서버 모드 운영 중 · 익명 세션 식별자와 작성한 질문·댓글·투표·나이대(선택)·신고·차단 기록이 서버(Supabase, 미국)에 저장돼요 · 질문·댓글 보유 30일(신고 90일) · 문의 ${esc(CONTACT_EMAIL)}</p>` : "") + `<p class="doc-meta">시행일 2026-12-29 · 버전 1.0 · 슥틱(SSEUKTIK)</p>
       <h3>1. 수집 항목 — 없음</h3><p>서버·계정·로그인이 없고, 데이터를 기기 밖으로 보내지 않아요.</p>
       <h3>2. 기기 안 저장(localStorage)</h3><ul>
         <li>투표 기록, 내가 올린 질문·댓글·사진, 나이대 설정</li>
-        <li>쓱코인·꾸미기 아이템, 숨김·차단 목록, 동의 여부</li>
+        <li>슥틱코인·꾸미기 아이템, 숨김·차단 목록, 동의 여부</li>
         <li>모두 <b>이 기기 브라우저 저장소에만</b> 저장되고 전송되지 않아요.</li>
       </ul>
       <h3>3. 보유·파기</h3><p>서버에 보관하는 데이터가 없어요. 앱 안의 초기화·내 기기 관리, 또는 브라우저 데이터 삭제로 언제든 지울 수 있어요.</p>
@@ -8720,7 +9035,7 @@
       <a class="doc-full" href="${FULL_PAGE.privacy}" target="_blank" rel="noopener">개인정보처리방침 전체 보기 ↗</a>`;
   }
   function docPolicyHTML() {
-    return `<p class="doc-meta">시행일 2026-12-29 · 버전 1.0 · 쓱(SSEUK)</p>
+    return `<p class="doc-meta">시행일 2026-12-29 · 버전 1.0 · 슥틱(SSEUKTIK)</p>
       <h3>1. 금지 행위</h3><ul>
         <li>욕설·비방·혐오, 성적·불쾌한 내용</li>
         <li>전화번호·주민번호·주소 등 개인정보 올리기</li>
@@ -8734,8 +9049,9 @@
       <h3>7. 문의</h3><p>운영자 이메일: <b>${CONTACT_EMAIL}</b> <span class="doc-meta">(출시 전 확정 예정)</span></p>`;
   }
   function docManageHTML() {
-    const blockedRows = blockedAuthors.length
-      ? blockedAuthors.map(a => `<div class="manage-row"><span>${ico("ban")}${esc(a)}</span><button class="fbtn yes" data-unblk="${esc(a)}" type="button">차단 해제</button></div>`).join("")
+    const blkNames = Array.from(new Set([...blockedAuthors, ...Server.blockedList().map(e => e.n).filter(Boolean)])); // r49: 서버 작성자 키 차단 이름 포함
+    const blockedRows = blkNames.length
+      ? blkNames.map(a => `<div class="manage-row"><span>${ico("ban")}${esc(a)}</span><button class="fbtn yes" data-unblk="${esc(a)}" type="button">차단 해제</button></div>`).join("")
       : `<p class="manage-empty">차단한 작성자가 없어요.</p>`;
     const hiddenRows = hiddenIds.length
       ? hiddenIds.map(k => {
@@ -8751,7 +9067,7 @@
         }).join("")
       : `<p class="manage-empty">숨긴 질문·댓글이 없어요.</p>`;
     return `<p class="doc-meta">차단·숨김은 이 기기에만 적용돼요. 버튼으로 언제든 풀 수 있어요.</p>
-      <h3>${ico("ban")}차단한 작성자 (${blockedAuthors.length})</h3>${blockedRows}
+      <h3>${ico("ban")}차단한 작성자 (${blkNames.length})</h3>${blockedRows}
       <h3>${ico("eye-off")}숨긴 질문·댓글 (${hiddenIds.length})</h3>${hiddenRows}
       <h3>${ico("file-text")}문서</h3><p>이용약관·개인정보처리방침 전문은 위 탭에서 볼 수 있어요.</p>`;
   }
@@ -8772,6 +9088,12 @@
   function unblockAuthor(a) {
     blockedAuthors = blockedAuthors.filter(x => x !== a);
     saveBlocked();
+    const removed = Server.blockedList().filter(e => e.n === a || e.k === a); // r49: 서버 작성자 키 차단 해제
+    if (removed.length) {
+      Server.saveBlockedList(Server.blockedList().filter(e => !(e.n === a || e.k === a)));
+      if (Server.mode === "server") removed.forEach(e => Server.rpc("api_unblock_author", { p_author_key: e.k }).catch(() => {}));
+    }
+    _cardsCache = null;
     if (document.getElementById("policyModal").classList.contains("on") && policyTab === "manage") renderDoc("manage");
     refreshViews();
     toast("차단을 풀었어요");
@@ -8790,7 +9112,7 @@
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
     const my = votes[card.id] || null;
     const myLbl = my === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
-    const sp = card.split || { "10대": Math.min(95, yesPct + 8), "20대": yesPct, "30대": Math.max(5, yesPct - 7), "40대+": Math.max(5, yesPct - 14) };
+    const sp = ageSplitOf(card, yesPct);
     const maj = cnt.yes >= cnt.no ? "yes" : "no";
     const body = document.getElementById("finalBody");
     body.innerHTML = `
@@ -8808,8 +9130,10 @@
       <div class="split-box"><div class="split-title"><span>${ico("users")}나이대별 갈림표 (YES %)</span><span>내 나이: ${meta.myAge}</span></div>
         ${Object.entries(sp).map(([k, v]) => `<div class="split-row"><span style="${k === meta.myAge ? "color:var(--cobalt-deep);font-weight:900;" : ""}">${k}${k === meta.myAge ? "★" : ""}</span><div class="split-bar"><div class="split-fill ${k === meta.myAge ? "me" : ""}" style="width:${v}%"></div></div><span style="text-align:right;color:${k === meta.myAge ? "var(--cobalt-deep)" : "var(--yes-ink)"};">${v}%</span></div>`).join("")}
       </div>
-      <div class="demo-line">${ico("bar-chart")}체험판 예시 데이터 · 서버가 없어 <b>기기 시각 기준</b>으로 24시간 자동 마감돼요</div>`;
+      <div class="demo-line">${ico("bar-chart")}${card._server ? "서버 집계 기준 · 24시간 뒤 자동 마감됐어요" : "체험판 예시 데이터 · 서버가 없어 <b>기기 시각 기준</b>으로 24시간 자동 마감돼요"}</div>
+      <button class="btn-sub" id="finalAskBtn" type="button">${ico("send")}친구에게 물어보기</button>`;
     document.getElementById("finalModal").classList.add("on");
+    const fab = document.getElementById("finalAskBtn"); if (fab) fab.onclick = () => openFriendLinkFor(card.id);
   }
   function closeFinal() { document.getElementById("finalModal").classList.remove("on"); }
   document.getElementById("closeFinal").onclick = closeFinal;
@@ -8834,7 +9158,7 @@
   };
   function closeOpenOverlay() {
     let closed = false;
-    ["shareModal", "cmModal", "postModal", "policyModal", "finalModal"].forEach(id => {
+    ["shareModal", "cmModal", "postModal", "policyModal", "finalModal", "notiModal", "friendLinkModal"].forEach(id => {
       const m = document.getElementById(id);
       if (m && m.classList.contains("on")) { m.classList.remove("on"); closed = true; }
     });
@@ -8896,8 +9220,591 @@
     }
   });
 
+  // =====================================================================================
+  // r49: A 서버 모드(키를 넣으면 켜짐 · 비면 체험판 그대로) · B 콘텐츠 240장(위 SEED_CARDS)
+  //      C UGC 안전장치(신고 접수·차단 즉시 제거·내 글 삭제) · E 리텐션(마감 결과 알림·
+  //      내 질문 대시보드·친구 1:1 비교 링크·알림 센터·코인 부스트)
+  // =====================================================================================
+  const SRV_LS = { session: "sseuk_srv_session_v1", outbox: "sseuk_srv_outbox_v1", blocked: "sseuk_srv_blocked_v1" };
+  const isUuid = v => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+  const srvNum = (v, d) => { const n = Number(v); return isFinite(n) ? n : d; };
+
+  // 서버 item(스네이크 표기) → 앱 카드(카멜 표기) 어댑터. 서버 문자열은 렌더 시 전부 esc() 경유.
+  function fromServer(it) {
+    const pYes = Math.max(0, Math.min(100, srvNum(it && it.yes_pct, 50)));
+    const closed = it && it.state === "closed";
+    const hasCnt = closed && it.yes_count !== null && it.yes_count !== undefined;
+    const sp = {};
+    if (it && it.split && typeof it.split === "object") ["10대", "20대", "30대", "40대+"].forEach(k => { sp[k] = Math.max(0, Math.min(100, srvNum(it.split[k], 0))); });
+    return {
+      id: String((it && it.id) || ""), _server: true,
+      cat: (it && CATS.includes(it.cat)) ? it.cat : "일상", age: String((it && it.age) || "전체"),
+      icon: normAvatarKey((it && it.icon) || "smile"), author: String((it && it.author) || "익명"), author_key: String((it && it.author_key) || ""), title: String((it && it.title) || ""),
+      q: String((it && it.q) || ""), sub: String((it && it.sub) || ""), noLbl: String((it && it.no_label) || "NO"), yesLbl: String((it && it.yes_label) || "YES"),
+      createdAt: Date.parse((it && it.created_at) || "") || Date.now(), closesAt: Date.parse((it && it.closes_at) || "") || (Date.now() + POST_TTL_MS),
+      state: closed ? "closed" : "live", remainingSec: Math.max(0, srvNum(it && it.remaining_sec, 0)),
+      pctYes: pYes, pctNo: 100 - pYes,
+      yes: hasCnt ? srvNum(it.yes_count, 0) : null, no: hasCnt ? srvNum(it.no_count, 0) : null,
+      total: (closed && it.total !== null && it.total !== undefined) ? srvNum(it.total, 0) : null,
+      winner: (it && (it.winner === "yes" || it.winner === "no")) ? it.winner : null,
+      split: Object.keys(sp).length === 4 ? sp : null,
+      comment_count: srvNum(it && it.comment_count, 0), mine: !!(it && it.mine),
+      comments: [], boosted: false, resolved: null, img: null, ago: "방금"
+    };
+  }
+
+  // 서버 모드 — SSEUK_SERVER.url/key 가 둘 다 채워졌을 때만 외부 요청을 보낸다(비면 요청 0건).
+  const Server = {
+    mode: "local", session: null, me: null, skewMs: 0, feed: [], comments: {}, lastFeedAt: 0, _poll: 0, _reTimer: 0,
+    configured() { return !!(SSEUK_SERVER.url && SSEUK_SERVER.key); },
+    isOn() { return this.mode === "server"; },
+    loadSession() { const s = ld(SRV_LS.session, null); return s && s.access_token ? s : null; },
+    saveSession(s) { this.session = s; sv(SRV_LS.session, s); },
+    clearSession() { this.session = null; try { localStorage.removeItem(SRV_LS.session); } catch (_) {} },
+    serverNow() { return Date.now() + this.skewMs; },
+    blockedList() { const a = ld(SRV_LS.blocked, []); return Array.isArray(a) ? a.filter(x => x && x.k) : []; },
+    saveBlockedList(a) { sv(SRV_LS.blocked, a); },
+    isBlockedKey(k) { return !!k && this.blockedList().some(e => e.k === k); },
+    async req(url, opts) {
+      const ctl = new AbortController();
+      const tid = setTimeout(() => { try { ctl.abort(); } catch (_) {} }, SSEUK_SERVER.timeoutMs);
+      try {
+        const res = await fetch(url, Object.assign({}, opts, { signal: ctl.signal }));
+        let data = null; try { data = await res.json(); } catch (_) {}
+        return { res, data };
+      } finally { clearTimeout(tid); }
+    },
+    pack(d) {
+      return { access_token: String(d.access_token || ""), refresh_token: String(d.refresh_token || ""), expires_at: d.expires_at ? Number(d.expires_at) * 1000 : (Date.now() + (Number(d.expires_in) || 3600) * 1000), user_id: (d.user && d.user.id) ? String(d.user.id) : "" };
+    },
+    async signIn() {
+      const r = await this.req(`${SSEUK_SERVER.url}/auth/v1/signup`, { method: "POST", headers: { apikey: SSEUK_SERVER.key, Authorization: `Bearer ${SSEUK_SERVER.key}`, "Content-Type": "application/json" }, body: JSON.stringify({ data: {}, gotrue_meta_security: {} }) });
+      if (!r.res.ok || !r.data || !r.data.access_token) {
+        const code = (r.data && (r.data.error_code || r.data.code || r.data.msg || r.data.error_description || r.data.message)) || ("HTTP_" + r.res.status);
+        const e = new Error("AUTH_SIGNUP:" + code); e.status = r.res.status; throw e;
+      }
+      const p = this.pack(r.data); this.saveSession(p); return p;
+    },
+    async refreshSession() {
+      const cur = this.session || this.loadSession();
+      if (!cur || !cur.refresh_token) throw new Error("AUTH_REQUIRED");
+      const r = await this.req(`${SSEUK_SERVER.url}/auth/v1/token?grant_type=refresh_token`, { method: "POST", headers: { apikey: SSEUK_SERVER.key, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: cur.refresh_token }) });
+      if (!r.res.ok || !r.data || !r.data.access_token) throw new Error("AUTH_REFRESH:HTTP_" + r.res.status);
+      const p = this.pack(r.data); if (!p.user_id) p.user_id = cur.user_id; this.saveSession(p); return p;
+    },
+    async ensureSession() {
+      let s = this.loadSession();
+      if (s && s.expires_at && Date.now() > s.expires_at - 60000 && s.refresh_token) { try { s = await this.refreshSession(); } catch (_) { s = null; } }
+      if (!s) s = await this.signIn();
+      this.session = s; return s;
+    },
+    async rpc(name, args, retry) {
+      let s = this.session || this.loadSession();
+      if (!s) s = await this.ensureSession();
+      else if (s.expires_at && Date.now() > s.expires_at - 60000) { try { s = await this.refreshSession(); } catch (_) { s = null; await this.ensureSession(); s = this.session; } }
+      const r = await this.req(`${SSEUK_SERVER.url}/rest/v1/rpc/${name}`, { method: "POST", headers: { apikey: SSEUK_SERVER.key, Authorization: `Bearer ${s.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+      if (r.res.status === 401 && !retry) {
+        try { await this.refreshSession(); } catch (_) { this.clearSession(); await this.ensureSession(); }
+        return this.rpc(name, args, true);
+      }
+      if (!r.res.ok) {
+        const msg = (r.data && (r.data.message || r.data.msg || r.data.error_description)) || ("HTTP_" + r.res.status);
+        const err = new Error(String(msg)); err.status = r.res.status; err.code = r.data && (r.data.code || r.data.error_code); throw err;
+      }
+      return r.data;
+    },
+    async refreshFeed() {
+      const r = await this.rpc("api_feed", { p_room: "전체", p_cat: "전체", p_limit: 50, p_before: null });
+      const items = (r && Array.isArray(r.items)) ? r.items : [];
+      this.feed = items.map(fromServer);
+      if (r && r.server_time) this.skewMs = Date.parse(r.server_time) - Date.now();
+      this.lastFeedAt = Date.now();
+      let changed = false;
+      this.feed.forEach(c => { if (c.my_vote && votes[c.id] !== c.my_vote) { votes[c.id] = c.my_vote; changed = true; } });
+      if (changed) sv(LS_V, votes);
+      _cardsCache = null;
+      return this.feed;
+    },
+    dropCard(id) { this.feed = this.feed.filter(c => c.id !== id); _cardsCache = null; },
+    enqueue(it) { const q = ld(SRV_LS.outbox, []); if (!Array.isArray(q)) return; q.push(it); sv(SRV_LS.outbox, q.slice(-50)); },
+    async flushOutbox() {
+      const q = ld(SRV_LS.outbox, []); if (!Array.isArray(q) || !q.length || this.mode !== "server") return;
+      const rest = [];
+      for (const it of q) {
+        if (!it || !it.at || Date.now() - it.at > 24 * 3600 * 1000) continue;
+        try {
+          if (it.kind === "vote" && isUuid(it.id)) await this.rpc("api_vote", { p_question_id: it.id, p_side: it.side });
+          else if (it.kind === "block" && it.key) await this.rpc("api_block_author", { p_author_key: it.key });
+          else rest.push(it);
+        } catch (e) {
+          const m = String((e && e.message) || "");
+          if (m.indexOf("ALREADY_VOTED") === 0 || m.indexOf("QUESTION_CLOSED") === 0 || m.indexOf("QUESTION_NOT_FOUND") === 0) continue;
+          rest.push(it);
+        }
+      }
+      sv(SRV_LS.outbox, rest);
+    },
+    toastError(e) {
+      const m = String((e && e.message) || "");
+      if (m.indexOf("RATE_LIMITED:question") === 0) toast("질문은 잠시 후에 더 올릴 수 있어요");
+      else if (m.indexOf("RATE_LIMITED:comment") === 0) toast("댓글을 너무 빨리 달았어요 · 조금 뒤에요");
+      else if (m.indexOf("RATE_LIMITED:vote") === 0) toast("잠깐 쉬었다가 다시 넘겨 주세요");
+      else if (m.indexOf("RATE_LIMITED:report") === 0) toast("신고는 하루 한도가 있어요");
+      else if (m.indexOf("RATE_LIMITED") === 0) toast("요청이 너무 많아요 · 잠시 후 다시");
+      else if (m.indexOf("USER_BANNED") === 0) toast("이용이 제한된 세션이에요");
+      else if (m.indexOf("AUTH_REQUIRED") === 0) toast("서버 세션이 만료됐어요 · 다시 연결할게요");
+      else if (m.indexOf("QUESTION_CLOSED") === 0) toast("방금 24시간이 끝났어요 · 마감 결과는 피드에서");
+      else if (m.indexOf("QUESTION_NOT_FOUND") === 0 || m.indexOf("TARGET_NOT_FOUND") === 0) toast("이미 숨김 처리된 글이에요");
+      else if (m.indexOf("SELF_REPORT") === 0 || m.indexOf("SELF_BLOCK") === 0) toast("내 글·내 차단은 안 돼요");
+      else if (m.indexOf("BANNED_WORD") === 0) toast("욕설·비방·개인정보·선거 금지어가 있어요");
+      else if (m.indexOf("INVALID_INPUT") === 0) toast("입력 내용을 확인해 주세요");
+      else toast("서버가 잠시 바빠요 · 나중에 다시 시도해 주세요");
+    },
+    async vote(card, side) {
+      try {
+        const r = await this.rpc("api_vote", { p_question_id: card.id, p_side: side });
+        const pYes = Math.max(0, Math.min(100, srvNum(r.yes_pct, card.pctYes || 50)));
+        card.pctYes = pYes; card.pctNo = 100 - pYes; card.my_vote = side;
+        if (lastResult && lastResult.card && lastResult.card.id === card.id) { lastResult.yesPct = pYes; lastResult.noPct = 100 - pYes; }
+      } catch (e) {
+        const m = String((e && e.message) || "");
+        if (m.indexOf("ALREADY_VOTED") === 0) return;
+        if (m.indexOf("QUESTION_CLOSED") === 0) { card.state = "closed"; toast("방금 24시간이 끝났어요 · 마감 결과는 피드에서"); this.refreshFeed().then(() => refreshViews()).catch(() => {}); return; }
+        if (m.indexOf("QUESTION_NOT_FOUND") === 0) { this.dropCard(card.id); refreshViews(); return; }
+        if (m.indexOf("USER_BANNED") === 0) { toast("이용이 제한된 세션이에요"); return; }
+        if (m.indexOf("RATE_LIMITED") === 0) { toast("잠깐 쉬었다가 다시 넘겨 주세요"); return; }
+        this.enqueue({ kind: "vote", id: card.id, side, at: Date.now() });
+        toast("오프라인 · 연결되면 자동 반영할게요");
+      }
+    },
+    async loadComments(id) {
+      const r = await this.rpc("api_comments", { p_question_id: id });
+      const items = (r && Array.isArray(r.items)) ? r.items : [];
+      this.comments[id] = items.map(m => ({ id: String(m.id || ""), author: String(m.author || "익명"), author_key: String(m.author_key || ""), title: String(m.title || ""), side: (m.side === "yes" || m.side === "no") ? m.side : null, body: String(m.body || ""), mine: !!m.mine }));
+      const c = getCard(id); if (c) { c.comment_count = this.comments[id].length; _cardsCache = null; }
+      return this.comments[id];
+    },
+    applyServerUi() {
+      const rn = document.getElementById("repNote");
+      if (rn) rn.innerHTML = "신고는 <b>서버로 접수</b>돼요 · 운영자 확인 후 처리되고, 이 기기에서도 바로 숨겨요.";
+      const lf = document.querySelector(".lobby-foot");
+      // 서버 모드 안내(로비 하단 문구는 renderLobby 템플릿이 Server.mode 로 분기)
+      if (lf) { /* 다음 renderLobby 부터 반영 */ }
+    }
+  };
+
+  function paintSrvBadge() {
+    const el = document.getElementById("srvBadge"); if (!el) return;
+    const set = (cls, longT, shortT, aria) => { el.className = "srv-badge " + cls; el.innerHTML = '<span class="sb-long">' + longT + '</span><span class="sb-short">' + shortT + '</span>'; el.setAttribute("aria-label", aria); el.setAttribute("title", aria); };
+    if (!Server.configured()) { set("local", "체험 모드", "체험", "체험 모드 · 이 기기에만 저장"); return; }
+    if (Server.mode === "server") set("on", "서버 연결", "서버", "서버 연결됨");
+    else if (Server.mode === "offline") set("off", "체험 모드", "체험", "서버 연결 안 됨 · 체험 모드로 실행 중");
+    else set("local", "연결 중", "연결", "서버 연결 중");
+  }
+
+  async function serverInit() {
+    if (!Server.configured()) { Server.mode = "local"; paintSrvBadge(); return; }
+    Server.mode = "connecting"; paintSrvBadge();
+    try {
+      await Server.ensureSession();
+      const b = await Server.rpc("api_bootstrap", {});
+      Server.me = (b && b.me) ? b.me : null;
+      if (b && b.server_time) Server.skewMs = Date.parse(b.server_time) - Date.now();
+      await Server.refreshFeed();
+      Server.mode = "server";
+      paintSrvBadge(); Server.applyServerUi();
+      if (!Server._poll) Server._poll = setInterval(serverPoll, SSEUK_SERVER.pollMs);
+      Server.flushOutbox();
+      refreshViews();
+      if (document.getElementById("view-me").classList.contains("on")) renderMe();
+      checkClosedNotices();
+      renderNotiBadge();
+    } catch (e) {
+      const msg = String((e && e.message) || "");
+      Server.mode = "offline"; paintSrvBadge();
+      if (msg.indexOf("anonymous_provider_disabled") >= 0) toast("서버 설정이 아직 안 끝났어요 · 체험 모드로 실행");
+      clearTimeout(Server._reTimer);
+      Server._reTimer = setTimeout(() => { if (Server.mode === "offline") serverInit(); }, 30000);
+    }
+  }
+  async function serverPoll() {
+    if (Server.mode !== "server" || document.hidden) return;
+    const onFeed = document.getElementById("view-hot").classList.contains("on");
+    const onLobby = document.getElementById("view-lobby").classList.contains("on");
+    if (!onFeed && !onLobby) return;
+    const se = document.activeElement;
+    if (se && se.id === "hotSearch") return;
+    try {
+      await Server.refreshFeed();
+      if (onFeed) renderHot(); else if (onLobby) renderLobby();
+    } catch (_) { /* 다음 폴링에서 다시 */ }
+  }
+
+  // ---- 서버 모드: 질문 올리기 · 댓글 ----
+  async function maybeServerSubmitPost() {
+    if (pendingImgData) { toast("사진 첨부는 서버 버전 다음 업데이트에 열려요"); resetPostImage(); return; }
+    const q = document.getElementById("pText").value.trim(), sub = document.getElementById("pSub").value.trim();
+    const noLbl = document.getElementById("pNo").value.trim() || "NO", yesLbl = document.getElementById("pYes").value.trim() || "YES";
+    try {
+      const r = await Server.rpc("api_create_question", { p: { cat: document.getElementById("pCat").value, age: document.getElementById("pAge").value, icon: shop.eqAvatar, title: meta.myTitle, body: q, sub, no_label: noLbl, yes_label: yesLbl } });
+      const card = r && r.item ? fromServer(r.item) : null;
+      if (card) { card.mine = true; Server.feed.unshift(card); _cardsCache = null; }
+      document.getElementById("pText").value = ""; document.getElementById("pSub").value = "";
+      document.getElementById("pBoost").checked = false; resetPostImage();
+      postModal.classList.remove("on");
+      updateHeader(); refreshViews();
+      if (card) enterRoom(card.age === "전체" ? "전체" : card.age, "전체");
+      toast("질문 올리기 완료!");
+    } catch (e) { Server.toastError(e); }
+  }
+  async function serverSendComment(c, txt) {
+    try {
+      const r = await Server.rpc("api_add_comment", { p_question_id: c.id, p_body: txt, p_side: votes[c.id] || null, p_title: meta.myTitle });
+      const it = r && r.item ? r.item : null;
+      if (it) {
+        if (!Server.comments[c.id]) Server.comments[c.id] = [];
+        Server.comments[c.id].unshift({ id: String(it.id || ""), author: String(it.author || Server.nick() || "익명"), author_key: String(it.author_key || ""), title: String(it.title || meta.myTitle), side: (it.side === "yes" || it.side === "no") ? it.side : null, body: String(it.body || txt), mine: true });
+        c.comment_count = (c.comment_count || 0) + 1; _cardsCache = null;
+      }
+      document.getElementById("cmInput").value = "";
+      renderCmList(c);
+      toast("댓글을 등록했어요");
+    } catch (e) { Server.toastError(e); }
+  }
+  Server.nick = function () { return (this.me && this.me.nick) ? String(this.me.nick) : ""; };
+
+  // ---- E1: 내 질문 마감 결과 알림 카드(1회만) + 내 질문 대시보드 ----
+  let qcnQueue = [];
+  function checkClosedNotices() {
+    const seen = Array.isArray(meta.closedSeen) ? meta.closedSeen : [];
+    const closed = userPosts.filter(p => isClosedPost(p) && !seen.includes(p.id)).map(p => p.id);
+    if (Server.mode === "server") Server.feed.forEach(c => { if (c.mine && c.state === "closed" && !seen.includes(c.id)) closed.push(c.id); });
+    qcnQueue = closed;
+    showNextClosedNotice();
+  }
+  function showNextClosedNotice() {
+    const el = document.getElementById("qClosedNotice"); if (!el) return;
+    const id = qcnQueue[0]; const p = id ? getCard(id) : null;
+    if (!p) { el.classList.remove("on"); el.removeAttribute("data-qid"); return; }
+    const cnt = getCounts(p), tot = Math.max(1, cnt.yes + cnt.no), yp = Math.round((cnt.yes / tot) * 100);
+    const winSide = yp >= 50 ? "yes" : "no";
+    const winLbl = winSide === "yes" ? "YES" : "NO";
+    const winPct = winSide === "yes" ? yp : 100 - yp;
+    el.dataset.qid = p.id;
+    document.getElementById("qcnTitle").textContent = `내 질문 마감됐어요 — ${winLbl} ${winPct}%`;
+    document.getElementById("qcnQ").textContent = p.q;
+    el.classList.add("on");
+  }
+  function dismissClosedNotice(id) {
+    const seen = Array.isArray(meta.closedSeen) ? meta.closedSeen.slice() : [];
+    if (id && !seen.includes(id)) seen.push(id);
+    meta.closedSeen = seen.slice(-50); sv(LS_M, meta);
+    qcnQueue = qcnQueue.filter(x => x !== id);
+    showNextClosedNotice();
+  }
+
+  let meSub = "summary";
+  function myQuestionsList() {
+    const list = userPosts.map(p => ({ card: p, srv: false }));
+    if (Server.mode === "server") Server.feed.filter(c => c.mine).forEach(c => { if (!list.some(x => x.card.id === c.id)) list.push({ card: c, srv: true }); });
+    return list.sort((a, b) => ((b.card.boosted ? 1 : 0) - (a.card.boosted ? 1 : 0)) || ((b.card.createdAt || 0) - (a.card.createdAt || 0)));
+  }
+  function myQStat(c) {
+    if (c._server) {
+      if (c.state === "closed") { const yes = Number(c.yes) || 0, no = Number(c.no) || 0, tot = yes + no; return { closed: true, yes, no, total: tot, pct: tot ? Math.round((yes / tot) * 100) : 0 }; }
+      return { closed: false, yes: 0, no: 0, total: null, pct: Math.round(Number(c.pctYes) || 0) };
+    }
+    const cnt = getCounts(c), tot = cnt.yes + cnt.no, closed = isClosedPost(c);
+    return { closed, yes: cnt.yes, no: cnt.no, total: tot, pct: tot ? Math.round((cnt.yes / tot) * 100) : 0 };
+  }
+  function meSubTabsHTML() {
+    const n = myQuestionsList().length;
+    return `<div class="hot-chips me-subs" id="meSubs" role="tablist" aria-label="내 기록 보기"><button class="hchip ${meSub === "summary" ? "on" : ""}" data-mesub="summary" type="button" role="tab" aria-selected="${meSub === "summary"}">요약·칭호</button><button class="hchip ${meSub === "myq" ? "on" : ""}" data-mesub="myq" type="button" role="tab" aria-selected="${meSub === "myq"}">내 질문 <b>${n}</b></button></div>`;
+  }
+  function bindMeSubTabs(root) {
+    if (!root) return;
+    root.querySelectorAll("[data-mesub]").forEach(b => b.onclick = () => { meSub = b.dataset.mesub; renderMe(); const ml = document.getElementById("meList"); if (ml) ml.scrollTop = 0; });
+  }
+  const BOOST_COST = 200;
+  function renderMyQ() {
+    const el = document.getElementById("meList"); if (!el) return;
+    const list = myQuestionsList();
+    let closedN = 0, totalJoin = 0, sumYes = 0, sumN = 0, best = null;
+    list.forEach(({ card }) => { const st = myQStat(card); if (st.closed) { closedN++; totalJoin += st.total; if (st.total > 0) { sumYes += st.pct; sumN++; } if (!best || st.total > best.tot) best = { card, tot: st.total, pct: st.pct }; } });
+    const avgYes = sumN ? Math.round(sumYes / sumN) : null;
+    const cardsHTML = list.length ? list.map(({ card, srv }) => {
+      const st = myQStat(card);
+      const yLbl = card.yesLbl || "YES", nLbl = card.noLbl || "NO";
+      const info = st.closed
+        ? `참여 <b>${st.total}명</b> · ${esc(yLbl)} ${st.pct}% · ${esc(nLbl)} ${100 - st.pct}%`
+        : (srv ? `진행 중 · 현재 ${esc(yLbl)} ${st.pct}% · <span data-ttl-id="${esc(card.id)}">남은 시간 ${remainText(card)}</span>` : `진행 중 · <span data-ttl-id="${esc(card.id)}">남은 시간 ${remainText(card)}</span> · 마감 후 결과 공개`);
+      return `<div class="mq-card${card.boosted ? " boosted" : ""}${st.closed ? " closed" : ""}" data-mqid="${esc(card.id)}">
+        <div class="mq-top"><span class="mq-state ${st.closed ? "closed" : "live"}">${st.closed ? ico("lock") + "마감됨" : ico("clock") + "진행 중"}</span>${card.boosted ? `<span class="mq-boost-tag">${ico("zap")}부스트 중</span>` : ""}<span class="mq-meta">${esc(card.cat || "일상")} · ${esc(card.age || "전체")}</span></div>
+        <p class="mq-q">${esc(card.q)}</p>
+        <div class="mq-info">${info}</div>
+        <div class="mq-acts">
+          ${st.closed ? `<button class="fbtn gold" data-mq-final="${esc(card.id)}" type="button">${ico("bar-chart")}결과 보기</button>` : ""}
+          <button class="fbtn" data-mq-ask="${esc(card.id)}" type="button">${ico("send")}친구에게 물어보기</button>
+          ${!st.closed && !card.boosted ? `<button class="fbtn gold" data-mq-boost="${esc(card.id)}" type="button">${ico("zap")}부스트 ${BOOST_COST}</button>` : ""}
+          <button class="fbtn mq-del" data-mq-del="${esc(card.id)}" type="button">${ico("trash")}삭제</button>
+        </div>
+      </div>`;
+    }).join("") : `<div class="hot-empty" id="mqEmpty">아직 올린 질문이 없어요 · 아래 올리기(+) 버튼으로 첫 질문을 올려 보세요</div>`;
+    el.innerHTML = meSubTabsHTML() + `
+      <div class="mq-dash" id="myQDash" data-q="${list.length}" data-closed="${closedN}" data-join="${totalJoin}" data-avgyes="${avgYes == null ? "" : avgYes}">
+        <div class="mq-dash-head"><span>${ico("message")}내 질문 기록</span><span>총 <b>${list.length}</b>개</span></div>
+        <div class="mq-stats">
+          <div class="mq-box"><b id="mqCount">${list.length}</b><span>올린 질문</span></div>
+          <div class="mq-box"><b id="mqJoin">${totalJoin}</b><span>총 참여 수</span></div>
+          <div class="mq-box"><b id="mqClosed">${closedN}</b><span>마감 완료</span></div>
+          <div class="mq-box"><b id="mqAvg">${avgYes == null ? "–" : avgYes + "%"}</b><span>평균 YES 비율</span></div>
+        </div>
+        <div class="mq-best" id="mqBest">${best ? `${ico("trophy")}베스트 질문 · ${esc(best.card.q)} <b>${best.pct}% · ${best.tot}명</b>` : `${ico("trophy")}아직 마감된 질문이 없어요 · 24시간이 지나면 결과가 쌓여요`}</div>
+        <div class="mq-note">${ico("coin")}부스트 ${BOOST_COST}코인 · <b>체험 모드 부스트</b>예요 · 서버 연결 시 실제 노출</div>
+      </div>
+      <div class="mq-list" id="mqList">${cardsHTML}</div>`;
+    bindMeSubTabs(el);
+    el.querySelectorAll("[data-mq-final]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.mqFinal); if (c) openFinal(c); });
+    el.querySelectorAll("[data-mq-ask]").forEach(b => b.onclick = () => openFriendLinkFor(b.dataset.mqAsk));
+    el.querySelectorAll("[data-mq-boost]").forEach(b => b.onclick = () => boostQuestion(b.dataset.mqBoost));
+    el.querySelectorAll("[data-mq-del]").forEach(b => b.onclick = () => deleteMyQuestion(b.dataset.mqDel));
+    el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); });
+  }
+  function boostQuestion(id) {
+    const c = getCard(id); if (!c) return;
+    if (c.boosted) { toast("이미 부스트 중이에요"); return; }
+    if (meta.coins < BOOST_COST) { toast(`코인이 ${BOOST_COST - meta.coins}개 부족해요 · 필요 ${BOOST_COST} / 보유 ${meta.coins}`); return; }
+    meta.coins -= BOOST_COST; sv(LS_M, meta);
+    c.boosted = true;
+    if (!c._server) { const p = userPosts.find(x => x.id === c.id); if (p) { p.boosted = true; sv(LS_P, userPosts); } }
+    _cardsCache = null; updateHeader();
+    toast("부스트 적용 · 체험 모드 부스트(서버 연결 시 실제 노출)");
+    if (document.getElementById("view-me").classList.contains("on")) renderMe();
+  }
+  function deleteMyQuestion(id) {
+    const c = getCard(id); if (!c) return;
+    if (c._server) {
+      if (!hiddenIds.includes(id)) hiddenIds.push(id);
+      saveHidden(); Server.dropCard(id); refreshViews();
+      toast("이 기기에서 숨겼어요 · 서버 글 삭제는 문의로 요청해요");
+      if (document.getElementById("view-me").classList.contains("on")) renderMe();
+      return;
+    }
+    const i = userPosts.findIndex(p => p.id === id); if (i >= 0) userPosts.splice(i, 1);
+    delete votes[id]; delete userCms[id];
+    sv(LS_P, userPosts); sv(LS_V, votes); sv(LS_C, userCms);
+    _cardsCache = null; refreshViews();
+    toast("질문을 삭제했어요");
+    if (document.getElementById("view-me").classList.contains("on")) renderMe();
+  }
+
+  // ---- E2: 친구 1:1 비교 링크(서버 없이 링크에 실어 왕복) ----
+  const FRIEND_BASE = FULL_PAGE.privacy.replace("privacy.html", "");
+  function buildFriendLink(card, mySide) {
+    try {
+      const payload = { v: 1, id: String(card.id || "").slice(0, 60), q: String(card.q || "").slice(0, 90), sub: String(card.sub || "").slice(0, 110), no: String(card.noLbl || "NO").slice(0, 8), yes: String(card.yesLbl || "YES").slice(0, 8), cat: String(card.cat || "일상"), side: (mySide === "yes" || mySide === "no") ? mySide : null };
+      const bytes = new TextEncoder().encode(JSON.stringify(payload));
+      let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      const code = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      if (!code || code.length > 1600) return "";
+      return `${FRIEND_BASE}?q=${code}`;
+    } catch (_) { return ""; }
+  }
+  function parseFriendLink() {
+    try {
+      const raw = new URLSearchParams(location.search).get("q"); if (!raw || raw.length > 1800) return null;
+      let b64 = raw.replace(/-/g, "+").replace(/_/g, "/"); while (b64.length % 4) b64 += "=";
+      const bin = atob(b64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const d = JSON.parse(new TextDecoder().decode(bytes));
+      if (!d || typeof d.q !== "string" || d.q.trim().length < 2) return null;
+      return { q: String(d.q).slice(0, 90), sub: String(d.sub || "").slice(0, 110), no: String(d.no || "NO").slice(0, 8), yes: String(d.yes || "YES").slice(0, 8), cat: CATS.indexOf(d.cat) >= 0 ? d.cat : "일상", id: String(d.id || "").slice(0, 60), side: (d.side === "yes" || d.side === "no") ? d.side : null };
+    } catch (_) { return null; }
+  }
+  function openFriendLinkFor(id) {
+    const c = getCard(id); if (!c) return;
+    const mySide = votes[c.id] || null;
+    const link = buildFriendLink(c, mySide);
+    if (!link) { toast("공유 링크를 만들지 못했어요"); return; }
+    showFriendLink(link, mySide, c);
+  }
+  function showFriendLink(link, mySide, c) {
+    const inp = document.getElementById("flInput"); if (inp) inp.value = link;
+    const who = document.getElementById("flWho");
+    if (who) who.textContent = mySide ? `내 선택(${mySide === "yes" ? (c.yesLbl || "YES") : (c.noLbl || "NO")})이 링크에 함께 담겨요 · 친구가 열면 1:1 비교 카드가 떠요` : "아직 이 질문에 투표하지 않아 내 선택 없이 질문만 공유돼요";
+    const ln = document.getElementById("flLen"); if (ln) ln.textContent = `링크 길이 ${link.length}자`;
+    document.getElementById("friendLinkModal").classList.add("on");
+  }
+  function copyFriendLink() {
+    const inp = document.getElementById("flInput"); if (!inp) return;
+    const txt = inp.value; if (!txt) return;
+    let ok = false;
+    try { inp.focus(); inp.select(); inp.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    if (ok) { toast("링크를 복사했어요 · 친구에게 붙여넣어 보내 보세요"); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(() => toast("링크를 복사했어요 · 친구에게 붙여넣어 보내 보세요")).catch(() => toast("링크를 길게 눌러 복사해 주세요")); return; }
+    toast("링크를 길게 눌러 복사해 주세요");
+  }
+  const Friend = { data: null, mySide: null };
+  function friendBoot() {
+    const d = parseFriendLink(); if (!d) return false;
+    Friend.data = d; Friend.mySide = null;
+    showTab("friend"); renderFriend();
+    return true;
+  }
+  function leaveFriend() {
+    Friend.data = null; Friend.mySide = null;
+    try { history.replaceState(null, "", location.href.split("?")[0]); } catch (_) {}
+    showTab("lobby");
+  }
+  function friendChoose(side) {
+    if (!Friend.data || Friend.mySide) return;
+    Friend.mySide = side === "yes" ? "yes" : "no";
+    try { haptic(18); } catch (_) {}
+    renderFriend();
+  }
+  function attachFriendSwipe(el) {
+    if (!el) return;
+    let sx = null, sy = 0, tid = null, mx = null;
+    el.addEventListener("touchstart", e => { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; tid = t.identifier; }, { passive: true });
+    el.addEventListener("touchend", e => {
+      if (sx == null) return; let t = null; for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === tid) t = e.changedTouches[i];
+      if (!t) t = e.changedTouches[0];
+      const dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+      if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy)) friendChoose(dx > 0 ? "yes" : "no");
+    }, { passive: true });
+    el.addEventListener("mousedown", e => { mx = e.clientX; });
+    el.addEventListener("mouseup", e => { if (mx == null) return; const dx = e.clientX - mx; mx = null; if (Math.abs(dx) >= 60) friendChoose(dx > 0 ? "yes" : "no"); });
+  }
+  function renderFriend() {
+    const d = Friend.data; const host = document.getElementById("friendBody"); if (!host || !d) return;
+    if (!Friend.mySide) {
+      host.innerHTML = `
+        <div class="fr-card" id="frCard" data-cat="${esc(d.cat)}">
+          <div class="fr-tag">${ico("send")}친구가 물어본 질문 · 1장만</div>
+          <p class="fr-q">${esc(d.q)}</p>
+          ${d.sub ? `<p class="fr-sub">${esc(d.sub)}</p>` : ""}
+          <div class="fr-hint">${ico("pointer")}카드를 좌우로 넘기거나 아래 버튼을 눌러 골라 주세요</div>
+        </div>
+        <div class="fr-btns">
+          <button class="fr-btn no" id="frNo" type="button">← ${esc(d.no)}</button>
+          <button class="fr-btn yes" id="frYes" type="button">${esc(d.yes)} →</button>
+        </div>
+        <button class="btn-sub" id="frSkip" type="button">방 목록으로</button>`;
+      document.getElementById("frNo").onclick = () => friendChoose("no");
+      document.getElementById("frYes").onclick = () => friendChoose("yes");
+      document.getElementById("frSkip").onclick = () => leaveFriend();
+      attachFriendSwipe(document.getElementById("frCard"));
+      return;
+    }
+    const m = Friend.mySide, f = d.side;
+    const mTxt = m === "yes" ? d.yes : d.no, fTxt = f === "yes" ? d.yes : d.no;
+    const same = !!f && f === m;
+    host.innerHTML = `
+      <div class="fr-card done" id="frCompare" data-mine="${esc(m)}" data-friend="${esc(f || "")}" data-same="${same ? "1" : "0"}">
+        <div class="fr-tag">${ico("users")}1:1 비교</div>
+        <p class="fr-q">${esc(d.q)}</p>
+        <div class="fr-versus">
+          <div class="fr-vl mine"><span>너</span><b class="${esc(m)}">${m === "yes" ? "YES" : "NO"}</b><em>${esc(mTxt)}</em></div>
+          <div class="fr-vs">VS</div>
+          <div class="fr-vl friend"><span>친구</span><b class="${esc(f || "none")}">${f ? (f === "yes" ? "YES" : "NO") : "–"}</b><em>${f ? esc(fTxt) : "선택 없음"}</em></div>
+        </div>
+        <div class="fr-verdict ${same ? "same" : "diff"}">${f ? (same ? "같은 선택이에요 · 의외로 통했네요" : "갈렸어요 · 친구에게 이유를 물어보세요") : "친구의 선택은 링크에 담겨 있지 않았어요"}</div>
+        <div class="fr-line">${ico("send")}<b id="frSummary">너 ${m === "yes" ? "YES" : "NO"} · 친구 ${f ? (f === "yes" ? "YES" : "NO") : "–"}</b></div>
+      </div>
+      <button class="btn-main" id="frAskBack" type="button">${ico("send")}나도 친구에게 물어보기</button>
+      <button class="btn-sub" id="frAgain" type="button">내 선택 다시 하기</button>
+      <button class="btn-sub" id="frSkip2" type="button">방 목록으로</button>`;
+    document.getElementById("frAskBack").onclick = () => {
+      const link = buildFriendLink({ id: d.id, q: d.q, sub: d.sub, noLbl: d.no, yesLbl: d.yes, cat: d.cat }, Friend.mySide);
+      if (!link) { toast("공유 링크를 만들지 못했어요"); return; }
+      showFriendLink(link, Friend.mySide, { yesLbl: d.yes, noLbl: d.no });
+    };
+    document.getElementById("frAgain").onclick = () => { Friend.mySide = null; renderFriend(); };
+    document.getElementById("frSkip2").onclick = () => leaveFriend();
+  }
+
+  // ---- E3: 알림 센터(종 아이콘) + 코인 부스트 ----
+  const Noti = { read: [], seen: {} };
+  function notiLoad() {
+    try { Noti.read = JSON.parse(sessionStorage.getItem("sseuk_noti_read") || "[]") || []; } catch (_) { Noti.read = []; }
+    try { Noti.seen = JSON.parse(sessionStorage.getItem("sseuk_noti_seen") || "{}") || {}; } catch (_) { Noti.seen = {}; }
+    if (!Array.isArray(Noti.read)) Noti.read = [];
+    if (!Noti.seen || typeof Noti.seen !== "object") Noti.seen = {};
+  }
+  function notiSave() {
+    try { sessionStorage.setItem("sseuk_noti_read", JSON.stringify(Noti.read.slice(-200))); sessionStorage.setItem("sseuk_noti_seen", JSON.stringify(Noti.seen)); } catch (_) {}
+  }
+  function buildNotices() {
+    const out = []; const now = Date.now();
+    const stamp = id => { if (Noti.seen[id] === undefined) Noti.seen[id] = now - out.length * 1000; return Noti.seen[id]; };
+    userPosts.forEach(p => {
+      if (!isClosedPost(p)) return;
+      const cnt = getCounts(p), tot = Math.max(1, cnt.yes + cnt.no), yp = Math.round((cnt.yes / tot) * 100);
+      out.push({ id: "closed:" + p.id, kind: "closed", ts: (p.createdAt || 0) + POST_TTL_MS, icon: "bell", title: `내 질문 마감됐어요 — YES ${yp}%`, sub: p.q, go: () => { closeNoti(); const c = getCard(p.id); if (c) openFinal(c); } });
+    });
+    if (Server.mode === "server") Server.feed.forEach(c => {
+      if (!(c.mine && c.state === "closed")) return;
+      const yp = Math.max(0, Math.min(100, Math.round(Number(c.pctYes) || 0)));
+      out.push({ id: "closed:" + c.id, kind: "closed", ts: c.closesAt || now, icon: "bell", title: `내 질문 마감됐어요 — YES ${yp}%`, sub: c.q, go: () => { closeNoti(); const c2 = getCard(c.id); if (c2) openFinal(c2); } });
+    });
+    const ms = Math.floor(meta.missionStreak || 0);
+    if (ms >= 2) { const id = "streak:" + ms + ":" + (meta.missionLastDate || ""); out.push({ id, kind: "streak", ts: stamp(id), icon: "flame", title: `오늘의 미션 ${ms}일 연속 올클리어`, sub: "내일도 10문제를 채우면 연속 기록이 이어져요", go: () => { closeNoti(); showTab("me"); } }); }
+    const bc = Math.max(meta.bestCombo || 0, (typeof bestCombo === "number" ? bestCombo : 0));
+    if (bc >= 5) { const id = "combo:" + bc; out.push({ id, kind: "combo", ts: stamp(id), icon: "zap", title: `최고 ${bc}연속 콤보 달성`, sub: "콤보 보너스 안내를 확인해 보세요", go: () => { closeNoti(); openComboInfo(); } }); }
+    CATS.slice(1).forEach(c => {
+      const sc = getScopeCards("전체", c); if (!sc.length) return;
+      const left = sc.filter(x => !votes[x.id]).length;
+      if (left >= 1 && left <= 4) { const id = "soon:" + c + ":" + left; out.push({ id, kind: "soon", ts: stamp(id), icon: "target", title: `${c} 완주 임박 · ${left}장 남음`, sub: "한 장만 더 넘기면 주제 완주", go: () => { closeNoti(); enterRoom("전체", c); } }); }
+    });
+    let st = null; try { st = getStats(); } catch (_) { st = null; }
+    if (st) TITLE_DEFS.forEach(t => { if (t.id === "rookie") return; let ok = false; try { ok = !!t.check(st); } catch (_) { ok = false; } if (ok) { const id = "title:" + t.id; out.push({ id, kind: "title", ts: stamp(id), icon: "award", title: `칭호 획득 · [${t.name}]`, sub: t.cond, go: () => { closeNoti(); showTab("me"); } }); } });
+    out.sort((a, b) => b.ts - a.ts);
+    return out;
+  }
+  function renderNotiBadge() {
+    const b = document.getElementById("notiBadge"); if (!b) return;
+    let list = []; try { list = buildNotices(); } catch (_) { list = []; }
+    const un = list.filter(n => !Noti.read.includes(n.id)).length;
+    b.textContent = un > 9 ? "9+" : String(un);
+    b.classList.toggle("on", un > 0);
+    const btn = b.parentElement; if (btn) btn.setAttribute("aria-label", un > 0 ? `알림 센터 · 안 읽은 알림 ${un}개` : "알림 센터");
+  }
+  function openNoti() {
+    const body = document.getElementById("notiBody"); if (!body) return;
+    const list = buildNotices();
+    body.innerHTML = list.length ? list.map(n => `<button class="noti-item ${Noti.read.includes(n.id) ? "" : "unread"}" data-nid="${esc(n.id)}" type="button"><span class="noti-ic">${ico(n.icon)}</span><span class="noti-tx"><b class="noti-tt">${esc(n.title)}</b><span class="noti-sub">${esc(n.sub || "")}</span></span></button>`).join("") : `<div class="noti-empty">아직 알림이 없어요 · 질문을 올리거나 방을 완주하면 여기에 쌓여요</div>`;
+    document.getElementById("notiModal").classList.add("on");
+    const items = document.querySelectorAll("#notiBody [data-nid]");
+    items.forEach(b => b.onclick = () => {
+      const id = b.dataset.nid;
+      if (!Noti.read.includes(id)) { Noti.read.push(id); notiSave(); }
+      renderNotiBadge();
+      const n = list.filter(x => x.id === id)[0]; if (n) n.go();
+    });
+    const ra = document.getElementById("notiReadAll");
+    if (ra) ra.onclick = () => { list.forEach(n => { if (!Noti.read.includes(n.id)) Noti.read.push(n.id); }); notiSave(); renderNotiBadge(); openNoti(); };
+  }
+  function closeNoti() { const el = document.getElementById("notiModal"); if (el) el.classList.remove("on"); }
+
+  function r49Boot() {
+    notiLoad();
+    paintSrvBadge();
+    const bn = document.getElementById("btnNoti"); if (bn) bn.onclick = openNoti;
+    const cn = document.getElementById("closeNoti"); if (cn) cn.onclick = closeNoti;
+    const nm = document.getElementById("notiModal"); if (nm) nm.addEventListener("click", e => { if (e.target === nm) closeNoti(); });
+    const flc = document.getElementById("flCopy"); if (flc) flc.onclick = copyFriendLink;
+    const flb = document.getElementById("flCloseBtn"); if (flb) flb.onclick = () => document.getElementById("friendLinkModal").classList.remove("on");
+    const flx = document.getElementById("closeFriendLink"); if (flx) flx.onclick = () => document.getElementById("friendLinkModal").classList.remove("on");
+    const flm = document.getElementById("friendLinkModal"); if (flm) flm.addEventListener("click", e => { if (e.target === flm) flm.classList.remove("on"); });
+    const qcnX = document.getElementById("qcnClose"); if (qcnX) qcnX.onclick = () => dismissClosedNotice(document.getElementById("qClosedNotice").dataset.qid || "");
+    const qcnGo = document.getElementById("qcnGo"); if (qcnGo) qcnGo.onclick = () => { const el = document.getElementById("qClosedNotice"); const id = el ? (el.dataset.qid || "") : ""; dismissClosedNotice(id); const c = id ? getCard(id) : null; if (c) openFinal(c); };
+    renderNotiBadge();
+    if (Server.configured()) serverInit();
+    if (friendBoot()) return;
+    checkClosedNotices();
+  }
+
   // 첫 실행 1회: 참여 수·%가 예시라는 안내 토스트
-  if (!meta.demoNoticeShown) {
+  if (!meta.demoNoticeShown && !Server.configured()) {
     meta.demoNoticeShown = true; sv(LS_M, meta);
     setTimeout(() => toast("체험판이에요 · 참여 수와 %는 예시 결과예요"), 450);
   }
@@ -8923,6 +9830,7 @@
   }, 20000);
   hydrateIcons();
   updateHeader(); renderLobby();
+  r49Boot(); // r49: 모드 배지·알림 배지·친구 링크·마감 알림·서버 연결
 })();
 </script>
 </body>
