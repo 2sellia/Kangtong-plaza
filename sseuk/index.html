@@ -3650,6 +3650,47 @@
   @media (prefers-reduced-motion: reduce) {
     button.cat-jump:active, .cat-soon-hint:active { transform: none; }
   }
+  /* ===== r47: (1) 덱 화면 토스트 → NO/YES/패스 버튼군(.controls) 상단 10px 위 동적 배치 (2) 피드 주제 필터 5색 네온 칩 + 로비 임박 숏컷 '외 N' ===== */
+  /* (1) 덱 토스트 — 기본 다크 토스트와 같은 그림자 결에 시안 네온 글로우만 살짝(위치 bottom 은 JS 인라인) */
+  .toast.toast-deck { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.22); }
+  /* (2a) 피드 주제 필터 행 — 1줄 컴팩트 가로 스크롤(문서 넘침 0) · 5주제 고유 네온 토큰(비활성: 네온 틴트 외곽 / 활성: 네온 솔리드 + 다크 잉크 + 글로우) */
+  .hot-topics { gap: 5px; align-items: center; }
+  .tchip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 0 10px; border-radius: 999px;
+    font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;
+    color: #cbd5e1; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-soft);
+    cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.1s ease;
+  }
+  .tchip:active { transform: scale(0.95); }
+  .tchip[data-neon="lime"] { color: #d9f99d; border-color: rgba(163, 230, 53, 0.56); background: rgba(163, 230, 53, 0.11); }
+  .tchip[data-neon="orchid"] { color: #f5d0fe; border-color: rgba(232, 121, 249, 0.56); background: rgba(232, 121, 249, 0.12); }
+  .tchip[data-neon="blue"] { color: #bfdbfe; border-color: rgba(96, 165, 250, 0.58); background: rgba(96, 165, 250, 0.12); }
+  .tchip[data-neon="orange"] { color: #fed7aa; border-color: rgba(251, 146, 60, 0.56); background: rgba(251, 146, 60, 0.12); }
+  .tchip[data-neon="mint"] { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.54); background: rgba(52, 211, 153, 0.11); }
+  .tchip.on { color: #06111c; font-weight: 900; }
+  .tchip.on[data-neon="cyan"] { background: #22d3ee; border-color: #22d3ee; box-shadow: 0 0 14px rgba(34, 211, 238, 0.48); }
+  .tchip.on[data-neon="lime"] { background: #a3e635; border-color: #a3e635; box-shadow: 0 0 14px rgba(163, 230, 53, 0.48); }
+  .tchip.on[data-neon="orchid"] { background: #e879f9; border-color: #e879f9; box-shadow: 0 0 14px rgba(232, 121, 249, 0.48); }
+  .tchip.on[data-neon="blue"] { background: #60a5fa; border-color: #60a5fa; box-shadow: 0 0 14px rgba(96, 165, 250, 0.48); }
+  .tchip.on[data-neon="orange"] { background: #fb923c; border-color: #fb923c; box-shadow: 0 0 14px rgba(251, 146, 60, 0.48); }
+  .tchip.on[data-neon="mint"] { background: #34d399; border-color: #34d399; box-shadow: 0 0 14px rgba(52, 211, 153, 0.48); }
+  @media (max-width: 380px) {
+    .tchip { min-height: 34px; padding: 0 9px; font-size: 10.5px; }
+  }
+  /* (2b) 로비 임박 숏컷 — 남은 장 수 뒤 작고 절제된 '외 N' (임박 주제 2개 이상일 때만) */
+  .cat-soon-hint .csh-txt { flex: 0 1 auto; }
+  .cat-soon-hint .csh-arw { margin-left: auto; }
+  .cat-soon-hint .csh-more {
+    flex: 0 0 auto; padding: 0 5px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.07);
+    font-size: 10px; font-weight: 800; line-height: 1.55; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: inherit;
+  }
+  @media (max-width: 380px) {
+    .cat-soon-hint .csh-more { font-size: 9.5px; padding: 0 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tchip, .tchip:active { transition: none; transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -5062,6 +5103,7 @@
   let cmTargetId = null;
   let combo = meta.streak || 0, bestCombo = 0; // r37: 덱·피드 공용 연속 콤보 카운터 (meta.streak 미러 · 새로고침 유지)
   let hotFilter = "all";         // feed filter: all | mine | close
+  let hotTopic = "전체";          // r47: 피드 주제 필터 — 전체 | 소비 | 카톡/연애 | 직장 | 인간관계 | 일상 (세션 · 새 저장 키 0)
   let hotSearch = "";            // 피드 키워드 검색어 (세션)
   let hotSort = meta.feedSort;   // r16~18 피드 정렬: default | popular | close (meta.feedSort에 기억)
   let titleFilter = "all";       // r15 칭호 필터: all | unlocked | locked (세션)
@@ -5605,12 +5647,36 @@
 
   // ===== r38: 실행취소 스낵바(#qvUndoBar)가 떠 있으면 토스트를 그 위로 안전하게 띄워 겹침 0px =====
   const QV_UNDO_BOTTOM = 124; // .qv-undo bottom(px, + env(safe-area-inset-bottom))
+  // ===== r47: 덱 화면(#view-swipe)이 활성이면 토스트를 NO/YES/패스 버튼군(.controls) 상단 10px 위로 동적 배치 — 버튼 가림 0px =====
+  //  · 로비·피드·상점·내 기록: 기존 하단(76px) 그대로
+  //  · 결과 카드(#resultPop.on) 표시 중: 결과 카드의 [다음 질문] 버튼을 가리지 않도록 기존 하단 유지
+  const DECK_TOAST_GAP = 10; // r47: 덱 토스트 - .controls 상단 안전 간격(px)
+  function deckToastBottom() {
+    const sw = document.getElementById("view-swipe");
+    if (!sw || !sw.classList.contains("on")) return null;
+    const rp = document.getElementById("resultPop");
+    if (rp && rp.classList.contains("on")) return null;
+    const ctr = sw.querySelector(".controls");
+    if (!ctr) return null;
+    const r = ctr.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null; // 숨김 상태 등
+    const b = Math.round(window.innerHeight - r.top + DECK_TOAST_GAP);
+    return b >= 76 ? b : null;
+  }
   function placeToastAboveSnackbar(bar) {
     const el = document.getElementById("toast"); if (!el) return;
     if (bar && bar.classList.contains("on")) {
       el.style.bottom = `calc(${QV_UNDO_BOTTOM + bar.offsetHeight + 12}px + env(safe-area-inset-bottom))`;
       el.classList.add("toast-above");
-    } else { el.style.bottom = ""; el.classList.remove("toast-above"); }
+      el.classList.remove("toast-deck");
+    } else {
+      const db = deckToastBottom(); // r47: 덱 화면 활성 + 결과 카드 없음 → 버튼군 상단 10px 위
+      if (db != null) {
+        el.style.bottom = `${db}px`;
+        el.classList.add("toast-deck");
+        el.classList.remove("toast-above");
+      } else { el.style.bottom = ""; el.classList.remove("toast-above", "toast-deck"); }
+    }
   }
   function toast(msg) {
     const el = document.getElementById("toast"); el.textContent = msg;
@@ -5633,6 +5699,7 @@
     if (tab !== "hot") closeQvUndo(); // r35: 피드 밖으로 이동하면 실행취소 스낵바 닫기
     document.querySelectorAll(".nb[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab || (tab === "swipe" && b.dataset.tab === "lobby")));
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === `view-${tab}`));
+    placeToastAboveSnackbar(document.getElementById("qvUndoBar")); // r47: 화면 전환 시 떠 있는 토스트 위치 재계산(덱·다른 탭)
     if (tab === "lobby") renderLobby();
     if (tab === "swipe") { renderDrawer(); renderDeck(); }
     if (tab === "hot") renderHot();
@@ -5717,14 +5784,18 @@
             ${streakBadge}
           </div>`;
     // r46: 로비 '주제 완주' 트래커 바로 아래 — 완주 임박(20~23/24) 주제 중 가장 가까운(남은 장 최소) 1개 추천 숏컷 · 임박 0개·5/5 올클리어(catAll) 시 숨김
-    let catSoon = null;
+    // r47: 임박 주제가 2개 이상이면 남은 장 수 뒤에 작은 '외 N' 표기 (catSoonExtra = 나머지 임박 주제 수)
+    let catSoon = null, catSoonExtra = 0;
     if (!catAll) {
-      CATS.slice(1).forEach(c => {
+      const soonAll = [];
+      CATS.slice(1).forEach((c, ci) => {
         const sc = getScopeCards("전체", c);
         const dn = sc.filter(x => !!votes[x.id]).length;
         const left = sc.length - dn;
-        if (sc.length > 0 && dn >= sc.length - 4 && left > 0 && (!catSoon || left < catSoon.left)) catSoon = { c, left, tm: CAT_TOPIC[c] || { neon: "cyan", desc: "" } };
+        if (sc.length > 0 && dn >= sc.length - 4 && left > 0) soonAll.push({ c, left, ci, tm: CAT_TOPIC[c] || { neon: "cyan", desc: "" } });
       });
+      soonAll.sort((a, b) => a.left - b.left || a.ci - b.ci); // 남은 장 최소 우선 · 동률 시 CATS 순
+      if (soonAll.length) { catSoon = soonAll[0]; catSoonExtra = soonAll.length - 1; }
     }
     document.getElementById("lobbyBody").innerHTML = `
       <div class="lobby-hero">
@@ -5767,7 +5838,7 @@
         <span class="cc-rew" id="catRew">${catClaimed ? "보상 완료" : "+5 코인"}</span>
         <span class="cc-dots" aria-hidden="true">${catSt.map(x => `<i class="cc-dot ${x.cleared ? "done" : ""}" data-cat-clear="${esc(x.c)}">${x.cleared ? ico("check") : ""}</i>`).join("")}</span>
       </div>
-      ${catSoon ? `<button class="cat-soon-hint" id="catSoonHint" data-soonjump="${esc(catSoon.c)}" data-neon="${catSoon.tm.neon}" data-left="${catSoon.left}" type="button" aria-label="거의 다 왔어요 · ${esc(catSoon.c)} ${catSoon.left}장 남음 · ${esc(catSoon.c)} 방 바로 입장"><span class="csh-ico" aria-hidden="true">${catIcon(catSoon.c)}</span><span class="csh-txt">거의 다 왔어요 · <b>${esc(catSoon.c)}</b> <b class="csh-left">${catSoon.left}장 남음</b></span><span class="csh-arw" aria-hidden="true">${ico("arrow-right")}</span></button>` : ""}
+      ${catSoon ? `<button class="cat-soon-hint" id="catSoonHint" data-soonjump="${esc(catSoon.c)}" data-neon="${catSoon.tm.neon}" data-left="${catSoon.left}" data-soon-extra="${catSoonExtra}" type="button" aria-label="거의 다 왔어요 · ${esc(catSoon.c)} ${catSoon.left}장 남음${catSoonExtra > 0 ? ` 외 ${catSoonExtra}개 주제 더` : ""} · ${esc(catSoon.c)} 방 바로 입장"><span class="csh-ico" aria-hidden="true">${catIcon(catSoon.c)}</span><span class="csh-txt">거의 다 왔어요 · <b>${esc(catSoon.c)}</b> <b class="csh-left">${catSoon.left}장 남음</b></span>${catSoonExtra > 0 ? ` <span class="csh-more" data-more="${catSoonExtra}">외 ${catSoonExtra}</span>` : ""}<span class="csh-arw" aria-hidden="true">${ico("arrow-right")}</span></button>` : ""}
       <div class="cat-lobby-grid" id="catLobbyGrid" role="group" aria-label="주제별 바로 입장">
         ${CATS.slice(1).map((c, ci) => {
           const scopedCards = getScopeCards("전체", c);
@@ -6722,6 +6793,7 @@
     rpResetVisual(); // 이전 드래그·비행 잔여 스타일/클래스 정리
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
+    placeToastAboveSnackbar(document.getElementById("qvUndoBar")); // r47: 결과 카드 표시 중에는 토스트를 기존 하단으로 재배치(결과 카드 버튼 가림 0)
     rpSyncNoscroll(); // r24: 한 화면이면 .rp-noscroll(touch-action: none) 부착, 스크롤 필요하면 pan-y 유지
     if (newBest) spawnResultNewBestSpark(); // r41: NEW BEST 달성 순간 미니 스파크 버스트 1회(0.66s 자동 제거)
     if (bonus10 && !allClearPay && !catClearPay) toast("오늘 미션 올클리어! · 보너스 +3 코인" + (missionUnlock ? " · [미션 클리어러] 칭호 해금" : "")); // r38→r39: 10/10 2차 보너스 + 칭호 첫 해금 안내
@@ -6734,6 +6806,7 @@
     const rfxOld = document.getElementById("rpNewBestFx"); if (rfxOld) rfxOld.remove();
     rpDrag = null; rpAdvancing = false;
     resultPopEl.classList.remove("on", "rp-dragging", "rp-snap", "rp-thresh", "rp-nopop", "rp-noscroll");
+    placeToastAboveSnackbar(document.getElementById("qvUndoBar")); // r47: 결과 카드가 닫히면 떠 있던 토스트를 덱 버튼군 상단 위로 재배치
     resultPopEl.style.transform = ""; resultPopEl.style.opacity = ""; resultPopEl.style.transition = "";
     rpClearGlow();
     rpClearClickBlock();
@@ -7071,10 +7144,11 @@
   }
   const hotEmptyMsg = (kw, f = hotFilter) => kw
     ? `${ico("search")} '<b>${esc(kw)}</b>' 검색 결과가 없어요 · 다른 키워드로 찾아보세요`
-    : (f === "mine" ? "아직 투표한 질문이 없어요. 방에서 한 장 넘겨 보세요." : (f === "close" ? "지금 박빙(40~60%)인 질문이 없어요." : (f === "closed" ? "아직 마감된 질문이 없어요. 질문을 올리면 24시간 뒤 마감 결과가 공개돼요." : "표시할 질문이 없어요.")));
+    : (f === "mine" ? "아직 투표한 질문이 없어요. 방에서 한 장 넘겨 보세요." : (f === "close" ? "지금 박빙(40~60%)인 질문이 없어요." : (f === "closed" ? "아직 마감된 질문이 없어요. 질문을 올리면 24시간 뒤 마감 결과가 공개돼요." : (hotTopic !== "전체" ? `'${esc(hotTopic)}' 주제에 표시할 질문이 없어요.` : "표시할 질문이 없어요."))));
   const yesPctOf = c => { const cnt = getCounts(c), total = Math.max(1, cnt.yes + cnt.no); return Math.round((cnt.yes / total) * 100); };
   function hotShown(cards) {
     let shown = cards;
+    if (hotTopic !== "전체") shown = shown.filter(c => c.cat === hotTopic); // r47: 주제 필터(전체·소비·카톡/연애·직장·인간관계·일상)
     if (hotFilter === "mine") shown = shown.filter(c => votes[c.id]);
     else if (hotFilter === "close") shown = shown.filter(c => { const y = yesPctOf(c); return y >= 40 && y <= 60; });
     else if (hotFilter === "closed") shown = shown.filter(isClosedPost);
@@ -7221,11 +7295,16 @@
     const shown = hotShown(cards);
     const kw = hotSearch.trim();
     const chipLabel = (chips.find(x => x.id === hotFilter) || {}).label || "";
-    const infoHTML = k => k ? `<div class="hsearch-info" id="hotSearchInfo">${ico("search")} '<b>${esc(k)}</b>' ${hotShown(allCards()).length}건${hotFilter !== "all" ? ` · ${esc(chipLabel)}` : ""}</div>` : "";
+    // r47: 피드 주제 필터 칩 — 전체 + 5주제(CAT_TOPIC 네온 토큰 그대로: 소비 lime · 카톡/연애 orchid · 직장 blue · 인간관계 orange · 일상 mint · 전체 cyan)
+    const topicChips = CATS.map(c => ({ id: c, label: c, neon: c === "전체" ? "cyan" : ((CAT_TOPIC[c] || {}).neon || "cyan") }));
+    const infoHTML = k => k ? `<div class="hsearch-info" id="hotSearchInfo">${ico("search")} '<b>${esc(k)}</b>' ${hotShown(allCards()).length}건${hotFilter !== "all" ? ` · ${esc(chipLabel)}` : ""}${hotTopic !== "전체" ? ` · ${esc(hotTopic)}` : ""}</div>` : "";
     el.innerHTML = `${recentViewedHTML()}<div class="mvp-note">${ico("ban")}<b>완전 무광고</b> · 팝업 없이 부스트·꾸미기·칭호로만 운영돼요.</div>
       <div class="mvp-note">${ico("bar-chart")}<b>체험용 예시 결과</b>예요 · 참여 수와 YES/NO %는 실시간 집계가 아니라 예시 값이에요. 내가 올린 질문은 기기 시각 기준 24시간 뒤 자동 마감돼요.</div>
       <div class="hot-chips" role="tablist" aria-label="피드 필터">
         ${chips.map(ch => `<button class="hchip ${hotFilter === ch.id ? "on" : ""}" data-hf="${ch.id}" type="button" aria-pressed="${hotFilter === ch.id}">${ch.label} <b>${ch.n}</b></button>`).join("")}
+      </div>
+      <div class="hot-chips hot-topics" id="hotTopics" role="group" aria-label="피드 주제 필터">
+        ${topicChips.map(t => `<button class="tchip ${hotTopic === t.id ? "on" : ""}" data-tf="${esc(t.id)}" data-neon="${t.neon}" type="button" aria-pressed="${hotTopic === t.id}">${esc(t.label)}</button>`).join("")}
       </div>
       <div class="hot-chips" role="group" aria-label="피드 정렬">
         <span class="hs-lbl">정렬</span>
@@ -7241,6 +7320,7 @@
       ${infoHTML(kw)}
       <div class="hcards" id="hotCards">${shown.length ? shown.map(hotCardHTML).join("") : `<div class="hot-empty" id="hotEmpty">${hotEmptyMsg(kw)}</div>`}</div>`;
     el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotFilter = b.dataset.hf; renderHot(); });
+    el.querySelectorAll("[data-tf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotTopic = b.dataset.tf; renderHot(); const tl = document.getElementById("hotList"); if (tl) tl.scrollTop = 0; }); // r47: 주제 필터 칩 탭 → 해당 주제만 표시(세션) + 목록 맨 위로
     el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; meta.feedSort = hotSort; sv(LS_M, meta); renderHot(); });
     bindHotCards(el);
     const fchip = document.getElementById("feedStreakChip"); if (fchip) fchip.onclick = openComboInfo; // r45: 피드 콤보 배지 탭 → 콤보 보너스 안내
