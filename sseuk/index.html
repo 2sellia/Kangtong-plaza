@@ -3975,6 +3975,217 @@
     .mq-box span { font-size: 8.5px; }
     .fr-q { font-size: 17px; }
   }
+  /* ===== r50: (1) 피드 상단 안내 2단 → 초컴팩트 1줄 배너 통합(탭 펼침) (2) 헤더 로고 시안·바이올렛 네온 광채 소폭 강화 ===== */
+  .feed-notice { display: flex; flex-direction: column; gap: 6px; }
+  .feed-notice .fn-btn {
+    display: flex; align-items: center; gap: 6px; width: 100%; min-height: 36px; margin: 0; padding: 0 10px;
+    border-radius: 999px; border: 1px dashed rgba(245, 158, 11, 0.30); background: rgba(245, 158, 11, 0.06);
+    color: #cbd5e1; font: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; text-align: left;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; word-break: keep-all;
+  }
+  .feed-notice .fn-btn:active { transform: scale(0.99); }
+  .feed-notice .fn-ico { display: inline-flex; align-items: center; flex: 0 0 auto; color: #fbbf24; }
+  .feed-notice .fn-ico .ico { width: 13px; height: 13px; }
+  .feed-notice .fn-txt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .feed-notice .fn-txt b { color: #f8fafc; font-weight: 800; }
+  .feed-notice .fn-chev { display: inline-flex; align-items: center; flex: 0 0 auto; color: #cbd5e1; transition: transform 0.2s ease; }
+  .feed-notice .fn-chev .ico { width: 13px; height: 13px; }
+  .feed-notice.open .fn-chev { transform: rotate(180deg); }
+  .feed-notice .fn-more { display: flex; flex-direction: column; gap: 6px; }
+  .feed-notice .fn-more[hidden] { display: none; }
+  .feed-notice .fn-more p {
+    margin: 0; display: flex; align-items: flex-start; gap: 6px; font-size: 11px; line-height: 1.45; color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 7px 10px;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .feed-notice .fn-more p b { color: #f8fafc; }
+  .feed-notice .fn-more .fn-mi { display: inline-flex; flex: 0 0 auto; margin-top: 2px; }
+  .feed-notice .fn-more .fn-mi .ico { width: 13px; height: 13px; }
+  /* r50: 헤더 로고 네온 광채 — 슥틱 화이트-시안 3겹 + 바이올렛 아우라 · SSEUKTIK 시안 3겹 + 인디고/바이올렛 아우라 (글자색 유지 → 대비 불변) */
+  .brand-k { text-shadow: 0 0 6px rgba(224, 242, 254, 0.68), 0 0 14px rgba(34, 211, 238, 0.58), 0 0 28px rgba(34, 211, 238, 0.36), 0 0 44px rgba(167, 139, 250, 0.42); }
+  .brand-e { text-shadow: 0 0 8px rgba(34, 211, 238, 0.90), 0 0 16px rgba(34, 211, 238, 0.60), 0 0 30px rgba(129, 140, 248, 0.50), 0 0 42px rgba(167, 139, 250, 0.34); }
+  @media (max-width: 380px) {
+    .feed-notice .fn-btn { font-size: 10.5px; padding: 0 9px; gap: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .feed-notice .fn-chev { transition: none; }
+    .feed-notice .fn-btn:active { transform: none; }
+  }
+  /* ===== r50b [사용자 스티어 #24853]: White-Core Crisp Neon — 화이트 코어 리얼 네온 튜브 + 매트 딥 블랙 ===== */
+  /* (1) 배경 — 광역 안개 대폭 축소(라디얼 알파 0.06~0.10), 매트 딥 블랙 */
+  .glow-bg {
+    background:
+      radial-gradient(90% 42% at 50% -12%, rgba(139, 92, 246, 0.10) 0%, rgba(139, 92, 246, 0) 62%),
+      radial-gradient(70% 36% at 100% -2%, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0) 60%),
+      radial-gradient(60% 34% at 0% 2%, rgba(232, 121, 249, 0.06) 0%, rgba(232, 121, 249, 0) 62%),
+      radial-gradient(80% 38% at 96% 104%, rgba(236, 72, 153, 0.07) 0%, rgba(236, 72, 153, 0) 62%),
+      radial-gradient(76% 38% at 2% 102%, rgba(139, 92, 246, 0.08) 0%, rgba(139, 92, 246, 0) 62%),
+      linear-gradient(180deg, #08080e 0%, #06060b 44%);
+    background-color: #07070c;
+  }
+  .glow-yes { background: radial-gradient(circle at 95% 50%, rgba(52, 211, 153, 0.20), transparent 58%); }
+  .glow-no  { background: radial-gradient(circle at 5% 50%,  rgba(251, 113, 133, 0.20), transparent 58%); }
+
+  /* (2) 헤더 로고 — 순백 코어 + 타이트 시안/블루 네온 (간판처럼 선명하게) */
+  .brand-k { color: #f8fbff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(224, 242, 254, 0.85), 0 0 14px rgba(34, 211, 238, 0.85), 0 0 26px rgba(34, 211, 238, 0.50); }
+  .brand-e { color: #d7f6ff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(34, 211, 238, 0.90), 0 0 15px rgba(34, 211, 238, 0.70), 0 0 26px rgba(59, 130, 246, 0.45); }
+
+  /* (3) 전체 핫방 와이드 — 화이트 코어 3색 링 + 타이트 글로우 + 호흡 */
+  .room-card.wide {
+    background: #0b0c13;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 14px rgba(34, 211, 238, 0.10), 0 12px 30px rgba(0, 0, 0, 0.50), 0 0 10px rgba(34, 211, 238, 0.80), 0 0 24px rgba(168, 85, 247, 0.45);
+    animation: neonPulse 3.8s ease-in-out infinite;
+  }
+  .room-card.wide::before { background: linear-gradient(135deg, #22d3ee 0%, #d9fbff 14%, #ffffff 24%, #a78bfa 50%, #ffffff 72%, #f472b6 88%, #ffe0ef 100%); }
+  .room-card.wide .room-ico { color: #eafdff; background: rgba(34, 211, 238, 0.14); border-color: #d9fbff; box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.60), 0 0 6px rgba(34, 211, 238, 0.90), 0 0 14px rgba(168, 85, 247, 0.45); }
+  .room-card.wide .room-ico .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(34, 211, 238, 0.95)) drop-shadow(0 0 9px rgba(168, 85, 247, 0.55)); }
+  .room-card.wide .room-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(34, 211, 238, 0.90), 0 0 16px rgba(168, 85, 247, 0.55); }
+  .room-card.wide .room-cnt { border-color: #d9fbff; box-shadow: 0 0 10px rgba(34, 211, 238, 0.85), 0 0 20px rgba(168, 85, 247, 0.45); }
+  @keyframes neonPulse {
+    0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 12px rgba(34, 211, 238, 0.10), 0 12px 30px rgba(0, 0, 0, 0.50), 0 0 10px rgba(34, 211, 238, 0.78), 0 0 24px rgba(168, 85, 247, 0.42); }
+    50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 16px rgba(34, 211, 238, 0.16), 0 12px 30px rgba(0, 0, 0, 0.50), 0 0 14px rgba(34, 211, 238, 0.95), 0 0 32px rgba(168, 85, 247, 0.55); }
+  }
+
+  /* (4) 나이대 4방 — 화이트 코어 2px 테두리 + 주제 밀착 8px 글로우 + 20px 스필 + 매트 솔리드 다크 */
+  .room-card[data-neon="10"]:not(.wide):not(.cleared) {
+    background: #0b0c13;
+    border-color: #d9fbff;
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.50), inset 0 0 14px rgba(34, 211, 238, 0.16), 0 0 0 1px rgba(34, 211, 238, 0.92), 0 0 8px rgba(34, 211, 238, 0.92), 0 0 20px rgba(34, 211, 238, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .room-card[data-neon="10"] .room-ico-neon { color: #d9fbff; background: rgba(34, 211, 238, 0.14); border-color: #d9fbff; box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.55), 0 0 6px rgba(34, 211, 238, 0.90), 0 0 14px rgba(34, 211, 238, 0.45); }
+  .room-card[data-neon="10"] .room-ico-neon .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(34, 211, 238, 0.95)) drop-shadow(0 0 9px rgba(34, 211, 238, 0.55)); }
+  .room-card[data-neon="10"] .room-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(34, 211, 238, 0.90), 0 0 16px rgba(34, 211, 238, 0.55); }
+  .room-card[data-neon="10"]:not(.cleared) .room-cnt { border-color: #d9fbff; box-shadow: 0 0 10px rgba(34, 211, 238, 0.85), 0 0 20px rgba(34, 211, 238, 0.42); }
+
+  .room-card[data-neon="20"]:not(.wide):not(.cleared) {
+    background: #0b0c13;
+    border-color: #f1e4ff;
+    box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.50), inset 0 0 14px rgba(168, 85, 247, 0.16), 0 0 0 1px rgba(168, 85, 247, 0.92), 0 0 8px rgba(168, 85, 247, 0.92), 0 0 20px rgba(168, 85, 247, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .room-card[data-neon="20"] .room-ico-neon { color: #f1e4ff; background: rgba(168, 85, 247, 0.14); border-color: #f1e4ff; box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.55), 0 0 6px rgba(168, 85, 247, 0.90), 0 0 14px rgba(168, 85, 247, 0.45); }
+  .room-card[data-neon="20"] .room-ico-neon .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(168, 85, 247, 0.95)) drop-shadow(0 0 9px rgba(168, 85, 247, 0.55)); }
+  .room-card[data-neon="20"] .room-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(168, 85, 247, 0.90), 0 0 16px rgba(168, 85, 247, 0.55); }
+  .room-card[data-neon="20"]:not(.cleared) .room-cnt { border-color: #f1e4ff; box-shadow: 0 0 10px rgba(168, 85, 247, 0.85), 0 0 20px rgba(168, 85, 247, 0.42); }
+
+  .room-card[data-neon="30"]:not(.wide):not(.cleared) {
+    background: #0b0c13;
+    border-color: #fff6d2;
+    box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.50), inset 0 0 14px rgba(251, 191, 36, 0.16), 0 0 0 1px rgba(251, 191, 36, 0.92), 0 0 8px rgba(251, 191, 36, 0.92), 0 0 20px rgba(251, 191, 36, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .room-card[data-neon="30"] .room-ico-neon { color: #fff6d2; background: rgba(251, 191, 36, 0.14); border-color: #fff6d2; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.55), 0 0 6px rgba(251, 191, 36, 0.90), 0 0 14px rgba(251, 191, 36, 0.45); }
+  .room-card[data-neon="30"] .room-ico-neon .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 9px rgba(251, 191, 36, 0.55)); }
+  .room-card[data-neon="30"] .room-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(251, 191, 36, 0.90), 0 0 16px rgba(251, 191, 36, 0.55); }
+  .room-card[data-neon="30"]:not(.cleared) .room-cnt { border-color: #fff6d2; box-shadow: 0 0 10px rgba(251, 191, 36, 0.85), 0 0 20px rgba(251, 191, 36, 0.42); }
+
+  .room-card[data-neon="40"]:not(.wide):not(.cleared) {
+    background: #0b0c13;
+    border-color: #ffe3e9;
+    box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.50), inset 0 0 14px rgba(251, 113, 133, 0.16), 0 0 0 1px rgba(251, 113, 133, 0.92), 0 0 8px rgba(251, 113, 133, 0.92), 0 0 20px rgba(251, 113, 133, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .room-card[data-neon="40"] .room-ico-neon { color: #ffe3e9; background: rgba(251, 113, 133, 0.14); border-color: #ffe3e9; box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.55), 0 0 6px rgba(251, 113, 133, 0.90), 0 0 14px rgba(251, 113, 133, 0.45); }
+  .room-card[data-neon="40"] .room-ico-neon .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(251, 113, 133, 0.95)) drop-shadow(0 0 9px rgba(251, 113, 133, 0.55)); }
+  .room-card[data-neon="40"] .room-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(251, 113, 133, 0.90), 0 0 16px rgba(251, 113, 133, 0.55); }
+  .room-card[data-neon="40"]:not(.cleared) .room-cnt { border-color: #ffe3e9; box-shadow: 0 0 10px rgba(251, 113, 133, 0.85), 0 0 20px rgba(251, 113, 133, 0.42); }
+
+  /* (5) 주제 5방 — 화이트 코어 2px 테두리 + 밀착 글로우 + 매트 솔리드 다크 (일상 = 에메랄드 그린) */
+  .topic-card[data-neon="lime"]:not(.cleared):not(.wide) {
+    background: #0b0c13;
+    border-color: #f3ffd9;
+    box-shadow: inset 0 0 0 1px rgba(163, 230, 53, 0.50), inset 0 0 14px rgba(163, 230, 53, 0.16), 0 0 0 1px rgba(163, 230, 53, 0.92), 0 0 8px rgba(163, 230, 53, 0.92), 0 0 20px rgba(163, 230, 53, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .topic-card[data-neon="lime"] .topic-ico { color: #f3ffd9; background: rgba(163, 230, 53, 0.14); border-color: #f3ffd9; box-shadow: inset 0 0 0 1px rgba(163, 230, 53, 0.55), 0 0 6px rgba(163, 230, 53, 0.90), 0 0 14px rgba(163, 230, 53, 0.45); }
+  .topic-card[data-neon="lime"] .topic-ico .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(163, 230, 53, 0.95)) drop-shadow(0 0 9px rgba(163, 230, 53, 0.55)); }
+  .topic-card[data-neon="lime"] .topic-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(163, 230, 53, 0.90), 0 0 16px rgba(163, 230, 53, 0.55); }
+  .topic-card[data-neon="lime"]:not(.cleared) .topic-cnt { border-color: #f3ffd9; box-shadow: 0 0 10px rgba(163, 230, 53, 0.85), 0 0 20px rgba(163, 230, 53, 0.42); }
+  .topic-card[data-neon="lime"] .topic-prog-fill { box-shadow: 0 0 6px rgba(163, 230, 53, 0.95), 0 0 14px rgba(163, 230, 53, 0.45); }
+
+  .topic-card[data-neon="orchid"]:not(.cleared):not(.wide) {
+    background: #0b0c13;
+    border-color: #fde9ff;
+    box-shadow: inset 0 0 0 1px rgba(232, 121, 249, 0.50), inset 0 0 14px rgba(232, 121, 249, 0.16), 0 0 0 1px rgba(232, 121, 249, 0.92), 0 0 8px rgba(232, 121, 249, 0.92), 0 0 20px rgba(232, 121, 249, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .topic-card[data-neon="orchid"] .topic-ico { color: #fde9ff; background: rgba(232, 121, 249, 0.14); border-color: #fde9ff; box-shadow: inset 0 0 0 1px rgba(232, 121, 249, 0.55), 0 0 6px rgba(232, 121, 249, 0.90), 0 0 14px rgba(232, 121, 249, 0.45); }
+  .topic-card[data-neon="orchid"] .topic-ico .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(232, 121, 249, 0.95)) drop-shadow(0 0 9px rgba(232, 121, 249, 0.55)); }
+  .topic-card[data-neon="orchid"] .topic-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(232, 121, 249, 0.90), 0 0 16px rgba(232, 121, 249, 0.55); }
+  .topic-card[data-neon="orchid"]:not(.cleared) .topic-cnt { border-color: #fde9ff; box-shadow: 0 0 10px rgba(232, 121, 249, 0.85), 0 0 20px rgba(232, 121, 249, 0.42); }
+  .topic-card[data-neon="orchid"] .topic-prog-fill { box-shadow: 0 0 6px rgba(232, 121, 249, 0.95), 0 0 14px rgba(232, 121, 249, 0.45); }
+
+  .topic-card[data-neon="blue"]:not(.cleared):not(.wide) {
+    background: #0b0c13;
+    border-color: #e0edff;
+    box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.50), inset 0 0 14px rgba(96, 165, 250, 0.16), 0 0 0 1px rgba(96, 165, 250, 0.92), 0 0 8px rgba(96, 165, 250, 0.92), 0 0 20px rgba(96, 165, 250, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .topic-card[data-neon="blue"] .topic-ico { color: #e0edff; background: rgba(96, 165, 250, 0.14); border-color: #e0edff; box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.55), 0 0 6px rgba(96, 165, 250, 0.90), 0 0 14px rgba(96, 165, 250, 0.45); }
+  .topic-card[data-neon="blue"] .topic-ico .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(96, 165, 250, 0.95)) drop-shadow(0 0 9px rgba(96, 165, 250, 0.55)); }
+  .topic-card[data-neon="blue"] .topic-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(96, 165, 250, 0.90), 0 0 16px rgba(96, 165, 250, 0.55); }
+  .topic-card[data-neon="blue"]:not(.cleared) .topic-cnt { border-color: #e0edff; box-shadow: 0 0 10px rgba(96, 165, 250, 0.85), 0 0 20px rgba(96, 165, 250, 0.42); }
+  .topic-card[data-neon="blue"] .topic-prog-fill { box-shadow: 0 0 6px rgba(96, 165, 250, 0.95), 0 0 14px rgba(96, 165, 250, 0.45); }
+
+  .topic-card[data-neon="orange"]:not(.cleared):not(.wide) {
+    background: #0b0c13;
+    border-color: #fff0e0;
+    box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.50), inset 0 0 14px rgba(251, 146, 60, 0.16), 0 0 0 1px rgba(251, 146, 60, 0.92), 0 0 8px rgba(251, 146, 60, 0.92), 0 0 20px rgba(251, 146, 60, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .topic-card[data-neon="orange"] .topic-ico { color: #fff0e0; background: rgba(251, 146, 60, 0.14); border-color: #fff0e0; box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.55), 0 0 6px rgba(251, 146, 60, 0.90), 0 0 14px rgba(251, 146, 60, 0.45); }
+  .topic-card[data-neon="orange"] .topic-ico .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(251, 146, 60, 0.95)) drop-shadow(0 0 9px rgba(251, 146, 60, 0.55)); }
+  .topic-card[data-neon="orange"] .topic-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(251, 146, 60, 0.90), 0 0 16px rgba(251, 146, 60, 0.55); }
+  .topic-card[data-neon="orange"]:not(.cleared) .topic-cnt { border-color: #fff0e0; box-shadow: 0 0 10px rgba(251, 146, 60, 0.85), 0 0 20px rgba(251, 146, 60, 0.42); }
+  .topic-card[data-neon="orange"] .topic-prog-fill { box-shadow: 0 0 6px rgba(251, 146, 60, 0.95), 0 0 14px rgba(251, 146, 60, 0.45); }
+
+  .topic-card[data-neon="mint"]:not(.cleared):not(.wide) {
+    background: #0b0c13;
+    border-color: #dcffe9;
+    box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.50), inset 0 0 14px rgba(34, 197, 94, 0.16), 0 0 0 1px rgba(34, 197, 94, 0.92), 0 0 8px rgba(34, 197, 94, 0.92), 0 0 20px rgba(34, 197, 94, 0.48), 0 10px 22px rgba(0, 0, 0, 0.55);
+  }
+  .topic-card[data-neon="mint"] .topic-ico { color: #dcffe9; background: rgba(34, 197, 94, 0.14); border-color: #dcffe9; box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.55), 0 0 6px rgba(34, 197, 94, 0.90), 0 0 14px rgba(34, 197, 94, 0.45); }
+  .topic-card[data-neon="mint"] .topic-ico .ico { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(34, 197, 94, 0.95)) drop-shadow(0 0 9px rgba(34, 197, 94, 0.55)); }
+  .topic-card[data-neon="mint"] .topic-name { color: #f6feff; text-shadow: 0 0 1px rgba(255, 255, 255, 0.95), 0 0 8px rgba(34, 197, 94, 0.90), 0 0 16px rgba(34, 197, 94, 0.55); }
+  .topic-card[data-neon="mint"]:not(.cleared) .topic-cnt { border-color: #dcffe9; box-shadow: 0 0 10px rgba(34, 197, 94, 0.85), 0 0 20px rgba(34, 197, 94, 0.42); }
+  .topic-card[data-neon="mint"] .topic-prog-fill { box-shadow: 0 0 6px rgba(34, 197, 94, 0.95), 0 0 14px rgba(34, 197, 94, 0.45); }
+
+  .topic-card.wide:not(.cleared) {
+    background: #0b0c13;
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 14px rgba(34, 197, 94, 0.12), 0 12px 28px rgba(0, 0, 0, 0.50), 0 0 8px rgba(34, 197, 94, 0.72), 0 0 20px rgba(52, 211, 153, 0.40);
+  }
+  .topic-card.wide::before { background: linear-gradient(135deg, #a3e635 0%, #f3ffd9 14%, #ffffff 28%, #60a5fa 52%, #ffffff 74%, #34d399 86%, #dcffe9 100%); }
+
+  /* (6) 덱 — 매트 다크 카드 + 화이트 코어 헤어라인 + 선택지/원형 버튼 화이트 코어 네온 */
+  .card { background-color: #0c0d15; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 16px 40px rgba(0, 0, 0, 0.62), 0 0 8px rgba(34, 211, 238, 0.68), 0 0 22px rgba(99, 102, 241, 0.42); }
+  .card[data-skin="default"]:not(.behind):not(.behind2)::after { background: linear-gradient(135deg, #22d3ee 0%, #d9fbff 16%, #ffffff 28%, #a78bfa 54%, #ffffff 78%, #c4b5fd 100%); }
+  .cp.no { border-color: #ffe1e6; box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.82), 0 0 4px rgba(251, 113, 133, 0.95), 0 0 14px rgba(251, 113, 133, 0.48); }
+  .cp.yes { border-color: #dcffee; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.82), 0 0 4px rgba(52, 211, 153, 0.95), 0 0 14px rgba(52, 211, 153, 0.48); }
+  .act-no { border-color: #ffe1e6; box-shadow: inset 0 0 0 2px rgba(251, 113, 133, 0.78), inset 0 0 12px rgba(251, 113, 133, 0.30), 0 0 6px rgba(251, 113, 133, 0.95), 0 0 18px rgba(251, 113, 133, 0.55); }
+  .act-yes { border-color: #dcffee; box-shadow: inset 0 0 0 2px rgba(52, 211, 153, 0.78), inset 0 0 12px rgba(52, 211, 153, 0.30), 0 0 6px rgba(52, 211, 153, 0.95), 0 0 18px rgba(52, 211, 153, 0.55); }
+  .result-pop { background-color: #0c0d15; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 16px 44px rgba(0, 0, 0, 0.65), 0 0 10px rgba(34, 211, 238, 0.55), 0 0 26px rgba(99, 102, 241, 0.42); }
+
+  /* (7) 하단 네비 — 활성 탭 화이트 코어 아이콘 + 타이트 시안 발광 */
+  .nav { box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.50), 0 -1px 8px rgba(34, 211, 238, 0.50), 0 -1px 22px rgba(34, 211, 238, 0.28); }
+  .nb.on .ni { color: #f2feff; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 6px rgba(34, 211, 238, 0.95)) drop-shadow(0 0 12px rgba(34, 211, 238, 0.55)); }
+  .nb.on::after { background: #f0feff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 16px rgba(34, 211, 238, 0.95), 0 0 26px rgba(34, 211, 238, 0.55); }
+  .nb.post-btn .ni { box-shadow: 0 0 8px rgba(34, 211, 238, 0.70), 0 0 20px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.40); }
+
+  /* (8) 피드 — 압축 안내 배너 · 활성 주제 칩 · 주제 숏컷 배너 · 카드 서피스 화이트 코어 네온 */
+  .feed-notice .fn-btn {
+    border: 1px solid rgba(253, 230, 138, 0.80);
+    background: rgba(245, 158, 11, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.28), 0 0 6px rgba(245, 158, 11, 0.45), 0 0 14px rgba(245, 158, 11, 0.22);
+  }
+  .feed-notice .fn-more p { background: #0c0d15; border: 1px solid rgba(253, 230, 138, 0.28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04); }
+  .tchip.on[data-neon="cyan"] { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.86), 0 0 8px rgba(34, 211, 238, 0.90), 0 0 18px rgba(34, 211, 238, 0.46); }
+  .tchip.on[data-neon="lime"] { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.86), 0 0 8px rgba(163, 230, 53, 0.90), 0 0 18px rgba(163, 230, 53, 0.46); }
+  .tchip.on[data-neon="orchid"] { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.86), 0 0 8px rgba(232, 121, 249, 0.90), 0 0 18px rgba(232, 121, 249, 0.46); }
+  .tchip.on[data-neon="blue"] { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.86), 0 0 8px rgba(96, 165, 250, 0.90), 0 0 18px rgba(96, 165, 250, 0.46); }
+  .tchip.on[data-neon="orange"] { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.86), 0 0 8px rgba(251, 146, 60, 0.90), 0 0 18px rgba(251, 146, 60, 0.46); }
+  .tchip.on[data-neon="mint"] { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.86), 0 0 8px rgba(52, 211, 153, 0.90), 0 0 18px rgba(52, 211, 153, 0.46); }
+  .feed-topic-go[data-neon="lime"] { border-color: #f3ffd9; background: linear-gradient(110deg, rgba(163, 230, 53, 0.20) 0%, rgba(163, 230, 53, 0.07) 100%); box-shadow: inset 0 0 0 1px rgba(163, 230, 53, 0.55), 0 0 6px rgba(163, 230, 53, 0.85), 0 0 16px rgba(163, 230, 53, 0.42); }
+  .feed-topic-go[data-neon="orchid"] { border-color: #fde9ff; background: linear-gradient(110deg, rgba(232, 121, 249, 0.20) 0%, rgba(232, 121, 249, 0.07) 100%); box-shadow: inset 0 0 0 1px rgba(232, 121, 249, 0.55), 0 0 6px rgba(232, 121, 249, 0.85), 0 0 16px rgba(232, 121, 249, 0.42); }
+  .feed-topic-go[data-neon="blue"] { border-color: #e0edff; background: linear-gradient(110deg, rgba(96, 165, 250, 0.20) 0%, rgba(96, 165, 250, 0.07) 100%); box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.55), 0 0 6px rgba(96, 165, 250, 0.85), 0 0 16px rgba(96, 165, 250, 0.42); }
+  .feed-topic-go[data-neon="orange"] { border-color: #fff0e0; background: linear-gradient(110deg, rgba(251, 146, 60, 0.20) 0%, rgba(251, 146, 60, 0.07) 100%); box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.55), 0 0 6px rgba(251, 146, 60, 0.85), 0 0 16px rgba(251, 146, 60, 0.42); }
+  .feed-topic-go[data-neon="mint"] { border-color: #dcffe9; background: linear-gradient(110deg, rgba(52, 211, 153, 0.20) 0%, rgba(52, 211, 153, 0.07) 100%); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.55), 0 0 6px rgba(52, 211, 153, 0.85), 0 0 16px rgba(52, 211, 153, 0.42); }
+  .fcard { background: #0c0d15; }
+  .qv-btn.no { border-color: #ffe1e6; box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.70), 0 0 4px rgba(251, 113, 133, 0.90), 0 0 12px rgba(251, 113, 133, 0.45); }
+  .qv-btn.yes { border-color: #dcffee; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.70), 0 0 4px rgba(52, 211, 153, 0.90), 0 0 12px rgba(52, 211, 153, 0.45); }
 </style>
 </head>
 <body>
@@ -4317,6 +4528,7 @@
     "arrow-left": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     "arrow-right": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chevron-right": '<path d="m9 6 6 6-6 6"/>',
+    "chevron-down": '<path d="m6 9 6 6 6-6"/>', // r50: 피드 안내 배너 펼침 화살표
     check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/>',
@@ -5465,6 +5677,7 @@
     if (meta.missionStreak >= 30) meta.missionReward30 = true;
     sv(LS_M, meta);
   }
+  if (typeof meta.feedTopic !== "string" || CATS.indexOf(meta.feedTopic) < 0) meta.feedTopic = "전체"; // r50: 피드 주제 필터 선택 기억 — 기존 sseuk3_meta 안 feedTopic(새 저장 키 0 · 잘못된 값/구버전 데이터는 조용히 "전체"로 폴백)
   // ===== r38: 오늘의 미션 2단계 — 오늘의 5문제(+5) → 오늘의 10문제(+3) · 날짜가 바뀌면 같은 meta 안에서 자동 리셋 =====
   const DAILY_STAGE1 = 5, DAILY_STAGE1_PAY = 5;   // 오늘의 5문제: +5 코인
   const DAILY_STAGE2 = 10, DAILY_STAGE2_PAY = 3;  // 오늘의 10문제: 2차 +3 코인
@@ -5554,7 +5767,9 @@
   let cmTargetId = null;
   let combo = meta.streak || 0, bestCombo = 0; // r37: 덱·피드 공용 연속 콤보 카운터 (meta.streak 미러 · 새로고침 유지)
   let hotFilter = "all";         // feed filter: all | mine | close
-  let hotTopic = "전체";          // r47: 피드 주제 필터 — 전체 | 소비 | 카톡/연애 | 직장 | 인간관계 | 일상 (세션 · 새 저장 키 0)
+  let hotTopic = meta.feedTopic;   // r47→r50: 피드 주제 필터 — 전체 | 소비 | 카톡/연애 | 직장 | 인간관계 | 일상 (sseuk3_meta.feedTopic 에서 복원 · 새 저장 키 0)
+  let feedNoticeOpen = false;      // r50: 피드 상단 초컴팩트 안내 배너 펼침 상태(세션 · 저장 안 함)
+  let soonLastCat = "";           // r50: 마지막으로 연 완주 임박 주제(세션 · 저장 안 함) — 로비 임박 숏컷 다음 순서 순환 기준
   let hotSearch = "";            // 피드 키워드 검색어 (세션)
   let hotSort = meta.feedSort;   // r16~18 피드 정렬: default | popular | close (meta.feedSort에 기억)
   let titleFilter = "all";       // r15 칭호 필터: all | unlocked | locked (세션)
@@ -6259,7 +6474,12 @@
         if (sc.length > 0 && dn >= sc.length - 4 && left > 0) soonAll.push({ c, left, ci, tm: CAT_TOPIC[c] || { neon: "cyan", desc: "" } });
       });
       soonAll.sort((a, b) => a.left - b.left || a.ci - b.ci); // 남은 장 최소 우선 · 동률 시 CATS 순
-      if (soonAll.length) { catSoon = soonAll[0]; catSoonExtra = soonAll.length - 1; }
+      if (soonAll.length) {
+        // r50: 임박 주제가 2개 이상이면 마지막으로 연 임박 주제의 다음 순서를 우선 표시(여러 임박 주제 골고루 끝내기 순환 · 세션 기억 soonLastCat · 저장 안 함)
+        let si = 0;
+        if (soonAll.length >= 2 && soonLastCat) { const li = soonAll.findIndex(x => x.c === soonLastCat); if (li >= 0) si = (li + 1) % soonAll.length; }
+        catSoon = soonAll[si]; catSoonExtra = soonAll.length - 1;
+      }
     }
     // r48c [스티어 #24542]: 사용자 요청 — 로비 상단 3덩어리(제목/부제 · 오늘의 미션 바 #dailyMini · 4방 올클리어 챌린지 #allClearTracker) DOM 제거.
     //   헤더 바로 아래 전체 핫방 → 나이대 4방 → 주제별 5카드. 미션·스트릭·4방 올클리어 보상/칭호 로직·토스트·투표 보너스는 그대로 유지
@@ -6319,7 +6539,7 @@
     `;
     document.querySelectorAll("[data-room]").forEach(b => b.onclick = () => enterRoom(b.dataset.room, "전체"));
     document.querySelectorAll("[data-catroom]").forEach(b => b.onclick = () => enterRoom("전체", b.dataset.catroom));
-    document.querySelectorAll("[data-soonjump]").forEach(b => b.onclick = () => enterRoom("전체", b.dataset.soonjump)); // r46: 완주 임박 1줄 추천 숏컷 → 해당 주제 방 바로 입장
+    document.querySelectorAll("[data-soonjump]").forEach(b => b.onclick = () => { soonLastCat = b.dataset.soonjump; enterRoom("전체", b.dataset.soonjump); }); // r46: 완주 임박 1줄 추천 숏컷 → 해당 주제 방 바로 입장 · r50: 연 임박 주제 기억 → 다음 로비에서 다음 임박 주제 순환
     document.querySelectorAll("[data-doc-open]").forEach(b => b.onclick = () => openPolicy(b.dataset.docOpen));
   }
 
@@ -7761,6 +7981,38 @@
     });
   }
   const HOT_SORTS = [{ id: "default", label: "기본" }, { id: "popular", label: "참여순(예시)" }, { id: "close", label: "박빙순" }];
+  // r50: 피드 상단 안내 — 기존 점선 박스 2개(완전 무광고 · 체험용 예시 결과)를 초컴팩트 1줄 배너로 통합.
+  //   탭하면 기존 전체 안내 문구가 펼쳐짐(aria-expanded 토글 · 세션 상태 feedNoticeOpen · 새 저장 키 0).
+  //   서버 모드(Server.mode === "server") 분기 문구와 무광고/예시 표기 정직성은 두 모드 모두 그대로 유지.
+  function feedNoticeHTML() {
+    const srv = Server.mode === "server";
+    const sum = srv ? "<b>서버 집계</b> · 예시 배지 카드는 샘플" : "<b>체험용 예시 결과</b> · 24시간 마감";
+    const full = srv
+      ? "<b>서버 집계</b>예요 · 마감 전엔 비율(%), 24시간 지나면 최종 결과·나이대 갈림표가 공개돼요. 예시 배지가 붙은 카드는 둘러보기용 샘플이에요."
+      : "<b>체험용 예시 결과</b>예요 · 참여 수와 YES/NO %는 실시간 집계가 아니라 예시 값이에요. 내가 올린 질문은 기기 시각 기준 24시간 뒤 자동 마감돼요.";
+    return `<div class="feed-notice${feedNoticeOpen ? " open" : ""}" id="feedNotice">
+      <button class="fn-btn" id="feedNoticeBtn" type="button" aria-expanded="${feedNoticeOpen ? "true" : "false"}" aria-controls="feedNoticeMore" aria-label="피드 안내 ${feedNoticeOpen ? "접기" : "자세히 보기"}">
+        <span class="fn-ico" aria-hidden="true">${ico("ban")}</span>
+        <span class="fn-txt"><b>완전 무광고</b> · ${sum}</span>
+        <span class="fn-chev" aria-hidden="true">${ico("chevron-down")}</span>
+      </button>
+      <div class="fn-more" id="feedNoticeMore"${feedNoticeOpen ? "" : " hidden"}>
+        <p><span class="fn-mi" aria-hidden="true">${ico("ban")}</span><span><b>완전 무광고</b> · 팝업 없이 부스트·꾸미기·칭호로만 운영돼요.</span></p>
+        <p><span class="fn-mi" aria-hidden="true">${ico("bar-chart")}</span><span>${full}</span></p>
+      </div>
+    </div>`;
+  }
+  function bindFeedNotice(el) {
+    const b = el.querySelector("#feedNoticeBtn"); if (!b) return;
+    b.onclick = () => {
+      feedNoticeOpen = !feedNoticeOpen;
+      const n = el.querySelector("#feedNotice"), m = el.querySelector("#feedNoticeMore");
+      if (n) n.classList.toggle("open", feedNoticeOpen);
+      b.setAttribute("aria-expanded", feedNoticeOpen ? "true" : "false");
+      b.setAttribute("aria-label", feedNoticeOpen ? "피드 안내 접기" : "피드 안내 자세히 보기");
+      if (m) m.hidden = !feedNoticeOpen;
+    };
+  }
   function renderHot() {
     const el = document.getElementById("hotList");
     const cards = allCards();
@@ -7781,8 +8033,7 @@
     // r47: 피드 주제 필터 칩 — 전체 + 5주제(CAT_TOPIC 네온 토큰 그대로: 소비 lime · 카톡/연애 orchid · 직장 blue · 인간관계 orange · 일상 mint · 전체 cyan)
     const topicChips = CATS.map(c => ({ id: c, label: c, neon: c === "전체" ? "cyan" : ((CAT_TOPIC[c] || {}).neon || "cyan") }));
     const infoHTML = k => k ? `<div class="hsearch-info" id="hotSearchInfo">${ico("search")} '<b>${esc(k)}</b>' ${hotShown(allCards()).length}건${hotFilter !== "all" ? ` · ${esc(chipLabel)}` : ""}${hotTopic !== "전체" ? ` · ${esc(hotTopic)}` : ""}</div>` : "";
-    el.innerHTML = `${recentViewedHTML()}<div class="mvp-note">${ico("ban")}<b>완전 무광고</b> · 팝업 없이 부스트·꾸미기·칭호로만 운영돼요.</div>
-      <div class="mvp-note">${ico("bar-chart")}${Server.mode === "server" ? "<b>서버 집계</b>예요 · 마감 전엔 비율(%), 24시간 지나면 최종 결과·나이대 갈림표가 공개돼요. 예시 배지가 붙은 카드는 둘러보기용 샘플이에요." : "<b>체험용 예시 결과</b>예요 · 참여 수와 YES/NO %는 실시간 집계가 아니라 예시 값이에요. 내가 올린 질문은 기기 시각 기준 24시간 뒤 자동 마감돼요."}</div>
+    el.innerHTML = `${recentViewedHTML()}${feedNoticeHTML()}
       <div class="hot-chips" role="tablist" aria-label="피드 필터">
         ${chips.map(ch => `<button class="hchip ${hotFilter === ch.id ? "on" : ""}" data-hf="${ch.id}" type="button" aria-pressed="${hotFilter === ch.id}">${ch.label} <b>${ch.n}</b></button>`).join("")}
       </div>
@@ -7804,9 +8055,10 @@
       ${infoHTML(kw)}
       <div class="hcards" id="hotCards">${shown.length ? shown.map(hotCardHTML).join("") : `<div class="hot-empty" id="hotEmpty">${hotEmptyMsg(kw)}</div>`}</div>`;
     el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotFilter = b.dataset.hf; renderHot(); });
-    el.querySelectorAll("[data-tf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotTopic = b.dataset.tf; renderHot(); const tl = document.getElementById("hotList"); if (tl) tl.scrollTop = 0; }); // r47: 주제 필터 칩 탭 → 해당 주제만 표시(세션) + 목록 맨 위로
+    el.querySelectorAll("[data-tf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotTopic = b.dataset.tf; if (meta.feedTopic !== hotTopic) { meta.feedTopic = hotTopic; sv(LS_M, meta); } renderHot(); const tl = document.getElementById("hotList"); if (tl) tl.scrollTop = 0; }); // r47: 주제 필터 칩 탭 → 해당 주제만 표시 + 목록 맨 위로 · r50: 선택 주제를 sseuk3_meta.feedTopic 에 기억(새 키 0 · 탭 이동·새로고침 후 유지)
     el.querySelectorAll("[data-topicgo]").forEach(b => b.onclick = () => { const cg = b.dataset.topicgo; enterRoom("전체", cg); toast(`${cg} 방으로 이동했어요`); }); // r48: 주제 숏컷 배너 탭 → r46 피드 배지 원탭 딥링크와 동일(해당 주제 방 + 덱 토스트)
     el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; meta.feedSort = hotSort; sv(LS_M, meta); renderHot(); });
+    bindFeedNotice(el); // r50: 피드 상단 초컴팩트 안내 배너 펼치기/접기 토글
     bindHotCards(el);
     const fchip = document.getElementById("feedStreakChip"); if (fchip) fchip.onclick = openComboInfo; // r45: 피드 콤보 배지 탭 → 콤보 보너스 안내
     el.querySelectorAll("[data-recent-view]").forEach(b => b.onclick = () => openShareFor(b.dataset.recentView)); // r26 최근 본 카드 칩 → 결과 도장 모달
