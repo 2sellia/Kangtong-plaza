@@ -3152,6 +3152,8 @@
     width: max-content;
     max-width: calc(100vw - 28px);
     white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     text-align: center;
     line-height: 1.35;
   }
@@ -3188,6 +3190,38 @@
   #btnNo.sw-armed { transform: scale(1.14); border-color: #fda4af; box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.30), 0 0 26px rgba(251, 113, 133, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.20); }
   #btnYes.sw-armed { transform: scale(1.14); border-color: #6ee7b7; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.30), 0 0 26px rgba(52, 211, 153, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.20); }
   @media (prefers-reduced-motion: reduce) { #btnNo.sw-armed, #btnYes.sw-armed { transform: none; } }
+
+  /* ===== r39: 피드 콤보 최고 기록 + NEW BEST 네온 배지 · 실행취소 스택 (남은 취소 N) 미니 카운트 ===== */
+  .feed-streak .fs-best {
+    display: inline-flex; align-items: center; margin-left: 4px; padding-left: 6px;
+    border-left: 1px solid rgba(251, 191, 36, 0.42);
+    font-size: 10px; font-weight: 800; letter-spacing: -0.01em; color: #fde68a; white-space: nowrap;
+  }
+  .feed-streak .fs-best[hidden] { display: none; }
+  .feed-streak-row .fs-newbest {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+    padding: 3px 8px 3px 6px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.05em; line-height: 1.2;
+    color: #06111c; background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 55%, #f472b6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.55), 0 0 20px rgba(244, 114, 182, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    animation: fsNewBestPop 0.42s cubic-bezier(.2, 1.5, .3, 1);
+  }
+  .feed-streak-row .fs-newbest .ico { width: 10px; height: 10px; stroke-width: 2.2; }
+  .feed-streak-row .fs-newbest[hidden] { display: none; }
+  @keyframes fsNewBestPop { 0% { transform: scale(0.6) rotate(-6deg); opacity: 0; } 60% { transform: scale(1.12) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  .qv-undo-cnt {
+    flex: 0 0 auto; display: inline-flex; align-items: center; white-space: nowrap;
+    font-size: 9.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2;
+    color: #cffafe; background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.44);
+    border-radius: 999px; padding: 2px 5px; box-shadow: 0 0 10px rgba(34, 211, 238, 0.20);
+  }
+  .qv-undo-cnt[hidden] { display: none; }
+  /* r39: 문구 영역(라벨 + 남은 취소 N)을 한 덩어리로 — 360px 3건 스택+콤보 태그 공존에서도 라벨 잘림 방지 */
+  .qv-undo-msg { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; }
+  .qv-undo { gap: 5px; padding: 9px 10px 12px 10px; }
+  .qv-undo .qv-undo-combo { font-size: 9px; padding: 2px 5px; }
+  @media (prefers-reduced-motion: reduce) { .feed-streak-row .fs-newbest { animation: none; } }
 </style>
 </head>
 <body>
@@ -3440,7 +3474,7 @@
 <div class="toast" id="toast"></div>
 <!-- r35: 피드 퀵 투표 3.2초 실행취소 스낵바 -->
 <div class="qv-undo" id="qvUndoBar" role="status" aria-live="polite" aria-atomic="true">
-  <span class="qv-undo-txt" id="qvUndoTxt"></span>
+  <span class="qv-undo-msg"><span class="qv-undo-txt" id="qvUndoTxt"></span><span class="qv-undo-cnt" id="qvUndoCount" hidden></span></span>
   <span class="qv-undo-combo" id="qvUndoCombo" hidden></span>
   <button class="qv-undo-btn" id="qvUndoBtn" type="button">되돌리기</button>
   <span class="qv-undo-prog" aria-hidden="true"></span>
@@ -4050,7 +4084,8 @@
     { id: "coin_king", name: "전설의 코인왕", icon: "coin", cond: "누적 100코인 적립", check: s => s.coinsTotal >= 100 },
     { id: "topic_master", name: "토픽 마스터", icon: "grid", cond: "5개 주제 전부 완주", check: s => s.catAll },
     { id: "best_advisor", name: "베스트 조언가", icon: "award", cond: "댓글 5회 작성", check: s => s.comments >= 5 },
-    { id: "full_collector", name: "풀세트 컬렉터", icon: "bag", cond: "꾸미기 아이템 10개 보유", check: s => s.owned >= 10 }
+    { id: "full_collector", name: "풀세트 컬렉터", icon: "bag", cond: "꾸미기 아이템 10개 보유", check: s => s.owned >= 10 },
+    { id: "mission_clearer", name: "미션 클리어러", icon: "target", cond: "오늘의 10문제 올클리어 달성", check: s => s.missionCleared }
   ];
 
   const SEED_CARDS = [
@@ -4216,6 +4251,8 @@
   if (typeof meta.dailyDone !== "number" || !isFinite(meta.dailyDone) || meta.dailyDone < 0) meta.dailyDone = 0; // r38: 오늘의 미션 카운트 정규화
   if (typeof meta.daily10Claimed !== "boolean") meta.daily10Claimed = false; // r38: 오늘의 10문제 2차 보너스(+3) 수령 여부 — 기존 sseuk3_meta 안(새 키 0)
   if (typeof meta.dailyDate !== "string") meta.dailyDate = ""; // r38: 오늘의 미션 날짜 키(YYYY-MM-DD) — 기존 sseuk3_meta 안(새 키 0)
+  if (typeof meta.missionCleared !== "boolean") meta.missionCleared = false; // r39: 오늘의 10문제 올클리어 달성 기억(칭호 미션 클리어러 · 자정 리셋과 무관하게 유지 · 기존 sseuk3_meta 안)
+  if (meta.daily10Claimed && !meta.missionCleared) { meta.missionCleared = true; sv(LS_M, meta); } // r39: 이미 10/10 을 달성한 상태면 소급 인정 + 저장
   // ===== r38: 오늘의 미션 2단계 — 오늘의 5문제(+5) → 오늘의 10문제(+3) · 날짜가 바뀌면 같은 meta 안에서 자동 리셋 =====
   const DAILY_STAGE1 = 5, DAILY_STAGE1_PAY = 5;   // 오늘의 5문제: +5 코인
   const DAILY_STAGE2 = 10, DAILY_STAGE2_PAY = 3;  // 오늘의 10문제: 2차 +3 코인
@@ -4227,7 +4264,7 @@
     const today = dailyDateKey();
     if (!meta.dailyDate) { // r38 이전 저장값 이관: 오늘 날짜만 기록하고 오늘 진행은 그대로 유지
       meta.dailyDate = today;
-      if (meta.dailyDone >= DAILY_STAGE2 && meta.dailyClaimed) meta.daily10Claimed = true; // 이미 10표 이상 진행한 레거시 상태는 10/10 완료로 처리(소급 지급 없음)
+      if (meta.dailyDone >= DAILY_STAGE2 && meta.dailyClaimed) { meta.daily10Claimed = true; meta.missionCleared = true; } // 이미 10표 이상 진행한 레거시 상태는 10/10 완료로 처리(소급 지급 없음 · r39 칭호 기억 포함)
       sv(LS_M, meta);
       return false;
     }
@@ -4798,7 +4835,7 @@
     let majHits = 0;
     votedCards.forEach(c => { const cnt = getCounts(c); const maj = cnt.yes >= cnt.no ? "yes" : "no"; if (votes[c.id] === maj) majHits++; });
     const majPct = votedCards.length ? Math.round((majHits / votedCards.length) * 100) : 0;
-    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, comments: cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear() };
+    const base = { votes: Object.keys(votes).length, posts: userPosts.length, cms, comments: cms, hits, resolved, coins: meta.coins, coinsTotal: Math.max(meta.coinsEarned || 0, meta.coins || 0), owned, bestCombo: Math.max(meta.bestCombo || 0, bestCombo), comboBonus: meta.comboBonus || 0, allClear: !!meta.allClearClaimed || isAllClear(), catAll: !!meta.allCatClaimed || isCatAllClear(), missionCleared: !!meta.missionCleared };
     const unlocked = TITLE_DEFS.filter(t => t.check(base)).length;
     return { ...base, votedN: votedCards.length, yesN, noN, yesPct, topCat, topCatN, majPct, unlocked, titleTotal: TITLE_DEFS.length };
   }
@@ -5364,10 +5401,13 @@
     const n = Math.max(0, combo || 0);
     const show = n >= 2;
     const tier = streakChipTier(n);
+    const best = Math.max(meta.bestCombo || 0, n); // r39: 내 최고 콤보(meta.bestCombo · 되돌려도 줄지 않는 최대 기록)
+    const isBest = show && n >= 3 && n === best; // r39: combo === meta.bestCombo && combo >= 3 → NEW BEST 배지
     const next = (Math.floor(n / 5) + 1) * 5;
     const nextPay = next % 10 === 0 ? 2 : 1;
-    return `<div class="feed-streak-row" id="feedStreakRow" data-streak="${n}" data-tier="${tier}"${show ? "" : " hidden"}>
-      <span class="feed-streak ${tier}${bump ? " bump" : ""}" id="feedStreakChip" aria-label="현재 ${n}연속 콤보">${ico("flame")}<span class="fs-n">${n}연속</span></span>
+    return `<div class="feed-streak-row" id="feedStreakRow" data-streak="${n}" data-tier="${tier}"${show ? "" : " hidden"} data-best="${best}" data-newbest="${isBest ? "1" : "0"}">
+      <span class="feed-streak ${tier}${bump ? " bump" : ""}" id="feedStreakChip" aria-label="현재 ${n}연속 콤보 · 최고 ${best}연속">${ico("flame")}<span class="fs-n">${n}연속</span><span class="fs-best" id="feedStreakBest">최고 ${best}</span></span>
+      <span class="fs-newbest" id="feedNewBest"${isBest ? "" : " hidden"}>${ico("sparkles")}<span>NEW BEST</span></span>
       <span class="fs-next" id="feedStreakNext">${show ? `${next}연속에서 +${nextPay} 코인` : ""}</span>
     </div>`;
   }
@@ -5430,7 +5470,8 @@
     if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; meta.dailyClaimed = true; bonus = true; }
     // r38: 오늘의 10문제 2차 보너스 — 10/10 이면 하루 1회 +3 코인 (같은 meta.dailyDone 재사용 · daily10Claimed 로 1회만)
     let bonus10 = false;
-    if (meta.dailyDone >= DAILY_STAGE2 && !meta.daily10Claimed) { meta.coins += DAILY_STAGE2_PAY; meta.coinsEarned = (meta.coinsEarned || 0) + DAILY_STAGE2_PAY; meta.daily10Claimed = true; bonus10 = true; }
+    let missionUnlock = false; // r39: 미션 클리어러 칭호 첫 해금 안내
+    if (meta.dailyDone >= DAILY_STAGE2 && !meta.daily10Claimed) { meta.coins += DAILY_STAGE2_PAY; meta.coinsEarned = (meta.coinsEarned || 0) + DAILY_STAGE2_PAY; meta.daily10Claimed = true; if (!meta.missionCleared) { meta.missionCleared = true; missionUnlock = true; } bonus10 = true; }
     // 4방 올클리어 챌린지: 4개 나이대 방이 모두 완주되면 1회만 +5 코인 + 올라운더 칭호(되돌리기·재입장·다시보기 재수급 차단)
     let allClearPay = 0;
     if (!meta.allClearClaimed && isAllClear()) { meta.allClearClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; allClearPay = 5; }
@@ -5457,7 +5498,7 @@
     if (allClearPay) toast(`4방 올클리어 +5 코인 · [올라운더] 칭호 해금`);
     if (catClearPay) toast(`전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금`);
     // r23: 결과 화면 등장 대기 400ms → 540ms (비행 720ms·중앙 이펙트가 확실히 보이는 템포)
-    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay, bonus10), 540);
+    setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay, bonus10, missionUnlock), 540);
   }
 
   // r32: 피드 퀵 투표 — 카드에서 1탭으로 투표(코인·오늘의 5문제·올클리어·칭호 조건 일괄 반영) → 카드만 바로 결과 바 + 내 픽 배지로 전환
@@ -5479,35 +5520,52 @@
     setC("closed", cards.filter(isClosedPost).length);
   }
   // ===== r35: 피드 퀵 투표 3.2초 실행취소 스낵바 — 직전 퀵 투표 1건을 안전하게 롤백 =====
+  // ===== r39: 최근 최대 3건 스택 — [되돌리기]를 누르면 직전 1건씩 역순 롤백 · 2건 이상이면 (남은 취소 N) 미니 카운트 =====
   const QV_UNDO_MS = 3200;
-  let qvUndo = null;
-  function closeQvUndo() {
+  const QV_UNDO_MAX = 3;
+  let qvUndo = null;          // 현재 스낵바 타이머 { timer }
+  let qvUndoStack = [];       // r39: 최근 퀵 투표 실행취소 스택(최신이 배열 끝) — { id, side, comboPay, comboAt }
+  function hideQvUndoBar() {  // r39: 타이머·표시만 닫고 스택은 유지 (새 퀵 투표가 이어 붙일 수 있게)
     if (qvUndo && qvUndo.timer) clearTimeout(qvUndo.timer);
     const bar = document.getElementById("qvUndoBar");
-    if (bar) bar.classList.remove("on");
+    if (bar) { bar.classList.remove("on"); bar.dataset.stack = "0"; }
     placeToastAboveSnackbar(null); // r38: 스낵바가 닫히면 토스트 위치를 기본(bottom 76px)으로 복원
     qvUndo = null;
   }
-  function showQvUndoBar(card, side, comboPay = 0) {
-    const bar = document.getElementById("qvUndoBar"); if (!bar || !qvUndo) return;
+  function closeQvUndo() {    // r35: 스낵바를 완전히 닫고 r39 스택도 비움
+    hideQvUndoBar();
+    qvUndoStack = [];
+  }
+  function renderQvUndoBar() { // r39: 스택 최신 항목을 스낵바에 표시 (2건 이상이면 남은 취소 N 미니 카운트)
+    const top = qvUndoStack[qvUndoStack.length - 1];
+    if (!top) { hideQvUndoBar(); return; }
+    const bar = document.getElementById("qvUndoBar"); if (!bar) return;
+    const card = getCard(top.id);
+    const side = top.side;
+    const lbl = side === "yes" ? ((card && card.yesLbl) || "YES") : ((card && card.noLbl) || "NO");
     const txt = document.getElementById("qvUndoTxt");
-    const lbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
     if (txt) txt.textContent = `"${lbl}" 선택됨`;
     const cmb = document.getElementById("qvUndoCombo"); // r37: 콤보 보너스가 지급된 경우에만 미니 태그 표시
-    if (cmb) { cmb.hidden = !comboPay; cmb.textContent = comboPay ? `${combo}연속 +${comboPay} 코인` : ""; }
-    bar.dataset.qid = card.id; bar.dataset.side = side;
+    if (cmb) { cmb.hidden = !top.comboPay; cmb.textContent = top.comboPay ? `${top.comboAt}연속 +${top.comboPay} 코인` : ""; }
+    const cnt = document.getElementById("qvUndoCount"); // r39: 스택 2건 이상일 때만 (남은 취소 N) · 1건이면 숨겨 기존 깔끔한 문구 유지
+    if (cnt) { const many = qvUndoStack.length >= 2; cnt.hidden = !many; cnt.textContent = many ? `(남은 취소 ${qvUndoStack.length})` : ""; }
+    bar.dataset.qid = top.id; bar.dataset.side = side;
+    bar.dataset.stack = String(qvUndoStack.length);
     bar.classList.remove("on"); void bar.offsetWidth; // r35: 카운트다운 진행 바 애니메이션을 매번 처음부터 다시 시작
     bar.classList.add("on");
     placeToastAboveSnackbar(bar); // r38: 먼저 뜬 토스트가 있으면 스낵바 위로 이동(겹침 0)
+    if (!qvUndo) qvUndo = { timer: 0 };
     clearTimeout(qvUndo.timer);
     qvUndo.timer = setTimeout(closeQvUndo, QV_UNDO_MS);
   }
   function undoQuickVote() {
-    if (!qvUndo) return;
-    const { id, comboPay = 0 } = qvUndo;
-    closeQvUndo();
-    if (!votes[id]) return;
-    const card = getCard(id); if (!card) return;
+    if (!qvUndoStack.length) return;
+    const { id, comboPay = 0 } = qvUndoStack.pop(); // r39: 최신 1건부터 역순 롤백 (최대 3장)
+    const card = getCard(id);
+    if (!votes[id] || !card) { // 이미 지워졌거나 없는 카드면 다음 항목으로 넘어감
+      if (qvUndoStack.length) renderQvUndoBar(); else closeQvUndo();
+      return;
+    }
     delete votes[id]; // 1) 투표 삭제
     meta.coins = Math.max(0, (meta.coins || 0) - 1 - comboPay); // 2) 직전에 부여한 +1 코인(+ r37 콤보 보너스 코인)만 정확히 회수(최소 0)
     meta.coinsEarned = Math.max(0, (meta.coinsEarned || 0) - 1 - comboPay);
@@ -5529,6 +5587,7 @@
     refreshHotCounts();
     refreshFeedStreak(false); // r37: 연속 콤보 미니 칩도 롤백된 카운터로 즉시 갱신
     haptic(12);
+    if (qvUndoStack.length) renderQvUndoBar(); else closeQvUndo(); // r39: 스택이 남으면 이전 항목으로 스낵바 갱신
     toast("투표를 되돌렸어요");
   }
   function quickVote(cardId, side) {
@@ -5537,7 +5596,7 @@
     if (votes[card.id]) return; // 이미 투표한 카드
     if (isOwnPost(card) || isClosedPost(card)) return; // 마감 전 본인 질문·마감된 질문은 퀵 투표 제외(기존 정책 유지)
     checkDailyReset(); // r38: 자정이 지났으면 오늘의 미션 5문제·10문제를 새로 시작
-    closeQvUndo(); // r35: 다른 카드를 퀵 투표하면 이전 스낵바의 타이머까지 깔끔히 교체
+    hideQvUndoBar(); // r39: 새 퀵 투표는 이전 스낵바 타이머만 멈추고 실행취소 스택은 유지(최대 3건)
     const btn = [...document.querySelectorAll("#hotCards .qv-btn[data-qid]")].find(x => x.dataset.qid === card.id && x.dataset.qv === side);
     const rc = btn ? btn.getBoundingClientRect() : null;
     const cx = rc ? rc.left + rc.width / 2 : null, cy = rc ? rc.top + rc.height / 2 : null;
@@ -5566,7 +5625,8 @@
     if (meta.dailyDone >= 5 && !meta.dailyClaimed) { meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; meta.dailyClaimed = true; bonus = true; }
     // r38: 오늘의 10문제 2차 보너스 — 10/10 이면 하루 1회 +3 코인 (로비·방·피드 어디서 투표해도 같은 dailyDone 으로 카운트)
     let bonus10 = false;
-    if (meta.dailyDone >= DAILY_STAGE2 && !meta.daily10Claimed) { meta.coins += DAILY_STAGE2_PAY; meta.coinsEarned = (meta.coinsEarned || 0) + DAILY_STAGE2_PAY; meta.daily10Claimed = true; bonus10 = true; }
+    let missionUnlock = false; // r39: 미션 클리어러 칭호 첫 해금 안내
+    if (meta.dailyDone >= DAILY_STAGE2 && !meta.daily10Claimed) { meta.coins += DAILY_STAGE2_PAY; meta.coinsEarned = (meta.coinsEarned || 0) + DAILY_STAGE2_PAY; meta.daily10Claimed = true; if (!meta.missionCleared) { meta.missionCleared = true; missionUnlock = true; } bonus10 = true; }
     let allClearPay = 0;
     if (!meta.allClearClaimed && isAllClear()) { meta.allClearClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; allClearPay = 5; }
     let catClearPay = 0;
@@ -5589,6 +5649,7 @@
       const unlock = emperorUnlock ? " · [콤보 황제] 칭호 해금" : (titleUnlock ? " · [콤보 장인] 칭호 해금" : "");
       tmsg = (allClearPay || catClearPay || bonus || bonus10 || gotAnswerKing) ? `${head} +${comboPay} 코인${unlock} · ${tmsg}` : `${head} +${comboPay} 코인${unlock} · ${pickLbl} · 내 픽`;
     }
+    if (missionUnlock) tmsg += " · [미션 클리어러] 칭호 해금"; // r39: 미션 클리어러 칭호 첫 해금 안내
     toast(tmsg);
     // 카드 즉시 교체 + 결과 바·내 픽 배지 부드럽게 등장
     const list = document.getElementById("hotCards");
@@ -5607,11 +5668,12 @@
     refreshRecentViewed();
     refreshHotCounts();
     refreshFeedStreak(true); // r37: 연속 콤보 네온 미니 칩 즉시 갱신(streak >= 2)
-    qvUndo = { id: card.id, side, timer: 0, comboPay }; // r35: 3.2초 실행취소 스낵바 표시 (+ r37 콤보 보너스 롤백 금액)
-    showQvUndoBar(card, side, comboPay);
+    qvUndoStack.push({ id: card.id, side, comboPay, comboAt: combo }); // r39: 최근 최대 3건 실행취소 스택(최신이 배열 끝)
+    if (qvUndoStack.length > QV_UNDO_MAX) qvUndoStack = qvUndoStack.slice(-QV_UNDO_MAX);
+    renderQvUndoBar(); // r35→r39: 3.2초 실행취소 스낵바 표시 — 스택 2건 이상이면 (남은 취소 N) 미니 카운트
   }
 
-  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0, bonus10 = 0) {
+  function showResult(card, side, bonus, comboPay = 0, allClearPay = 0, comboTier = "", catClearPay = 0, bonus10 = 0, missionUnlock = false) {
     const cnt = getCounts(card), total = Math.max(1, cnt.yes + cnt.no);
     const yesPct = Math.round((cnt.yes / total) * 100), noPct = 100 - yesPct;
     const myPct = side === "yes" ? yesPct : noPct;
@@ -5702,7 +5764,7 @@
     rpBox.scrollTop = 0; // 결과가 뜰 때마다 맨 위(내 선택 배지)부터 보이게
     rpBox.classList.add("on");
     rpSyncNoscroll(); // r24: 한 화면이면 .rp-noscroll(touch-action: none) 부착, 스크롤 필요하면 pan-y 유지
-    if (bonus10 && !allClearPay && !catClearPay) toast("오늘 미션 올클리어! · 보너스 +3 코인"); // r38: 10/10 2차 보너스
+    if (bonus10 && !allClearPay && !catClearPay) toast("오늘 미션 올클리어! · 보너스 +3 코인" + (missionUnlock ? " · [미션 클리어러] 칭호 해금" : "")); // r38→r39: 10/10 2차 보너스 + 칭호 첫 해금 안내
     else if (bonus && !allClearPay && !catClearPay) toast("오늘의 5문제 완주 · 보너스 +5 코인");
   }
   const hideResult = () => {
