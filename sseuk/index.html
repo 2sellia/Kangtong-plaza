@@ -4234,7 +4234,7 @@
   //  url : Supabase Project URL (예: "https:" + "//내프로젝트.supabase.co", 끝에 / 없이)
   //  key : 공개돼도 안전한 Publishable key (또는 옛 anon key). service_role / sb_secret 비밀 키는 절대 금지.
   //  비어 있으면 외부 요청 0건 · 지금 체험판(localStorage) 그대로 동작합니다.
-  const SSEUK_SERVER = { url: "", key: "", pollMs: 12000, timeoutMs: 3000 };
+  const SSEUK_SERVER = { url: "https://ydenpvwnvmnzqmwloepx.supabase.co", key: "sb_publishable_bjG98WefsHtSoq6JoEqyLg_8KfzVtYT", pollMs: 12000, timeoutMs: 3000 };
   // NOTE(컴플라이언스): 지금은 서버·계정이 없는 체험판이라 콘텐츠 필터와 신고는 클라이언트(이 기기)에서만 동작한다.
   // 서버가 생기면 서버 측 금지어 필터 · 운영자 신고 큐 · 실제 이용제한으로 교체/이중화할 것.
   const hasBanned = (...parts) => {
