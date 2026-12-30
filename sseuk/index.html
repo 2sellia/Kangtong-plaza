@@ -8176,7 +8176,7 @@
       </div>`;
     const bkCopyBtn = document.getElementById("bkCopyBtn"); if (bkCopyBtn) bkCopyBtn.onclick = copyBackupCode;
     const bkRestoreBtn = document.getElementById("bkRestoreBtn"); if (bkRestoreBtn) bkRestoreBtn.onclick = openBackupRestoreModal;
-    el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); });
+    el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); syncAgeBandToServer(meta.myAge); });
     el.querySelectorAll("[data-tfilter]").forEach(b => b.onclick = () => { titleFilter = b.dataset.tfilter; renderMe(); });
     el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { meta.myTitle = b.dataset.t; sv(LS_M, meta); renderMe(); toast(`[${meta.myTitle}] 장착`); });
     const hapticToggle = document.getElementById("hapticToggle");
@@ -9470,6 +9470,24 @@
     }
   };
 
+  // r56: 내 나이대 서버 동기화 — Server.mode === "server" 일 때만 api_set_age_band 를 조용히 호출한다.
+  //  * 유효값(10대·20대·30대·40대+)은 그대로, 그 외(빈값·'전체'·'선택 안 함'·null)는 null(선택 해제)로 보낸다.
+  //  * 오프라인·실패 시 에러를 띄우지 않고 로컬 설정(meta.myAge)은 그대로 유지한다.
+  const AGE_BANDS = ["10대", "20대", "30대", "40대+"];
+  function ageBandForServer(v) {
+    const t = String(v == null ? "" : v).trim();
+    return AGE_BANDS.indexOf(t) >= 0 ? t : null;
+  }
+  async function syncAgeBandToServer(age) {
+    if (Server.mode !== "server") return false;
+    const p_age = ageBandForServer(age === undefined ? meta.myAge : age);
+    try {
+      const r = await Server.rpc("api_set_age_band", { p_age });
+      if (Server.me) Server.me.age_band = (r && Object.prototype.hasOwnProperty.call(r, "age_band")) ? r.age_band : p_age;
+      return true;
+    } catch (_) { return false; }
+  }
+
   function paintSrvBadge() {
     const el = document.getElementById("srvBadge"); if (!el) return;
     const set = (cls, longT, shortT, aria) => { el.className = "srv-badge " + cls; el.innerHTML = '<span class="sb-long">' + longT + '</span><span class="sb-short">' + shortT + '</span>'; el.setAttribute("aria-label", aria); el.setAttribute("title", aria); };
@@ -9490,6 +9508,11 @@
       await Server.refreshFeed();
       Server.mode = "server";
       paintSrvBadge(); Server.applyServerUi();
+      // r56: 서버 프로필에 나이대가 없고 로컬 meta.myAge 가 유효하면 부팅 시 1회 자동 동기화(실패해도 무시)
+      if (Server.me && !Server.me.age_band) {
+        const _ab = ageBandForServer(meta.myAge);
+        if (_ab) syncAgeBandToServer(_ab);
+      }
       if (!Server._poll) Server._poll = setInterval(serverPoll, SSEUK_SERVER.pollMs);
       Server.flushOutbox();
       refreshViews();
@@ -9645,7 +9668,7 @@
     el.querySelectorAll("[data-mq-ask]").forEach(b => b.onclick = () => openFriendLinkFor(b.dataset.mqAsk));
     el.querySelectorAll("[data-mq-boost]").forEach(b => b.onclick = () => boostQuestion(b.dataset.mqBoost));
     el.querySelectorAll("[data-mq-del]").forEach(b => b.onclick = () => deleteMyQuestion(b.dataset.mqDel));
-    el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); });
+    el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); syncAgeBandToServer(meta.myAge); });
   }
   function boostQuestion(id) {
     const c = getCard(id); if (!c) return;
