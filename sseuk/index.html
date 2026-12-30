@@ -3871,6 +3871,51 @@
   @media (prefers-reduced-motion: reduce) {
     .hsearch-x:active { transform: none; }
   }
+  /* ===== r53: (1) 로비 9방 터치 펄스 피드백 + '내 질문'(.mq-card)·상점 미리보기(.pvcard) r47 1px 헤어라인 통일 (2) 친구 링크 모달 → 모달 닫고 다음 질문 1탭 + 상점 결과 도장 미리보기 탭 ===== */
+  /* (1a) 로비 9방(전체 핫방 · 나이대 4방 · 주제 5방) — 탭 눌림 스케일 + 방 색 은은한 펄스(::after) · 색·투명도는 r47 절제 톤(기존 방 색 그대로) */
+  .room-card, .topic-card { -webkit-tap-highlight-color: transparent; --r53c: 34, 211, 238; }
+  .room-card.wide { --r53c: 99, 102, 241; }
+  .room-card[data-neon="10"] { --r53c: 34, 211, 238; }
+  .room-card[data-neon="20"] { --r53c: 167, 139, 250; }
+  .room-card[data-neon="30"] { --r53c: 251, 191, 36; }
+  .room-card[data-neon="40"] { --r53c: 251, 113, 133; }
+  .topic-card { --r53c: 163, 230, 53; }
+  .topic-card[data-neon="orchid"] { --r53c: 232, 121, 249; }
+  .topic-card[data-neon="blue"] { --r53c: 96, 165, 250; }
+  .topic-card[data-neon="orange"] { --r53c: 251, 146, 60; }
+  .topic-card[data-neon="mint"] { --r53c: 52, 211, 153; }
+  .room-card:active, .topic-card:active { transform: scale(0.955); transition: transform 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease; }
+  .room-card:active::after, .topic-card:active::after {
+    content: ""; display: block; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 130% at 50% 50%, rgba(var(--r53c), 0.22) 0%, rgba(var(--r53c), 0) 72%);
+    box-shadow: inset 0 0 0 1px rgba(var(--r53c), 0.36);
+    animation: r53TapPulse 0.42s ease-out both;
+  }
+  @keyframes r53TapPulse { 0% { opacity: 0; } 32% { opacity: 1; } 100% { opacity: 0; } }
+  .room-card.wide:active { animation: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.42), 0 0 24px rgba(34, 211, 238, 0.40), 0 0 42px rgba(168, 85, 247, 0.26); }
+  .room-card:focus-visible, .topic-card:focus-visible { outline: 2px solid rgba(34, 211, 238, 0.72); outline-offset: 2px; }
+  /* (1b) r47 딥 네이비 1px 헤어라인 통일 — '칭호·나 > 내 질문' 카드(.mq-card) · 상점 실시간 미리보기 카드(.pvcard) */
+  .mq-card { background: #131622; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 12px 13px 11px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.30); }
+  .mq-card.boosted { border-color: rgba(253, 224, 71, 0.60); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(253, 224, 71, 0.16), 0 8px 22px rgba(0, 0, 0, 0.30); }
+  .mq-card.closed { border-color: rgba(148, 163, 184, 0.40); }
+  .pvcard { border-radius: 16px; padding: 12px 13px; background: #131622; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.30); }
+  /* (2a) 친구 링크 모달 — 결과 카드에서 열었을 때만 '모달 닫고 다음 질문 →' 1탭 버튼 표시 */
+  .sheet .fl-next { justify-content: center; }
+  .sheet .fl-next[hidden] { display: none; }
+  /* (2b) 상점 실시간 미리보기 — '결과 도장' 카드 자체를 탭 → 지금 장착한 캐릭터·스킨·테두리·도장 그대로 결과 도장 모달 · r47 1px 헤어라인 */
+  .pv-stamp { width: 100%; padding: 8px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
+  .pv-stamp:active { transform: scale(0.985); border-color: rgba(34, 211, 238, 0.42); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.14), 0 0 18px rgba(34, 211, 238, 0.12); }
+  .pv-stamp:focus-visible { outline: 2px solid rgba(34, 211, 238, 0.72); outline-offset: 2px; }
+  .pv-stamp-txt .pv-tap-hint { display: inline-flex; align-items: center; gap: 3px; color: #67e8f9; font-size: 10.5px; font-weight: 800; }
+  .pv-stamp-txt .pv-tap-hint .ico { width: 11px; height: 11px; flex: 0 0 auto; }
+  .sh-prev-note { margin: 0; padding: 7px 10px; border-radius: 10px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.28); color: #cbd5e1; font-size: 11px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+  .sh-prev-note[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .room-card:active, .topic-card:active { transform: none; transition: none; }
+    .room-card:active::after, .topic-card:active::after { animation: none; opacity: 0.55; }
+    .pv-stamp { transition: none; }
+    .pv-stamp:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -4056,6 +4101,7 @@
   <div class="sheet">
     <div class="grab"></div>
     <div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="image"></span>결과 도장 카드</h2><button class="icon-btn" id="closeShare" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <p class="sh-prev-note" id="sharePrevNote" hidden>상점 미리보기 · 지금 장착한 캐릭터·스킨·테두리·도장으로 만든 예시 도장이에요</p>
     <canvas id="shareCanvas" width="720" height="720"></canvas>
     <div class="row2">
       <button class="btn-sub" id="btnCopyShareTxt" type="button">문구 복사</button>
@@ -4123,6 +4169,7 @@
       <div class="fl-len" id="flLen"></div>
     </div>
     <button class="btn-main" id="flCopy" type="button"><span class="ic" data-ico="copy"></span>링크 복사하기</button>
+    <button class="btn-sub fl-next" id="flNextBtn" type="button" hidden>모달 닫고 다음 질문 →</button>
     <button class="btn-sub" id="flCloseBtn" type="button">닫기</button>
   </div>
 </div>
@@ -7920,7 +7967,7 @@
           <div class="choice-preview"><div class="cp no">← NO</div><div class="cp yes">YES →</div></div>
           <div class="pv-foot"><span>참여 <b>128명</b><span class="demo-tag">예시</span></span><span>${ico("message")}2 · 위로 쓱 = 패스</span></div>
         </article>
-        <div class="pv-stamp"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span></div></div>
+        <button class="pv-stamp" id="shopPvStamp" type="button" aria-label="지금 장착한 조합으로 결과 도장 크게 보기"><canvas class="stamp-prev" data-seal="${esc(shop.eqStamp)}" width="240" height="120" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span><span class="pv-tap-hint">탭해서 크게 보기 ${ico("arrow-right")}</span></div></button>
       </div>
       <div class="shop-jump" id="shopJump" role="tablist" aria-label="꾸미기 카테고리 바로 가기" data-active="all">${[["all", "전체"], ["skins", "스킨"], ["chars", "캐릭터"], ["frames", "테두리"], ["stamps", "도장"]].map(([k, lb], i) => `<button class="sjt ${i === 0 ? "on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}">${lb}</button>`).join("")}</div>
       ${filterHTML}
@@ -7967,6 +8014,19 @@
       refreshShopEverywhere();
       toast(`${itemOf(t, id)} 적용 완료 · 투표 카드에도 바로 반영됐어요`);
     });
+    const pvStampBtn = document.getElementById("shopPvStamp"); // r53: 결과 도장 미리보기 카드 탭 → 장착 조합 그대로 결과 도장 모달
+    if (pvStampBtn) pvStampBtn.onclick = openShopStampPreview;
+  }
+
+  // r53: 꾸미기 상점 실시간 미리보기의 '결과 도장' 카드 탭 — 지금 장착한 캐릭터·스킨·테두리·도장 조합으로 결과 도장 모달을 연다(기존 drawShareCanvas·봉인 렌더러 재사용 · 새 저장 키 0)
+  function openShopStampPreview() {
+    try { haptic(8); } catch (_) {}
+    const sample = {
+      id: "__shop_preview__", q: "이 질문, 남들은 YES라고 할까 NO라고 할까?", sub: "",
+      author: "나 (익명)", age: meta.myAge, cat: "일상", noLbl: "NO", yesLbl: "YES",
+      split: { "10대": 70, "20대": 62, "30대": 57, "40대+": 48 }
+    };
+    openShareModal({ card: sample, side: "yes", yesPct: 62, noPct: 38, total: 128, preview: true });
   }
 
   function renderMe() {
@@ -8707,13 +8767,15 @@
     ctx.fillText("#슥틱 #SSEUKTIK", CX0 + CW, 684);
   }
   function openShareModal(res) {
-    const { card, side, yesPct, noPct, total } = res;
+    const { card, side, yesPct, noPct, total, preview } = res;
     const myLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
     const yesLbl = card.yesLbl || "YES", noLbl = card.noLbl || "NO";
     const nowD = new Date(), p2 = n => String(n).padStart(2, "0");
     const dateTxt = `${nowD.getFullYear()}.${p2(nowD.getMonth() + 1)}.${p2(nowD.getDate())}`;
     const bestC = Math.max(meta.bestCombo || 0, bestCombo || 0);
     shareTxt = `[슥틱 YES/NO] "${card.q}"\n→ 내 선택: ${myLbl} (${yesLbl} ${yesPct}% vs ${noLbl} ${noPct}% · ${total.toLocaleString()}명 참여·예시)\n${dateTxt}${bestC >= 5 ? ` · ${bestC}연속` : ""}`;
+    if (preview) shareTxt = "[슥틱 결과 도장 미리보기] 장착한 캐릭터·스킨·테두리·도장 조합으로 만든 예시 도장이에요"; // r53: 상점 미리보기 문구
+    const pn = document.getElementById("sharePrevNote"); if (pn) pn.hidden = !preview; // r53: 상점 미리보기 안내는 미리보기일 때만
     drawShareCanvas(res);
     shareModal.classList.add("on");
   }
@@ -9571,6 +9633,16 @@
     const who = document.getElementById("flWho");
     if (who) who.textContent = mySide ? `내 선택(${mySide === "yes" ? (c.yesLbl || "YES") : (c.noLbl || "NO")})이 링크에 함께 담겨요 · 친구가 열면 1:1 비교 카드가 떠요` : "아직 이 질문에 투표하지 않아 내 선택 없이 질문만 공유돼요";
     const ln = document.getElementById("flLen"); if (ln) ln.textContent = `링크 길이 ${link.length}자`;
+    // r53: 결과 카드에서 연 경우 — 모달을 닫고 바로 다음 질문으로 이어가는 1탭 버튼(남은 카드 0장이면 완주 결과 보기)
+    const fln = document.getElementById("flNextBtn");
+    if (fln) {
+      const rpOn = document.getElementById("resultPop").classList.contains("on");
+      const fromResult = !!(rpOn && lastResult && lastResult.card && lastResult.card.id === c.id);
+      fln.hidden = !fromResult;
+      const rpNext = document.getElementById("rpNextBtn");
+      const isClearNext = !!(rpNext && rpNext.textContent.indexOf("완주") >= 0);
+      fln.textContent = isClearNext ? "모달 닫고 완주 결과 보기 →" : "모달 닫고 다음 질문 →";
+    }
     document.getElementById("friendLinkModal").classList.add("on");
   }
   function copyFriendLink() {
@@ -9734,6 +9806,13 @@
     const flb = document.getElementById("flCloseBtn"); if (flb) flb.onclick = () => document.getElementById("friendLinkModal").classList.remove("on");
     const flx = document.getElementById("closeFriendLink"); if (flx) flx.onclick = () => document.getElementById("friendLinkModal").classList.remove("on");
     const flm = document.getElementById("friendLinkModal"); if (flm) flm.addEventListener("click", e => { if (e.target === flm) flm.classList.remove("on"); });
+    // r53: '모달 닫고 다음 질문 →' — 친구 링크 모달을 닫고 결과 카드의 다음 질문 버튼과 같은 동선으로 이어 간다
+    const flnBtn = document.getElementById("flNextBtn");
+    if (flnBtn) flnBtn.onclick = () => {
+      const fm = document.getElementById("friendLinkModal"); if (fm) fm.classList.remove("on");
+      const rpNext = document.getElementById("rpNextBtn");
+      if (rpNext && document.getElementById("resultPop").classList.contains("on")) rpNext.click();
+    };
     const qcnX = document.getElementById("qcnClose"); if (qcnX) qcnX.onclick = () => dismissClosedNotice(document.getElementById("qClosedNotice").dataset.qid || "");
     const qcnGo = document.getElementById("qcnGo"); if (qcnGo) qcnGo.onclick = () => { const el = document.getElementById("qClosedNotice"); const id = el ? (el.dataset.qid || "") : ""; dismissClosedNotice(id); const c = id ? getCard(id) : null; if (c) openFinal(c); };
     renderNotiBadge();
