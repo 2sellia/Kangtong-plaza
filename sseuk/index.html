@@ -11354,7 +11354,7 @@
       const probe = new Image(); let ok = false;
       probe.onload = () => { ok = true; };
       probe.onerror = () => { if (!ok) hqUseAbsAssets(); };
-      probe.src = `skins/${HQ_SKINS[0].id}.webp`;
+      probe.src = "skins/mv_01.webp"; // r68: 80파일 번들 상한 밖 신규 에셋 프로브 → 미니앱(부분 번들)에서 즉시 절대 URL 폴백
       setTimeout(() => { if (!ok && probe.complete && !probe.naturalWidth) hqUseAbsAssets(); }, 2600);
     } catch (_) {}
   }
