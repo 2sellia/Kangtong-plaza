@@ -4394,6 +4394,10 @@
   [data-mst="mythic_st_m2_15"], [data-seal="mythic_st_m2_15"] { --st-c: #e879f9; --st-rgb: 232,121,249; }
   [data-mst="mythic_st_m2_16"], [data-seal="mythic_st_m2_16"] { --st-c: #fbbf24; --st-rgb: 251,191,36; }
   [data-mst="mythic_st_m2_17"], [data-seal="mythic_st_m2_17"] { --st-c: #fb7185; --st-rgb: 251,113,133; }
+  /* r67 신화 도장 +3종 — 아이템별 컬러 오라(회전 후광 · 스윕 · 글린트 · 스파클 공통) */
+  [data-mst="mythic_st_m2_18"], [data-seal="mythic_st_m2_18"] { --st-c: #e0f2fe; --st-rgb: 224,242,254; }
+  [data-mst="mythic_st_m2_19"], [data-seal="mythic_st_m2_19"] { --st-c: #fcd34d; --st-rgb: 252,211,77; }
+  [data-mst="mythic_st_m2_20"], [data-seal="mythic_st_m2_20"] { --st-c: #c084fc; --st-rgb: 192,132,252; }
   .st-wrap { position: relative; display: block; width: 100%; border-radius: 12px; }
   .st-wrap > canvas.stamp-prev { position: relative; z-index: 1; }
   .pv-stamp .st-wrap { width: 112px; height: 58px; flex: 0 0 112px; border-radius: 10px; }
@@ -4455,6 +4459,10 @@
   .skin-mythic_m2_08 { --hq-img: url("skins/m2_cs_08.webp"); --hq-a: 238,194,112; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
   .skin-mythic_m2_09 { --hq-img: url("skins/m2_cs_09.webp"); --hq-a: 96,204,198; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
   .skin-mythic_m2_10 { --hq-img: url("skins/m2_cs_10.webp"); --hq-a: 238,132,76; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  /* r67: ④ 신화 카드스킨 +3종 — 크림슨 라이트닝 & 옵시디언 · 골드 블랙홀 & 샴페인 이벤트호라이즌 · 터쿼이즈 플라즈마 & 실버 미스트 (.skin-sheen + mythSkinAura 자동 적용) */
+  .skin-mythic_me_07 { --hq-img: url("skins/me_07.webp"); --hq-a: 255,84,84; --hq-s: 0.32; --hq-s2: 0.22; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_me_08 { --hq-img: url("skins/me_08.webp"); --hq-a: 240,204,124; --hq-s: 0.32; --hq-s2: 0.22; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_me_09 { --hq-img: url("skins/me_09.webp"); --hq-a: 96,220,214; --hq-s: 0.30; --hq-s2: 0.20; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
   .skin-sheen { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, transparent 33%, rgba(255,246,226,0.16) 46%, rgba(var(--hq-a, 236,204,136), 0.22) 52%, transparent 65%); background-size: 260% 100%; background-position: 130% 0; animation: mythSkinSheen 5.4s ease-in-out infinite; will-change: background-position; }
   @keyframes mythSkinSheen { 0%, 52% { background-position: 130% 0; } 86%, 100% { background-position: -60% 0; } }
   .card[class*="skin-mythic_m2_"], .card[class*="skin-mythic_me_"], .fcard[class*="skin-mythic_m2_"], .fcard[class*="skin-mythic_me_"], .pvcard[class*="skin-mythic_m2_"], .pvcard[class*="skin-mythic_me_"], .result-pop[class*="skin-mythic_m2_"], .result-pop[class*="skin-mythic_me_"], .post-me[class*="skin-mythic_m2_"], .post-me[class*="skin-mythic_me_"], .fr-card[class*="skin-mythic_m2_"], .fr-card[class*="skin-mythic_me_"] { animation: mythSkinAura 4.4s ease-in-out infinite; }
@@ -4469,6 +4477,10 @@
   .avatar.av-mythic_av_m2_08 { --mav-c: #7aa8ff; --mav-rgb: 122,168,255; }
   .avatar.av-mythic_av_m2_09 { --mav-c: #e8b26a; --mav-rgb: 232,178,106; }
   .avatar.av-mythic_av_m2_10 { --mav-c: #e6e0f0; --mav-rgb: 230,224,240; }
+  /* r67 신화 캐릭터 +3종 — 솔라 피닉스 · 문라이트 울프 · 에메랄드 서펜트 */
+  .avatar.av-mythic_av_m2_11 { --mav-c: #ffc460; --mav-rgb: 255,196,96; }
+  .avatar.av-mythic_av_m2_12 { --mav-c: #96befa; --mav-rgb: 150,190,250; }
+  .avatar.av-mythic_av_m2_13 { --mav-c: #5ad696; --mav-rgb: 90,214,150; }
   .avatar.frame-mythic_fr_m2_01 { --fr-img: url("skins/m2_fr_01.webp"); --fr-rgb: 168,196,255; position: relative; border-color: transparent; box-shadow: none; }
   .avatar.frame-mythic_fr_m2_01::after { content: ""; position: absolute; left: 50%; top: 50%; width: 198.4%; height: 198.4%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
   .avatar.frame-mythic_fr_m2_02 { --fr-img: url("skins/m2_fr_02.webp"); --fr-rgb: 190,148,250; position: relative; border-color: transparent; box-shadow: none; }
@@ -4489,6 +4501,13 @@
   .avatar.frame-mythic_fr_m2_09::after { content: ""; position: absolute; left: 50%; top: 50%; width: 190.2%; height: 190.2%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
   .avatar.frame-mythic_fr_m2_10 { --fr-img: url("skins/m2_fr_10.webp"); --fr-rgb: 168,218,244; position: relative; border-color: transparent; box-shadow: none; }
   .avatar.frame-mythic_fr_m2_10::after { content: ""; position: absolute; left: 50%; top: 50%; width: 191.1%; height: 191.1%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  /* r67 신화 테두리 +3종 — 골든 솔라 크라운 헤일로 · 오팔 나비 크리스탈 · 블러드 루비 가시덩굴 */
+  .avatar.frame-mythic_fr_m2_11 { --fr-img: url("skins/m2_fr_11.webp"); --fr-rgb: 240,204,132; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_11::after { content: ""; position: absolute; left: 50%; top: 50%; width: 193.2%; height: 193.2%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_12 { --fr-img: url("skins/m2_fr_12.webp"); --fr-rgb: 200,186,250; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_12::after { content: ""; position: absolute; left: 50%; top: 50%; width: 163.3%; height: 163.3%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_13 { --fr-img: url("skins/m2_fr_13.webp"); --fr-rgb: 230,84,96; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_13::after { content: ""; position: absolute; left: 50%; top: 50%; width: 172.5%; height: 172.5%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
   @keyframes mythGlowRgb { 0%, 100% { filter: drop-shadow(0 0 1px rgba(var(--fr-rgb, 236,204,136), 0.35)); } 50% { filter: drop-shadow(0 0 5px rgba(var(--fr-rgb, 236,204,136), 0.80)); } }
   @media (prefers-reduced-motion: reduce) {
     .skin-sheen { animation: none !important; background-position: 130% 0 !important; }
@@ -5527,7 +5546,9 @@
     mythic_av_m2_01: { accent: "207,214,230", file: "m2_av_01.webp" }, mythic_av_m2_02: { accent: "159,184,240", file: "m2_av_02.webp" }, mythic_av_m2_03: { accent: "95,217,160", file: "m2_av_03.webp" },
     mythic_av_m2_04: { accent: "95,214,224", file: "m2_av_04.webp" }, mythic_av_m2_05: { accent: "217,168,106", file: "m2_av_05.webp" }, mythic_av_m2_06: { accent: "240,112,126", file: "m2_av_06.webp" },
     mythic_av_m2_07: { accent: "255,211,107", file: "m2_av_07.webp" }, mythic_av_m2_08: { accent: "122,168,255", file: "m2_av_08.webp" }, mythic_av_m2_09: { accent: "232,178,106", file: "m2_av_09.webp" },
-    mythic_av_m2_10: { accent: "230,224,240", file: "m2_av_10.webp" }
+    mythic_av_m2_10: { accent: "230,224,240", file: "m2_av_10.webp" },
+    // r67 신화 캐릭터 3종 — skins/m2_av_11~13.webp (file 매핑)
+    mythic_av_m2_11: { accent: "255,196,96", file: "m2_av_11.webp" }, mythic_av_m2_12: { accent: "150,190,250", file: "m2_av_12.webp" }, mythic_av_m2_13: { accent: "90,214,150", file: "m2_av_13.webp" }
   };
   function normAvatarKey(v) {
     if (v && AVATAR_DEFS[v]) return v;
@@ -5712,7 +5733,11 @@
     { id: "mythic_m2_07", name: "다크 보태니컬 화이트 릴리", price: 190, mythic: true, accent: "224,216,196", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_07.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(224,216,196,0.30) 0%, rgba(224,216,196,0.08) 48%, #08070b 100%)", bd: "rgba(224,216,196,0.62)", sw: "0 0 18px rgba(224,216,196,0.28), inset 0 0 14px rgba(224,216,196,0.12)" },
     { id: "mythic_m2_08", name: "솔라 이클립스 링", price: 220, mythic: true, accent: "238,194,112", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_08.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(238,194,112,0.30) 0%, rgba(238,194,112,0.08) 48%, #08070b 100%)", bd: "rgba(238,194,112,0.62)", sw: "0 0 18px rgba(238,194,112,0.28), inset 0 0 14px rgba(238,194,112,0.12)" },
     { id: "mythic_m2_09", name: "임페리얼 터쿼이즈 & 브라스", price: 200, mythic: true, accent: "96,204,198", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_09.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(96,204,198,0.30) 0%, rgba(96,204,198,0.08) 48%, #08070b 100%)", bd: "rgba(96,204,198,0.62)", sw: "0 0 18px rgba(96,204,198,0.28), inset 0 0 14px rgba(96,204,198,0.12)" },
-    { id: "mythic_m2_10", name: "벨벳 느와르 & 피닉스 엠버", price: 220, mythic: true, accent: "238,132,76", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_10.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(238,132,76,0.30) 0%, rgba(238,132,76,0.08) 48%, #08070b 100%)", bd: "rgba(238,132,76,0.62)", sw: "0 0 18px rgba(238,132,76,0.28), inset 0 0 14px rgba(238,132,76,0.12)" }
+    { id: "mythic_m2_10", name: "벨벳 느와르 & 피닉스 엠버", price: 220, mythic: true, accent: "238,132,76", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_10.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(238,132,76,0.30) 0%, rgba(238,132,76,0.08) 48%, #08070b 100%)", bd: "rgba(238,132,76,0.62)", sw: "0 0 18px rgba(238,132,76,0.28), inset 0 0 14px rgba(238,132,76,0.12)" },
+    // r67 신화(MYTHIC) 에너지 카드스킨 +3종 (skins/me_07~09.webp · 280~300 코인 · 칠흑 벨벳 순흑 중앙 + 테두리·코너 발광 에너지 · 정지 WebP + .skin-sheen + mythSkinAura)
+    { id: "mythic_me_07", name: "크림슨 라이트닝 & 옵시디언", price: 280, mythic: true, accent: "255,84,84", scrim: 0.32, lbl: "MYTHIC", img: "me_07.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(255,84,84,0.30) 0%, rgba(255,84,84,0.08) 48%, #08070b 100%)", bd: "rgba(255,84,84,0.62)", sw: "0 0 18px rgba(255,84,84,0.28), inset 0 0 14px rgba(255,84,84,0.12)" },
+    { id: "mythic_me_08", name: "골드 블랙홀 & 샴페인 이벤트호라이즌", price: 300, mythic: true, accent: "240,204,124", scrim: 0.32, lbl: "MYTHIC", img: "me_08.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(240,204,124,0.30) 0%, rgba(240,204,124,0.08) 48%, #08070b 100%)", bd: "rgba(240,204,124,0.62)", sw: "0 0 18px rgba(240,204,124,0.28), inset 0 0 14px rgba(240,204,124,0.12)" },
+    { id: "mythic_me_09", name: "터쿼이즈 플라즈마 & 실버 미스트", price: 290, mythic: true, accent: "96,220,214", scrim: 0.30, lbl: "MYTHIC", img: "me_09.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(96,220,214,0.30) 0%, rgba(96,220,214,0.08) 48%, #08070b 100%)", bd: "rgba(96,220,214,0.62)", sw: "0 0 18px rgba(96,220,214,0.28), inset 0 0 14px rgba(96,220,214,0.12)" }
   ];
   const SHOP_AVATARS = AVATAR_KEYS.map(id => ({ id, name: AVATAR_DEFS[id].name, price: AVATAR_DEFS[id].price })).concat([
     // r59 시그니처 HQ 캐릭터 6종 (skins/av_hq_0N.webp · 100~120 코인)
@@ -5721,7 +5746,9 @@
     // r59 신화 귀족 문장 캐릭터 3종 (skins/mythic_av_0N.webp · 180~220 코인)
     { id: "mythic_av_01", name: "로열 그리핀 크레스트", price: 180 }, { id: "mythic_av_02", name: "플뢰르드리스 소버린", price: 200 }, { id: "mythic_av_03", name: "임페리얼 라이온 쉴드", price: 220 },
     // r62 신화 캐릭터 10종 (skins/m2_av_0N.webp · 160~200 코인 · r61 회전 링·3D 엠블럼·스파클 그대로)
-    { id: "mythic_av_m2_01", name: "임페리얼 페가수스 크레스트", price: 180 }, { id: "mythic_av_m2_02", name: "셀레스티얼 문아울 엠블럼", price: 180 }, { id: "mythic_av_m2_03", name: "에메랄드 스태그 크라운", price: 190 }, { id: "mythic_av_m2_04", name: "로열 씨호스 오션실", price: 170 }, { id: "mythic_av_m2_05", name: "오닉스 팬서 소버린", price: 190 }, { id: "mythic_av_m2_06", name: "크림슨 유니콘 쉴드", price: 170 }, { id: "mythic_av_m2_07", name: "아우룸 선버스트 아스트랄", price: 180 }, { id: "mythic_av_m2_08", name: "사파이어 팰컨 크레스트", price: 180 }, { id: "mythic_av_m2_09", name: "바로크 골든 키 & 로즈", price: 160 }, { id: "mythic_av_m2_10", name: "임페리얼 티아라 릴리", price: 200 }
+    { id: "mythic_av_m2_01", name: "임페리얼 페가수스 크레스트", price: 180 }, { id: "mythic_av_m2_02", name: "셀레스티얼 문아울 엠블럼", price: 180 }, { id: "mythic_av_m2_03", name: "에메랄드 스태그 크라운", price: 190 }, { id: "mythic_av_m2_04", name: "로열 씨호스 오션실", price: 170 }, { id: "mythic_av_m2_05", name: "오닉스 팬서 소버린", price: 190 }, { id: "mythic_av_m2_06", name: "크림슨 유니콘 쉴드", price: 170 }, { id: "mythic_av_m2_07", name: "아우룸 선버스트 아스트랄", price: 180 }, { id: "mythic_av_m2_08", name: "사파이어 팰컨 크레스트", price: 180 }, { id: "mythic_av_m2_09", name: "바로크 골든 키 & 로즈", price: 160 }, { id: "mythic_av_m2_10", name: "임페리얼 티아라 릴리", price: 200 },
+    // r67 신화 캐릭터 3종 (skins/m2_av_11~13.webp · 220~240 코인 · r61 회전 링·3D 스윙·4각 별 그대로)
+    { id: "mythic_av_m2_11", name: "셀레스티얼 솔라 피닉스 크레스트", price: 240 }, { id: "mythic_av_m2_12", name: "미드나잇 문라이트 울프 엠블럼", price: 220 }, { id: "mythic_av_m2_13", name: "에메랄드 서펜트 크라운 쉴드", price: 230 }
   ]);
   const SHOP_FRAMES = [
     { id: "default", name: "기본 링", price: 0, cls: "" }, { id: "gold", name: "골드 아우라", price: 5, cls: "frame-gold" },
@@ -5748,7 +5775,9 @@
     { id: "mythic_fr_m2_01", name: "셀레스티얼 문페이즈 링", price: 170, cls: "frame-mythic_fr_m2_01", img: true, rimg: 1.984, file: "m2_fr_01.webp" }, { id: "mythic_fr_m2_02", name: "아메티스트 페더 헤일로", price: 160, cls: "frame-mythic_fr_m2_02", img: true, rimg: 1.997, file: "m2_fr_02.webp" }, { id: "mythic_fr_m2_03", name: "임페리얼 시계 기어 링", price: 170, cls: "frame-mythic_fr_m2_03", img: true, rimg: 1.634, file: "m2_fr_03.webp" },
     { id: "mythic_fr_m2_04", name: "진주 드롭 티아라 링", price: 160, cls: "frame-mythic_fr_m2_04", img: true, rimg: 1.509, file: "m2_fr_04.webp" }, { id: "mythic_fr_m2_05", name: "블랙 오닉스 썬레이 링", price: 180, cls: "frame-mythic_fr_m2_05", img: true, rimg: 2.138, file: "m2_fr_05.webp" }, { id: "mythic_fr_m2_06", name: "터쿼이즈 코랄 바로크 링", price: 150, cls: "frame-mythic_fr_m2_06", img: true, rimg: 2.043, file: "m2_fr_06.webp" },
     { id: "mythic_fr_m2_07", name: "로열 벚꽃 가지 링", price: 150, cls: "frame-mythic_fr_m2_07", img: true, rimg: 1.616, file: "m2_fr_07.webp" }, { id: "mythic_fr_m2_08", name: "옵시디언 드래곤 스케일 링", price: 180, cls: "frame-mythic_fr_m2_08", img: true, rimg: 1.647, file: "m2_fr_08.webp" }, { id: "mythic_fr_m2_09", name: "화이트 마블 필리그리 링", price: 160, cls: "frame-mythic_fr_m2_09", img: true, rimg: 1.902, file: "m2_fr_09.webp" },
-    { id: "mythic_fr_m2_10", name: "아우로라 오팔 프리즘 링", price: 170, cls: "frame-mythic_fr_m2_10", img: true, rimg: 1.911, file: "m2_fr_10.webp" }
+    { id: "mythic_fr_m2_10", name: "아우로라 오팔 프리즘 링", price: 170, cls: "frame-mythic_fr_m2_10", img: true, rimg: 1.911, file: "m2_fr_10.webp" },
+    // r67 신화 테두리 3종 (skins/m2_fr_11~13.webp · 중앙 투명 원형 마스크 · 180~200 코인 · 느린 회전 + 컬러 글로우)
+    { id: "mythic_fr_m2_11", name: "골든 솔라 크라운 헤일로 링", price: 200, cls: "frame-mythic_fr_m2_11", img: true, rimg: 1.932, file: "m2_fr_11.webp" }, { id: "mythic_fr_m2_12", name: "오팔 나비 크리스탈 링", price: 190, cls: "frame-mythic_fr_m2_12", img: true, rimg: 1.633, file: "m2_fr_12.webp" }, { id: "mythic_fr_m2_13", name: "블러드 루비 가시덩굴 링", price: 180, cls: "frame-mythic_fr_m2_13", img: true, rimg: 1.725, file: "m2_fr_13.webp" }
   ];
   const SHOP_STAMPS = [
     { id: "rect", name: "클래식 사각", price: 0, lbl: "RECT" },
@@ -5825,13 +5854,18 @@
     { id: "mythic_st_m2_14", name: "미드나잇 사파이어 발키리 쉴드", price: 180, lbl: "MYTHIC", img: true, cx: 512.6, cy: 511.5, r: 232.8, wf: 0.80, accent: "96,165,250", file: "m2_st_14.webp" },
     { id: "mythic_st_m2_15", name: "오팔 아스트랄 나비 크라운 실", price: 190, lbl: "MYTHIC", img: true, cx: 511.8, cy: 511.0, r: 233.0, wf: 0.80, accent: "232,121,249", file: "m2_st_15.webp" },
     { id: "mythic_st_m2_16", name: "블랙골드 천사 기어 크레스트", price: 200, lbl: "MYTHIC", img: true, cx: 511.8, cy: 513.4, r: 232.1, wf: 0.80, accent: "251,191,36", file: "m2_st_16.webp" },
-    { id: "mythic_st_m2_17", name: "스칼렛 피닉스 로즈 크레스트", price: 190, lbl: "MYTHIC", img: true, cx: 512.1, cy: 547.3, r: 232.9, wf: 0.80, accent: "251,113,133", file: "m2_st_17.webp" }
+    { id: "mythic_st_m2_17", name: "스칼렛 피닉스 로즈 크레스트", price: 190, lbl: "MYTHIC", img: true, cx: 512.1, cy: 547.3, r: 232.9, wf: 0.80, accent: "251,113,133", file: "m2_st_17.webp" },
+    // r67 신화 도장 +3종 (skins/m2_st_18~20.webp · 190~210 코인 · r61 회전 후광+충격파 피니셔 동일 적용)
+    { id: "mythic_st_m2_18", name: "화이트 다이아 세라핌 쉴드", price: 210, lbl: "MYTHIC", img: true, cx: 512.0, cy: 570.8, r: 233.0, wf: 0.80, accent: "224,242,254", file: "m2_st_18.webp" },
+    { id: "mythic_st_m2_19", name: "골든 그리핀 크라운 소버린", price: 200, lbl: "MYTHIC", img: true, cx: 512.1, cy: 514.7, r: 233.0, wf: 0.80, accent: "252,211,77", file: "m2_st_19.webp" },
+    { id: "mythic_st_m2_20", name: "바이올렛 이클립스 엠퍼러 실", price: 190, lbl: "MYTHIC", img: true, cx: 515.4, cy: 520.8, r: 233.0, wf: 0.80, accent: "192,132,252", file: "m2_st_20.webp" }
   ];
   // r61: 신화(MYTHIC) 도장 3종 상시 이펙트 래퍼 — 회전 후광 링 · 크레스트 글린트 · 메탈릭 스윕 · 4방향 다이아 스파클 (상점 타일·미리보기·친구 카드 공통 · 순수 CSS/DOM)
   // r64: 신화 도장 +7종(mythic_st_m2_01~07) 합류 — 총 10종 (시그니처 13종은 정적 유지)
   // r65: 신화 도장 +5종(mythic_st_m2_08~12) 합류 — 총 15종 (시그니처 18종은 정적 유지)
   // r66: 신화 도장 +5종(mythic_st_m2_13~17) 합류 — 총 20종 (시그니처 23종은 정적 유지)
-  const MYTH_STAMP_IDS = ["mythic_st_01", "mythic_st_02", "mythic_st_03", "mythic_st_m2_01", "mythic_st_m2_02", "mythic_st_m2_03", "mythic_st_m2_04", "mythic_st_m2_05", "mythic_st_m2_06", "mythic_st_m2_07", "mythic_st_m2_08", "mythic_st_m2_09", "mythic_st_m2_10", "mythic_st_m2_11", "mythic_st_m2_12", "mythic_st_m2_13", "mythic_st_m2_14", "mythic_st_m2_15", "mythic_st_m2_16", "mythic_st_m2_17"];
+  // r67: 신화 도장 +3종(mythic_st_m2_18~20) 합류 — 총 23종 (시그니처 23종은 정적 유지)
+  const MYTH_STAMP_IDS = ["mythic_st_01", "mythic_st_02", "mythic_st_03", "mythic_st_m2_01", "mythic_st_m2_02", "mythic_st_m2_03", "mythic_st_m2_04", "mythic_st_m2_05", "mythic_st_m2_06", "mythic_st_m2_07", "mythic_st_m2_08", "mythic_st_m2_09", "mythic_st_m2_10", "mythic_st_m2_11", "mythic_st_m2_12", "mythic_st_m2_13", "mythic_st_m2_14", "mythic_st_m2_15", "mythic_st_m2_16", "mythic_st_m2_17", "mythic_st_m2_18", "mythic_st_m2_19", "mythic_st_m2_20"];
   const isMythicStamp = id => MYTH_STAMP_IDS.indexOf(id) >= 0;
   function stampWrapHTML(stampId, canvasCls, w, h, ariaLabel) {
     const cv = `<canvas class="${canvasCls}" data-seal="${esc(stampId)}" width="${w}" height="${h}" aria-label="${esc(ariaLabel)}"></canvas>`;
@@ -8942,10 +8976,10 @@
   let shopCat = "skins"; // r58: 꾸미기 카테고리 탭 (기본 진입 = 카드스킨 · 주제별 선반으로 끊기)
   let shopNewKept = new Set(); // r48: NEW 필터에서 방금 구매한 신상(보유 전환 직후 이번 목록에만 유지 · 재필터 시 제외 · 새 저장 키 0)
   const SHOP_NEW = {
-    skins: ["plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy", "mythic_me_01", "mythic_me_02", "mythic_me_03", "mythic_me_04", "mythic_me_05", "mythic_me_06", "mythic_m2_01", "mythic_m2_02", "mythic_m2_03", "mythic_m2_04", "mythic_m2_05", "mythic_m2_06", "mythic_m2_07", "mythic_m2_08", "mythic_m2_09", "mythic_m2_10"], // r59: 신화 3 + r60: 귀족 문장 신화 3 + r62: 다크 에너지 6 + 팩2 10
-    avatars: ["comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "valkyrie", "titan", "eclipse", "av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06", "mythic_av_01", "mythic_av_02", "mythic_av_03", "mythic_av_m2_01", "mythic_av_m2_02", "mythic_av_m2_03", "mythic_av_m2_04", "mythic_av_m2_05", "mythic_av_m2_06", "mythic_av_m2_07", "mythic_av_m2_08", "mythic_av_m2_09", "mythic_av_m2_10"],
-    frames: ["plasma", "jade", "cobalt", "nova", "lunar", "solar", "frost", "obsidian", "neon", "eclipse", "fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03", "mythic_fr_m2_01", "mythic_fr_m2_02", "mythic_fr_m2_03", "mythic_fr_m2_04", "mythic_fr_m2_05", "mythic_fr_m2_06", "mythic_fr_m2_07", "mythic_fr_m2_08", "mythic_fr_m2_09", "mythic_fr_m2_10"],
-    stamps: ["star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "sun", "anchor", "apex", "st_hq_01", "st_hq_02", "st_hq_03", "st_hq_04", "st_hq_05", "st_hq_06", "mythic_st_01", "mythic_st_02", "mythic_st_03", "hq_st_m2_01", "hq_st_m2_02", "hq_st_m2_03", "hq_st_m2_04", "hq_st_m2_05", "hq_st_m2_06", "hq_st_m2_07", "mythic_st_m2_01", "mythic_st_m2_02", "mythic_st_m2_03", "mythic_st_m2_04", "mythic_st_m2_05", "mythic_st_m2_06", "mythic_st_m2_07", "hq_st_m2_08", "hq_st_m2_09", "hq_st_m2_10", "hq_st_m2_11", "hq_st_m2_12", "mythic_st_m2_08", "mythic_st_m2_09", "mythic_st_m2_10", "mythic_st_m2_11", "mythic_st_m2_12", "hq_st_m2_13", "hq_st_m2_14", "hq_st_m2_15", "hq_st_m2_16", "hq_st_m2_17", "mythic_st_m2_13", "mythic_st_m2_14", "mythic_st_m2_15", "mythic_st_m2_16", "mythic_st_m2_17"]
+    skins: ["plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy", "mythic_me_01", "mythic_me_02", "mythic_me_03", "mythic_me_04", "mythic_me_05", "mythic_me_06", "mythic_m2_01", "mythic_m2_02", "mythic_m2_03", "mythic_m2_04", "mythic_m2_05", "mythic_m2_06", "mythic_m2_07", "mythic_m2_08", "mythic_m2_09", "mythic_m2_10", "mythic_me_07", "mythic_me_08", "mythic_me_09"], // r59: 신화 3 + r60: 귀족 문장 신화 3 + r62: 다크 에너지 6 + 팩2 10 + r67: 전카테고리 신화 3
+    avatars: ["comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "valkyrie", "titan", "eclipse", "av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06", "mythic_av_01", "mythic_av_02", "mythic_av_03", "mythic_av_m2_01", "mythic_av_m2_02", "mythic_av_m2_03", "mythic_av_m2_04", "mythic_av_m2_05", "mythic_av_m2_06", "mythic_av_m2_07", "mythic_av_m2_08", "mythic_av_m2_09", "mythic_av_m2_10", "mythic_av_m2_11", "mythic_av_m2_12", "mythic_av_m2_13"],
+    frames: ["plasma", "jade", "cobalt", "nova", "lunar", "solar", "frost", "obsidian", "neon", "eclipse", "fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03", "mythic_fr_m2_01", "mythic_fr_m2_02", "mythic_fr_m2_03", "mythic_fr_m2_04", "mythic_fr_m2_05", "mythic_fr_m2_06", "mythic_fr_m2_07", "mythic_fr_m2_08", "mythic_fr_m2_09", "mythic_fr_m2_10", "mythic_fr_m2_11", "mythic_fr_m2_12", "mythic_fr_m2_13"],
+    stamps: ["star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "sun", "anchor", "apex", "st_hq_01", "st_hq_02", "st_hq_03", "st_hq_04", "st_hq_05", "st_hq_06", "mythic_st_01", "mythic_st_02", "mythic_st_03", "hq_st_m2_01", "hq_st_m2_02", "hq_st_m2_03", "hq_st_m2_04", "hq_st_m2_05", "hq_st_m2_06", "hq_st_m2_07", "mythic_st_m2_01", "mythic_st_m2_02", "mythic_st_m2_03", "mythic_st_m2_04", "mythic_st_m2_05", "mythic_st_m2_06", "mythic_st_m2_07", "hq_st_m2_08", "hq_st_m2_09", "hq_st_m2_10", "hq_st_m2_11", "hq_st_m2_12", "mythic_st_m2_08", "mythic_st_m2_09", "mythic_st_m2_10", "mythic_st_m2_11", "mythic_st_m2_12", "hq_st_m2_13", "hq_st_m2_14", "hq_st_m2_15", "hq_st_m2_16", "hq_st_m2_17", "mythic_st_m2_13", "mythic_st_m2_14", "mythic_st_m2_15", "mythic_st_m2_16", "mythic_st_m2_17", "mythic_st_m2_18", "mythic_st_m2_19", "mythic_st_m2_20"]
   };
   const SHOP_FILTERS = [["all", "전체"], ["owned", "보유"], ["unowned", "미보유"], ["new", "NEW"]];
   // r58: 상점 카테고리 탭(카드스킨·캐릭터·테두리·도장) + 주제별 가로 스와이프 선반 정의
@@ -8956,25 +8990,25 @@
   // r63: 전 카테고리 기본↔에픽 밸런스 패치 — 기본 = 테두리 선/색만(모양·패턴·네온 없음 · 0 또는 3~10코인) · 에픽 = 모양·패턴·네온 오라(승격분 18~24코인) · 시그니처·신화 무변경
   const SHOP_SHELF_DEFS = {
     skins: [
-      { key: "mythic", name: "신화 · MYTHIC 컬렉션", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_me_01", "mythic_me_02", "mythic_me_03", "mythic_me_04", "mythic_me_05", "mythic_me_06", "mythic_m2_01", "mythic_m2_02", "mythic_m2_03", "mythic_m2_04", "mythic_m2_05", "mythic_m2_06", "mythic_m2_07", "mythic_m2_08", "mythic_m2_09", "mythic_m2_10", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"] },
+      { key: "mythic", name: "신화 · MYTHIC 컬렉션", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_me_07", "mythic_me_08", "mythic_me_09", "mythic_me_01", "mythic_me_02", "mythic_me_03", "mythic_me_04", "mythic_me_05", "mythic_me_06", "mythic_m2_01", "mythic_m2_02", "mythic_m2_03", "mythic_m2_04", "mythic_m2_05", "mythic_m2_06", "mythic_m2_07", "mythic_m2_08", "mythic_m2_09", "mythic_m2_10", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", id: "shopHqBand", ids: ["hq_rose", "hq_champagne", "hq_01", "hq_02", "hq_03", "hq_04", "hq_05", "hq_06", "hq_07", "hq_08", "hq_09", "hq_10"] },
       { key: "epic", name: "에픽 · 홀로", ico: "sparkles", tier: "epic", ids: ["indigo", "amber", "jade", "frost", "carbon", "moon", "cobalt", "plasma", "galaxy", "velvet", "solar", "chrome", "celestial", "prism", "royal", "pulse", "cyan", "violet", "crimson", "emerald", "arctic", "sakura"] },
       { key: "basic", name: "기본 · 클래식", ico: "palette", tier: "basic", id: "shopRegSkins", ids: ["default", "gold", "holo", "mint", "nordic", "rosegold"] }
     ],
     chars: [
-      { key: "mythic", name: "신화 · MYTHIC 캐릭터", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_av_m2_01", "mythic_av_m2_02", "mythic_av_m2_03", "mythic_av_m2_04", "mythic_av_m2_05", "mythic_av_m2_06", "mythic_av_m2_07", "mythic_av_m2_08", "mythic_av_m2_09", "mythic_av_m2_10", "mythic_av_01", "mythic_av_02", "mythic_av_03"] },
+      { key: "mythic", name: "신화 · MYTHIC 캐릭터", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_av_m2_11", "mythic_av_m2_12", "mythic_av_m2_13", "mythic_av_m2_01", "mythic_av_m2_02", "mythic_av_m2_03", "mythic_av_m2_04", "mythic_av_m2_05", "mythic_av_m2_06", "mythic_av_m2_07", "mythic_av_m2_08", "mythic_av_m2_09", "mythic_av_m2_10", "mythic_av_01", "mythic_av_02", "mythic_av_03"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06"] },
       { key: "epic", name: "에픽 · 로열 & 네온", ico: "sparkles", tier: "epic", ids: ["crown", "phoenix", "knight", "dragon", "ronin", "swan", "valkyrie", "titan", "monarch", "eclipse", "wolf", "panther", "owl", "tiger", "comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "fox", "capy", "penguin", "panda"] },
       { key: "basic", name: "기본 · 데일리", ico: "smile", tier: "basic", ids: ["smile"] }
     ],
     frames: [
-      { key: "mythic", name: "신화 · MYTHIC 테두리", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_fr_m2_01", "mythic_fr_m2_02", "mythic_fr_m2_03", "mythic_fr_m2_04", "mythic_fr_m2_05", "mythic_fr_m2_06", "mythic_fr_m2_07", "mythic_fr_m2_08", "mythic_fr_m2_09", "mythic_fr_m2_10", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03"] },
+      { key: "mythic", name: "신화 · MYTHIC 테두리", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_fr_m2_11", "mythic_fr_m2_12", "mythic_fr_m2_13", "mythic_fr_m2_01", "mythic_fr_m2_02", "mythic_fr_m2_03", "mythic_fr_m2_04", "mythic_fr_m2_05", "mythic_fr_m2_06", "mythic_fr_m2_07", "mythic_fr_m2_08", "mythic_fr_m2_09", "mythic_fr_m2_10", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06"] },
       { key: "epic", name: "에픽 · 오로라 & 크라운", ico: "sparkles", tier: "epic", ids: ["duo", "geo", "aurora", "amber", "jade", "lunar", "solar", "frost", "obsidian", "carbon", "plasma", "cobalt", "nova", "neon", "eclipse", "fire", "prism", "stardust"] },
       { key: "basic", name: "기본 · 클래식", ico: "circle", tier: "basic", ids: ["default", "gold", "mint", "cyan", "violet", "rose", "laser", "chrome"] }
     ],
     stamps: [
-      { key: "mythic", name: "신화 · 귀족 문장", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_st_m2_13", "mythic_st_m2_14", "mythic_st_m2_15", "mythic_st_m2_16", "mythic_st_m2_17", "mythic_st_m2_08", "mythic_st_m2_09", "mythic_st_m2_10", "mythic_st_m2_11", "mythic_st_m2_12", "mythic_st_m2_01", "mythic_st_m2_02", "mythic_st_m2_03", "mythic_st_m2_04", "mythic_st_m2_05", "mythic_st_m2_06", "mythic_st_m2_07", "mythic_st_01", "mythic_st_02", "mythic_st_03"] },
+      { key: "mythic", name: "신화 · 귀족 문장", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_st_m2_18", "mythic_st_m2_19", "mythic_st_m2_20", "mythic_st_m2_13", "mythic_st_m2_14", "mythic_st_m2_15", "mythic_st_m2_16", "mythic_st_m2_17", "mythic_st_m2_08", "mythic_st_m2_09", "mythic_st_m2_10", "mythic_st_m2_11", "mythic_st_m2_12", "mythic_st_m2_01", "mythic_st_m2_02", "mythic_st_m2_03", "mythic_st_m2_04", "mythic_st_m2_05", "mythic_st_m2_06", "mythic_st_m2_07", "mythic_st_01", "mythic_st_02", "mythic_st_03"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["hq_st_m2_13", "hq_st_m2_14", "hq_st_m2_15", "hq_st_m2_16", "hq_st_m2_17", "hq_st_m2_08", "hq_st_m2_09", "hq_st_m2_10", "hq_st_m2_11", "hq_st_m2_12", "hq_st_m2_01", "hq_st_m2_02", "hq_st_m2_03", "hq_st_m2_04", "hq_st_m2_05", "hq_st_m2_06", "hq_st_m2_07", "st_hq_01", "st_hq_02", "st_hq_03", "st_hq_04", "st_hq_05", "st_hq_06"] },
       { key: "epic", name: "에픽 · 네온 & 크라운", ico: "zap", tier: "epic", ids: ["shield", "orbit", "tri", "star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "anchor", "prismst", "sun", "apex", "gold", "crown", "burst", "gem", "inf", "laurel"] },
       { key: "basic", name: "기본 · 라인", ico: "stamp", tier: "basic", ids: ["rect", "circle", "hex", "twin"] }
@@ -9100,7 +9134,7 @@
         </article>
         <button class="pv-stamp" id="shopPvStamp" type="button" aria-label="지금 장착한 조합으로 결과 도장 크게 보기">${stampWrapHTML(shop.eqStamp, "stamp-prev", 240, 120, eqStamp.name + " 도장 미리보기")}<div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span><span class="pv-tap-hint">탭해서 크게 보기 ${ico("arrow-right")}</span></div></button>
       </div>
-      <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>219종</b> — 카드스킨 <b>62종</b>(<b>신화 22종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>45종</b> · 테두리 <b>45종</b> · 도장 <b>67종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
+      <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>231종</b> — 카드스킨 <b>65종</b>(<b>신화 25종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>48종</b> · 테두리 <b>48종</b> · 도장 <b>70종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
     skinVidsSoon(); // r59: 신화 영상은 화면 안 타일·미리보기만 재생
     el.querySelectorAll("[data-shop-jump]").forEach(b => b.onclick = () => jumpShopTo(b.dataset.shopJump)); // r58: 카테고리 탭 — 한 주제만 표시
