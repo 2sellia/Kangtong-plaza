@@ -4276,9 +4276,9 @@
   /* 신화 카드스킨 — 움직이는 영상 루프(포스터 WebP 위). prefers-reduced-motion 이면 영상 숨김 → 포스터 정지 */
   .skin-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; z-index: 0; border-radius: inherit; }
   .skin-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg, rgba(5,5,9,0.90) 0%, rgba(5,5,9,0.86) 12%, rgba(5,5,9,0.58) 26%, rgba(5,5,9,0.34) 42%, rgba(5,5,9,0.36) 60%, rgba(5,5,9,0.62) 76%, rgba(5,5,9,0.90) 90%, rgba(5,5,9,0.94) 100%); }
-  .card[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim) { z-index: 3; }
+  .card[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim):not(.skin-sheen) { z-index: 3; }
   .fcard[class*="skin-mythic_"], .pvcard[class*="skin-mythic_"], .post-me[class*="skin-mythic_"], .fr-card[class*="skin-mythic_"], .result-pop[class*="skin-mythic_"] { position: relative; overflow: hidden; }
-  .fcard[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim), .pvcard[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim), .post-me[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim), .fr-card[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim) { position: relative; z-index: 3; }
+  .fcard[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim):not(.skin-sheen), .pvcard[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim):not(.skin-sheen), .post-me[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim):not(.skin-sheen), .fr-card[class*="skin-mythic_"] > *:not(.skin-vid):not(.skin-scrim):not(.skin-sheen) { position: relative; z-index: 3; }
   .result-pop[class*="skin-mythic_"] { background: linear-gradient(180deg, rgba(6,6,10,0.70) 0%, rgba(6,6,10,0.82) 100%), var(--hq-img) center / cover no-repeat #08070b; }
   .result-pop[class*="skin-mythic_"] > * { z-index: 3; }
   .sprev.sprev-hq[class*="skin-mythic_"] { overflow: hidden; }
@@ -4391,7 +4391,7 @@
   .st-fx .st-glint, .rp-seal-fx .st-glint { left: 50%; top: 12%; height: 46%; aspect-ratio: 1; width: auto; translate: -50% 0; background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fff3c4 26%, rgba(var(--st-rgb, 240,206,132), 0.55) 48%, rgba(var(--st-rgb, 240,206,132), 0) 72%); clip-path: polygon(50% 0%, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0% 50%, 43% 43%); opacity: 0; animation: mythStGlint 3.4s ease-in-out infinite; }
   @keyframes mythStGlint { 0%, 62%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 74% { opacity: 1; transform: scale(1.08) rotate(45deg); } 84% { opacity: 0.75; transform: scale(0.86) rotate(80deg); } }
   .st-fx .st-spk, .rp-seal-fx .st-spk { inset: -4%; }
-  .st-spk i { position: absolute; height: 15%; aspect-ratio: 1; width: auto; background: linear-gradient(135deg, #ffffff 0%, var(--st-c, #f0ce84) 55%, rgba(var(--st-rgb, 240,206,132), 0.3) 100%); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); opacity: 0; animation: mythStTwinkle 2.8s ease-in-out infinite; }
+  .st-spk i { position: absolute; height: 15%; aspect-ratio: 1; width: auto; background: linear-gradient(135deg, #ffffff 0%, var(--st-c, #f0ce84) 55%, rgba(var(--st-rgb, 240,206,132), 0.3) 100%); clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%); opacity: 0; animation: mythStTwinkle 2.8s ease-in-out infinite; }
   .st-spk i:nth-child(1) { left: 30%; top: 4%; animation-delay: 0s; }
   .st-spk i:nth-child(2) { right: 30%; top: 12%; animation-delay: 0.7s; }
   .st-spk i:nth-child(3) { left: 34%; bottom: 6%; animation-delay: 1.4s; }
@@ -4417,6 +4417,62 @@
     #resultPop.rp-myth-stamp .rp-seal { border: 1px solid var(--st-c, #f0ce84); box-shadow: 0 0 0 1px var(--st-c, #f0ce84); }
     .rp-mfx { display: none !important; }
     .rp-seal.rp-seal-land { animation: none !important; transform: none !important; }
+  }
+  /* ===== r62: ④ 신화(MYTHIC) 대확장 36종 — 다크 에너지 카드스킨 6 · 팩2 카드스킨 10 · 신화 캐릭터 10 · 신화 테두리 10 · 정지 WebP 신화 모션 ===== */
+  .skin-mythic_me_01 { --hq-img: url("skins/me_01.webp"); --hq-a: 96,164,255; --hq-s: 0.30; --hq-s2: 0.20; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_me_02 { --hq-img: url("skins/me_02.webp"); --hq-a: 240,84,88; --hq-s: 0.32; --hq-s2: 0.22; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_me_03 { --hq-img: url("skins/me_03.webp"); --hq-a: 72,224,168; --hq-s: 0.30; --hq-s2: 0.20; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_me_04 { --hq-img: url("skins/me_04.webp"); --hq-a: 244,222,164; --hq-s: 0.32; --hq-s2: 0.22; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_me_05 { --hq-img: url("skins/me_05.webp"); --hq-a: 170,116,250; --hq-s: 0.30; --hq-s2: 0.20; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_me_06 { --hq-img: url("skins/me_06.webp"); --hq-a: 180,216,244; --hq-s: 0.30; --hq-s2: 0.20; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_01 { --hq-img: url("skins/m2_cs_01.webp"); --hq-a: 214,186,124; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_02 { --hq-img: url("skins/m2_cs_02.webp"); --hq-a: 190,202,224; --hq-s: 0.36; --hq-s2: 0.24; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_03 { --hq-img: url("skins/m2_cs_03.webp"); --hq-a: 172,216,246; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_04 { --hq-img: url("skins/m2_cs_04.webp"); --hq-a: 206,172,112; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_05 { --hq-img: url("skins/m2_cs_05.webp"); --hq-a: 110,204,156; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_06 { --hq-img: url("skins/m2_cs_06.webp"); --hq-a: 180,144,238; --hq-s: 0.36; --hq-s2: 0.24; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_07 { --hq-img: url("skins/m2_cs_07.webp"); --hq-a: 224,216,196; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_08 { --hq-img: url("skins/m2_cs_08.webp"); --hq-a: 238,194,112; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_09 { --hq-img: url("skins/m2_cs_09.webp"); --hq-a: 96,204,198; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-mythic_m2_10 { --hq-img: url("skins/m2_cs_10.webp"); --hq-a: 238,132,76; --hq-s: 0.34; --hq-s2: 0.23; --hq-p0: 0.86; --hq-p1: 0.70; --hq-p2: 0.36; }
+  .skin-sheen { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, transparent 33%, rgba(255,246,226,0.16) 46%, rgba(var(--hq-a, 236,204,136), 0.22) 52%, transparent 65%); background-size: 260% 100%; background-position: 130% 0; animation: mythSkinSheen 5.4s ease-in-out infinite; will-change: background-position; }
+  @keyframes mythSkinSheen { 0%, 52% { background-position: 130% 0; } 86%, 100% { background-position: -60% 0; } }
+  .card[class*="skin-mythic_m2_"], .card[class*="skin-mythic_me_"], .fcard[class*="skin-mythic_m2_"], .fcard[class*="skin-mythic_me_"], .pvcard[class*="skin-mythic_m2_"], .pvcard[class*="skin-mythic_me_"], .result-pop[class*="skin-mythic_m2_"], .result-pop[class*="skin-mythic_me_"], .post-me[class*="skin-mythic_m2_"], .post-me[class*="skin-mythic_me_"], .fr-card[class*="skin-mythic_m2_"], .fr-card[class*="skin-mythic_me_"] { animation: mythSkinAura 4.4s ease-in-out infinite; }
+  @keyframes mythSkinAura { 0%, 100% { box-shadow: 0 16px 38px rgba(0,0,0,0.78), 0 0 24px rgba(var(--hq-a, 236,204,136), 0.20), inset 0 0 0 1px rgba(var(--hq-a, 236,204,136), 0.12); } 50% { box-shadow: 0 16px 38px rgba(0,0,0,0.78), 0 0 42px rgba(var(--hq-a, 236,204,136), 0.44), inset 0 0 22px rgba(var(--hq-a, 236,204,136), 0.14); } }
+  .avatar.av-mythic_av_m2_01 { --mav-c: #cfd6e6; --mav-rgb: 207,214,230; }
+  .avatar.av-mythic_av_m2_02 { --mav-c: #9fb8f0; --mav-rgb: 159,184,240; }
+  .avatar.av-mythic_av_m2_03 { --mav-c: #5fd9a0; --mav-rgb: 95,217,160; }
+  .avatar.av-mythic_av_m2_04 { --mav-c: #5fd6e0; --mav-rgb: 95,214,224; }
+  .avatar.av-mythic_av_m2_05 { --mav-c: #d9a86a; --mav-rgb: 217,168,106; }
+  .avatar.av-mythic_av_m2_06 { --mav-c: #f0707e; --mav-rgb: 240,112,126; }
+  .avatar.av-mythic_av_m2_07 { --mav-c: #ffd36b; --mav-rgb: 255,211,107; }
+  .avatar.av-mythic_av_m2_08 { --mav-c: #7aa8ff; --mav-rgb: 122,168,255; }
+  .avatar.av-mythic_av_m2_09 { --mav-c: #e8b26a; --mav-rgb: 232,178,106; }
+  .avatar.av-mythic_av_m2_10 { --mav-c: #e6e0f0; --mav-rgb: 230,224,240; }
+  .avatar.frame-mythic_fr_m2_01 { --fr-img: url("skins/m2_fr_01.webp"); --fr-rgb: 168,196,255; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_01::after { content: ""; position: absolute; left: 50%; top: 50%; width: 198.4%; height: 198.4%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_02 { --fr-img: url("skins/m2_fr_02.webp"); --fr-rgb: 190,148,250; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_02::after { content: ""; position: absolute; left: 50%; top: 50%; width: 199.7%; height: 199.7%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_03 { --fr-img: url("skins/m2_fr_03.webp"); --fr-rgb: 232,190,122; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_03::after { content: ""; position: absolute; left: 50%; top: 50%; width: 163.4%; height: 163.4%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_04 { --fr-img: url("skins/m2_fr_04.webp"); --fr-rgb: 244,212,188; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_04::after { content: ""; position: absolute; left: 50%; top: 50%; width: 150.9%; height: 150.9%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_05 { --fr-img: url("skins/m2_fr_05.webp"); --fr-rgb: 240,204,132; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_05::after { content: ""; position: absolute; left: 50%; top: 50%; width: 213.8%; height: 213.8%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_06 { --fr-img: url("skins/m2_fr_06.webp"); --fr-rgb: 104,212,206; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_06::after { content: ""; position: absolute; left: 50%; top: 50%; width: 204.3%; height: 204.3%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_07 { --fr-img: url("skins/m2_fr_07.webp"); --fr-rgb: 250,192,208; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_07::after { content: ""; position: absolute; left: 50%; top: 50%; width: 161.6%; height: 161.6%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_08 { --fr-img: url("skins/m2_fr_08.webp"); --fr-rgb: 214,180,126; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_08::after { content: ""; position: absolute; left: 50%; top: 50%; width: 164.7%; height: 164.7%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_09 { --fr-img: url("skins/m2_fr_09.webp"); --fr-rgb: 234,224,200; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_09::after { content: ""; position: absolute; left: 50%; top: 50%; width: 190.2%; height: 190.2%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  .avatar.frame-mythic_fr_m2_10 { --fr-img: url("skins/m2_fr_10.webp"); --fr-rgb: 168,218,244; position: relative; border-color: transparent; box-shadow: none; }
+  .avatar.frame-mythic_fr_m2_10::after { content: ""; position: absolute; left: 50%; top: 50%; width: 191.1%; height: 191.1%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 20s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
+  @keyframes mythGlowRgb { 0%, 100% { filter: drop-shadow(0 0 1px rgba(var(--fr-rgb, 236,204,136), 0.35)); } 50% { filter: drop-shadow(0 0 5px rgba(var(--fr-rgb, 236,204,136), 0.80)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .skin-sheen { animation: none !important; background-position: 130% 0 !important; }
+    .card[class*="skin-mythic_m2_"], .card[class*="skin-mythic_me_"], .fcard[class*="skin-mythic_m2_"], .fcard[class*="skin-mythic_me_"], .pvcard[class*="skin-mythic_m2_"], .pvcard[class*="skin-mythic_me_"], .result-pop[class*="skin-mythic_m2_"], .result-pop[class*="skin-mythic_me_"], .post-me[class*="skin-mythic_m2_"], .post-me[class*="skin-mythic_me_"], .fr-card[class*="skin-mythic_m2_"], .fr-card[class*="skin-mythic_me_"] { animation: none !important; }
   }
 </style>
 </head>
@@ -5446,7 +5502,12 @@
   const AV_IMG = {
     av_hq_01: { accent: "255,150,96" }, av_hq_02: { accent: "196,214,255" }, av_hq_03: { accent: "64,224,200" },
     av_hq_04: { accent: "150,205,255" }, av_hq_05: { accent: "255,196,112" }, av_hq_06: { accent: "196,146,255" },
-    mythic_av_01: { accent: "232,196,120" }, mythic_av_02: { accent: "150,190,255" }, mythic_av_03: { accent: "130,205,155" }
+    mythic_av_01: { accent: "232,196,120" }, mythic_av_02: { accent: "150,190,255" }, mythic_av_03: { accent: "130,205,155" },
+    // r62 신화 캐릭터 10종 — skins/m2_av_0N.webp (file 매핑)
+    mythic_av_m2_01: { accent: "207,214,230", file: "m2_av_01.webp" }, mythic_av_m2_02: { accent: "159,184,240", file: "m2_av_02.webp" }, mythic_av_m2_03: { accent: "95,217,160", file: "m2_av_03.webp" },
+    mythic_av_m2_04: { accent: "95,214,224", file: "m2_av_04.webp" }, mythic_av_m2_05: { accent: "217,168,106", file: "m2_av_05.webp" }, mythic_av_m2_06: { accent: "240,112,126", file: "m2_av_06.webp" },
+    mythic_av_m2_07: { accent: "255,211,107", file: "m2_av_07.webp" }, mythic_av_m2_08: { accent: "122,168,255", file: "m2_av_08.webp" }, mythic_av_m2_09: { accent: "232,178,106", file: "m2_av_09.webp" },
+    mythic_av_m2_10: { accent: "230,224,240", file: "m2_av_10.webp" }
   };
   function normAvatarKey(v) {
     if (v && AVATAR_DEFS[v]) return v;
@@ -5469,8 +5530,9 @@
     const k = normAvatarKey(key);
     if (AV_IMG[k]) { // r59: 이미지 캐릭터(시그니처·신화)
       // r61: 신화 귀족 문장 캐릭터 3종 — 회전 황금 광채 링 + 4방향 스파클 + 엠블럼 3D 숨쉬기 (상점·헤더·덱·피드·친구 카드 공통)
-      const mfx = /^mythic_av_0[1-3]$/.test(k) ? `<span class="mav-fx" aria-hidden="true"><span class="mav-orb"></span><span class="mav-spk"><i></i><i></i><i></i><i></i></span></span>` : "";
-      return `${mfx}<img class="av-img" data-av="${k}" src="${skinsUrl(k + ".webp")}" alt="" draggable="false" decoding="async">`;
+      const mfx = /^mythic_av_(0[1-3]|m2_\d{2})$/.test(k) ? `<span class="mav-fx" aria-hidden="true"><span class="mav-orb"></span><span class="mav-spk"><i></i><i></i><i></i><i></i></span></span>` : "";
+      const avFile = AV_IMG[k].file || (k + ".webp"); // r62: 신화 캐릭터 10종 file 매핑
+      return `${mfx}<img class="av-img" data-av="${k}" data-avf="${avFile}" src="${skinsUrl(avFile)}" alt="" draggable="false" decoding="async">`;
     }
     const def = AVATAR_DEFS[k], G = def.g || {};
     let defs = "";
@@ -5500,7 +5562,7 @@
   function drawAvatar(ctx, key, cx, cy, r) {
     const k = normAvatarKey(key);
     if (AV_IMG[k]) { // r59: 이미지 캐릭터 — 공유 카드 Canvas 원형 크롭
-      const img = getAssetImg(k + ".webp");
+      const img = getAssetImg(AV_IMG[k].file || (k + ".webp"));
       ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath();
       if (img) { ctx.clip(); ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2); }
       else { ctx.fillStyle = `rgba(${AV_IMG[k].accent || "236,204,136"},0.22)`; ctx.fill(); }
@@ -5614,14 +5676,32 @@
     // r60 신화(MYTHIC) 귀족 문장 카드스킨 3종 — 움직이는 영상 루프(skins/mythic_04~06.mp4) + 포스터 WebP(skins/mythic_04~06.webp) 폴백. 기존 카드스킨과 ID 겹침 0
     { id: "mythic_fleur", name: "로열 플뢰르드리스 & 사파이어", price: 250, mythic: true, accent: "126,164,235", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_04_sapphire.mp4", poster: "mythic_04_sapphire.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(126,164,235,0.30) 0%, rgba(126,164,235,0.08) 48%, #08070b 100%)", bd: "rgba(126,164,235,0.62)", sw: "0 0 18px rgba(126,164,235,0.28), inset 0 0 14px rgba(126,164,235,0.12)" },
     { id: "mythic_griffin", name: "그랜드 그리핀 크레스트 골드", price: 280, mythic: true, accent: "232,196,120", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_05_griffin.mp4", poster: "mythic_05_griffin.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(232,196,120,0.30) 0%, rgba(232,196,120,0.08) 48%, #08070b 100%)", bd: "rgba(232,196,120,0.62)", sw: "0 0 18px rgba(232,196,120,0.28), inset 0 0 14px rgba(232,196,120,0.12)" },
-    { id: "mythic_burgundy", name: "임페리얼 버건디 왁스 & 로즈골드", price: 260, mythic: true, accent: "214,122,128", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_06_burgundy.mp4", poster: "mythic_06_burgundy.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(214,122,128,0.30) 0%, rgba(214,122,128,0.08) 48%, #08070b 100%)", bd: "rgba(214,122,128,0.62)", sw: "0 0 18px rgba(214,122,128,0.28), inset 0 0 14px rgba(214,122,128,0.12)" }
+    { id: "mythic_burgundy", name: "임페리얼 버건디 왁스 & 로즈골드", price: 260, mythic: true, accent: "214,122,128", scrim: 0.44, lbl: "MYTHIC", vid: "mythic_06_burgundy.mp4", poster: "mythic_06_burgundy.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(214,122,128,0.30) 0%, rgba(214,122,128,0.08) 48%, #08070b 100%)", bd: "rgba(214,122,128,0.62)", sw: "0 0 18px rgba(214,122,128,0.28), inset 0 0 14px rgba(214,122,128,0.12)" },
+    { id: "mythic_me_01", name: "블루 일렉트릭 아크", price: 240, mythic: true, accent: "96,164,255", scrim: 0.30, lbl: "MYTHIC", img: "me_01.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(96,164,255,0.30) 0%, rgba(96,164,255,0.08) 48%, #08070b 100%)", bd: "rgba(96,164,255,0.62)", sw: "0 0 18px rgba(96,164,255,0.28), inset 0 0 14px rgba(96,164,255,0.12)" },
+    { id: "mythic_me_02", name: "블러드 문 코로나", price: 240, mythic: true, accent: "240,84,88", scrim: 0.32, lbl: "MYTHIC", img: "me_02.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(240,84,88,0.30) 0%, rgba(240,84,88,0.08) 48%, #08070b 100%)", bd: "rgba(240,84,88,0.62)", sw: "0 0 18px rgba(240,84,88,0.28), inset 0 0 14px rgba(240,84,88,0.12)" },
+    { id: "mythic_me_03", name: "에메랄드 아우로라 리본", price: 230, mythic: true, accent: "72,224,168", scrim: 0.30, lbl: "MYTHIC", img: "me_03.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(72,224,168,0.30) 0%, rgba(72,224,168,0.08) 48%, #08070b 100%)", bd: "rgba(72,224,168,0.62)", sw: "0 0 18px rgba(72,224,168,0.28), inset 0 0 14px rgba(72,224,168,0.12)" },
+    { id: "mythic_me_04", name: "화이트골드 슈퍼노바", price: 240, mythic: true, accent: "244,222,164", scrim: 0.32, lbl: "MYTHIC", img: "me_04.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(244,222,164,0.30) 0%, rgba(244,222,164,0.08) 48%, #08070b 100%)", bd: "rgba(244,222,164,0.62)", sw: "0 0 18px rgba(244,222,164,0.28), inset 0 0 14px rgba(244,222,164,0.12)" },
+    { id: "mythic_me_05", name: "바이올렛 보이드 포탈", price: 230, mythic: true, accent: "170,116,250", scrim: 0.30, lbl: "MYTHIC", img: "me_05.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(170,116,250,0.30) 0%, rgba(170,116,250,0.08) 48%, #08070b 100%)", bd: "rgba(170,116,250,0.62)", sw: "0 0 18px rgba(170,116,250,0.28), inset 0 0 14px rgba(170,116,250,0.12)" },
+    { id: "mythic_me_06", name: "프로스트 코멧 & 실버", price: 230, mythic: true, accent: "180,216,244", scrim: 0.30, lbl: "MYTHIC", img: "me_06.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(180,216,244,0.30) 0%, rgba(180,216,244,0.08) 48%, #08070b 100%)", bd: "rgba(180,216,244,0.62)", sw: "0 0 18px rgba(180,216,244,0.28), inset 0 0 14px rgba(180,216,244,0.12)" },
+    { id: "mythic_m2_01", name: "셀레스티얼 아스트롤라베 골드", price: 220, mythic: true, accent: "214,186,124", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_01.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(214,186,124,0.30) 0%, rgba(214,186,124,0.08) 48%, #08070b 100%)", bd: "rgba(214,186,124,0.62)", sw: "0 0 18px rgba(214,186,124,0.28), inset 0 0 14px rgba(214,186,124,0.12)" },
+    { id: "mythic_m2_02", name: "블랙 오팔 & 실버 오로라", price: 210, mythic: true, accent: "190,202,224", scrim: 0.36, lbl: "MYTHIC", img: "m2_cs_02.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(190,202,224,0.30) 0%, rgba(190,202,224,0.08) 48%, #08070b 100%)", bd: "rgba(190,202,224,0.62)", sw: "0 0 18px rgba(190,202,224,0.28), inset 0 0 14px rgba(190,202,224,0.12)" },
+    { id: "mythic_m2_03", name: "문라이트 아이스 팰리스", price: 220, mythic: true, accent: "172,216,246", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_03.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(172,216,246,0.30) 0%, rgba(172,216,246,0.08) 48%, #08070b 100%)", bd: "rgba(172,216,246,0.62)", sw: "0 0 18px rgba(172,216,246,0.28), inset 0 0 14px rgba(172,216,246,0.12)" },
+    { id: "mythic_m2_04", name: "앤틱 투르비용 클락워크", price: 210, mythic: true, accent: "206,172,112", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_04.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(206,172,112,0.30) 0%, rgba(206,172,112,0.08) 48%, #08070b 100%)", bd: "rgba(206,172,112,0.62)", sw: "0 0 18px rgba(206,172,112,0.28), inset 0 0 14px rgba(206,172,112,0.12)" },
+    { id: "mythic_m2_05", name: "로열 제이드 & 골드 필리그리", price: 200, mythic: true, accent: "110,204,156", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_05.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(110,204,156,0.30) 0%, rgba(110,204,156,0.08) 48%, #08070b 100%)", bd: "rgba(110,204,156,0.62)", sw: "0 0 18px rgba(110,204,156,0.28), inset 0 0 14px rgba(110,204,156,0.12)" },
+    { id: "mythic_m2_06", name: "아메티스트 드루지 & 펄", price: 210, mythic: true, accent: "180,144,238", scrim: 0.36, lbl: "MYTHIC", img: "m2_cs_06.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(180,144,238,0.30) 0%, rgba(180,144,238,0.08) 48%, #08070b 100%)", bd: "rgba(180,144,238,0.62)", sw: "0 0 18px rgba(180,144,238,0.28), inset 0 0 14px rgba(180,144,238,0.12)" },
+    { id: "mythic_m2_07", name: "다크 보태니컬 화이트 릴리", price: 190, mythic: true, accent: "224,216,196", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_07.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(224,216,196,0.30) 0%, rgba(224,216,196,0.08) 48%, #08070b 100%)", bd: "rgba(224,216,196,0.62)", sw: "0 0 18px rgba(224,216,196,0.28), inset 0 0 14px rgba(224,216,196,0.12)" },
+    { id: "mythic_m2_08", name: "솔라 이클립스 링", price: 220, mythic: true, accent: "238,194,112", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_08.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(238,194,112,0.30) 0%, rgba(238,194,112,0.08) 48%, #08070b 100%)", bd: "rgba(238,194,112,0.62)", sw: "0 0 18px rgba(238,194,112,0.28), inset 0 0 14px rgba(238,194,112,0.12)" },
+    { id: "mythic_m2_09", name: "임페리얼 터쿼이즈 & 브라스", price: 200, mythic: true, accent: "96,204,198", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_09.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(96,204,198,0.30) 0%, rgba(96,204,198,0.08) 48%, #08070b 100%)", bd: "rgba(96,204,198,0.62)", sw: "0 0 18px rgba(96,204,198,0.28), inset 0 0 14px rgba(96,204,198,0.12)" },
+    { id: "mythic_m2_10", name: "벨벳 느와르 & 피닉스 엠버", price: 220, mythic: true, accent: "238,132,76", scrim: 0.34, lbl: "MYTHIC", img: "m2_cs_10.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(238,132,76,0.30) 0%, rgba(238,132,76,0.08) 48%, #08070b 100%)", bd: "rgba(238,132,76,0.62)", sw: "0 0 18px rgba(238,132,76,0.28), inset 0 0 14px rgba(238,132,76,0.12)" }
   ];
   const SHOP_AVATARS = AVATAR_KEYS.map(id => ({ id, name: AVATAR_DEFS[id].name, price: AVATAR_DEFS[id].price })).concat([
     // r59 시그니처 HQ 캐릭터 6종 (skins/av_hq_0N.webp · 100~120 코인)
     { id: "av_hq_01", name: "임페리얼 피닉스", price: 110 }, { id: "av_hq_02", name: "로열 백조", price: 100 }, { id: "av_hq_03", name: "옵시디언 드래곤", price: 120 },
     { id: "av_hq_04", name: "셀레스티얼 울프", price: 110 }, { id: "av_hq_05", name: "골든 모나크", price: 120 }, { id: "av_hq_06", name: "아메티스트 캣", price: 110 },
     // r59 신화 귀족 문장 캐릭터 3종 (skins/mythic_av_0N.webp · 180~220 코인)
-    { id: "mythic_av_01", name: "로열 그리핀 크레스트", price: 180 }, { id: "mythic_av_02", name: "플뢰르드리스 소버린", price: 200 }, { id: "mythic_av_03", name: "임페리얼 라이온 쉴드", price: 220 }
+    { id: "mythic_av_01", name: "로열 그리핀 크레스트", price: 180 }, { id: "mythic_av_02", name: "플뢰르드리스 소버린", price: 200 }, { id: "mythic_av_03", name: "임페리얼 라이온 쉴드", price: 220 },
+    // r62 신화 캐릭터 10종 (skins/m2_av_0N.webp · 160~200 코인 · r61 회전 링·3D 엠블럼·스파클 그대로)
+    { id: "mythic_av_m2_01", name: "임페리얼 페가수스 크레스트", price: 180 }, { id: "mythic_av_m2_02", name: "셀레스티얼 문아울 엠블럼", price: 180 }, { id: "mythic_av_m2_03", name: "에메랄드 스태그 크라운", price: 190 }, { id: "mythic_av_m2_04", name: "로열 씨호스 오션실", price: 170 }, { id: "mythic_av_m2_05", name: "오닉스 팬서 소버린", price: 190 }, { id: "mythic_av_m2_06", name: "크림슨 유니콘 쉴드", price: 170 }, { id: "mythic_av_m2_07", name: "아우룸 선버스트 아스트랄", price: 180 }, { id: "mythic_av_m2_08", name: "사파이어 팰컨 크레스트", price: 180 }, { id: "mythic_av_m2_09", name: "바로크 골든 키 & 로즈", price: 160 }, { id: "mythic_av_m2_10", name: "임페리얼 티아라 릴리", price: 200 }
   ]);
   const SHOP_FRAMES = [
     { id: "default", name: "기본 링", price: 0, cls: "" }, { id: "gold", name: "골드 아우라", price: 5, cls: "frame-gold" },
@@ -5643,7 +5723,12 @@
     { id: "fr_hq_05", name: "아이스 크리스탈 헤일로", price: 120, cls: "frame-fr_hq_05", img: true, rimg: 2.028 }, { id: "fr_hq_06", name: "크림슨 엠버 링", price: 110, cls: "frame-fr_hq_06", img: true, rimg: 1.582 },
     // r59 신화 귀족 문장 테두리 3종 (skins/mythic_fr_0N.webp · 중앙 투명 원형 마스크 · 200~220 코인 · 느린 회전 + 빛번짐 펄스)
     { id: "mythic_fr_01", name: "바로크 아칸서스 골드 링", price: 200, cls: "frame-mythic_fr_01", img: true, rimg: 1.652 }, { id: "mythic_fr_02", name: "로열 사파이어 인장 링", price: 200, cls: "frame-mythic_fr_02", img: true, rimg: 1.875 },
-    { id: "mythic_fr_03", name: "크림슨 벨벳 문장 링", price: 220, cls: "frame-mythic_fr_03", img: true, rimg: 1.938 }
+    { id: "mythic_fr_03", name: "크림슨 벨벳 문장 링", price: 220, cls: "frame-mythic_fr_03", img: true, rimg: 1.938 },
+    // r62 신화 테두리 10종 (skins/m2_fr_0N.webp · 중앙 투명 원형 마스크 · 150~180 코인 · 느린 회전 + 컬러 글로우)
+    { id: "mythic_fr_m2_01", name: "셀레스티얼 문페이즈 링", price: 170, cls: "frame-mythic_fr_m2_01", img: true, rimg: 1.984, file: "m2_fr_01.webp" }, { id: "mythic_fr_m2_02", name: "아메티스트 페더 헤일로", price: 160, cls: "frame-mythic_fr_m2_02", img: true, rimg: 1.997, file: "m2_fr_02.webp" }, { id: "mythic_fr_m2_03", name: "임페리얼 시계 기어 링", price: 170, cls: "frame-mythic_fr_m2_03", img: true, rimg: 1.634, file: "m2_fr_03.webp" },
+    { id: "mythic_fr_m2_04", name: "진주 드롭 티아라 링", price: 160, cls: "frame-mythic_fr_m2_04", img: true, rimg: 1.509, file: "m2_fr_04.webp" }, { id: "mythic_fr_m2_05", name: "블랙 오닉스 썬레이 링", price: 180, cls: "frame-mythic_fr_m2_05", img: true, rimg: 2.138, file: "m2_fr_05.webp" }, { id: "mythic_fr_m2_06", name: "터쿼이즈 코랄 바로크 링", price: 150, cls: "frame-mythic_fr_m2_06", img: true, rimg: 2.043, file: "m2_fr_06.webp" },
+    { id: "mythic_fr_m2_07", name: "로열 벚꽃 가지 링", price: 150, cls: "frame-mythic_fr_m2_07", img: true, rimg: 1.616, file: "m2_fr_07.webp" }, { id: "mythic_fr_m2_08", name: "옵시디언 드래곤 스케일 링", price: 180, cls: "frame-mythic_fr_m2_08", img: true, rimg: 1.647, file: "m2_fr_08.webp" }, { id: "mythic_fr_m2_09", name: "화이트 마블 필리그리 링", price: 160, cls: "frame-mythic_fr_m2_09", img: true, rimg: 1.902, file: "m2_fr_09.webp" },
+    { id: "mythic_fr_m2_10", name: "아우로라 오팔 프리즘 링", price: 170, cls: "frame-mythic_fr_m2_10", img: true, rimg: 1.911, file: "m2_fr_10.webp" }
   ];
   const SHOP_STAMPS = [
     { id: "rect", name: "클래식 사각", price: 0, lbl: "RECT" },
@@ -5732,7 +5817,23 @@
     mythic_nebula: { top: "#1e2138", mid: "#151627", c1: "rgb(150,150,255)", c2: "rgb(93,93,158)", c3: "rgb(190,190,255)", g1: "rgba(150,150,255,0.65)", g2: "rgba(93,93,158,0.55)", g3: "rgba(190,190,255,0.46)", inn: "rgba(190,190,255,0.42)" },
     mythic_fleur: { top: "#1a2238", mid: "#121829", c1: "rgb(126,164,235)", c2: "rgb(78,102,148)", c3: "rgb(176,202,246)", g1: "rgba(126,164,235,0.65)", g2: "rgba(78,102,148,0.55)", g3: "rgba(176,202,246,0.46)", inn: "rgba(176,202,246,0.42)" },
     mythic_griffin: { top: "#302a22", mid: "#201d1a", c1: "rgb(232,196,120)", c2: "rgb(144,122,75)", c3: "rgb(242,221,176)", g1: "rgba(232,196,120,0.65)", g2: "rgba(144,122,75,0.55)", g3: "rgba(242,221,176,0.46)", inn: "rgba(242,221,176,0.42)" },
-    mythic_burgundy: { top: "#2e1a1d", mid: "#1f1316", c1: "rgb(214,122,128)", c2: "rgb(132,73,80)", c3: "rgb(235,178,182)", g1: "rgba(214,122,128,0.65)", g2: "rgba(132,73,80,0.55)", g3: "rgba(235,178,182,0.46)", inn: "rgba(235,178,182,0.42)" }
+    mythic_burgundy: { top: "#2e1a1d", mid: "#1f1316", c1: "rgb(214,122,128)", c2: "rgb(132,73,80)", c3: "rgb(235,178,182)", g1: "rgba(214,122,128,0.65)", g2: "rgba(132,73,80,0.55)", g3: "rgba(235,178,182,0.46)", inn: "rgba(235,178,182,0.42)" },
+    mythic_me_01: { top: "#18283d", mid: "#101c2b", c1: "rgb(96,164,255)", c2: "rgb(60,102,158)", c3: "rgb(163,202,255)", g1: "rgba(96,164,255,0.65)", g2: "rgba(60,102,158,0.55)", g3: "rgba(163,202,255,0.46)", inn: "rgba(163,202,255,0.42)" },
+    mythic_me_02: { top: "#361618", mid: "#251011", c1: "rgb(240,84,88)", c2: "rgb(149,52,55)", c3: "rgb(246,156,158)", g1: "rgba(240,84,88,0.65)", g2: "rgba(149,52,55,0.55)", g3: "rgba(246,156,158,0.46)", inn: "rgba(246,156,158,0.42)" },
+    mythic_me_03: { top: "#13352a", mid: "#0d251e", c1: "rgb(72,224,168)", c2: "rgb(45,139,104)", c3: "rgb(149,237,205)", g1: "rgba(72,224,168,0.65)", g2: "rgba(45,139,104,0.55)", g3: "rgba(149,237,205,0.46)", inn: "rgba(149,237,205,0.42)" },
+    mythic_me_04: { top: "#373529", mid: "#25251d", c1: "rgb(244,222,164)", c2: "rgb(151,138,102)", c3: "rgb(249,236,202)", g1: "rgba(244,222,164,0.65)", g2: "rgba(151,138,102,0.55)", g3: "rgba(249,236,202,0.46)", inn: "rgba(249,236,202,0.42)" },
+    mythic_me_05: { top: "#281e3c", mid: "#1b152a", c1: "rgb(170,116,250)", c2: "rgb(105,72,155)", c3: "rgb(206,174,252)", g1: "rgba(170,116,250,0.65)", g2: "rgba(105,72,155,0.55)", g3: "rgba(206,174,252,0.46)", inn: "rgba(206,174,252,0.42)" },
+    mythic_me_06: { top: "#2a343b", mid: "#1c2429", c1: "rgb(180,216,244)", c2: "rgb(112,134,151)", c3: "rgb(212,232,249)", g1: "rgba(180,216,244,0.65)", g2: "rgba(112,134,151,0.55)", g3: "rgba(212,232,249,0.46)", inn: "rgba(212,232,249,0.42)" },
+    mythic_m2_01: { top: "#312d20", mid: "#211f17", c1: "rgb(214,186,124)", c2: "rgb(133,115,77)", c3: "rgb(231,215,179)", g1: "rgba(214,186,124,0.65)", g2: "rgba(133,115,77,0.55)", g3: "rgba(231,215,179,0.46)", inn: "rgba(231,215,179,0.42)" },
+    mythic_m2_02: { top: "#2c3036", mid: "#1e2226", c1: "rgb(190,202,224)", c2: "rgb(118,125,139)", c3: "rgb(217,224,237)", g1: "rgba(190,202,224,0.65)", g2: "rgba(118,125,139,0.55)", g3: "rgba(217,224,237,0.46)", inn: "rgba(217,224,237,0.42)" },
+    mythic_m2_03: { top: "#28343b", mid: "#1b242a", c1: "rgb(172,216,246)", c2: "rgb(107,134,153)", c3: "rgb(207,232,250)", g1: "rgba(172,216,246,0.65)", g2: "rgba(107,134,153,0.55)", g3: "rgba(207,232,250,0.46)", inn: "rgba(207,232,250,0.42)" },
+    mythic_m2_04: { top: "#2f2a1e", mid: "#201d15", c1: "rgb(206,172,112)", c2: "rgb(128,107,69)", c3: "rgb(227,207,172)", g1: "rgba(206,172,112,0.65)", g2: "rgba(128,107,69,0.55)", g3: "rgba(227,207,172,0.46)", inn: "rgba(227,207,172,0.42)" },
+    mythic_m2_05: { top: "#1b3127", mid: "#12221c", c1: "rgb(110,204,156)", c2: "rgb(68,126,97)", c3: "rgb(171,225,198)", g1: "rgba(110,204,156,0.65)", g2: "rgba(68,126,97,0.55)", g3: "rgba(171,225,198,0.46)", inn: "rgba(171,225,198,0.42)" },
+    mythic_m2_06: { top: "#2a2439", mid: "#1c1928", c1: "rgb(180,144,238)", c2: "rgb(112,89,148)", c3: "rgb(212,191,245)", g1: "rgba(180,144,238,0.65)", g2: "rgba(112,89,148,0.55)", g3: "rgba(212,191,245,0.46)", inn: "rgba(212,191,245,0.42)" },
+    mythic_m2_07: { top: "#333430", mid: "#222422", c1: "rgb(224,216,196)", c2: "rgb(139,134,122)", c3: "rgb(237,232,221)", g1: "rgba(224,216,196,0.65)", g2: "rgba(139,134,122,0.55)", g3: "rgba(237,232,221,0.46)", inn: "rgba(237,232,221,0.42)" },
+    mythic_m2_08: { top: "#362f1e", mid: "#242115", c1: "rgb(238,194,112)", c2: "rgb(148,120,69)", c3: "rgb(245,220,172)", g1: "rgba(238,194,112,0.65)", g2: "rgba(148,120,69,0.55)", g3: "rgba(245,220,172,0.46)", inn: "rgba(245,220,172,0.42)" },
+    mythic_m2_09: { top: "#183131", mid: "#102222", c1: "rgb(96,204,198)", c2: "rgb(60,126,123)", c3: "rgb(163,225,222)", g1: "rgba(96,204,198,0.65)", g2: "rgba(60,126,123,0.55)", g3: "rgba(163,225,222,0.46)", inn: "rgba(163,225,222,0.42)" },
+    mythic_m2_10: { top: "#362116", mid: "#241710", c1: "rgb(238,132,76)", c2: "rgb(148,82,47)", c3: "rgb(245,184,151)", g1: "rgba(238,132,76,0.65)", g2: "rgba(148,82,47,0.55)", g3: "rgba(245,184,151,0.46)", inn: "rgba(245,184,151,0.42)" }
   };
   // r36: 720 도장 아바타 링 — 테두리 16종 링 색(FRAME_RING) + 2차 링(FRAME_RING2)
   const FRAME_RING = { gold: "#fbbf24", mint: "#34d399", fire: "#fb923c", prism: "#a78bfa", stardust: "#38bdf8", cyan: "#22d3ee", violet: "#a78bfa", rose: "#fb7185", laser: "#34d399", duo: "#22d3ee", aurora: "#a78bfa", chrome: "#e2e8f0", geo: "#c4b5fd", amber: "#fbbf24", carbon: "#94a3b8", plasma: "#f472b6", jade: "#34d399", cobalt: "#38bdf8", nova: "#fb923c", lunar: "#cbd5e1", solar: "#fbbf24", frost: "#bae6fd", obsidian: "#64748b", neon: "#22d3ee", eclipse: "#fde68a" };
@@ -6727,13 +6828,14 @@
   function preloadSkinsAssets() {
     try {
       Object.keys(STAMP_ART).forEach(id => getAssetImg(id + ".webp"));
-      Object.keys(AV_IMG).forEach(id => getAssetImg(id + ".webp"));
-      IMG_FRAMES.forEach(f => getAssetImg(f.id + ".webp"));
+      Object.keys(AV_IMG).forEach(id => getAssetImg(AV_IMG[id].file || (id + ".webp")));
+      IMG_FRAMES.forEach(f => getAssetImg(f.file || (f.id + ".webp")));
     } catch (_) {}
   }
   function skinVidHTML(skinId, auto, scrim) {
     const s = SHOP_SKINS.find(x => x.id === skinId);
     if (!s || !s.mythic) return "";
+    if (!s.vid) return scrim === false ? "" : `<i class="skin-sheen" aria-hidden="true"></i>`; // r62: 정지 WebP 신화 카드스킨 — 광택 스윕·오라 펄스 CSS 레이어 (상점 타일은 .sitem-myth::after 스윕)
     return `<video class="skin-vid" muted loop playsinline preload="metadata" poster="${skinsUrl(s.poster)}" aria-hidden="true"${auto ? " autoplay" : ""}><source src="${skinsUrl(s.vid)}" type="video/mp4"></video>` + (scrim === false ? "" : `<i class="skin-scrim" aria-hidden="true"></i>`);
   }
   // r59: 신화 영상 루프 — 화면 안·현재 덱 카드·활성 탭일 때만 재생 (과부하 방지 · reduced-motion 이면 정지)
@@ -8777,9 +8879,9 @@
   let shopCat = "skins"; // r58: 꾸미기 카테고리 탭 (기본 진입 = 카드스킨 · 주제별 선반으로 끊기)
   let shopNewKept = new Set(); // r48: NEW 필터에서 방금 구매한 신상(보유 전환 직후 이번 목록에만 유지 · 재필터 시 제외 · 새 저장 키 0)
   const SHOP_NEW = {
-    skins: ["plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"], // r59: 신화 3 + r60: 귀족 문장 신화 3 추가
-    avatars: ["comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "valkyrie", "titan", "eclipse", "av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06", "mythic_av_01", "mythic_av_02", "mythic_av_03"],
-    frames: ["plasma", "jade", "cobalt", "nova", "lunar", "solar", "frost", "obsidian", "neon", "eclipse", "fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03"],
+    skins: ["plasma", "galaxy", "jade", "moon", "cobalt", "frost", "velvet", "solar", "chrome", "celestial", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy", "mythic_me_01", "mythic_me_02", "mythic_me_03", "mythic_me_04", "mythic_me_05", "mythic_me_06", "mythic_m2_01", "mythic_m2_02", "mythic_m2_03", "mythic_m2_04", "mythic_m2_05", "mythic_m2_06", "mythic_m2_07", "mythic_m2_08", "mythic_m2_09", "mythic_m2_10"], // r59: 신화 3 + r60: 귀족 문장 신화 3 + r62: 다크 에너지 6 + 팩2 10
+    avatars: ["comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "valkyrie", "titan", "eclipse", "av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06", "mythic_av_01", "mythic_av_02", "mythic_av_03", "mythic_av_m2_01", "mythic_av_m2_02", "mythic_av_m2_03", "mythic_av_m2_04", "mythic_av_m2_05", "mythic_av_m2_06", "mythic_av_m2_07", "mythic_av_m2_08", "mythic_av_m2_09", "mythic_av_m2_10"],
+    frames: ["plasma", "jade", "cobalt", "nova", "lunar", "solar", "frost", "obsidian", "neon", "eclipse", "fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03", "mythic_fr_m2_01", "mythic_fr_m2_02", "mythic_fr_m2_03", "mythic_fr_m2_04", "mythic_fr_m2_05", "mythic_fr_m2_06", "mythic_fr_m2_07", "mythic_fr_m2_08", "mythic_fr_m2_09", "mythic_fr_m2_10"],
     stamps: ["star", "wave", "bolt", "luna", "bloom", "compass", "pixel", "sun", "anchor", "apex", "st_hq_01", "st_hq_02", "st_hq_03", "st_hq_04", "st_hq_05", "st_hq_06", "mythic_st_01", "mythic_st_02", "mythic_st_03"]
   };
   const SHOP_FILTERS = [["all", "전체"], ["owned", "보유"], ["unowned", "미보유"], ["new", "NEW"]];
@@ -8790,19 +8892,19 @@
   // r59: 꾸미기 상점 4단계 등급 선반 — 모든 카테고리 [신화 → 시그니처 → 에픽 → 기본] 순 · 아이템 중복 0 · 모든 기존 아이템 보존
   const SHOP_SHELF_DEFS = {
     skins: [
-      { key: "mythic", name: "신화 · 움직이는 전용", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"] },
+      { key: "mythic", name: "신화 · MYTHIC 컬렉션", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_me_01", "mythic_me_02", "mythic_me_03", "mythic_me_04", "mythic_me_05", "mythic_me_06", "mythic_m2_01", "mythic_m2_02", "mythic_m2_03", "mythic_m2_04", "mythic_m2_05", "mythic_m2_06", "mythic_m2_07", "mythic_m2_08", "mythic_m2_09", "mythic_m2_10", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", id: "shopHqBand", ids: ["hq_rose", "hq_champagne", "hq_01", "hq_02", "hq_03", "hq_04", "hq_05", "hq_06", "hq_07", "hq_08", "hq_09", "hq_10"] },
       { key: "epic", name: "에픽 · 홀로", ico: "sparkles", tier: "epic", ids: ["indigo", "amber", "jade", "frost", "carbon", "moon", "cobalt", "plasma", "galaxy", "velvet", "solar", "chrome", "celestial", "prism"] },
       { key: "basic", name: "기본 · 클래식", ico: "palette", tier: "basic", id: "shopRegSkins", ids: ["default", "gold", "holo", "mint", "nordic", "rosegold", "royal", "pulse", "cyan", "violet", "crimson", "emerald", "arctic", "sakura"] }
     ],
     chars: [
-      { key: "mythic", name: "신화 · 귀족 문장", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_av_01", "mythic_av_02", "mythic_av_03"] },
+      { key: "mythic", name: "신화 · MYTHIC 캐릭터", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_av_m2_01", "mythic_av_m2_02", "mythic_av_m2_03", "mythic_av_m2_04", "mythic_av_m2_05", "mythic_av_m2_06", "mythic_av_m2_07", "mythic_av_m2_08", "mythic_av_m2_09", "mythic_av_m2_10", "mythic_av_01", "mythic_av_02", "mythic_av_03"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06"] },
       { key: "epic", name: "에픽 · 로열 & 네온", ico: "sparkles", tier: "epic", ids: ["crown", "phoenix", "knight", "dragon", "ronin", "swan", "valkyrie", "titan", "monarch", "eclipse", "wolf", "panther", "owl", "tiger", "comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter"] },
       { key: "basic", name: "기본 · 데일리", ico: "smile", tier: "basic", ids: ["smile", "fox", "capy", "penguin", "panda"] }
     ],
     frames: [
-      { key: "mythic", name: "신화 · 귀족 문장", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_fr_01", "mythic_fr_02", "mythic_fr_03"] },
+      { key: "mythic", name: "신화 · MYTHIC 테두리", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_fr_m2_01", "mythic_fr_m2_02", "mythic_fr_m2_03", "mythic_fr_m2_04", "mythic_fr_m2_05", "mythic_fr_m2_06", "mythic_fr_m2_07", "mythic_fr_m2_08", "mythic_fr_m2_09", "mythic_fr_m2_10", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["fr_hq_01", "fr_hq_02", "fr_hq_03", "fr_hq_04", "fr_hq_05", "fr_hq_06"] },
       { key: "epic", name: "에픽 · 오로라 & 크라운", ico: "sparkles", tier: "epic", ids: ["duo", "geo", "aurora", "amber", "jade", "lunar", "solar", "frost", "obsidian", "carbon", "plasma", "cobalt", "nova", "neon", "eclipse"] },
       { key: "basic", name: "기본 · 클래식", ico: "circle", tier: "basic", ids: ["default", "gold", "mint", "fire", "prism", "stardust", "cyan", "violet", "rose", "laser", "chrome"] }
@@ -8934,7 +9036,7 @@
         </article>
         <button class="pv-stamp" id="shopPvStamp" type="button" aria-label="지금 장착한 조합으로 결과 도장 크게 보기">${stampWrapHTML(shop.eqStamp, "stamp-prev", 240, 120, eqStamp.name + " 도장 미리보기")}<div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span><span class="pv-tap-hint">탭해서 크게 보기 ${ico("arrow-right")}</span></div></button>
       </div>
-      <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>149종</b> — 카드스킨 <b>46종</b>(<b>신화 6종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>35종</b> · 테두리 <b>35종</b> · 도장 <b>33종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
+      <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>185종</b> — 카드스킨 <b>62종</b>(<b>신화 22종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>45종</b> · 테두리 <b>45종</b> · 도장 <b>33종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
     skinVidsSoon(); // r59: 신화 영상은 화면 안 타일·미리보기만 재생
     el.querySelectorAll("[data-shop-jump]").forEach(b => b.onclick = () => jumpShopTo(b.dataset.shopJump)); // r58: 카테고리 탭 — 한 주제만 표시
@@ -11119,13 +11221,13 @@
     try {
       const st = document.createElement("style"); st.id = "hqAbsCss";
       const parts = [];
-      ART_SKINS.forEach(s => { parts.push(`.skin-${s.id}{--hq-img:url("${HQ_ASSET_BASE_ABS}${s.hq ? s.id + ".webp" : s.poster}")}`); });
-      IMG_FRAMES.forEach(f => { parts.push(`.avatar.frame-${f.id}{--fr-img:url("${HQ_ASSET_BASE_ABS}${f.id}.webp")}`); });
+      ART_SKINS.forEach(s => { parts.push(`.skin-${s.id}{--hq-img:url("${HQ_ASSET_BASE_ABS}${s.hq ? s.id + ".webp" : (s.img || s.poster)}")}`); });
+      IMG_FRAMES.forEach(f => { parts.push(`.avatar.frame-${f.id}{--fr-img:url("${HQ_ASSET_BASE_ABS}${f.file || f.id + ".webp"}")}`); });
       st.textContent = parts.join("\n");
       document.head.appendChild(st);
     } catch (_) {}
     try {
-      document.querySelectorAll("img.av-img").forEach(im => { if (im.dataset && im.dataset.av && !im.dataset.abs) { im.dataset.abs = "1"; im.src = HQ_ASSET_BASE_ABS + im.dataset.av + ".webp"; } });
+      document.querySelectorAll("img.av-img").forEach(im => { if (im.dataset && im.dataset.av && !im.dataset.abs) { im.dataset.abs = "1"; im.src = HQ_ASSET_BASE_ABS + (im.dataset.avf || (im.dataset.av + ".webp")); } });
       Object.keys(_ASSET_IMGS).forEach(file => { const im = _ASSET_IMGS[file]; if (im && !im._absTry) { im._absTry = 1; im.src = HQ_ASSET_BASE_ABS + file; } });
       document.querySelectorAll("video.skin-vid source").forEach(sc => { if (!sc.dataset.abs) { sc.dataset.abs = "1"; sc.src = HQ_ASSET_BASE_ABS + sc.src.split("/").pop(); const v = sc.parentNode; if (v && v.load) v.load(); } });
       document.querySelectorAll("video.skin-vid[poster]").forEach(v => { if (!v.dataset.absP) { v.dataset.absP = "1"; v.poster = HQ_ASSET_BASE_ABS + v.poster.split("/").pop(); } });
