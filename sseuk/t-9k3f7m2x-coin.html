@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>슥틱 · 테스트 코인 충전</title>
+<style>
+  html,body{margin:0;height:100%;background:#07070c;color:#f5f6fa;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+  .box{max-width:340px;padding:28px 22px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:#0f1220}
+  h1{margin:0 0 10px;font-size:20px;font-weight:700}
+  p{margin:0 0 18px;font-size:14px;line-height:1.5;color:rgba(245,246,250,.75)}
+  .num{color:#f5c86b;font-weight:800;font-size:22px}
+  a{display:inline-block;padding:12px 22px;border-radius:12px;background:#4fd1ff;color:#07070c;font-weight:700;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1 id="t">테스트 코인 충전 중…</h1>
+  <p id="d">기존 기록은 그대로 유지돼요.</p>
+  <a href="https://2sellia.github.io/Kangtong-plaza/sseuk/">슥틱 바로 열기</a>
+</div>
+<script>
+(function(){
+  try {
+    var k = "sseuk3_meta";
+    var raw = localStorage.getItem(k);
+    var m = raw ? JSON.parse(raw) : {};
+    if (!m || typeof m !== "object" || Array.isArray(m)) m = {};
+    var prev = Number(m.coins);
+    if (!isFinite(prev) || prev < 0) prev = 12;
+    var next = prev + 30000;
+    m.coins = next;
+    localStorage.setItem(k, JSON.stringify(m));
+    document.getElementById("t").textContent = "+30,000코인 충전 완료!";
+    document.getElementById("d").innerHTML = "현재 코인: <span class="num">" + next.toLocaleString("ko-KR") + "</span><br>잠시 후 슥틱으로 이동해요.";
+    setTimeout(function(){ location.replace("https://2sellia.github.io/Kangtong-plaza/sseuk/"); }, 650);
+  } catch (e) {
+    document.getElementById("t").textContent = "충전 중 오류가 났어요";
+    document.getElementById("d").textContent = "브라우저 저장소 권한을 확인해 주세요.";
+  }
+})();
+</script>
+</body>
+</html>
